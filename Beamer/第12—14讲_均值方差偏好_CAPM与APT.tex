@@ -70,6 +70,19 @@
 \renewcommand{\thewjFigure}{\lecturechapter.\arabic{wjFigure}}
 \newcommand{\WJFigureStart}[1]{\refstepcounter{wjFigure}\label{#1}}
 \newcommand{\WJFigureCaption}[1]{\par\smallskip 图\thewjFigure\quad #1\par}
+% Keep each standalone handout figure and its caption inside the slide body.
+\newcommand{\WJSlideFigureBegin}{%
+  \par\noindent\begin{adjustbox}{max width=\linewidth,max totalheight=.74\textheight}%
+  \begin{minipage}{\linewidth}%
+}
+\newcommand{\WJSlideFigureEnd}{\end{minipage}\end{adjustbox}\par}
+% Reserve a proof figure's handout number when its solution becomes blank space.
+\newcommand{\WJSlideHiddenFigure}[1]{%
+  \ifdefined\WJStudentBlank
+    \renewcommand{\thewjFigure}{\lecturechapter.S\arabic{wjFigure}}%
+    \WJFigureStart{#1}%
+  \fi
+}
 \newcommand{\problemno}[1]{\textbf{#1}\quad}
 \newcommand{\WJInputFigure}[2][.46\textheight]{%
   \ifnum\lecturechapter=12\relax
@@ -99,6 +112,8 @@
 \WJOutsideReference{eq:wj-seven-2}{7.2}
 \WJOutsideReference{eq:wj-8-8}{8.8}
 \WJOutsideReference{eq:wj-8-9}{8.9}
+\WJOutsideReference{eq:wj-8-2}{8.2}
+\WJOutsideReference{wj-six-certainty-equivalent}{}
 \WJOutsideReference{exer:wj-eight-3}{8.3}
 \WJOutsideReference{exer:wj-nine-7}{9.7}
 \WJOutsideReference{sec:wj-nine-2}{9.2}
@@ -147,9 +162,15 @@
   \def\WJHandoutKnowledge{}%
   \def\thechapter{\lecturechapter}%
   \edef\wjPreviousSections{\number\value{section}}%
-  \newcommand{\WJSectionLabel}[1]{%
+  \newcommand{\WJSectionLabel}[2][section]{%
     \edef\@currentlabel{\lecturechapter.\number\numexpr\value{section}-\wjPreviousSections\relax}%
-    \label{##1}%
+    \ifstrequal{##1}{subsection}{%
+      \edef\@currentlabel{\@currentlabel.\arabic{subsection}}%
+    }{}%
+    \ifstrequal{##1}{subsubsection}{%
+      \edef\@currentlabel{\@currentlabel.\arabic{subsection}.\arabic{subsubsection}}%
+    }{}%
+    \label{##2}%
   }%
   \setcounter{wjFigure}{0}%
   % Beamer collects a frame before splitting it, so give long boxes a slide-sized break target.
