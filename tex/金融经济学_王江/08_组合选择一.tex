@@ -29,14 +29,13 @@
 
 \ifdefined\WJHandoutKnowledge
 
-\WJRef{chap:wj-six}{第}[讲（期望效用函数）]与\WJRef{chap:wj-seven}{第}[讲（风险厌恶）]给出了分析个人选择的偏好基础。本章在给定证券价格和支付的条件下，讨论参与者怎样选择消费与投资组合：先说明最优解为什么存在，再推导最优条件，最后分析风险溢价、风险厌恶与财富对投资的影响。具体效用函数下的显式解留到\WJRef{chap:wj-nine}{第}[讲（组合选择二）]。
+在\WJRef{chap:wj-six}{第}[讲（期望效用函数）]与\WJRef{chap:wj-seven}{第}[讲（风险厌恶）]中，我们讨论了参与者怎样评价不同的消费计划。现在给定证券的价格与支付，来看参与者怎样通过交易选择自己最偏好的消费计划。
 
-\section{解的存在性及其特征}\label{sec:wj-eight-1}
-\subsection{消费与投资的联合选择及解的存在性}
-沿用\WJRef{chap:wj-two}{第}[章（基本框架）]的个人选择问题，参与者在给定价格下通过证券净交易选择消费计划。将其中的一般效用换成\WJEqRef{eq:wj-six-3}{式~}[（时间可加的期望效用）]，并省略参与者下标，就得到以下问题\footnote{第二讲用净交易决定预算：买入的成本从当期禀赋中扣除，未来各状态收到的净支付加到该状态的禀赋上。第六讲在状态独立、时间可加时，用同一个 $u_1$ 评价各未来状态的消费，再按状态概率加权，与当期效用 $u_0(c_0)$ 相加；$u_0$ 与 $u_1$ 可以不同。}。
+% 教材第 111 页与课件第 2 页：式 (8.1) 是第二讲一般选择问题 (2.6) 的时间可加特例。
+市场有 $N$ 只证券和 $\Omega$ 个未来状态。记支付矩阵为 $X\in\mathbb R^{\Omega\times N}$，假定 $\operatorname{rank}(X)=N$，即所选的 $N$ 只证券的支付线性独立。记证券价格列向量为 $S$。沿用\WJEqRef{eq:wj-2-6}{第二讲（基本框架）的个人效用最大化问题~}，省略参与者下标，以 $\theta$ 表示相对初始持仓的证券净购买向量，以 $e=(e_0,e_1)$ 表示禀赋，其中 $e_1$ 已包括初始持仓的支付。把一般效用 $U(c)$ 具体写成\WJEqRef{eq:wj-six-3}{第六讲（期望效用函数）的时间可加期望效用式~}，便得到本章的消费与投资组合选择问题。
 
 \begin{tcolorbox}[knowledge,title=消费与投资的联合选择]
-设有 $N$ 只证券和 $\Omega$ 个未来状态。价格 $S=[S_1,\ldots,S_N]^{\mathsf T}$ 与相对初始持仓的\textbf{净购买数量} $\theta=[\theta_1,\ldots,\theta_N]^{\mathsf T}$ 都按支付矩阵 $X$ 的列顺序排列。未来禀赋 $e_1=[e_{11},\ldots,e_{1\Omega}]^{\mathsf T}$ 与未来消费 $c_1=[c_{11},\ldots,c_{1\Omega}]^{\mathsf T}$ 都按 $X$ 的行所对应的状态顺序排列。当期禀赋 $e_0$ 与消费 $c_0$ 各是一个数。状态概率满足 $p_\omega>0$、$\sum_\omega p_\omega=1$，优化问题为
+未来各状态的概率为 $p_\omega>0$，且 $\sum_\omega p_\omega=1$。
 \begin{equation}
 \begin{aligned}
  \max_\theta\quad &U(c)=u_0(c_0)+\sum_{\omega=1}^{\Omega}p_\omega u_1(c_{1\omega})\\
@@ -50,29 +49,60 @@
 \end{equation}
 \end{tcolorbox}
 
-净购买组合的成本为 $S^{\mathsf T}\theta$，未来各状态的消费变化为 $X\theta$。禀赋 $e_1$ 包括初始持仓的支付；给定价格，参与者通过证券交易在时期和状态之间转移消费。
+净交易支出 $S^{\mathsf T}\theta$ 从当期禀赋扣除，交易带来的支付 $X\theta$ 逐状态加到未来禀赋上。借助这两条预算关系，最优的 $\theta$ 同时给出最优组合和各期、各状态的最优消费。
 
-教材在开篇取 $\operatorname{rank}(X)=N$，即没有冗余证券。此时 $X\theta=X\theta'$ 蕴含 $\theta=\theta'$，未来消费一旦给定，净交易就唯一确定。若允许保留冗余证券，无套利仍能保证最优消费存在，但实现该消费的净交易可能有多种。
+本章先问给定的证券价格能否使个人选择问题有解，再用 Euler 方程刻画最优消费与投资之间的权衡。
 
-下面的存在性论证只用到效用的连续性和对各项消费的严格单调性，所以也适用于第二讲的一般效用函数。推导 Euler 方程时，再用本章的时间可加形式计算边际效用。
+接下来把联合选择（同时决定当期消费和投资组合）拆成两个问题：投入多少、这笔钱怎样配置，并讨论风险溢价、风险厌恶和财富如何影响配置。具体偏好下更一般的求解方法留到\WJRef{chap:wj-nine}{第}[讲（组合选择二）]。
+
+\section{解的存在性及其特征}\label{sec:wj-eight-1}
+\subsection{无套利与最优解的存在}
+\WJEqRef{eq:wj-8-1}{本讲的消费与投资联合选择式~}是\WJEqRef{eq:wj-2-6}{第二讲（基本框架）的个人效用最大化问题~}的一个特例。因此，先证明式（2.6）在什么条件下有解，再把结论用于式（8.1）。
+
+在式（2.6）中，$k$ 表示参与者，$\theta_k$ 是其证券净购买向量，$c_k=(c_{k,0},c_{k,1})$ 是由交易决定的消费计划。其目标和预算约束为
+\begin{equation*}
+ \begin{aligned}
+ \max_{\theta_k\in\mathbb R^N}\quad &U_k(c_k)\\
+ \text{s.t.}\quad &
+ \left\{\begin{aligned}
+ c_{k,0}&=e_{k,0}-S^{\mathsf T}\theta_k,\\
+ c_{k,1}&=e_{k,1}+X\theta_k,\\
+ c_{k,0},c_{k,1}&\ge0.
+ \end{aligned}\right.
+ \end{aligned}
+\tag*{\WJEqRef{eq:wj-2-6}{}}
+\end{equation*}
+
+\Needspace{4\baselineskip}
+将 $U_k(c_k)$ 取为\WJEqRef{eq:wj-six-3}{第六讲的时间可加期望效用~}（$u_0(c_0)+\sum_{\omega=1}^\Omega p_\omega u_1(c_{1\omega})$），并省略参与者下标，就得到式（8.1）。两式的预算约束和可行组合完全相同。
 
 \begin{tcolorbox}[knowledge]
-\WJEightTheorem{thm:wj-eight-1} 在有限状态、无摩擦且允许自由交易的模型中，若可行消费集合非空、效用连续并对每个时期及状态的消费严格递增，则消费与组合选择问题有最优解，当且仅当市场\WJLink{def:wj-four-2}{无套利}。
+\WJEightTheorem{thm:wj-eight-1} 当且仅当证券市场 $\{X,S\}$ \WJLink{def:wj-four-2}{不存在套利机会}时，\WJEqRef{eq:wj-2-6}{式~}有解。
 \end{tcolorbox}
 
+本定理沿用第二讲的有限状态、无摩擦市场设定，允许自由交易。给定非负禀赋，不交易（$\theta_k=0$）就是一个可行选择。必要性用到效用的严格单调性，即\WJRef{axiom:wj-two-1}{第二讲的公理~}[（不满足性：若 $c'\ge c$ 且 $c'\ne c$，则 $U_k(c')>U_k(c)$）]。充分性用到效用的连续性。
+
 \begin{solution}[label-content={证明},blank-type=none]
-\textbf{有最优解 $\Rightarrow$ 无套利。}若 $\theta^*$ 最优，而 $\eta$ 是套利组合，则
+\textbf{有最优解 $\Rightarrow$ 无套利。}设 $\theta^*$ 是式（2.6）的最优解，$\eta$ 是一个套利组合。按\WJRef{def:wj-four-1}{第四讲的定义~}[（套利机会）]，$\eta$ 带来的消费增量各分量非负，且至少有一项严格为正，即
 \[
  \underbrace{\begin{bmatrix}-S^{\mathsf T}\eta\\X\eta\end{bmatrix}}_{d\text{：消费增量}}\ge0,\qquad d\ne0.
 \]
 
 选择 $\theta^*+\eta$ 后，消费由 $c^*$ 变为 $c^*+d$。没有任何分量减少，至少一项增加，故效用严格提高，与最优性矛盾。
 
-\textbf{无套利 $\Rightarrow$ 有最优解。}由\WJRef{thm:wj-four-7}{定理~}[（资产定价基本定理）]，无套利保证存在 $\phi\gg0$ 使 $S=X^{\mathsf T}\phi$。因此，交易支付 $X\theta$ 按状态价格计算的现值 $\phi^{\mathsf T}X\theta$ 恰好等于当期支出 $S^{\mathsf T}\theta$。将两期预算关系代入，得到
+\textbf{无套利 $\Rightarrow$ 有最优解。}由\WJRef{thm:wj-four-7}{第四讲的定理~}[（资产定价基本定理）]，无套利保证存在严格为正的定价状态价格（$\phi\gg0$ 且 $S=X^{\mathsf T}\phi$）。因此，交易支付 $X\theta$ 按状态价格计算的现值 $\phi^{\mathsf T}X\theta$ 恰好等于当期支出 $S^{\mathsf T}\theta$。将两期预算关系代入，得到
 \[
  c_0+\phi^{\mathsf T}c_1
  =e_0-S^{\mathsf T}\theta+\phi^{\mathsf T}e_1+\phi^{\mathsf T}X\theta
  =\underbrace{e_0+\phi^{\mathsf T}e_1}_{\text{禀赋现值 }W}.
+\]
+
+因此，\WJEqRef{eq:wj-2-5}{第二讲的证券预算集~}（$c_0=e_0-S^{\mathsf T}\theta$、$c_1=e_1+X\theta$，且 $c_0,c_1\ge0$）可写为
+\[
+ B(e,\{X,S\})=
+ \left\{c\ge0:\ c=e+
+ \begin{bmatrix}-\phi^{\mathsf T}X\theta\\X\theta\end{bmatrix},
+ \ \theta\in\mathbb R^N\right\}.
 \]
 
 为给实际消费计划找一个共同的上界，先考虑可以按 $\phi$ 直接买卖各状态消费的预算集。记 $d$ 为未来消费相对禀赋的增量。每单位状态 $\omega$ 的增量今天花费 $\phi_\omega$，所以相应的预算集为
@@ -83,7 +113,14 @@
  \ d\in\mathbb R^\Omega\right\}.
 \]
 
-在实际市场中，只有 $d=X\theta$ 能由证券交易实现，故 $B(e,\{X,S\})\subseteq\widehat B(e,\phi)$。$\widehat B$ 中每个计划的消费现值都是 $W$。消费非负且每个状态价格严格为正，因此
+实际市场中，可实现的 $d$ 必须属于 $X$ 的列空间。因此
+\[
+ B(e,\{X,S\})
+ =\{c\in\widehat B(e,\phi):c_1-e_1\in\operatorname{Im}X\}
+ \subseteq\widehat B(e,\phi).
+\]
+
+$\widehat B$ 中每个计划的消费现值都是 $W$。消费非负且每个状态价格严格为正，因此
 \[
  0\le c_0\le W,\qquad 0\le c_{1\omega}\le W/\phi_\omega
  \quad(\omega=1,\ldots,\Omega).
@@ -93,20 +130,21 @@
 \[
  e+\operatorname{Im}\begin{bmatrix}-S^{\mathsf T}\\X\end{bmatrix}
 \]
+
 的交集。有限维空间中的仿射子空间是闭集，所以这个交集也闭。连续效用在非空的闭有界预算集上取得最大值，而实际预算集中的每个计划都能由某个证券组合实现。
 \end{solution}
 
-完全市场中 $X$ 的列向量张成整个状态支付空间，每个 $d$ 都能由证券交易实现，因此 $B=\widehat B$，与\WJRef{sec:wj-three-budget}{第~}[~节（禀赋财富与预算约束）]的状态商品预算集一致。
+回到式（8.1）。若 $u_0$、$u_1$ 连续且严格递增，各状态概率 $p_\omega>0$，则时间可加的期望效用也连续，并且对每一项消费严格递增。因此，在相同的市场与可行性条件下，\WJRef{thm:wj-eight-1}{本讲的定理~}[（最优解存在与无套利）]也适用于式（8.1）。只要市场无套利，式（8.1）就有最优解。
+
+在章首的满列秩假设下，完全市场满足 $N=\Omega$。此时 $X$ 的列向量张成整个状态支付空间，每个 $d$ 都能由证券交易实现，因此 $B=\widehat B$，其现值边界就是\WJEqRef{eq:wj-three-budget}{第三讲的状态商品预算约束~}（$c_0+\phi^{\mathsf T}c_1\le e_0+\phi^{\mathsf T}e_1$）取等号的部分。
 
 % 教师课件第 4—5 页：用可行消费集解释最优解存在的原因。
 有界是说固定禀赋的现值只能支持有限的消费。闭是说，一列可行消费计划若收敛，其极限仍可行，包括某一项消费恰好为零的边界计划。两者合在一起，使连续效用能在预算集中取到最大值。反过来，如果存在套利，每多买入一份套利组合，就能在不减少任何一项消费的前提下增加至少一项消费。即使效用函数有上界，每个可行计划仍能被严格改进，因而没有最优解。
 
-\begin{tcolorbox}[knowledge,title=可行消费与最优解的唯一性]
-无套利使可行消费集合有界。冗余证券的零支付方向允许不同头寸实现同一消费，因此消费集合有界与头寸集合有界是不同的性质。严格凹效用保证最优消费唯一；支付映射无冗余时，实现该消费的组合也唯一。
-\end{tcolorbox}
+在凸预算集上，严格凹效用保证最优消费唯一。章首的满列秩假设还保证 $X\theta$ 唯一确定 $\theta$，因而最优组合也唯一。若保留冗余证券，存在性结论仍成立，同一消费计划可以由不同的组合实现。
 
 \subsection{Euler 方程与最优条件}
-把\WJEqRef{eq:wj-8-1}{式~} 的两条预算关系代入效用函数后，只需选择净购买向量 $\theta$。当期禀赋扣除净交易成本后的余额，以及未来各状态的禀赋加上净交易支付后的余额，都必须非负。
+把\WJEqRef{eq:wj-8-1}{本讲联合选择问题的预算关系~}（$c_0=e_0-S^{\mathsf T}\theta$、$c_1=e_1+X\theta$）代入效用函数后，只需选择净购买向量 $\theta$。当期禀赋扣除净交易成本后的余额，以及未来各状态的禀赋加上净交易支付后的余额，都必须非负。
 \[
  \begin{aligned}
  \max_\theta\quad &u_0(e_0-S^{\mathsf T}\theta)
@@ -119,121 +157,47 @@
  \end{aligned}
 \]
 
-记代入预算后的目标函数为 $F(\theta)$。由于 $S^{\mathsf T}\theta=\sum_j S_j\theta_j$、$(X\theta)_\omega=\sum_j x_{\omega,j}\theta_j$，增加一份证券 $n$ 使当期消费减少 $S_n$、状态 $\omega$ 的消费增加 $x_{\omega,n}$。若最优消费位于内点，效用可微且 $u_0'>0$，对第 $n$ 只证券的数量求导，一阶条件为
+记代入预算后的目标函数为 $F(\theta)$。由于 $S^{\mathsf T}\theta=\sum_j S_j\theta_j$、$(X\theta)_\omega=\sum_j x_{\omega,j}\theta_j$，增加一份证券 $n$ 使当期消费减少 $S_n$、状态 $\omega$ 的消费增加 $x_{\omega,n}$。若最优消费各分量均为正，就可以在该点双向微调持仓。设效用可微，由链式法则得到
 \[
- -u_0'\!\left(\underbrace{e_0-S^{\mathsf T}\theta}_{c_0}\right)S_n
- +\sum_\omega p_\omega
- u_1'\!\left(\underbrace{e_{1\omega}+(X\theta)_\omega}_{c_{1\omega}}\right)
- x_{\omega,n}=0.
+ \frac{\partial F}{\partial\theta_n}
+ =-u_0'(c_0)S_n+\sum_{\omega=1}^{\Omega}p_\omega u_1'(c_{1\omega})x_{\omega,n}=0.
 \]
-
-代入消费记号，得
-\[
- -u_0'(c_0)S_n+\sum_\omega p_\omega u_1'(c_{1\omega})x_{\omega,n}=0.
-\]
-
-将逐只证券的一阶条件按证券顺序排成列向量，得
-\[
- \nabla_\theta F
- =-u_0'(c_0)S+X^{\mathsf T}
- \begin{bmatrix}
-  p_1 u_1'(c_{11})\\
-  \vdots\\
-  p_\Omega u_1'(c_{1\Omega})
- \end{bmatrix}
- =\mathbf 0.
-\]
-
-右侧的乘积把按状态排列的 $\Omega$ 个概率加权边际效用，换算成按证券排列的 $N$ 个期望边际效用。取第 $n$ 个分量，便可比较增持一单位证券 $n$ 的边际成本和收益。
 
 \begin{tcolorbox}[knowledge,title=Euler 方程]
-将式中的当期效用损失移到左边，得到
+记 $\widetilde X_n$ 为证券 $n$ 的随机支付，$\tilde c_1$ 为未来的随机消费。把当期的边际效用损失移到等号左边，得到
 \begin{equation}
- \underbrace{u_0'(c_0)S_n}_{\text{今天少消费的边际效用损失}}
- =\underbrace{\mathrm E[u_1'(\tilde c_1)\widetilde X_n]}_{\text{未来支付带来的期望边际效用}},
+ \underbrace{u_0'(c_0)S_n}_{\text{当期边际效用损失}}
+ =\underbrace{\mathrm E[u_1'(\tilde c_1)\widetilde X_n]}_{\text{未来期望边际效用增益}},
  \quad n=1,\ldots,N.\label{eq:wj-8-2}
 \end{equation}
 
-这就是\textbf{Euler 方程}。当 $S_n\ne0$ 时，两边同除以 $S_nu_0'(c_0)$，得到
+若 $S_n\ne0$ 且 $u_0'(c_0)>0$，两边同除以 $S_nu_0'(c_0)$，得到
 \begin{equation}
  \mathrm E\left[\frac{u_1'(\tilde c_1)}{u_0'(c_0)}
-                 \frac{\widetilde X_n}{S_n}\right]=1.\label{eq:wj-8-3}
+                 \frac{\widetilde X_n}{S_n}\right]=1,
+ \quad n=1,\ldots,N.\label{eq:wj-8-3}
 \end{equation}
 \end{tcolorbox}
 
-对正价证券，除以 $S_n$ 把一份证券的未来支付换算为每投入一元的未来支付。再除以当期消费的边际效用 $u_0'(c_0)$，就能以当期消费为基准比较两种用法。在最优处，这个相对边际效用等于 $1$。如果改问一单位特定状态的未来消费在今天值多少，就要把该状态的边际效用比再乘上状态概率。
+\WJEqRef{eq:wj-8-2}{本讲按证券份数写的 Euler 方程~}（$u_0'(c_0)S_n=\mathrm E[u_1'(\tilde c_1)\widetilde X_n]$） 比较的是增持一份证券的两项效用变化。以正价证券为例，若未来的期望边际效用增益更大，就值得少消费一点、多买一点证券。若当期的边际效用损失更大，就值得反向调整。\WJEqRef{eq:wj-8-3}{本讲的每元投资 Euler 方程~}（$\mathrm E[(u_1'(\tilde c_1)/u_0'(c_0))(\widetilde X_n/S_n)]=1$）把同一权衡换算成每投入一元：在内点最优处，今天消费最后一元与把这一元用于投资的边际效用相等。
 
-\hypertarget{wj-stochastic-discount-factor}{}
-\begin{tcolorbox}[knowledge,title=随机贴现因子与状态价格]
-边际效用之比给出\textbf{随机贴现因子}，证券价格可写为
+\subsubsection{凹性与最优性}
+Euler 方程刻画内点的边际平衡。要确认该点是最大值，还要看持仓调整时效用的曲率。若只改变证券 $n$ 的数量，当期与未来各状态的消费变化率分别为 $-S_n$ 和 $x_{\omega,n}$。再用一次链式法则，这两个系数各出现两次。内点局部最大值须满足
+\begin{equation}
+ \frac{\partial^2 F}{\partial\theta_n^2}
+ =S_n^2u_0''(c_0)+\mathrm E[u_1''(\tilde c_1)\widetilde X_n^2]\le0,
+ \quad n=1,\ldots,N.\label{eq:wj-8-4}
+\end{equation}
+
+当 $u_0$ 和 $u_1$ 都是二阶连续可微的凹函数时，\WJEqRef{eq:wj-8-4}{本讲单只证券的二阶条件~}（$\partial^2 F/\partial\theta_n^2\le0$） 的不等式成立。多只证券还可以同时调整，所以要看任意方向 $h$ 的曲率。沿 $\theta+th$ 调整时，消费变动率为 $-S^{\mathsf T}h$ 和 $Xh$，由链式法则，
 \[
- S_n=\mathrm E\!\left[
- \underbrace{\frac{u_1'(\tilde c_1)}{u_0'(c_0)}}_{m\text{：随机贴现因子}}
- \widetilde X_n\right]
- =\mathrm E[m\widetilde X_n].
-\]
-
-在状态 $\omega$ 下，该比值记为 $m_\omega$。将定价式按状态展开，得到
-\[
- S_n=\sum_{\omega=1}^{\Omega}\phi_\omega x_{\omega,n},
- \qquad \phi_\omega=p_\omega m_\omega.
-\]
-\end{tcolorbox}
-
-沿用第六讲的\WJEqRef{eq:wj-six-4}{共同单期效用形式~}时，$u_0=u$、$u_1=\rho u$，时间权重 $\rho$ 已包含在 $u_1'$ 中，因此得到\WJEqRef{eq:wj-six-sdf}{第六讲的贴现因子公式~}。这里的边际效用给出一组能为所有交易证券定价的状态价格。完全市场中这组价格唯一，不完全市场中不同参与者的边际效用可以给出不同的定价向量，它们对可复制支付给出相同价格。
-
-完全市场中，\WJEqRef{eq:wj-10-16}{代表性参与者的贴现因子~}记为 $\widetilde\pi$。不完全市场中，\WJEqRef{eq:wj-11-3}{参与者 $k$ 的个人贴现因子~}记为 $\widetilde\pi_k$。本讲的 $m$ 与后者都由个人消费的边际效用比构造。
-
-\subsubsection{跨期交换与无风险债券}
-% 教师课件第 7—8 页。沿用第 3、6 讲的替代率方向；确定支付下仍按状态对边际效用取期望。
-若两期边际效用均为正，今天每少消费一单位，需要在未来状态 $\omega$ 补偿 $u_0'(c_0)/[p_\omega u_1'(c_{1\omega})]$ 单位消费，才能在边际上保持总期望效用不变。按第三章\WJEqRef{eq:wj-three-mrs}{内点最优条件~}所采用的方向，跨期边际替代率是这个数的倒数 $p_\omega m_\omega$，即为获得一单位状态 $\omega$ 的消费愿意放弃的当期消费量。其中 $m_\omega$ 衡量给定该状态时的相对边际效用，乘以 $p_\omega$ 后就计入了状态发生的概率。当 $u_1$ 严格凹时，未来消费较低的状态具有较高的边际效用，同样一单位支付在该状态下更有价值。
-
-如果把今天的一元改投无风险债券，今天损失 $u_0'(c_0)$，未来每个状态都多得 $1+r_F$ 单位消费。两种用途在内点最优处的边际效用相等，所以
-\[
- u_0'(c_0)
- =(1+r_F)\sum_\omega p_\omega u_1'(c_{1\omega})
- \quad\Longrightarrow\quad
- \mathrm E[m]=\frac{1}{1+r_F}.
-\]
-
-若未来消费本身也确定，期望才可直接写成 $u_1'(c_1)$，于是 $u_1'(c_1)/u_0'(c_0)=1/(1+r_F)$。投资风险证券时，每投入一元带来的支付 $\widetilde X_n/S_n$ 随状态而变，应先在每个状态把支付乘以 $m_\omega$，再按实际概率求期望。\WJEqRef{eq:wj-8-3}{式~} 要求这个贴现后的期望恰好等于今天投入的一元。若一只证券在消费低、$m_\omega$ 高的状态支付较多，这些支付在定价时就有更大的权重。
-
-\subsubsection{凹性与边界解}
-判断内点一阶条件能否给出全局最优，需要看同时调整多只证券时目标函数的曲率。以两只证券为例，记 $H_{ij}=\partial^2F/(\partial\theta_i\partial\theta_j)$。当二阶偏导连续时，$H_{12}=H_{21}$，沿调整方向 $h=[h_1,h_2]^{\mathsf T}$ 的二阶导数是
-\[
- h^{\mathsf T}Hh
- =H_{11}h_1^2+2H_{12}h_1h_2+H_{22}h_2^2.
-\]
-
-只动一只证券时，交叉项为零。两只证券一起调整时，还要考虑这个交叉项。这里用到的海塞矩阵是由二阶偏导组成的矩阵，\WJRef{chap:wj-twelve}{第}[讲（均值方差偏好）]会用同一方法判断均值方差问题的曲率。
-
-一般地，设 $u_0,u_1$ 都是二阶连续可微的凹函数。沿任意头寸变动 $h$ 将 $\theta$ 写成 $\theta+th$。两期消费随 $t$ 分别以 $-S^{\mathsf T}h$ 与 $Xh$ 的速率变化，再用链式法则求两次导数，得到
-\[
- u_0''(c_0)(S^{\mathsf T}h)^2+
+ \left.\frac{\mathrm d^2}{\mathrm dt^2}F(\theta+th)\right|_{t=0}
+ =u_0''(c_0)(S^{\mathsf T}h)^2+
  \sum_\omega p_\omega u_1''(c_{1\omega})(Xh)_\omega^2\le0.
 \]
 
-每个方向的二阶导数都非正，因此目标函数对 $\theta$ 整体凹，内点一阶条件给出全局最优。若只改变第 $n$ 只证券的持仓，方向导数化为
-\begin{equation}
- S_n^2u_0''(c_0)+\mathrm E[u_1''(\tilde c_1)\widetilde X_n^2]\le0.\label{eq:wj-8-4}
-\end{equation}
+可行头寸集合由线性消费约束给出，是凸集。凹的单期效用经仿射代入和加权求和后，$F$ 在可行集上也是凹函数。从满足 Euler 方程的头寸 $\theta^*$ 朝任一可行头寸 $\theta$ 移动，起点的方向导数为 $\nabla F(\theta^*)^{\mathsf T}(\theta-\theta^*)=0$。凹性保证此后沿线段的斜率不会提高，因此 $F(\theta)\le F(\theta^*)$，该内点是全局最优。若最优点有某项消费为零，须把相应的消费约束计入最优条件。
 
-\WJEqRef{eq:wj-8-4}{式~} 给出只调整一只证券时的曲率。多只证券可以同时调整，因此上面的充分性用到了任意方向的二阶导数。消费非负约束在最优点取等号时，可按\WJRef{thm:wj-three-kkt}{定理~}[（库恩--塔克条件）]在证券头寸空间列出最优条件。设 $F$ 在该点的邻域内可微。记 $\eta_0$ 与 $\eta_1=[\eta_{11},\ldots,\eta_{1\Omega}]^{\mathsf T}$ 分别为当期消费与未来各状态消费的非负约束乘子。由于约束是仿射的，在头寸空间写出拉格朗日函数
-\[
- \mathcal L(\theta,\eta_0,\eta_1)
- =F(\theta)+\eta_0(e_0-S^{\mathsf T}\theta)
- +\eta_1^{\mathsf T}(e_1+X\theta).
-\]
-
-当期约束项的梯度为 $-\eta_0S$，未来约束项的梯度为 $X^{\mathsf T}\eta_1$。逐项相加，得到驻点和互补松弛条件
-\[
- \begin{gathered}
- \nabla_\theta F(\theta)-\eta_0 S+X^{\mathsf T}\eta_1=0,\\
- \eta_0,\eta_1\ge0,\qquad \eta_0 c_0=0,\qquad
- \eta_{1\omega}c_{1\omega}=0\quad(\forall\omega).
- \end{gathered}
-\]
-同时须满足\WJEqRef{eq:wj-8-1}{式~} 的消费可行条件。所有消费均为正时，各乘子为零，驻点条件回到内点 Euler 方程。若另有交易约束，其乘子与约束梯度也要计入驻点条件。
 \Needspace{10\baselineskip}
 \subsection{两状态下的对数效用}
 \begin{tcolorbox}[example,breakable]
@@ -275,41 +239,99 @@
  c_{1b}^*=\frac{\rho w_0}{(1+\rho)S}.
 \]
 
-\textbf{最优处的边际效用：}
+下面按\WJEqRef{eq:wj-8-3}{本讲的每元投资 Euler 方程~}核对边际效用。今天多消费一元的边际效用为
 \[
- u_0'(c_0^*)=\frac{1+\rho}{w_0}
- =\frac{\rho}{2}\left(\frac{x}{Sc_{1a}^*}+\frac{1}{Sc_{1b}^*}\right).
+ u_0'(c_0^*)=\frac{1}{c_0^*}=\frac{1+\rho}{w_0}.
 \]
-将两个状态的最优消费分别代入，未来投资的期望边际效用为
+
+今天多投资一元，可多买 $1/S$ 份证券，两种状态下分别多得 $x/S$ 和 $1/S$。由于 $u_1(c)=\rho\log c$，其期望边际效用为
 \[
- \frac{\rho}{2}\left[
- \frac{(1+\rho)S}{\rho w_0x}\frac{x}{S}
- +\frac{(1+\rho)S}{\rho w_0}\frac1S\right]
+ \begin{aligned}
+ \mathrm E\!\left[u_1'(\tilde c_1^*)\frac{\widetilde X}{S}\right]
+ &=\frac{\rho}{2}\left(\frac{x}{Sc_{1a}^*}+\frac{1}{Sc_{1b}^*}\right)\\
+ &=\frac{\rho}{2}\left(\frac{1}{S\theta^*}+\frac{1}{S\theta^*}\right)
  =\frac{1+\rho}{w_0}.
+ \end{aligned}
 \]
+两种用途的边际效用相等。
 \end{solution}
 \end{tcolorbox}
 
-该例的最优持有量为 $\theta^*=\rho w_0/[(1+\rho)S]$。\textbf{经济含义：}投资支出 $S\theta^*=\rho w_0/(1+\rho)$；越重视未来（$\rho$ 越大），储蓄比例越高。财富增加使消费和投资同比增加；给定价格，提高 $x$ 只改变目标函数中的常数项，故不改变本例的最优数量。这是本例对数偏好与零未来禀赋的性质。
+在本例中，$\rho$ 越大，参与者越重视未来消费，最优持有量和储蓄比例 $S\theta^*/w_0$ 随之提高。禀赋 $w_0$ 增加时，最优持有量、投资支出与各项消费同比增加。给定 $\rho$ 和 $w_0$，价格 $S$ 越高，取得同样未来支付的成本越高，最优持有量按 $1/S$ 减少，投资支出仍为 $\rho w_0/(1+\rho)$。给定 $S$，提高 $x$ 只改变目标函数中的常数项，因而最优持有量维持原值，状态 $a$ 的最优消费增加。这些结果来自本例的对数效用与零未来禀赋。
 
-给定其他参数，证券价格上升使持有数量下降：
+\subsection{Euler 方程的定价形式与边界条件}
+\subsubsection{随机贴现因子与状态价格}
+\hypertarget{wj-stochastic-discount-factor}{}
+\begin{tcolorbox}[knowledge,title=随机贴现因子与状态价格]
+边际效用之比给出\textbf{随机贴现因子}，证券价格可写为
 \[
- \frac{\partial\theta^*}{\partial S}=-\frac{\rho w_0}{(1+\rho)S^2}<0.
+ S_n=\mathrm E\!\left[
+ \underbrace{\frac{u_1'(\tilde c_1)}{u_0'(c_0)}}_{m\text{：随机贴现因子}}
+ \widetilde X_n\right]
+ =\mathrm E[m\widetilde X_n].
 \]
-在本例中，数量下降恰好抵消价格上升，投资支出 $S\theta^*$ 保持不变。
 
+在状态 $\omega$ 下，该比值记为 $m_\omega$。将定价式按状态展开，得到
+\[
+ S_n=\sum_{\omega=1}^{\Omega}\phi_\omega x_{\omega,n},
+ \qquad \phi_\omega=p_\omega m_\omega.
+\]
+\end{tcolorbox}
 
+沿用\WJEqRef{eq:wj-six-4}{第六讲的共同单期效用式~}（$U(c)=u(c_0)+\rho\sum_\omega p_\omega u(c_{1\omega})$）时，$u_0=u$、$u_1=\rho u$，时间权重 $\rho$ 已包含在 $u_1'$ 中，因此得到\WJEqRef{eq:wj-six-sdf}{第六讲的状态贴现因子式~}（$m_\omega=\phi_\omega/p_\omega=\rho u'(c_{1\omega})/u'(c_0)$）。这里的边际效用给出一组能为所有交易证券定价的状态价格。完全市场中这组价格唯一，不完全市场中不同参与者的边际效用可以给出不同的定价向量，它们对可复制支付给出相同价格。
 
-\Needspace{20\baselineskip}
+在\WJEqRef{eq:wj-10-16}{第十讲（完全市场）的代表性参与者定价式~}（$S_n=\mathrm E[\widetilde\pi\,\widetilde X_n]$）中，$\widetilde\pi=u_1'(\widetilde C_1)/u_0'(C_0)$，其中 $C_0,\widetilde C_1$ 是总消费。
+在\WJEqRef{eq:wj-11-3}{第十一讲（不完全市场）的个人定价式~}（$S=\mathrm E[\widetilde\pi_k\widetilde X]$）中，$\widetilde\pi_k=u_{k,1}'(\widetilde c_{k,1})/u_{k,0}'(c_{k,0})$。本讲的 $m$ 与 $\widetilde\pi_k$ 都由个人消费的边际效用比构造。
+
+\subsubsection{跨期交换与无风险债券}
+% 教师课件第 7—8 页。沿用第 3、6 讲的替代率方向；确定支付下仍按状态对边际效用取期望。
+若两期边际效用均为正，今天每少消费一单位，需要在未来状态 $\omega$ 补偿 $u_0'(c_0)/[p_\omega u_1'(c_{1\omega})]$ 单位消费，才能在边际上保持总期望效用不变。按\WJEqRef{eq:wj-three-mrs}{第三讲（Arrow--Debreu 经济）的内点消费最优条件~}（$\partial_0 U_k=\partial_\omega U_k/\phi_\omega$）所采用的方向，跨期边际替代率是这个数的倒数 $p_\omega m_\omega$，即为获得一单位状态 $\omega$ 的消费愿意放弃的当期消费量。其中 $m_\omega$ 衡量给定该状态时的相对边际效用，乘以 $p_\omega$ 后就计入了状态发生的概率。当 $u_1$ 严格凹时，未来消费较低的状态具有较高的边际效用，同样一单位支付在该状态下更有价值。
+
+如果把今天的一元改投无风险债券，今天损失 $u_0'(c_0)$，未来每个状态都多得 $1+r_F$ 单位消费。两种用途在内点最优处的边际效用相等，所以
+\[
+ u_0'(c_0)
+ =(1+r_F)\sum_\omega p_\omega u_1'(c_{1\omega})
+ \quad\Longrightarrow\quad
+ \mathrm E[m]=\frac{1}{1+r_F}.
+\]
+
+若未来消费本身也确定，期望才可直接写成 $u_1'(c_1)$，于是 $u_1'(c_1)/u_0'(c_0)=1/(1+r_F)$。投资风险证券时，每投入一元带来的支付 $\widetilde X_n/S_n$ 随状态而变，应先在每个状态把支付乘以 $m_\omega$，再按实际概率求期望。\WJEqRef{eq:wj-8-3}{本讲的每元投资 Euler 方程~}（$\mathrm E[m\widetilde X_n/S_n]=1$） 要求这个贴现后的期望恰好等于今天投入的一元。若一只证券在消费低、$m_\omega$ 高的状态支付较多，这些支付在定价时就有更大的权重。
+
+\subsubsection{消费约束与边界解}
+消费非负约束在最优点取等号时，可沿用\WJRef{thm:wj-three-kkt}{第三讲的定理~}[（消费最优的库恩--塔克条件）]中非负消费约束的处理（$\mu_i\ge0$、$\mu_i c_i^*=0$），在证券头寸空间列出最优条件。设 $F$ 在该点的邻域内可微。记 $\eta_0$ 与 $\eta_1=[\eta_{11},\ldots,\eta_{1\Omega}]^{\mathsf T}$ 分别为当期消费与未来各状态消费的非负约束乘子。由于约束是仿射的，在头寸空间写出拉格朗日函数
+\[
+ \mathcal L(\theta,\eta_0,\eta_1)
+ =F(\theta)+\eta_0(e_0-S^{\mathsf T}\theta)
+ +\eta_1^{\mathsf T}(e_1+X\theta).
+\]
+
+当期约束项的梯度为 $-\eta_0S$，未来约束项的梯度为 $X^{\mathsf T}\eta_1$。逐项相加，得到驻点和互补松弛条件
+\[
+ \begin{gathered}
+ \nabla_\theta F(\theta)-\eta_0 S+X^{\mathsf T}\eta_1=0,\\
+ \eta_0,\eta_1\ge0,\qquad \eta_0 c_0=0,\qquad
+ \eta_{1\omega}c_{1\omega}=0\quad(\forall\omega).
+ \end{gathered}
+\]
+同时须满足\WJEqRef{eq:wj-8-1}{本讲联合选择问题的消费可行条件~}（$c_0,c_1\ge0$）。所有消费均为正时，各乘子为零，驻点条件回到内点 Euler 方程。若另有交易约束，其乘子与约束梯度也要计入驻点条件。
+
+在本节的联合选择中，$\theta$ 同时决定当期留下多少消费和未来各状态获得多少支付。下一节用净交易支出 $w$ 把这两项选择分开，先求给定 $w$ 时的最优组合，再决定最优投资总额。
+
+\Needspace{13\baselineskip}
 \section{投资组合的选择}\label{sec:wj-eight-2}
-\subsection{间接效用与消费、投资决策的分解}
-\begin{tcolorbox}[knowledge,title=金融财富与间接效用]
-令
+% 教材第 114—116 页、教师课件第 12—16 页。保留式 (8.5)—(8.13) 的次序。
+\subsection{给定储蓄怎样投资，再决定储蓄多少}
+根据\WJEqRef{eq:wj-8-1}{本讲的当期预算关系~}（$c_0=e_0-S^{\mathsf T}\theta$），记
 \begin{equation}
  w=e_0-c_0=S^{\mathsf T}\theta.\label{eq:wj-8-5}
 \end{equation}
 
-这里 $w$ 是扣除当前消费后投入证券的\textbf{金融财富}。给定 $w$，证券组合的净成本必须等于 $w$，而未来禀赋与交易支付之和在每个状态都须非负。可行组合能达到的最高期望效用记为\textbf{间接效用函数} $v_1(w)$。
+$w$ 是扣除当期消费后投入证券组合的金融财富。在净交易口径下，它也是为改变初始持仓而付出的净金额。一旦给定 $w$，当期消费 $e_0-w$ 随即确定。同样的储蓄可以投到不同证券上，带来不同的未来消费。因此可以先找出每个储蓄水平下的最优组合，再从这些储蓄水平中选择一个最优值。
+
+记 $\widetilde X=[\widetilde X_1,\ldots,\widetilde X_N]$ 为各证券的随机支付行向量。状态 $\omega$ 实现时，$\widetilde X$ 取支付矩阵 $X$ 的第 $\omega$ 行，未来禀赋 $\tilde e_1$ 取值 $e_{1\omega}$。所以 $\tilde e_1+\widetilde X\theta$ 表示未来的随机消费，而 $e_1+X\theta\ge0$ 逐状态要求消费可行。
+
+\begin{tcolorbox}[knowledge,title=给定储蓄的间接效用]
+对给定的 $w$，在净成本恰好为 $w$ 的可行组合中，选择使未来期望效用最大的组合：
 \begin{equation}
  \begin{aligned}
  v_1(w)=\max_{\theta}\quad &\mathrm E[u_1(\tilde e_1+\widetilde X\theta)]\\
@@ -320,45 +342,35 @@
  \end{aligned}\right.
  \end{aligned}\label{eq:wj-8-6}
 \end{equation}
+
+$v_1(w)$ 是储蓄 $w$ 的\textbf{间接效用函数}，即这笔储蓄经过最优配置后所能带来的最高未来期望效用。
 \end{tcolorbox}
 
-在状态 $\omega$，随机行向量 $\widetilde X$ 取值为 $X$ 的第 $\omega$ 行，随机禀赋 $\tilde e_1$ 取值为 $e_{1\omega}$。因此 $\widetilde X\theta$ 是一笔随机支付，在状态 $\omega$ 的取值为 $(X\theta)_\omega$，而 $X\theta$ 汇集了各状态的支付。记 $\mathcal W$ 为\WJEqRef{eq:wj-8-6}{式~} 中至少存在一个可行组合的投资额集合。给定 $w$，当期效用 $u_0(e_0-w)$ 已确定，可以先对证券组合求最大值，再选 $w$。留给当期的消费必须非负，因此外层还有约束 $w\le e_0$。把内层问题代回联合选择，目标函数可写成
-\[
- \max_{\substack{w\in\mathcal W\\w\le e_0}}
- \left\{u_0(e_0-w)+
- \underbrace{\max_{\substack{\theta:\ S^{\mathsf T}\theta=w\\ e_1+X\theta\ge0}}
- \mathrm E[u_1(\tilde e_1+\widetilde X\theta)]}_{v_1(w)}
- \right\}.
-\]
-
-代入 $v_1(w)$ 后，外层问题为
+记 $\Theta(w)=\{\theta:S^{\mathsf T}\theta=w,\ e_1+X\theta\ge0\}$，并以 $\mathcal W$ 表示使 $\Theta(w)$ 非空且 $w\le e_0$ 的储蓄水平。后一个条件保证当期消费非负。于是\WJEqRef{eq:wj-8-1}{本讲的消费与投资联合选择问题~}等价于
 \begin{equation}
  \begin{aligned}
- \max_{w\in\mathcal W}\quad &u_0(e_0-w)+v_1(w)\\
- \text{s.t.}\quad &w\le e_0.
+ &\max_{w\in\mathcal W}\left\{u_0(e_0-w)+
+ \underbrace{\max_{\theta\in\Theta(w)}\mathrm E[u_1(\tilde e_1+\widetilde X\theta)]}_{v_1(w)}\right\}\\
+ &\qquad=\max_{w\in\mathcal W}\bigl\{u_0(e_0-w)+v_1(w)\bigr\}.
  \end{aligned}\label{eq:wj-8-7}
 \end{equation}
 
-给定一个可行的 $w$，\WJEqRef{eq:wj-8-6}{式~} 求出的 $v_1(w)$ 给出了这个储蓄水平下所能达到的最高未来期望效用。求得外层最优储蓄 $w^*$ 后，再取实现 $v_1(w^*)$ 的证券组合，就还原了联合问题的最优消费与投资。任何其他可行组合的效用都不会超过它对应的外层目标值。
+这个分解保留了原问题的可行选择。任一可行组合 $\theta$ 都对应 $w=S^{\mathsf T}\theta\in\mathcal W$，在这个 $w$ 下换成内层最优组合，当期消费相同，未来期望效用可达到 $v_1(w)$。反过来，求得外层的最优储蓄 $w^*$ 后，选取实现 $v_1(w^*)$ 的组合，就得到原问题的最优消费与投资。
 
-外层的消费与储蓄选择只涉及一个变量 $w$。若 $v_1$ 可微且最优储蓄在可行区间内部，则外层的一阶条件是 $u_0'(e_0-w)=v_1'(w)$。也就是少消费一元所损失的当期边际效用，恰好等于把这一元交给最优组合后增加的未来期望效用。若内层最优持仓 $\theta^*(w)$ 可微且各状态消费为正，设 $\lambda$ 是预算项 $\lambda(w-S^{\mathsf T}\theta)$ 的乘子。内层一阶条件使目标对 $\theta$ 的梯度等于 $\lambda S$，而预算等式的导数给出 $S^{\mathsf T}d\theta^*/dw=1$，所以
-\[
- v_1'(w)=(\lambda S)^{\mathsf T}\frac{d\theta^*}{dw}=\lambda.
-\]
+给定 $v_1$，外层只需选择一个标量 $w$。若 $v_1$ 可微且最优储蓄在可行区间内部，一阶条件为 $u_0'(e_0-w)=v_1'(w)$，即今天少消费一元损失的边际效用，等于把这一元交给最优组合获得的边际效用。\footnote{若内层的最优持仓 $\theta^*(w)$ 可微且未来各状态消费为正，令 $\lambda$ 为预算项 $\lambda(w-S^{\mathsf T}\theta)$ 的乘子。由内层一阶条件，未来期望效用对 $\theta$ 的梯度为 $\lambda S$。再对 $S^{\mathsf T}\theta^*(w)=w$ 求导，得到 $v_1'(w)=\lambda S^{\mathsf T}d\theta^*/dw=\lambda$。因此 $\lambda$ 衡量多一元可投资资金带来的边际效用。} 接下来，本章详细考察内层的组合选择问题。
 
-预算乘子衡量多一元可投资资金带来的边际效用。下面着重讨论如何求出内层的最优组合。
-
-若参与者的初始持仓为 $h^0$，记直接未来禀赋为 $e_1^{\mathrm{direct}}$，则总未来禀赋为 $e_1=e_1^{\mathrm{direct}}+Xh^0$。以 $h=h^0+\theta$ 表示最终持仓，即在\WJEqRef{eq:wj-8-1}{式~} 的两期预算中代入 $\theta=h-h^0$，得到
+\subsection{将初始证券持仓计入当期财富}
+参与者的未来禀赋可能来自两部分：初始证券持仓 $h^0$ 带来的支付 $Xh^0$，以及证券持仓之外的直接未来禀赋 $e_1^{\mathrm{direct}}$。令 $h=h^0+\theta$ 为交易后的总持仓，将 $e_1=e_1^{\mathrm{direct}}+Xh^0$ 和 $\theta=h-h^0$ 代入\WJEqRef{eq:wj-8-1}{本讲的消费与投资联合选择式~}，得到
 \[
  \begin{aligned}
- c_0&=e_0-S^{\mathsf T}(h-h^0)\\
-    &=\underbrace{e_0+S^{\mathsf T}h^0}_{\text{计入初始证券市值后的当期财富}}-S^{\mathsf T}h,\\
- c_1&=e_1^{\mathrm{direct}}+Xh^0+X(h-h^0)\\
-    &=e_1^{\mathrm{direct}}+Xh.
+ c_0&=e_0-S^{\mathsf T}(h-h^0)
+     =\underbrace{e_0+S^{\mathsf T}h^0}_{\text{计入初始证券市值后的当期财富}}-S^{\mathsf T}h,\\
+ c_1&=e_1^{\mathrm{direct}}+Xh^0+X(h-h^0)
+     =e_1^{\mathrm{direct}}+Xh.
  \end{aligned}
 \]
 
-后文取 $e_1^{\mathrm{direct}}=0$，并沿用 $e_0$ 表示计入初始持仓市值后的当期财富、$\theta$ 表示最终持仓。未来消费由最终持仓产生，非负消费条件为 $X\theta\ge0$。省略未来效用的时间下标，组合问题为
+这相当于先按市价把初始持仓折成当期财富，再从这笔财富中为最终持仓支付 $S^{\mathsf T}h$。后文假定 $e_1^{\mathrm{direct}}=0$，即参与者可以有初始证券持仓，未来消费由交易后的证券组合提供。以下用 $e_0$ 表示上述含初始证券市值的当期财富，用 $\theta$ 表示总持仓，用 $w=e_0-c_0$ 表示投入最终组合的总金额。在这个口径下，未来效用 $u_1$ 简写为 $u$，组合问题化为
 \begin{equation}
  \begin{aligned}
  v(w)=\max_{\theta}\quad &\mathrm E[u(\widetilde X\theta)]\\
@@ -370,104 +382,83 @@
  \end{aligned}\label{eq:wj-8-8}
 \end{equation}
 
-若有不可交易的未来收入，则按\WJEqRef{eq:wj-8-6}{式~} 将它计入各状态的未来消费。\WJRef{exer:wj-eight-4}{习题~} 讨论这类收入对最优头寸的影响。
+若有不可交易的未来收入，则按\WJEqRef{eq:wj-8-6}{本讲给定储蓄的间接效用式~}（在 $S^{\mathsf T}\theta=w$、$e_1+X\theta\ge0$ 下最大化 $\mathrm E[u_1(\tilde e_1+\widetilde X\theta)]$） 将它计入各状态的未来消费。\WJRef{exer:wj-eight-4}{习题~} 讨论这类收入对最优头寸的影响。
 
-\subsection{投资金额、总收益率与净收益率}
-设第 $N$ 只证券无风险，净利率为 $r_F$，$1+r_F>0$。自由交易下，可用“原证券加上正成本无风险证券”替代零价格证券：新证券与债券仍生成原来的支付空间。负价格证券则反向计量其价格和支付。因此可在等价市场表示中取 $S_n>0$。
+\subsection{无风险证券、投资金额与收益率}
+设第 $N$ 只证券是无风险债券，$S_N>0$，各状态的支付均为 $S_N(1+r_F)>0$，其中 $r_F$ 为净利率。为了用价格作分母，可以在允许自由交易的市场中换用正价证券表示同一组可达支付：
+\begin{itemize}
+ \item 若 $S_n=0$，用一份原证券加一份无风险债券替代它，新价格为 $S_N>0$。持有一份新证券并卖空一份债券，恰好还原原证券的成本和支付。
+ \item 若 $S_n<0$，用原证券的空头作为新证券，价格、支付同时取反。新证券持有 $\theta_n^{\mathrm{new}}$ 份，等价于原证券持有 $-\theta_n^{\mathrm{new}}$ 份。
+\end{itemize}
 
-\begin{tcolorbox}[knowledge,title=数量、金额与收益率]
-定义
+两种替换都可逆，并且同时保留组合的当期成本与各状态的支付，因此可以用 $S_n>0$ 的证券来写同一个组合问题。
+
+\begin{tcolorbox}[knowledge,title=投资金额、总收益率与净收益率]
+记 $a_n=S_n\theta_n$ 为证券 $n$ 的投资金额，$n=1,\ldots,N$。每投入一元，期末得到的支付为\textbf{总收益率}
 \begin{equation}
- a_n=S_n\theta_n,\qquad
  \tilde x_n=\frac{\widetilde X_n}{S_n},\label{eq:wj-8-9}
 \end{equation}
+扣除这一元本金后的收益为\textbf{净收益率}
 \begin{equation}
  \tilde r_n=\frac{\widetilde X_n-S_n}{S_n}=\tilde x_n-1.\label{eq:wj-8-10}
 \end{equation}
 
-$a_n$ 是投资\textbf{金额}，$\theta_n$ 是证券\textbf{数量}；$w\ne0$ 时，$a_n/w$ 是相应的投资\textbf{权重}。$\tilde x_n$ 是总收益率，$\tilde r_n$ 是净收益率。
-
+$\theta_n$ 以证券份数计，$a_n$ 以当期货币金额计。$w\ne0$ 时，$a_n/w$ 是投资权重。无风险证券满足 $\tilde r_N=r_F$。
 \end{tcolorbox}
 
-\subsection{期末财富、超额收益与组合最优条件}
-% 课堂板书：保留此前用户提供的期末财富分解；本轮未定位到原始照片。
-总投资额为 $w$，先把无风险投资单独列出：
-\[
- a_N+\sum_{n=1}^{N-1}a_n=w
- \quad\Longrightarrow\quad
- a_N=w-\sum_{n=1}^{N-1}a_n.
-\]
-
-\Needspace{10\baselineskip}
-第 $N$ 只证券的净收益率确定为 $r_F$，其余证券的净收益率为 $\tilde r_n$。将无风险投资额代入，逐步得到
-\[
-\begin{aligned}
- \tilde w&=\sum_{n=1}^{N}\theta_n\widetilde X_n
- =\sum_{n=1}^{N}a_n\tilde x_n\\
- &=a_N(1+r_F)+\sum_{n=1}^{N-1}a_n(1+\tilde r_n)\\
- &=\left(w-\sum_{n=1}^{N-1}a_n\right)(1+r_F)
-   +\sum_{n=1}^{N-1}a_n(1+\tilde r_n)\\
- &=w(1+r_F)+\sum_{n=1}^{N-1}a_n
-   \bigl[(1+\tilde r_n)-(1+r_F)\bigr].
-\end{aligned}
-\]
-
-\begin{tcolorbox}[knowledge,title=期末财富的分解]
-\begin{equation}
- \tilde w=\underbrace{w(1+r_F)}_{\text{全部财富的无风险终值}}
- +\underbrace{\sum_{n=1}^{N-1}a_n(\tilde r_n-r_F)}_{\text{风险投资的超额收益金额}}.
- \label{eq:wj-8-11}
-\end{equation}
-\end{tcolorbox}
-
-例如市场只有一只股票和一只无风险债券。固定总投资额 $w$，从债券转 $\Delta a$ 元到股票，股票的期末支付增加 $\Delta a(1+\tilde r_1)$，债券的期末支付减少 $\Delta a(1+r_F)$。合起来，期末财富增加
-\[
- \Delta\tilde w
- =\Delta a(1+\tilde r_1)-\Delta a(1+r_F)
- =\Delta a(\tilde r_1-r_F).
-\]
-
-因此每转投一元，期末财富改变 $\tilde r_1-r_F$。有多只风险证券时，将每只证券相对于无风险投资的支付差相加，就得到\WJEqRef{eq:wj-8-11}{式~} 中的超额收益金额。
-
-\begin{tcolorbox}[knowledge,title=超额收益率与风险溢价]
-$\tilde r_n-r_F$ 是\textbf{超额收益率}，其期望 $\mathrm E[\tilde r_n]-r_F$ 是本章的\textbf{风险溢价}。
-\end{tcolorbox}
-
-这里用收益率衡量补偿；第七讲的\hyperlink{wj-certainty-equivalent-risk-premium}{\textcolor{WJReferenceColor}{货币风险溢价 $\mathrm E[\widetilde W]-CE$}} 则用财富金额衡量补偿\footnote{$CE$ 是确定性等值，即满足 $u(CE)=\mathrm E[u(\widetilde W)]$ 的确定财富。若 $u$ 连续、严格递增，且期望效用有限并落在 $u$ 的值域内，这个财富金额唯一。用平均财富减去它，得到投资者为消除这项风险愿意放弃的财富金额。}。
-
-将风险证券的投资金额和净收益率分别记为列向量 $a=[a_1,\ldots,a_{N-1}]^{\mathsf T}$ 与 $\tilde r=[\tilde r_1,\ldots,\tilde r_{N-1}]^{\mathsf T}$，$\iota$ 为同维的全 1 列向量，组合问题变成
+\subsection{以无风险投资为基准求最优组合}
+% 课堂板书的期末财富分解与教师课件第 15 页一致。
+由于 $w=S^{\mathsf T}\theta=\sum_{n=1}^{N}a_n$，给定前 $N-1$ 只风险证券的投资金额后，无风险头寸就是剩余的 $a_N=w-\sum_{n=1}^{N-1}a_n$。若 $a_N<0$，参与者通过债券借款。将无风险头寸代入期末财富，得到
 \begin{equation}
  \begin{aligned}
- \max_a\quad &\mathrm E\bigl[u(w(1+r_F)+a^{\mathsf T}(\tilde r-r_F\iota))\bigr]\\
- \text{s.t.}\quad &w(1+r_F)+a^{\mathsf T}(\tilde r-r_F\iota)\ge0
- \quad\text{（逐状态）}.
-\end{aligned}\label{eq:wj-8-12}
+ \tilde w&=\sum_{n=1}^{N}\theta_n\widetilde X_n
+ =\sum_{n=1}^{N}a_n\tilde x_n
+ =\sum_{n=1}^{N}a_n(1+\tilde r_n)\\
+ &=\left(w-\sum_{n=1}^{N-1}a_n\right)(1+r_F)
+   +\sum_{n=1}^{N-1}a_n(1+\tilde r_n)\\
+ &=\underbrace{w(1+r_F)}_{\text{全部财富的无风险终值}}
+ +\underbrace{\sum_{n=1}^{N-1}a_n(\tilde r_n-r_F)}_{\text{风险投资的超额收益金额}}.
+ \end{aligned}\label{eq:wj-8-11}
 \end{equation}
 
-无风险头寸 $a_N=w-\sum_{n<N}a_n$ 吸收风险投资后剩余的资金，因此总投资额恒等于 $w$。$a_N<0$ 表示借款，偿还后各状态的期末财富仍须非负。固定 $w$ 和其他风险证券的金额，对 $a_n$ 求导时，无风险头寸随之减少，因此 $\partial\tilde w/\partial a_n=\tilde r_n-r_F$。再用链式法则对期望效用求导，得到以下条件。
+固定 $w$，每从无风险债券转一元到风险证券 $n$，期末便多得到 $1+\tilde r_n$，同时少得到 $1+r_F$，差额 $\tilde r_n-r_F$ 就是该证券的\textbf{超额收益率}。各项差额按投资金额加总，就得到\WJEqRef{eq:wj-8-11}{本讲的期末财富分解式~}（$\tilde w=w(1+r_F)+\sum_{n<N}a_n(\tilde r_n-r_F)$） 中的第二项。超额收益率的期望 $\mathrm E[\tilde r_n]-r_F$ 是下一节所用的\textbf{风险溢价}，以收益率计。第七讲的\hyperlink{wj-certainty-equivalent-risk-premium}{\textcolor{WJReferenceColor}{货币风险溢价}}（$\pi=\mathrm E[\widetilde W]-CE$，$CE$ 为确定性等值）以财富金额计。
 
-\begin{tcolorbox}[knowledge,title=风险证券投资金额的最优条件]
-若 $u$ 可微，且最优头寸处各状态的财富约束均不绑定，则满足
+记 $a=[a_1,\ldots,a_{N-1}]^{\mathsf T}$ 为风险投资金额的列向量，$\tilde r=[\tilde r_1,\ldots,\tilde r_{N-1}]^{\mathsf T}$ 为相应的净收益率列向量，$\iota$ 为同维的全 1 列向量。给定 $w$，任一 $a$ 都确定了 $a_N$，各证券的持有数量可由 $\theta_n=a_n/S_n$ 还原。于是\WJEqRef{eq:wj-8-8}{本讲给定总投资额的组合选择问题~}（在 $S^{\mathsf T}\theta=w$、$X\theta\ge0$ 下最大化 $\mathrm E[u(\widetilde X\theta)]$）可以直接写成
 \begin{equation}
- \mathrm E\!\left[u'\!\left(
- \underbrace{w(1+r_F)+\sum_{j=1}^{N-1}a_j(\tilde r_j-r_F)}_{\tilde w}
- \right)(\tilde r_n-r_F)\right]=0,
+ \begin{aligned}
+ \max_a\quad &\mathrm E[u(\tilde w)]\\
+ &\quad=\mathrm E\!\left[u\!\left(w(1+r_F)+\sum_{n=1}^{N-1}a_n(\tilde r_n-r_F)\right)\right]\\
+ &\quad=\mathrm E\bigl[u(w(1+r_F)+a^{\mathsf T}(\tilde r-r_F\iota))\bigr]\\
+ \text{s.t.}\quad &w(1+r_F)+a^{\mathsf T}(\tilde r-r_F\iota)\ge0
+ \quad\text{（逐状态）}.
+ \end{aligned}\label{eq:wj-8-12}
+\end{equation}
+
+总投资额已经由债券头寸补足，剩下的约束要求偿还借款后各状态的期末财富仍然非负。设 $u$ 可微，最优点各状态的财富均为正，可以双向微调风险头寸。固定 $w$ 与其他风险投资金额，增加 $a_n$ 会等额减少 $a_N$，因此 $\partial\tilde w/\partial a_n=\tilde r_n-r_F$。记目标函数为 $F(a)=\mathrm E[u(\tilde w)]$，对有限状态的期望逐项求导。
+
+\begin{tcolorbox}[knowledge,title=风险证券投资金额的一阶条件]
+\begin{equation}
+ \frac{\partial F(a)}{\partial a_n}
+ =\mathrm E\!\left[u'(\tilde w)(\tilde r_n-r_F)\right]=0,
  \qquad n=1,\ldots,N-1.\label{eq:wj-8-13}
 \end{equation}
 
-将这 $N-1$ 个方程排成列向量，就是 $\mathrm E[u'(\tilde w)(\tilde r-r_F\iota)]=\mathbf 0$。每个分量对应一个风险投资金额。每个方程都表示在该风险证券与无风险证券之间再转移一元，期望边际效用的净变化为零。
+这是求 $N-1$ 个风险投资金额的 $N-1$ 个方程。每个方程意味着在相应风险证券与无风险债券之间再转移一元，期望效用的边际变化为零。若 $u$ 凹，则目标函数在凸可行集上也凹，这些内点条件足以判定最优。
 \end{tcolorbox}
 
+\WJEqRef{eq:wj-8-13}{本讲的风险投资金额的一阶条件~}（$\mathrm E[u'(\tilde w)(\tilde r_n-r_F)]=0$） 也可从\WJEqRef{eq:wj-8-3}{每元投资的 Euler 方程~}（$\mathrm E[m\widetilde X_n/S_n]=1$）读出。对联合问题的内点解，风险证券和无风险债券每投入一元的期望边际效用都等于 $u_0'(c_0)$。两式相减，由 $(1+\tilde r_n)-(1+r_F)=\tilde r_n-r_F$ 得到同一条件。下一节就用这个固定总投资额的一阶条件，分析风险溢价、风险厌恶与财富如何影响最优头寸。
+
 \section{最优组合的性质}\label{sec:wj-eight-3}
-给定初始财富和无风险利率，最优组合取决于证券收益率的联合分布和投资者的效用函数。前者决定各头寸在各状态下怎样共同改变财富，后者决定投资者如何评价这些财富变化。第七讲用\WJEqRef{eq:wj-seven-2}{小风险溢价的二阶近似~}解释了投资金额和比例与风险厌恶的关系。本节先从期望效用的一阶条件出发，考察头寸的方向和财富变化时的调整，再联系小风险近似。\WJRef{chap:wj-nine}{第}[讲（组合选择二）]将对效用函数或收益分布作进一步设定，从而求出更具体的投资金额。
+% 教材印刷第 116—120 页，教师课件第 17—30 页。定理 8.3—8.4 参照教材勘误。
+给定总投资额 $w$ 和无风险利率 $r_F$，\WJEqRef{eq:wj-8-12}{本讲以投资金额表示的组合选择式~}（逐状态要求 $\tilde w\ge0$，并最大化 $\mathrm E[u(\tilde w)]$） 的最优解取决于证券收益率的联合分布和参与者的风险厌恶程度。收益率决定一个组合在各状态下有多少期末财富，效用函数决定参与者怎样评价这些财富。先在单只风险证券的情形下考察最优头寸的方向、金额和比例，再讨论多只风险证券能得到哪些一般结论。\WJRef{chap:wj-nine}{第}[讲（组合选择二）]将对效用函数或收益分布进一步作出设定，以求更具体的解。
 
 \subsection{单只风险证券}\label{sec:wj-eight-single}
 \begin{tcolorbox}[knowledge,title=单风险证券模型的条件]
-以下设 $w>0$、$1+r_F>0$，$u'>0$、$u''<0$，风险证券收益非退化；允许卖空与借贷，零头寸可行。所讨论的最优解为有限内点解，相关期望有限，求导与期望可交换；财富比较静态另取所需光滑性。$a$ 表示风险证券的投资金额。
+以下设 $w>0$、$1+r_F>0$，$u'>0$、$u''<0$，风险证券收益非退化；允许卖空与借贷，零头寸可行。所讨论的最优解为有限内点解，相关期望有限，求导与期望可交换；$u$ 二阶连续可微。$a$ 表示风险证券的投资金额。
 \end{tcolorbox}
 
 \subsubsection{风险溢价与最优头寸}
-只有一只风险证券时，\WJEqRef{eq:wj-8-12}{式~} 中的投资金额变成标量 $a$，期末财富仍须逐状态非负。
+只有一只风险证券时，\WJEqRef{eq:wj-8-12}{本讲以投资金额表示的组合选择式~}（逐状态要求 $\tilde w\ge0$，并最大化 $\mathrm E[u(\tilde w)]$） 中的投资金额变成标量 $a$，期末财富仍须逐状态非负。
 \[
  \begin{aligned}
  \max_a\quad &\mathrm E[u(\tilde w)]\\
@@ -486,8 +477,8 @@ $\tilde r_n-r_F$ 是\textbf{超额收益率}，其期望 $\mathrm E[\tilde r_n]-
 \end{aligned}
 \]
 
-\begin{tcolorbox}[knowledge]
-\WJEightTheorem{thm:wj-eight-2} 最优风险投资额 $a^*$ 与风险溢价同号：
+\begin{tcolorbox}[knowledge,breakable=false]
+\WJEightTheorem{thm:wj-eight-2} 在上述条件下，最优风险投资额 $a^*$ 与风险溢价同号。表中每列上下两项互为充要条件。
 \[
  \begin{array}{c|ccc}
  \mathrm E[\tilde r]-r_F&=0&>0&<0\\\hline
@@ -496,7 +487,7 @@ $\tilde r_n-r_F$ 是\textbf{超额收益率}，其期望 $\mathrm E[\tilde r_n]-
 \]
 \end{tcolorbox}
 \begin{solution}[label-content={证明},blank-type=none]
-在 $a=0$ 时，$F'(0)=u'(w(1+r_F))\mathrm E[\tilde r-r_F]$，其符号与风险溢价 $\mathrm E[\tilde r]-r_F$ 相同。严格凹性使 $F'$ 严格递减。内点最优解满足一阶条件
+在 $a=0$ 时，$F'(0)=u'(w(1+r_F))\mathrm E[\tilde r-r_F]$，其符号与风险溢价 $\mathrm E[\tilde r]-r_F$ 相同。严格凹性使 $F'$ 严格递减。由\WJEqRef{eq:wj-8-13}{本讲的风险投资金额的一阶条件~}（$\mathrm E[u'(\tilde w)(\tilde r_n-r_F)]=0$），内点最优解满足
 \[
  F'(a^*)=\mathrm E\!\left[
  u'\!\left(w(1+r_F)+a^*(\tilde r-r_F)\right)(\tilde r-r_F)\right]=0.
@@ -505,10 +496,183 @@ $\tilde r_n-r_F$ 是\textbf{超额收益率}，其期望 $\mathrm E[\tilde r_n]-
 若 $F'(0)=0$，唯一的根就是 $a^*=0$。若 $F'(0)>0$，须向右移动才能使递减的 $F'$ 降到零，故 $a^*>0$；若 $F'(0)<0$，须向左移动，故 $a^*<0$。
 \end{solution}
 
-\WJRef{fig:wj-eight-marginal-utility}{图~} 把定理 8.2 的三种情形并排展示。先在纵轴上读出全投无风险证券时的边际效用 $F'(0)$，再沿递减的边际效用曲线找横轴上的零点 $a^*$。纵轴交点在横轴上方、原点或下方，分别对应做多、零头寸和卖空。
+以正风险溢价为例，从全投无风险证券出发，转入少量资金能提高期望效用。随着风险头寸增加，$F'(a)$ 逐渐下降：在超额收益为正的状态，财富增加使新增一元的效用降低；在超额收益为负的状态，财富减少使损失一元的代价提高。两者在 $a^*$ 处抵消，继续加仓便会降低期望效用。风险溢价为负时，零头寸处向卖空方向调整可以增加期望效用。
+
+\WJRef{fig:wj-eight-marginal-utility}{图~} 把\WJRef{thm:wj-eight-2}{本讲的定理~}[（最优头寸与风险溢价同号）]的三种情形并排展示。先在纵轴上读出全投无风险证券时的边际效用 $F'(0)$，再沿递减的边际效用曲线找横轴上的零点 $a^*$。纵轴交点在横轴上方、原点或下方，分别对应做多、零头寸和卖空。
 
 \WJInputFigure{08_边际效用与最优头寸}
 
+\subsubsection{绝对风险厌恶与投资金额}
+固定收益率的分布和无风险利率，只改变总投资额 $w$。设风险溢价为正，由\WJRef{thm:wj-eight-2}{本讲的定理~}[（最优头寸与风险溢价同号）]，每个满足条件的最优头寸 $a^*(w)$ 都为正。记 $\tilde z=\tilde r-r_F$、$b=w(1+r_F)$，把最优头寸及其对应的期末财富分别写为
+\[
+ a^*(w)=\operatorname*{arg\,max}_{a:\, b+a\tilde z\ge0}
+             \mathrm E[u(b+a\tilde z)],
+ \qquad \tilde w^*=b+a^*(w)\tilde z.
+\]
+
+财富变化时，我们在同一个投资机会下重新求解。沿用第七讲的\hyperlink{wj-absolute-risk-aversion}{\textcolor{WJReferenceColor}{绝对风险厌恶系数}}
+$A(t)=-u''(t)/u'(t)$，其中 $t$ 是效用函数所评价的财富。
+
+\begin{tcolorbox}[knowledge]
+% 原书用点导数写双向关系；固定机会的结论由相关期末财富区间上的单调性推出。
+\WJEightTheorem{thm:wj-eight-3} 在正风险溢价的单风险证券模型中，设无风险终值 $b$ 和各状态的最优期末财富都在同一正财富区间 $I$ 内，最优解随 $w$ 变化时保持内点。若 $A$ 在 $I$ 上严格递减（DARA）、恒定（CARA）或严格递增（IARA），则分别有
+\[
+ (a^*)'(w)>0,\qquad (a^*)'(w)=0,\qquad (a^*)'(w)<0.
+\]
+即最优风险投资金额随财富上升、不变或下降。弱单调性给出相应的弱不等式。
+\end{tcolorbox}
+
+\begin{solution}[label-content={证明},blank-type=none]
+由\WJEqRef{eq:wj-8-13}{本讲的风险投资金额的一阶条件~}（$\mathrm E[u'(\tilde w)(\tilde r_n-r_F)]=0$），最优头寸满足
+\[
+ G(w,a^*(w))=0,\qquad G(w,a)=\mathrm E[u'(b+a\tilde z)\tilde z].
+\]
+
+由于 $G_a(w,a^*(w))=\mathrm E[u''(\tilde w^*)\tilde z^2]<0$，隐函数定理保证内点附近的 $a^*(w)$ 可微。沿最优解改变 $w$，一方面无风险终值随之改变，另一方面最优头寸也会调整。两方面合在一起给出
+\[
+ \frac{\mathrm d\tilde w^*}{\mathrm dw}
+ =\underbrace{1+r_F}_{\text{无风险终值的变化}}
+ +\underbrace{(a^*)'(w)\tilde z}_{\text{风险头寸调整的影响}}.
+\]
+
+对一阶条件两边求导，超额收益率及其概率分布保持固定，所以
+\[
+ 0=\mathrm E\!\left[u''(\tilde w^*)\tilde z
+                  \bigl(1+r_F+(a^*)'(w)\tilde z\bigr)\right].
+\]
+把含 $(a^*)'(w)$ 的一项单独提出，得到
+\begin{equation*}
+ (a^*)'(w)=-(1+r_F)
+   \frac{\mathrm E[u''(\tilde w^*)\tilde z]}
+        {\mathrm E[u''(\tilde w^*)\tilde z^2]}.
+ \tag{8.I}\label{eq:wj-eight-amount-derivative}
+\end{equation*}
+
+分母严格为负，所以导数与分子同号。把分子中的 $u''$ 写成 $-Au'$。由于 $A(b)$ 乘上一阶条件的左边等于零，可以扣除这个基准项：
+\[
+ \mathrm E[u''(\tilde w^*)\tilde z]
+ =-\mathrm E\!\left[(A(\tilde w^*)-A(b))\,u'(\tilde w^*)\tilde z\right].
+\]
+
+若 $A$ 递减，则在 $\tilde z>0$ 的状态有 $\tilde w^*>b$，于是 $A(\tilde w^*)-A(b)<0$。在 $\tilde z<0$ 的状态，财富较低，$A(\tilde w^*)-A(b)>0$。因此该差值与 $\tilde z$ 的乘积在两类状态都为负，在 $\tilde z=0$ 时为零。非零超额收益有正概率，故上式右边严格为正，得到 $(a^*)'(w)>0$。若 $A$ 恒定，各状态的差值均为零；若 $A$ 递增，两个状态方向的符号全部反转，得到 $(a^*)'(w)<0$。弱单调性将严格符号改为弱符号。
+\end{solution}
+
+从投资行为反推风险厌恶的单调性，需要比较一类投资机会，见\WJRef{sec:wj-eight-risk-aversion-converse}{第~}[~节]。
+
+\subsubsection{相对风险厌恶与投资比例}
+\begin{tcolorbox}[knowledge,title=投资比例与财富弹性]
+在正风险溢价下，$a^*(w)>0$。定义
+\[
+ \alpha^*(w)=\frac{a^*(w)}{w},\qquad
+ e(w)=\underbrace{\frac{w}{a^*(w)}\frac{da^*}{dw}}_{\text{投资金额对财富的弹性}}.
+\]
+
+$e$ 是点弹性。若初始财富在当前水平附近增加 $1\%$，最优风险投资金额约增加 $e\%$。
+\end{tcolorbox}
+
+投资比例的财富导数为
+\[
+ \frac{d\alpha^*}{dw}
+ =\frac{w\,da^*/dw-a^*}{w^2}
+ =\frac{a^*}{w^2}\left(
+ \underbrace{\frac{w}{a^*}\frac{da^*}{dw}}_{e(w)}-1\right).
+\]
+
+在正风险溢价下，$a^*>0$，所以投资比例的变化方向由 $e(w)-1$ 决定。例如 $e(w)>1$ 时，初始财富增加约 $1\%$，最优风险投资金额增加超过 $1\%$，其占财富的比例也随之上升。
+
+\Needspace{11\baselineskip}
+\begin{tcolorbox}[knowledge]
+\WJEightTheorem{thm:wj-eight-4} 沿用\WJRef{thm:wj-eight-3}{本讲的定理~}[（绝对风险厌恶与投资金额）]的财富区间与内点条件。记第七讲的\hyperlink{wj-relative-risk-aversion}{\textcolor{WJReferenceColor}{相对风险厌恶系数}} $R(t)=tA(t)$。若 $R$ 在 $I$ 上严格递减（DRRA）、恒定（CRRA）或严格递增（IRRA），则分别有
+\[
+ e(w)>1,\qquad e(w)=1,\qquad e(w)<1.
+\]
+相应地，最优风险投资比例 $\alpha^*=a^*/w$ 随财富上升、不变或下降。弱单调性给出对应的弱不等式。
+\end{tcolorbox}
+
+\begin{solution}[label-content={证明},blank-type=none]
+把\WJEqRef{eq:wj-eight-amount-derivative}{金额的财富导数~} 乘上 $w/a^*(w)$，再减去 $1$。通分后，分子中出现 $b+a^*(w)\tilde z$，恰好是最优期末财富。由 $t u''(t)=-R(t)u'(t)$，得到
+\[
+ \begin{aligned}
+ e(w)-1
+ &=-\frac{b\,\mathrm E[u''(\tilde w^*)\tilde z]
+          +a^*(w)\mathrm E[u''(\tilde w^*)\tilde z^2]}
+         {a^*(w)\mathrm E[u''(\tilde w^*)\tilde z^2]}\\
+ &=-\frac{\mathrm E[u''(\tilde w^*)
+         \underbrace{(b+a^*(w)\tilde z)}_{\tilde w^*}\tilde z]}
+          {a^*(w)\mathrm E[u''(\tilde w^*)\tilde z^2]}\\
+ &=\frac{\mathrm E[R(\tilde w^*)u'(\tilde w^*)\tilde z]}
+         {a^*(w)\mathrm E[u''(\tilde w^*)\tilde z^2]}.
+ \end{aligned}
+\]
+
+根据一阶条件，分子可写成 $\mathrm E[(R(\tilde w^*)-R(b))u'(\tilde w^*)\tilde z]$。若 $R$ 递减，$\tilde z>0$ 时财富高于 $b$，差值为负；$\tilde z<0$ 时财富低于 $b$，差值为正。两类状态中差值与 $\tilde z$ 的乘积都为负，故分子严格为负。由于 $a^*(w)>0$、$u''<0$，分母也为负，所以 $e(w)>1$。若 $R$ 恒定，分子为零，$e(w)=1$；若 $R$ 递增，差值的方向反转，分子为正，故 $e(w)<1$。弱单调性的结果也来自同一逐状态比较。
+\end{solution}
+
+\WJRef{fig:wj-investment-amount-share}{图~} 用 CARA 与 CRRA 对照上述结论：常金额对应投资比例下降，常比例对应投资金额随财富同比增长。
+
+\WJInputFigure{08_金额与比例}
+
+在单只风险证券的模型中，风险溢价决定头寸方向，绝对风险厌恶随财富的变化决定金额怎样调整，相对风险厌恶随财富的变化决定比例怎样调整。对于多只风险证券，还要考虑各头寸合在一起带来的风险。
+
+\Needspace{6\baselineskip}
+\subsection{多只风险证券}\label{sec:wj-eight-multiple}
+回到\WJEqRef{eq:wj-8-12}{本讲的多证券组合选择问题~}。最优风险投资金额为 $a^*$，其期末财富是 $\tilde w^*=w(1+r_F)+(a^*)^{\mathsf T}(\tilde r-r_F\iota)$。以下沿用 $w>0$、效用可微且凹、$u'>0$ 与自由交易条件，假定最优解存在，并且全投无风险证券时允许对风险头寸作双向的局部调整。
+\begin{tcolorbox}[knowledge]
+\WJEightTheorem{thm:wj-eight-5} 全投无风险证券（$a=0$）最优，当且仅当所有风险证券的风险溢价均为零。
+\end{tcolorbox}
+\begin{solution}[label-content={证明},blank-type=none]
+\textbf{全投无风险证券最优 $\Rightarrow$ 零风险溢价。}若 $a=0$ 最优，此时各状态财富均为 $w(1+r_F)$。把它代入\WJEqRef{eq:wj-8-13}{本讲的风险投资金额的一阶条件~}（$\mathrm E[u'(\tilde w)(\tilde r_n-r_F)]=0$），得到
+\[
+ u'(w(1+r_F))\mathrm E[\tilde r_n-r_F]=0,
+ \qquad n=1,\ldots,N-1.
+\]
+
+故\textbf{每只证券风险溢价均为零}。
+
+\textbf{零风险溢价 $\Rightarrow$ 全投无风险证券最优。}若每只风险证券的风险溢价均为零，由\WJEqRef{eq:wj-8-11}{本讲的期末财富分解式~}（$\tilde w=w(1+r_F)+\sum_{n<N}a_n(\tilde r_n-r_F)$），任一组合的期望财富都等于全投无风险时的财富：
+\[
+ \mathrm E[\tilde w]=w(1+r_F)+\sum_{n=1}^{N-1}a_n(\mathrm E[\tilde r_n]-r_F)
+ =w(1+r_F).
+\]
+
+由第七讲\WJRef{thm:wj-seven-3}{定理~}[（风险厌恶与效用凹性）]证明中用过的 Jensen 不等式（$\mathrm E[u(\tilde w)]\le u(\mathrm E[\tilde w])$），
+\[
+ \mathrm E[u(\tilde w)]\le u(\mathrm E[\tilde w])=u(w(1+r_F)),
+\]
+而 $a=0$ 恰好达到 $u(w(1+r_F))$，故最优。
+\end{solution}
+
+若进一步假设效用严格凹，Jensen 取等号要求期末财富在各状态相同。因此在零风险溢价的情形，任何最优头寸都必须复制全投无风险证券的期末财富。在章首的支付矩阵满列秩假设下，复制同一财富的头寸唯一，所以最优头寸就是 $a=0$。若允许冗余证券，可能有不同头寸实现同一期末财富。
+
+\begin{tcolorbox}[knowledge]
+\WJEightTheorem{thm:wj-eight-6} 最优组合的期望收益率不低于无风险收益率。若至少一只证券风险溢价非零，且允许在零头寸附近自由调整、最优解存在，则最优组合的期望收益率严格更高。
+\end{tcolorbox}
+\begin{solution}[label-content={证明},blank-type=none]
+先由最优性比较两个组合的期望效用，得到 $\mathrm E[u(\tilde w^*)]\ge u(w(1+r_F))$。再用 Jensen 不等式将期望效用与期望财富的效用相连，得到
+\[
+ u(\mathrm E[\tilde w^*])\ge\mathrm E[u(\tilde w^*)]\ge u(w(1+r_F)).
+\]
+
+由 $u'>0$，$\mathrm E[\tilde w^*]\ge w(1+r_F)$。除以 $w>0$ 再减去 $1$，即得最优组合的期望收益率不低于 $r_F$。以投资金额表示，同一不等式为
+\[
+ (a^*)^{\mathsf T}(\mathrm E[\tilde r]-r_F\iota)\ge0.
+\]
+
+若某只证券的风险溢价非零，该证券在 $a=0$ 处的边际效用为 $u'(w(1+r_F))(\mathrm E[\tilde r_n]-r_F)\ne0$。沿风险溢价的同号方向小幅交易，就能严格提高期望效用。因而不等式链中的第二步严格成立，得到 $\mathrm E[\tilde w^*]>w(1+r_F)$，从而最优组合的期望净收益率严格高于 $r_F$。
+\end{solution}
+
+具体地，若 $\tilde r_P=\tilde w^*/w-1$，则
+\[
+ \mathrm E[\tilde r_P]-r_F=
+ \frac{\underbrace{(a^*)^{\mathsf T}(\mathrm E[\tilde r]-r_F\iota)}_{\text{期望超额收益金额}}}{w}.
+\]
+
+\begin{tcolorbox}[knowledge,title=多证券组合中的对冲]
+若每只风险证券的风险溢价都为正，上式的分子是这些溢价与相应投资金额的乘积之和。由于总和严格为正，至少有一只风险证券的投资金额为正。个别证券仍可能被卖空，因为卖空它可以降低\textbf{整个组合的风险}，而减少风险带来的效用改善可能超过放弃其预期超额收益的损失。
+\end{tcolorbox}
+
+\subsection{补充说明与算例}
+\subsubsection{少量风险投资的效用变化}
 % 教师课件第 23—24 页：分别展开期望财富的效用与离散程度造成的效用损失。
 \begin{tcolorbox}[knowledge,title=小额投资的收益与风险成本]
 从全部投资无风险证券出发，记确定的期末财富为 $b=w(1+r_F)$，风险证券的超额收益率为 $\widetilde z=\tilde r-r_F$，均值为 $\mu$、方差为 $\sigma^2$。从无风险证券拨出 $a$ 投到风险证券，期末财富变为
@@ -536,114 +700,7 @@ $\tilde r_n-r_F$ 是\textbf{超额收益率}，其期望 $\mathrm E[\tilde r_n]-
 若将这项风险的效用损失换算为财富，令 $u(\bar w-\pi)=\mathrm E[u(\tilde w)]$。利用 $u(\bar w-\pi)\approx u(\bar w)-u'(\bar w)\pi$，得到第七讲的\WJEqRef{eq:wj-seven-2}{Arrow--Pratt 近似式~}
 $\pi\approx \tfrac12 A(\bar w)a^2\sigma^2$。比较两种效应时，期望财富上升带来的效用增益 $u(\bar w)-u(b)=u'(b)a\mu+O(a^2)$，首项与 $a$ 成正比。给定同一期望财富，风险造成的效用损失则从 $a^2$ 项开始。因此当 $\mu>0$ 且 $a$ 为足够小的正数时，增益超过损失。这解释了为什么正风险溢价会使风险厌恶者从零开始买入。
 
-\subsubsection{绝对风险厌恶与投资金额}
-先固定收益的分布和无风险利率，只改变初始财富。设 $\mathrm E[\tilde r]-r_F>0$，所以 $a^*(w)>0$。记\hyperlink{wj-absolute-risk-aversion}{\textcolor{WJReferenceColor}{绝对风险厌恶系数}}
-$A(t)=-u''(t)/u'(t)$，其中 $t$ 是单期效用所评价的财富。在每个新的 $w$ 下重新解\WJEqRef{eq:wj-8-12}{式~}，得到最优风险投资金额 $a^*(w)$。
-\begin{tcolorbox}[knowledge]
-% 教材定理 8.3（印刷第 118 页）以点导数写出双向关系；下文给出固定机会的充分性及对所有机会的逆向结论。
-\WJEightTheorem{thm:wj-eight-3} 考虑正风险溢价的单风险证券模型。设无风险基准财富和所有状态的最优期末财富都落在同一正财富区间 $I$，且最优解在所比较的财富范围内持续满足内点与可微条件。若 $A$ 在 $I$ 上严格递减、恒定或严格递增，则分别有 $(a^*)'(w)>0$、$=0$ 或 $<0$，即最优风险投资金额随财富上升、保持不变或下降。弱单调性给出对应的弱不等式。
-
-对 $I$ 内所有符合这些条件的投资机会，若 $a^*(w)$ 都随财富非递减，则 $A$ 在 $I$ 上非递增。将两处单调方向同时反向，结论也成立。因此，$A$ 恒定当且仅当所有这些投资机会下的最优风险投资金额都不随财富变化。
-\end{tcolorbox}
-
-固定一个投资机会时，财富效应取决于各状态的期末财富及其概率。要从投资行为反推 $A$ 在整个区间上的形状，就需要能比较区间内任意两个财富点。下文先推导固定机会的财富效应，再与定理 8.4 一起证明逆向结论。
-
-% 参见 MIT OCW 18.022《Implicit functions》，https://ocw.mit.edu/courses/18-022-calculus-of-several-variables-fall-2010/resources/mit18_022f10_l_13/
-\begin{tcolorbox}[knowledge,title=隐函数定理与最优头寸]
-若 $G(w_0,a_0)=0$，$G$ 在该点附近连续可微，且 $G_a(w_0,a_0)\ne0$，则附近的解可以写成可微函数 $a=a(w)$。沿解对 $G(w,a(w))=0$ 求导，得到
-\[
- G_w+G_a a'(w)=0,\qquad a'(w)=-G_w/G_a.
-\]
-
-在本节，$G$ 是关于风险投资金额的一阶条件。$G_a$ 是期望效用对投资金额的二阶导数。它严格为负，所以在内点附近，即使求不出 $a^*(w)$ 的显式公式，也可以直接从一阶条件求出它对财富的导数。
-\end{tcolorbox}
-
-\begin{solution}[label-content={证明},blank-type=none]
-由\WJEqRef{eq:wj-8-13}{组合一阶条件~}[（在风险证券与无风险证券之间转移资金时，期望边际效用的净变化为零）]，在单只风险证券的情形下，将最优期末财富完整代入，得到
-\[
- \mathrm E\!\left[
- u'\!\left(\underbrace{w(1+r_F)+a^*(w)(\tilde r-r_F)}_{\tilde w^*\text{：最优期末财富}}\right)
- (\tilde r-r_F)\right]=0.
-\]
-
-记上述期望对任意 $(w,a)$ 的值为 $G(w,a)$。固定 $r_F$、$\tilde r$ 及其概率分布，则
-\[
- G_a(w,a^*(w))=\mathrm E[u''(\tilde w^*)(\tilde r-r_F)^2]<0.
-\]
-由隐函数定理，$G_a<0$ 使内点解可以写成 $w$ 的可微函数。为看出财富变化的两条途径，先对完整的期末财富表达式求导。
-\[
- \frac{d\tilde w^*}{dw}
- =\frac{d}{dw}\left[w(1+r_F)+a^*(w)(\tilde r-r_F)\right]
- =(1+r_F)+\frac{da^*}{dw}(\tilde r-r_F).
-\]
-
-再用链式法则，并在期望与求导可交换的条件下，将一阶条件两边对 $w$ 求导：
-\[
-\begin{aligned}
- 0&=\frac{d}{dw}\mathrm E\!\left[
- u'\!\left(w(1+r_F)+a^*(w)(\tilde r-r_F)\right)(\tilde r-r_F)\right]\\
- &=\mathrm E\!\left[
- u''\!\left(\underbrace{w(1+r_F)+a^*(w)(\tilde r-r_F)}_{\tilde w^*}\right)
- (\tilde r-r_F)
- \underbrace{\left((1+r_F)+(\tilde r-r_F)\frac{da^*}{dw}\right)}_{d\tilde w^*/dw}
- \right].
-\end{aligned}
-\]
-
-在这一式中，$u'$ 对期末财富求导得到 $u''$，再乘期末财富对 $w$ 的导数；外面的超额收益率 $\tilde r-r_F$ 不随 $w$ 变化。
-
-记最优期末财富为 $\tilde w^*$。由于 $da^*/dw$ 对给定的 $w$ 不随状态变化，可以提出期望，故
-\[
- (1+r_F)\mathrm E[u''(\tilde w^*)(\tilde r-r_F)]
- +\frac{da^*}{dw}\mathrm E[u''(\tilde w^*)(\tilde r-r_F)^2]=0,
-\]
-即
-\[
- \frac{da^*}{dw}=-(1+r_F)
- \frac{\mathrm E[u''(\tilde w^*)(\tilde r-r_F)]}
-      {\mathrm E[u''(\tilde w^*)(\tilde r-r_F)^2]}.
-\]
-
-分母严格为负，且式首有负号，所以导数与分子 $\mathrm E[u''(\tilde w^*)(\tilde r-r_F)]$ 同号。令 $b=w(1+r_F)$ 为全投无风险证券时的期末财富。直接比较 $\mathrm E[A(\tilde w^*)u'(\tilde w^*)(\tilde r-r_F)]$ 的符号有困难，因为超额收益有正有负。无风险基准 $b$ 介于超额收益为正与为负的状态的财富之间，用 $A(\tilde w^*)-A(b)$ 就能逐状态判断它和超额收益的乘积。$A(b)$ 是常数，乘上一阶条件左边后为零，故减去这一项不改变待判断的期望。于是
-\[
-\begin{aligned}
- \mathrm E[u''(\tilde w^*)(\tilde r-r_F)]
- &=-\mathrm E\!\left[
- \bigl(A(\tilde w^*)-A(b)\bigr)
- u'(\tilde w^*)(\tilde r-r_F)\right]\\
- &\quad{}-A(b)\underbrace{\mathrm E[u'(\tilde w^*)(\tilde r-r_F)]}
- _{=\,0\ \text{（一阶条件）}}.
-\end{aligned}
-\]
-
-DARA 下，$\tilde r-r_F>0$ 时 $\tilde w^*>w(1+r_F)$、$A(\tilde w^*)<A(w(1+r_F))$；$\tilde r-r_F<0$ 时则反向。两种情况下括号与超额收益率的乘积均为负，前面再取负号，得到 $da^*/dw>0$。CARA 时差为零；IARA 时符号相反。
-
-这里的 $A$ 在所有可能期末财富及无风险基准构成的区间上比较。弱单调性给出相应的弱不等式。
-\end{solution}
-
-逆向的普遍性证明将在\WJRef{thm:wj-eight-4}{定理~}[（相对风险厌恶与风险投资比例的财富效应）]后一并给出。
-
-\subsubsection{相对风险厌恶与投资比例}
-\begin{tcolorbox}[knowledge,title=投资比例与财富弹性]
-设 $w>0$、期末财富为正，定义
-\[
- \alpha^*(w)=\frac{a^*(w)}{w},\qquad
- e(w)=\underbrace{\frac{w}{a^*(w)}\frac{da^*}{dw}}_{\text{投资金额对财富的弹性}}.
-\]
-
-$e$ 衡量初始财富增加 $1\%$ 时，最优风险投资金额变化的百分比。
-\end{tcolorbox}
-
-投资比例的财富导数为
-\[
- \frac{d\alpha^*}{dw}
- =\frac{w\,da^*/dw-a^*}{w^2}
- =\frac{a^*}{w^2}\left(
- \underbrace{\frac{w}{a^*}\frac{da^*}{dw}}_{e(w)}-1\right).
-\]
-
-在正风险溢价下，$a^*>0$，所以投资比例的变化方向由 $e(w)-1$ 决定。例如 $e(w)>1$ 时，初始财富增加约 $1\%$，最优风险投资金额增加超过 $1\%$，其占财富的比例也随之上升。
-
+\subsubsection{财富弹性的算例}
 % 教师课件第 27 页。点弹性用于近似有限的 1% 变动。
 \begin{tcolorbox}[example,title=课堂算例：财富增加一万元后的股票配置]
 初始财富为 $100$ 万元，其中 $40$ 万元投资股票。财富增加到 $101$ 万元时，用
@@ -659,69 +716,6 @@ $\Delta a^*/a^*\approx e(w)\,\Delta w/w$ 估算。金额和比例按下表变化
 例如 $e(w)=1.5$ 时，股票投资额约增加 $40\times1.5\%=0.6$ 万元，再用 $40.6/101$ 计算新比例。$e(w)=0.5$ 时，股票投资金额也增加，但增幅低于财富增幅，所以比例下降。若整个财富区间内均为 CRRA 且内点条件持续成立，比例保持 $40\%$，表中的 $40.4$ 万元就是精确值。
 \end{tcolorbox}
 
-\Needspace{11\baselineskip}
-\begin{tcolorbox}[knowledge]
-% 教材定理 8.4；正财富、正风险溢价，充要关系采用全体投资机会的量词。
-\WJEightTheorem{thm:wj-eight-4} 沿用\WJRef{thm:wj-eight-3}{定理~}[（风险投资金额的财富效应）] 的区间、投资机会及财富比较条件，\hyperlink{wj-relative-risk-aversion}{\textcolor{WJReferenceColor}{相对风险厌恶系数}}为 $R(t)=tA(t)$。若 $R$ 在 $I$ 上严格递减、恒定或严格递增，则分别有 $e>1$、$e=1$ 或 $e<1$，风险投资比例 $\alpha^*=a^*/w$ 相应上升、不变或下降。弱单调性给出对应的弱不等式。
-
-对 $I$ 内所有符合这些条件的投资机会，若 $\alpha^*(w)$ 都随财富非递减，则 $R$ 在 $I$ 上非递增。将两处单调方向同时反向，结论也成立。因此，$R$ 恒定当且仅当所有这些投资机会下的风险投资比例都不随财富变化。
-\end{tcolorbox}
-\begin{solution}[label-content={证明},blank-type=none]
-比例的变化由 $e-1$ 决定，所以将金额的财富导数代入弹性后，接着减去 $1$。通分时，$-1$ 在分子中贡献
-$-a^*\mathrm E[u''(\tilde w^*)(\tilde r-r_F)^2]$。把一个超额收益率留在括号外，括号内就出现无风险终值与风险投资的超额收益金额之和，即 $\tilde w^*$。这使分子可以用 $\tilde w^*u''(\tilde w^*)=-R(\tilde w^*)u'(\tilde w^*)$ 改写。计算为
-\[
-\begin{aligned}
- e-1
- &=-\frac{w(1+r_F)\mathrm E[u''(\tilde w^*)(\tilde r-r_F)]}
-          {a^*\mathrm E[u''(\tilde w^*)(\tilde r-r_F)^2]}-1\\
- &=-\frac{\mathrm E\!\left[u''(\tilde w^*)
-       \underbrace{\bigl(w(1+r_F)+a^*(\tilde r-r_F)\bigr)}_{\tilde w^*}
-       (\tilde r-r_F)\right]}
-          {a^*\mathrm E[u''(\tilde w^*)(\tilde r-r_F)^2]}\\
- &=\frac{\mathrm E[R(\tilde w^*)u'(\tilde w^*)(\tilde r-r_F)]}
-         {a^*\mathrm E[u''(\tilde w^*)(\tilde r-r_F)^2]}.
-\end{aligned}
-\]
-
-沿用金额比较中的做法，从分子减去 $R(b)$ 乘以一阶条件的左侧，其中 $b=w(1+r_F)$，得到
-\[
- \mathrm E\!\left[\bigl(R(\tilde w^*)-R(w(1+r_F))\bigr)
- u'(\tilde w^*)(\tilde r-r_F)\right].
-\]
-
-DRRA 下，$\tilde r-r_F>0$ 的状态有 $\tilde w^*>b$，因而 $R(\tilde w^*)-R(b)<0$；$\tilde r-r_F<0$ 的状态有 $\tilde w^*<b$，因而 $R(\tilde w^*)-R(b)>0$。两种状态下，风险厌恶之差与超额收益率的乘积均为负，乘以 $u'(\tilde w^*)>0$ 后仍为负。超额收益率非零的状态有正概率，故分子严格为负。分母也为负，所以 $e-1>0$。CRRA 时各状态的风险厌恶之差为零，IRRA 时各状态的乘积反号。若 $R$ 仅弱单调，逐状态比较给出对应的弱不等式。
-\end{solution}
-
-为从投资行为反推 $A$ 或 $R$ 的单调性，下面先指定两个期末财富，再选择状态概率，让这两个财富恰好由最优头寸产生。这样，财富效应的符号就能用于比较这两点的风险厌恶系数。
-
-\begin{solution}[label-content={证明},blank-type=none]
-\textbf{\WJRef{thm:wj-eight-3}{定理~}[（风险投资金额的财富效应）] 与\WJRef{thm:wj-eight-4}{定理~}[（风险投资比例的财富效应）] 的必要性。}任取 $I$ 内部的两个财富点 $t_-<t_+$，令 $b=(t_-+t_+)/2$。构造 $r_F=0$、初始财富 $w=b$ 的两状态模型。取任意 $0<d<1$，让风险证券的净收益率为 $\pm d$，使两个状态的总收益率 $1\pm d$ 均为正。要使给定头寸最优，正收益状态的边际效用增益与负收益状态的边际效用损失应满足 $p\,u'(t_+)d=(1-p)u'(t_-)d$。解出正收益状态的概率
-\[
- p=\frac{u'(t_-)}{u'(t_-)+u'(t_+)}.
-\]
-
-因为 $u'(t_-)>u'(t_+)$，$p>1/2$，风险溢价为正。取风险投资额 $a_0=(t_+-t_-)/(2d)$，则 $b-a_0d=t_-$、$b+a_0d=t_+$。将这两个财富值代入\WJEqRef{eq:wj-8-13}{式~}，其左边为
-\[
- p\,u'(t_+)d-(1-p)u'(t_-)d=0.
-\]
-
-严格凹性保证 $a^*=a_0$ 为内点最优解。两个期末财富点都在 $I$ 的内部，故由隐函数定理，初始财富小幅变动时，内点解及这两个期末财富仍在所需的范围内。令 $C=p\,u'(t_+)d=(1-p)u'(t_-)d>0$，则
-\[
- \mathrm E[u''(\tilde w^*)\tilde r]
- =C[A(t_-)-A(t_+)],
-\]
-\[
- \mathrm E[R(\tilde w^*)u'(\tilde w^*)\tilde r]
- =C[R(t_+)-R(t_-)].
-\]
-
-前式与 $da^*/dw$ 同号，后式与 $e-1$ 异号。因此，若所有这样的模型都有 $da^*/dw\ge0$，就有任意 $t_-<t_+$ 下 $A(t_-)\ge A(t_+)$，即 $A$ 非递增；反向符号给出 $A$ 非递减。若所有模型的财富导数均为零，则 $A$ 恒定。同样，若所有符合条件的投资机会均有 $e-1\ge0$，对这两个财富点构造的模型就有 $R(t_-)\ge R(t_+)$。反向符号和恒等情形分别给出 $R$ 非递减和恒定。$I$ 若包含端点，由 $A$ 和 $R$ 的连续性延伸到端点。结合前面的充分性，两个方向均成立。
-\end{solution}
-
-\WJRef{fig:wj-investment-amount-share}{图~} 用 CARA 与 CRRA 对照上述结论：常金额对应投资比例下降，常比例对应投资金额随财富同比增长。
-
-\WJInputFigure{08_金额与比例}
-
 \subsubsection{风险中性投资者}
 % 教师课件第 28 页。区分头寸约束、无界优化与市场出清。
 风险中性投资者的效用可写为 $u(t)=\gamma t$，其中 $\gamma>0$，所以 $u'=\gamma$、$u''=0$。代入同一组合问题，得到
@@ -735,57 +729,7 @@ DRRA 下，$\tilde r-r_F>0$ 的状态有 $\tilde w^*>b$，因而 $R(\tilde w^*)-
 
 可行头寸还取决于财富约束。例如，若最差状态的超额收益率为 $-d<0$，逐状态的非负财富要求 $w(1+r_F)-ad\ge0$，因此多头至多能买入 $w(1+r_F)/d$，即使模型允许按无风险利率借款。若取消这类限制且允许头寸沿提高期望收益的方向无限扩大，非零溢价下期望效用无上界，没有有限最优头寸。风险中性者愿意借款持有更多风险证券，风险厌恶者则可以通过持有其发行的无风险债权来减少风险敞口。实际能转移多少风险，还取决于可行头寸和市场出清。
 
-\Needspace{6\baselineskip}
-\subsection{多只风险证券}\label{sec:wj-eight-multiple}
-本节沿用 $u'>0$、$u''<0$、$w>0$ 和自由交易条件，假定最优解存在，零风险头寸的邻域可行。
-\begin{tcolorbox}[knowledge]
-\WJEightTheorem{thm:wj-eight-5} 全投无风险证券（$a=0$）最优，当且仅当所有风险证券的风险溢价均为零。
-\end{tcolorbox}
-\begin{solution}[label-content={证明},blank-type=none]
-\textbf{全投无风险证券最优 $\Rightarrow$ 零风险溢价。}若 $a=0$ 最优，内点一阶条件给出
-\[
- u'(w(1+r_F))\mathrm E[\tilde r_n-r_F]=0,
- \qquad n=1,\ldots,N-1.
-\]
-
-故\textbf{每只证券风险溢价均为零}。
-
-\textbf{零风险溢价 $\Rightarrow$ 全投无风险证券最优。}若均为零，则任意组合都有 $\mathrm E[\tilde w]=w(1+r_F)$。由 Jensen 不等式，
-\[
- \mathrm E[u(\tilde w)]\le u(\mathrm E[\tilde w])=u(w(1+r_F)),
-\]
-而 $a=0$ 恰好达到 $u(w(1+r_F))$，故最优。
-\end{solution}
-
-严格凹性下，Jensen 取等号要求期末财富在各状态相同。因此在零风险溢价的情形，任何最优头寸都必须复制全投无风险证券的期末财富。若风险证券的超额收益向量没有非零的线性组合在各状态恒为零，只有 $a=0$ 能复制这笔财富，头寸也唯一。若存在这样的组合，加上它会改变头寸而保持期末财富不变。
-
-\begin{tcolorbox}[knowledge]
-\WJEightTheorem{thm:wj-eight-6} 最优组合的期望收益率不低于无风险收益率。若至少一只证券风险溢价非零，且允许在零头寸附近自由调整、最优解存在，则最优组合的期望收益率严格更高。
-\end{tcolorbox}
-\begin{solution}[label-content={证明},blank-type=none]
-全投无风险证券是可行的，所以
-\[
- u(\mathrm E[\tilde w^*])\ge\mathrm E[u(\tilde w^*)]\ge u(w(1+r_F)).
-\]
-
-由 $u'>0$，$\mathrm E[\tilde w^*]\ge w(1+r_F)$。除以 $w>0$ 再减去 $1$，即得最优组合的期望收益率不低于 $r_F$。以投资金额表示，同一不等式为
-\[
- (a^*)^{\mathsf T}(\mathrm E[\tilde r]-r_F\iota)\ge0.
-\]
-
-若某一风险溢价非零，在 $a=0$ 处沿该证券风险溢价的同号方向小幅交易，效用的一阶变化严格为正，所以最优效用严格大于 $u(w(1+r_F))$，上述期望财富不等式也严格成立。$w>0$ 时除以 $w$，得到期望组合净收益率大于 $r_F$。
-\end{solution}
-
-具体地，若 $\tilde r_P=\tilde w^*/w-1$，则
-\[
- \mathrm E[\tilde r_P]-r_F=
- \frac{\underbrace{(a^*)^{\mathsf T}(\mathrm E[\tilde r]-r_F\iota)}_{\text{期望超额收益金额}}}{w}.
-\]
-
-\begin{tcolorbox}[knowledge,title=多证券组合中的对冲]
-若每只风险证券的风险溢价都为正，上式的分子是这些溢价与相应投资金额的乘积之和。由于总和严格为正，至少有一只风险证券的投资金额为正。个别证券仍可能被卖空，因为卖空它可以降低\textbf{整个组合的风险}，而减少风险带来的效用改善可能超过放弃其预期超额收益的损失。
-\end{tcolorbox}
-
+\subsubsection{正风险溢价证券的卖空对冲}
 \Needspace{8\baselineskip}
 \begin{tcolorbox}[example,title=两只正溢价证券的最优多空组合]
 \begin{question}
@@ -809,11 +753,39 @@ DRRA 下，$\tilde r-r_F>0$ 的状态有 $\tilde w^*>b$，因而 $R(\tilde w^*)-
 \end{solution}
 \end{tcolorbox}
 
+\subsubsection{由投资行为反推风险厌恶}
+\label{sec:wj-eight-risk-aversion-converse}
+在某一个固定投资机会下，$a^*$ 或 $\alpha^*$ 对财富的导数汇总了多个状态的边际效用，单个导数的符号无法确定 $A$ 或 $R$ 在整个区间的形状。若考察区间 $I$ 内所有符合\WJRef{thm:wj-eight-3}{本讲的定理~}[（绝对风险厌恶与投资金额）]和\WJRef{thm:wj-eight-4}{本讲的定理~}[（相对风险厌恶与投资比例）]所列条件的投资机会，就可以构造任意两个期末财富点，得到下面的反推结论。
+
+\begin{solution}[label-content={证明},blank-type=none]
+任取 $I$ 内部的两个财富点 $t_-<t_+$，令 $b=(t_-+t_+)/2$。构造 $r_F=0$、初始财富 $w=b$ 的两状态模型。取任意 $0<d<1$，让风险证券的净收益率为 $\pm d$，使两个状态的总收益率 $1\pm d$ 均为正。要使给定头寸最优，正收益状态的边际效用增益与负收益状态的边际效用损失应满足 $p\,u'(t_+)d=(1-p)u'(t_-)d$。解出正收益状态的概率
+\[
+ p=\frac{u'(t_-)}{u'(t_-)+u'(t_+)}.
+\]
+
+因为 $u'(t_-)>u'(t_+)$，$p>1/2$，风险溢价为正。取风险投资额 $a_0=(t_+-t_-)/(2d)$，则 $b-a_0d=t_-$、$b+a_0d=t_+$。将这两个财富值代入\WJEqRef{eq:wj-8-13}{本讲的风险投资金额的一阶条件~}（$\mathrm E[u'(\tilde w)(\tilde r_n-r_F)]=0$），其左边为
+\[
+ p\,u'(t_+)d-(1-p)u'(t_-)d=0.
+\]
+
+严格凹性保证 $a^*=a_0$ 为内点最优解。两个期末财富点都在 $I$ 的内部，故由隐函数定理，初始财富小幅变动时，内点解及这两个期末财富仍在所需的范围内。令 $C=p\,u'(t_+)d=(1-p)u'(t_-)d>0$，则
+\[
+ \mathrm E[u''(\tilde w^*)\tilde r]
+ =C[A(t_-)-A(t_+)],
+\]
+\[
+ \mathrm E[R(\tilde w^*)u'(\tilde w^*)\tilde r]
+ =C[R(t_+)-R(t_-)].
+\]
+
+由\WJEqRef{eq:wj-eight-amount-derivative}{本讲的最优风险投资金额的财富导数~}，前式与 $(a^*)'(w)$ 同号；由\WJRef{thm:wj-eight-4}{本讲的定理~}[（相对风险厌恶与投资比例）]的证明，后式与 $e-1$ 异号。因此，若所有这样的模型都有 $da^*/dw\ge0$，就有任意 $t_-<t_+$ 下 $A(t_-)\ge A(t_+)$，即 $A$ 非递增；反向符号给出 $A$ 非递减。若所有模型的财富导数均为零，则 $A$ 恒定。同样，若所有符合条件的投资机会均有 $e-1\ge0$，对这两个财富点构造的模型就有 $R(t_-)\ge R(t_+)$。反向符号和恒等情形分别给出 $R$ 非递减和恒定。$I$ 若包含端点，由 $A$ 和 $R$ 的连续性延伸到端点。若要求所有这类投资机会都满足严格不等式，同一两状态构造也给出 $A$ 或 $R$ 的严格单调性。
+\end{solution}
+
 \Needspace{13\baselineskip}
 \WJChapterSummary
 \begin{tcolorbox}[summary]
 \begin{enumerate}
- \item 在\WJRef{thm:wj-eight-1}{定理~}[（最优解存在与无套利）] 的条件下，最优消费存在当且仅当市场无套利。无套利使非空可行消费集闭且有界，套利则使每个消费计划都可以进一步改善。存在冗余证券时，同一最优消费可由不同头寸实现。
+ \item 在\WJRef{thm:wj-eight-1}{本讲的定理~}[（最优解存在与无套利）] 的条件下，最优消费存在当且仅当市场无套利。无套利使非空可行消费集闭且有界，套利则使每个消费计划都可以进一步改善。存在冗余证券时，同一最优消费可由不同头寸实现。
  \item 内点 Euler 方程令今天投资的边际效用损失等于未来的期望边际效用收益。用随机贴现因子写成 $\mathrm E[m\widetilde X_n/S_n]=1$（$S_n\ne0$），无风险债券给出 $\mathrm E[m]=1/(1+r_F)$。目标函数凹时，内点一阶条件也足以判定最优。
  \item 先给定储蓄求最优组合，再用该组合的间接效用决定储蓄。
  \item 在单风险证券模型的内点与自由交易条件下，最优头寸与风险溢价同号。风险溢价为正时，绝对风险厌恶递减、恒定、递增分别对应投资\textbf{金额}上升、不变、下降。相对风险厌恶递减、恒定、递增分别对应弹性大于、等于、小于 $1$，即投资\textbf{比例}上升、不变、下降。

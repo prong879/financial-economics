@@ -112,8 +112,90 @@ ENVIRONMENT = re.compile(r"\\(?P<action>begin|end)\{(?P<name>[^{}]+)\}")
 FIGURE_START = re.compile(r"\\WJ\w*FigureStart\{([^{}]+)\}")
 FIGURE_INPUT = re.compile(r"\\WJInputFigure(?:\[[^\]]+\])?\{([^{}]+)\}")
 FIGURE_WRAPPERS = {r"\WJSlideFigureBegin", r"\WJSlideFigureEnd"}
+CH12_LAYOUT_WRAPPERS = {
+    r"\WJSlideKeepBegin", r"\WJSlideKeepEnd", r"\WJSlideTightSpacing",
+    r"\WJSlideFigureWithTextBegin", r"\WJSlideFigureWithTextEnd",
+}
 OUTSIDE_HYPERLINKS = {"wj-six-certainty-equivalent"}
 
+
+
+def prose_weight(lines):
+    """Size check for the short, visually reviewed figure introductions."""
+    text = re.sub(r"\\[a-zA-Z]+", "", "\n".join(lines))
+    return len(re.findall(r"[\u4e00-\u9fff]", text)) + 2 * len(re.findall(r"[a-zA-Z]+", text))
+
+
+def ch12_visible(line):
+    return bool(line.strip()) and not line.lstrip().startswith(
+        ("%", r"\Needspace", r"\addcontentsline", r"\label", r"\phantomsection")
+    )
+
+
+def ch12_figure_intro(lines):
+    """Keep a short adjacent explanation with its figure, preserving source order."""
+    end = len(lines)
+    while end and not lines[end - 1].strip():
+        end -= 1
+    start = end
+    while start and lines[start - 1].strip():
+        start -= 1
+    paragraph = lines[start:end]
+    if not paragraph or any(re.search(r"\\(?:begin|end)\{|\\\[|\\\]", line) for line in paragraph):
+        return lines, []
+    if prose_weight(paragraph) <= 150:
+        remaining = lines[:start]
+        if prose_weight(remaining) <= 130 and not any(
+            re.search(r"\\(?:begin|end)\{|\\\[|\\\]", line) for line in remaining
+        ):
+            return [], lines
+        return lines[:start], lines[start:]
+    return lines, []
+
+
+def ch12_keep_boxes(lines):
+    """Keep short statements intact; long proofs and background boxes may continue."""
+    index = 0
+    while index < len(lines):
+        if lines[index].startswith(r"\begin{tcolorbox}"):
+            depth = 0
+            end = index
+            while end < len(lines):
+                for env in ENVIRONMENT.finditer(lines[end].split("%", 1)[0]):
+                    if env["name"] == "tcolorbox":
+                        depth += 1 if env["action"] == "begin" else -1
+                end += 1
+                if not depth:
+                    break
+            block = lines[index:end]
+            text = "\n".join(block)
+            if r"\label{res:wj-twelve-mvp}" in text:
+                while end < len(lines) and not lines[end].strip():
+                    end += 1
+                if end < len(lines) and lines[end].startswith("直接对权重求解时"):
+                    end += 1
+                block = lines[index:end]
+            theorem_with_proof = r"\WJTwelveTheorem{thm:wj-twelve-4}" in text
+            if theorem_with_proof:
+                while end < len(lines):
+                    end += 1
+                    if lines[end - 1] == r"\end{solution}":
+                        break
+                block = lines[index:end]
+            keep = (
+                "knowledge" in block[0] and prose_weight(block) <= 110
+                and text.count(r"\\") <= 2 and len(text) < 1000
+                and not any(token in text for token in (r"\begin{solution}", r"\begin{tabular", r"\WJInputFigure"))
+            ) or theorem_with_proof
+            if keep:
+                yield r"\WJSlideKeepBegin"
+            yield from block
+            if keep:
+                yield r"\WJSlideKeepEnd"
+            index = end
+        else:
+            yield lines[index]
+            index += 1
 
 
 def chapter_frames(chapter, body):
@@ -140,14 +222,19 @@ def chapter_frames(chapter, body):
             yield title, lines
             title, lines = "两基金分离的配置示例", [line]
         elif line.startswith(r"\begin{solution}[label-content={},label-indentation=false"):
-            yield title, lines
+            combine_intro = chapter.number == 12 and title == "补充证明" and prose_weight(lines) < 180
+            if not combine_intro:
+                yield title, lines
             box_title = body_lines[index + 1]
             theorem = re.search(r"thm:wj-twelve-(\d+)", box_title)
             if theorem is None:
                 raise ValueError("Supplementary proof missing its theorem reference")
             item = re.search(r"第 \([^)]+\) 项", box_title)
             detail = item[0] + "的补充证明" if item else "从 MVP 出发的补充证明"
-            title, lines = f"定理 12.{theorem[1]} {detail}", [line]
+            title, lines = f"定理 12.{theorem[1]} {detail}", [*lines, line] if combine_intro else [line]
+        elif chapter.number == 12 and line.startswith(r"\begin{solution}[label-content={方法三（拉格朗日法）}"):
+            yield title, lines
+            title, lines = "全局 MVP：拉格朗日法与结论", [line]
         else:
             lines.append(line)
     yield title, lines
@@ -171,15 +258,20 @@ def exercise_frames(chapter, source):
         elif line == r"\end{problem}":
             if title != f"练习 {chapter.number}.{number}":
                 raise ValueError("Exercise question missing its number")
-            yield title, lines
-            lines = []
-            title = f"练习 {chapter.number}.{number} 解答"
+            # Data-rich questions keep a question page. Short questions retain
+            # the start of their solution, or the student's writing space.
+            if chapter.number != 12 or number in {"1", "4"}:
+                yield title, lines
+                lines = []
+                title = f"练习 {chapter.number}.{number} 解答"
         elif line not in EXERCISE_WRAPPERS:
             lines.append(line)
     yield title, lines
 
 
-def render_frame(title, lines):
+def render_frame(title, lines, chapter_number=None):
+    def emit(frame_title, frame_lines, **options):
+        yield from slide(frame_title, frame_lines, chapter_number=chapter_number, **options)
     # Move only sectioning commands outside the frame. The body stays verbatim.
     if lines and lines[0].startswith((r"\section", r"\subsection", r"\subsubsection")):
         heading, *lines = lines
@@ -193,8 +285,14 @@ def render_frame(title, lines):
     if not any(line.strip() and not line.lstrip().startswith("%") for line in lines):
         yield from lines
         return
+    if chapter_number == 12 and not any(ch12_visible(line) for line in lines):
+        yield from lines
+        return
     if title == "本讲参考文献":
-        yield from slide(title, [r"\WJSlideFigureBegin", *lines, r"\WJSlideFigureEnd"])
+        yield from emit(title, [r"\WJSlideFigureBegin", *lines, r"\WJSlideFigureEnd"])
+        return
+    if chapter_number == 12 and title == "本讲小结":
+        yield from emit(title, [r"\WJSlideKeepBegin", *lines, r"\WJSlideKeepEnd"], centered=True)
         return
     # Split only complete top-level figure blocks, never an enclosing proof or box.
     # Source lines remain verbatim, including minipages, captions and labels.
@@ -221,10 +319,32 @@ def render_frame(title, lines):
             anchor = FIGURE_START.search(block_text)
             figure = FIGURE_INPUT.search(block_text)
             if anchor and figure:
-                yield from slide(title, pending)
+                intro = []
+                if chapter_number == 12 and len(FIGURE_START.findall(block_text)) == 1:
+                    context_start = {
+                        "fig:wj-twelve-risk-aversion": r"\WJRef{fig:wj-twelve-risk-aversion}{图~}[(b)]",
+                        "fig:wj-twelve-two-fund-cases": r"\WJRef{fig:wj-twelve-two-fund-cases}{图~}",
+                        "fig:wj-twelve-risk-free-tangency-cases": r"对\WJEqRef{eq:wj-12-risk-free-frontier-variance}",
+                    }.get(anchor[1])
+                    if context_start:
+                        start = next((i for i, text in enumerate(pending) if text.startswith(context_start)), len(pending))
+                        intro, pending = pending[start:], pending[:start]
+                    else:
+                        pending, intro = ch12_figure_intro(pending)
+                    if anchor[1] == "fig:wj-twelve-risk-free-efficiency" and prose_weight(pending) < 180:
+                        intro = [*pending, *intro]
+                        pending = []
+                yield from emit(title, pending)
                 pending = []
                 figure_title = FIGURE_TITLES.get(anchor[1], figure[1].split("_", 1)[-1])
-                yield from slide(figure_title, [r"\WJSlideFigureBegin", *block, r"\WJSlideFigureEnd"])
+                trailing = []
+                if chapter_number == 12 and anchor[1] == "fig:wj-twelve-risk-free-weight-frontier":
+                    trailing = lines[end:]
+                    end = len(lines)
+                with_text = bool(intro or trailing)
+                opening = r"\WJSlideFigureWithTextBegin" if with_text else r"\WJSlideFigureBegin"
+                closing = r"\WJSlideFigureWithTextEnd" if with_text else r"\WJSlideFigureEnd"
+                yield from emit(figure_title, [*intro, opening, *block, closing, *trailing], centered=not with_text)
                 index = end
                 continue
         for env in ENVIRONMENT.finditer(line.split("%", 1)[0]):
@@ -234,15 +354,27 @@ def render_frame(title, lines):
                 assert stack.pop() == env["name"]
         pending.append(line)
         index += 1
-    yield from slide(title, pending)
+    yield from emit(title, pending)
 
 
-def slide(title, lines):
+def slide(title, lines, chapter_number=None, centered=False):
     if not any(line.strip() and not line.lstrip().startswith(("%", r"\Needspace")) for line in lines):
         yield from lines
         return
-    yield r"\begin{frame}[allowframebreaks=.91,t]{" + title + "}"
-    yield r"\footnotesize" if "补充证明" in title else r"\small"
+    factor = ".94" if chapter_number == 12 else ".91"
+    if chapter_number == 12 and title.startswith("练习 12."):
+        factor = ".98"
+    alignment = "c" if centered and chapter_number == 12 else "t"
+    yield rf"\begin{{frame}}[allowframebreaks={factor},{alignment}]{{" + title + "}"
+    compact = chapter_number == 12 and title in {
+        "练习 12.3", "练习 12.9", "练习 12.12", "练习 12.13", "两证券算例与可行集",
+        "全局 MVP：拉格朗日法与结论", "含无风险证券的权重空间前沿",
+        "两基金分离与个人最优配置", "无风险证券与切点是否存在",
+    }
+    yield r"\footnotesize" if "补充证明" in title or compact else r"\small"
+    if chapter_number == 12:
+        yield r"\WJSlideTightSpacing"
+        lines = list(ch12_keep_boxes(lines))
     if title == "极限套利和均衡":
         yield r"\tcbset{break at=.72\textheight/.72\textheight/.72\textheight/.72\textheight}"
     hidden_figures = []
@@ -262,6 +394,16 @@ def slide(title, lines):
             yield r"\framebreak"
         if line == r"\WJInputFigure{14_风险分散}":
             yield r"\framebreak"
+        if chapter_number == 12 and title == "全局 MVP：拉格朗日法与结论" and line.startswith("在均值式中代入"):
+            yield r"\framebreak"
+        if chapter_number == 12 and title == "Sharpe 比上界及取等条件" and line.startswith("由 $\\Sigma^{-1/2}$ 对称"):
+            yield r"\framebreak"
+        if chapter_number == 12 and (
+            (title == "练习 12.1 解答" and line.startswith("(c) "))
+            or (title == "练习 12.2" and line.startswith(r"\item \textbf{证明与反例}"))
+            or (title == "含无风险证券的权重空间前沿" and line.startswith("蓝色直线以"))
+        ):
+            yield r"\framebreak"
         if title == "练习 13.5 解答" and line.startswith(("记 $\\widetilde q$", "由两只基金的定义")):
             yield r"\framebreak"
         for target in OUTSIDE_HYPERLINKS:
@@ -279,11 +421,11 @@ def build(chapter, declarations, body, exercises):
     yield f"% Generated from the full Chapter {chapter.number} handout."
     yield from declarations
     for title, lines in chapter_frames(chapter, body):
-        yield from render_frame(title, lines)
+        yield from render_frame(title, lines, chapter.number)
         yield ""
     yield r"\subsection{课后习题}"
     for title, lines in exercise_frames(chapter, exercises):
-        yield from render_frame(title, lines)
+        yield from render_frame(title, lines, chapter.number)
         yield ""
 
 
@@ -306,7 +448,7 @@ def content_diff(chapter, declarations, body, exercises, slides):
         frame_start = line.startswith(r"\begin{frame}")
         frame_font = after_frame_start and line in {r"\small", r"\footnotesize"}
         after_frame_start = frame_start
-        if frame_start or frame_font or line in SLIDE_WRAPPERS or line in FIGURE_WRAPPERS or line in declarations:
+        if frame_start or frame_font or line in SLIDE_WRAPPERS or line in FIGURE_WRAPPERS or line in CH12_LAYOUT_WRAPPERS or line in declarations:
             continue
         if re.fullmatch(r"\\WJSlideHiddenFigure\{[^{}]+\}", line):
             continue
@@ -324,9 +466,12 @@ def content_diff(chapter, declarations, body, exercises, slides):
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="check handout content and the cached frames")
+    parser.add_argument("--chapter", action="append", type=int, choices=(12, 13, 14), help="generate or check only the selected chapter (repeatable)")
     args = parser.parse_args()
     failed = False
     for chapter in CHAPTERS:
+        if args.chapter and chapter.number not in args.chapter:
+            continue
         source = chapter.read()
         expected = "\n".join(build(chapter, *source))
         differences = content_diff(chapter, *source, expected)

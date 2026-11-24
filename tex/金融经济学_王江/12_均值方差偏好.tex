@@ -132,7 +132,7 @@
 \end{align*}
 \end{solution}
 
-例如，以 $y$ 表示期末财富的实现值，取 $u(y)=y-ay^2/2$，其中 $a>0$，效用的二阶导数为 $-a$。对该效用取期望，得
+\hypertarget{wj-twelve-quadratic-utility-example}{例如}，以 $y$ 表示期末财富的实现值，取 $u(y)=y-ay^2/2$，其中 $a>0$，效用的二阶导数为 $-a$。对该效用取期望，得
 \[
  \begin{aligned}
  \mathrm E[u(\widetilde w)]
@@ -1682,7 +1682,7 @@ $\alpha=0$ 时，混合组合就是全局最小方差组合，因此 $V(\alpha)$
 
 这个组合的目标均值为
 \begin{equation*}
- \bar r_{zcp}=\frac ac-\frac{d}{c^2(\bar r_p-a/c)}.
+ \bar r_{zcp}=\frac ac-\frac{d}{c^2(\bar r_p-a/c)}=\bar{r}_{MVP}-\frac{d}{c^2(\bar r_p-a/c)}.
  \tag{12.IX}\label{eq:wj-12-zero-covariance-mean}
 \end{equation*}
 \end{tcolorbox}
@@ -1719,7 +1719,7 @@ $\alpha=0$ 时，混合组合就是全局最小方差组合，因此 $V(\alpha)$
         {c(c\bar r_p-a)}\\
  &=\frac{a(c\bar r_p-a)+(a^2-bc)}{c(c\bar r_p-a)}\\
  &=\frac ac+\frac{a^2-bc}{c(c\bar r_p-a)}
- =\frac ac-\frac{d}{c^2(\bar r_p-a/c)}.
+ =\frac ac-\frac{d}{c^2(\bar r_p-a/c)}=\bar{r}_{MVP}-\frac{d}{c^2(\bar r_p-a/c)}.
  \end{aligned}
 \]
 
@@ -1730,27 +1730,38 @@ $\alpha=0$ 时，混合组合就是全局最小方差组合，因此 $V(\alpha)$
  h=\frac1d\Sigma^{-1}(c\bar r-a\iota).
 \]
 
-取 $q=zcp$，将刚求出的 $\bar r_{zcp}=(a\bar r_p-b)/(c\bar r_p-a)$ 代入，得到
+\Needspace{8\baselineskip}
+取 $q=zcp$，在 $z_{zcp}=z_0+\bar r_{zcp}h$ 中代入 $z_0$、$h$ 和刚求出的 $\bar r_{zcp}$。再提出公共因子 $\Sigma^{-1}/d$ 并通分，得到
 \[
  \begin{aligned}
  z_{zcp}
- &=z_0+\bar r_{zcp}h
- =z_0+\frac{a\bar r_p-b}{c\bar r_p-a}h\\
- &=\frac1d\Sigma^{-1}\left[
- b\iota-a\bar r
- +\frac{a\bar r_p-b}{c\bar r_p-a}(c\bar r-a\iota)
- \right]\\
- &=\frac{1}{d(c\bar r_p-a)}\Sigma^{-1}\left[
- \bigl(b(c\bar r_p-a)-a(a\bar r_p-b)\bigr)\iota
- +\bigl(-a(c\bar r_p-a)+c(a\bar r_p-b)\bigr)\bar r
- \right]\\
- &=\frac{1}{d(c\bar r_p-a)}\Sigma^{-1}
- \left[d\bar r_p\iota-d\bar r\right]
- =\frac{\Sigma^{-1}(\bar r_p\iota-\bar r)}{c\bar r_p-a}.
+ &=\underbrace{\frac{1}{d}\Sigma^{-1}(b\iota-a\bar r)}_{z_0}
+   +\underbrace{\frac{a\bar r_p-b}{c\bar r_p-a}}_{\bar r_{zcp}}
+    \cdot\underbrace{\frac{1}{d}\Sigma^{-1}(c\bar r-a\iota)}_{h}\\
+ &=\frac{\Sigma^{-1}}{d(c\bar r_p-a)}
+ \bigl[(c\bar r_p-a)(b\iota-a\bar r)
+       +(a\bar r_p-b)(c\bar r-a\iota)\bigr].
  \end{aligned}
 \]
 
-化简时使用了 $bc-a^2=d$。由于 $p\ne\mathrm{MVP}$，分母 $c\bar r_p-a\ne0$，因此上式给出唯一满足零协方差条件的前沿权重。
+将中括号内含 $\iota$ 和含 $\bar r$ 的项分别合并。利用 $d=bc-a^2$，得到
+\[
+ \begin{aligned}
+ \iota\text{ 的系数}\quad
+ &=b(c\bar r_p-a)-a(a\bar r_p-b)=(bc-a^2)\bar r_p=d\bar r_p,\\
+ \bar r\text{ 的系数}\quad
+ &=-a(c\bar r_p-a)+c(a\bar r_p-b)=a^2-bc=-d.
+ \end{aligned}
+\]
+
+因此，中括号内为 $d(\bar r_p\iota-\bar r)$。约去分子和分母的公因子 $d$，得到
+\[
+ z_{zcp}
+ =\frac{\Sigma^{-1}d(\bar r_p\iota-\bar r)}{d(c\bar r_p-a)}
+ =\frac{\Sigma^{-1}(\bar r_p\iota-\bar r)}{c\bar r_p-a}.
+\]
+
+由于 $p\ne\mathrm{MVP}$，分母 $c\bar r_p-a\ne0$，因此上式给出唯一满足零协方差条件的前沿权重。
 \end{solution}
 
 在 $d>0$ 且允许卖空时，对纯风险前沿上的任意两个组合 $p,q$，上面展开的协方差为

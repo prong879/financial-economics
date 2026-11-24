@@ -17,11 +17,11 @@
 \definecolor{gold}{RGB}{190,126,35}
 \definecolor{risk}{RGB}{147,53,52}
 \definecolor{muted}{RGB}{93,108,117}
-\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{normal text}{fg=black,bg=white}
 \setbeamercolor{structure}{fg=accent}
-\setbeamercolor{frametitle}{fg=ink,bg=white}
+\setbeamercolor{frametitle}{fg=black,bg=white}
 \setbeamercolor{block title}{fg=white,bg=accent}
-\setbeamercolor{block body}{fg=ink,bg=accentlight}
+\setbeamercolor{block body}{fg=black,bg=accentlight}
 \setbeamercolor{alerted text}{fg=risk}
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{itemize item}{\color{accent}\small$\blacktriangleright$}
@@ -62,6 +62,26 @@
 
 % 内容框沿用讲义的边框、底色和标题样式。
 \input{tex/_shared/431-box-styles.tex}
+% Beamer can store current colors as xcolor metadata rather than driver literals.
+% Fully expand them for the project's XeTeX breakable-box color-stack backend.
+\makeatletter
+\def\tcb@xetex@literal#1{%
+  \edef\wjSlideColorLiteral{#1}%
+  \expandafter\tcb@xetex@literal@aux\wjSlideColorLiteral\space\@nil}
+\makeatother
+\tcbset{coltext=black,use color stack}
+% Match the handout: solutions are blue, including formulas and nested boxes.
+% The solution environment's group restores the surrounding text and box colors.
+\newcommand{\WJSlideSolutionColor}{%
+  \setbeamercolor{normal text}{fg=blue}%
+  \color{blue}%
+  \setbeamercolor{local structure}{fg=blue}%
+  \setbeamercolor{itemize/enumerate body}{fg=blue}%
+  \setbeamercolor{itemize/enumerate subbody}{fg=blue}%
+  \setbeamercolor{itemize/enumerate subsubbody}{fg=blue}%
+  \setbeamercolor{description body}{fg=blue}%
+  \tcbset{coltext=blue}%
+}
 
 % 本讲内部编号沿用讲义。跨讲及课后习题引用保留讲义中的编号。
 \renewcommand{\theequation}{\lecturechapter.\arabic{equation}}
@@ -76,6 +96,21 @@
   \begin{minipage}{\linewidth}%
 }
 \newcommand{\WJSlideFigureEnd}{\end{minipage}\end{adjustbox}\par}
+% Local spacing for the content-reviewed Chapter 12 frames.
+\newcommand{\WJSlideTightSpacing}{%
+  \setlength{\parskip}{.18em}%
+  \setlength{\abovedisplayskip}{5pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}%
+  \setlength{\abovedisplayshortskip}{3pt plus 1pt}%
+  \setlength{\belowdisplayshortskip}{3pt plus 1pt}%
+}
+\newcommand{\WJSlideKeepBegin}{\par\noindent\begin{minipage}{\linewidth}}
+\newcommand{\WJSlideKeepEnd}{\end{minipage}\par}
+\newcommand{\WJSlideFigureWithTextBegin}{%
+  \par\noindent\begin{adjustbox}{max width=\linewidth,max totalheight=.48\textheight}%
+  \begin{minipage}{\linewidth}%
+}
+\newcommand{\WJSlideFigureWithTextEnd}{\end{minipage}\end{adjustbox}\par}
 % Reserve a proof figure's handout number when its solution becomes blank space.
 \newcommand{\WJSlideHiddenFigure}[1]{%
   \ifdefined\WJStudentBlank
@@ -109,6 +144,7 @@
 \WJOutsideReference{fig:wj-convexity-tests}{2.4}
 \WJOutsideReference{def:wj-nine-4}{9.4}
 \WJOutsideReference{eq:wj-six-4}{6.4}
+\WJOutsideReference{eq:wj-six-3}{6.3}
 \WJOutsideReference{eq:wj-seven-2}{7.2}
 \WJOutsideReference{eq:wj-8-8}{8.8}
 \WJOutsideReference{eq:wj-8-9}{8.9}
@@ -181,15 +217,16 @@
   \RenewDocumentCommand{\footnote}{m}{\space{\footnotesize（注：##1）}}%
   \renewcommand{\qedhere}{}%
   \ifdefined\WJStudentBlank
-    \DeclareDocumentEnvironment{solution}{O{} +b}{\WJSolutionBlank{##1}}{}%
+    \DeclareDocumentEnvironment{solution}{O{} +b}{\WJSlideSolutionColor\WJSolutionBlank{##1}}{}%
   \else
     \DeclareDocumentEnvironment{solution}{O{}}{%
       \par\smallskip
+      \WJSlideSolutionColor
       \pgfkeys{/wj slide solution/.cd,label-content={解答},##1}%
       \ifx\wjSlideSolutionLabel\empty\else
         \noindent\textbf{\wjSlideSolutionLabel：}\quad
       \fi
-    }{\par\smallskip}%
+    }{\par\aftergroup\smallskip}%
   \fi
   \let\wjSlideEnumerate\enumerate
   \let\wjSlideEndEnumerate\endenumerate

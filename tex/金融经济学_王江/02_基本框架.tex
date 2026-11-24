@@ -563,7 +563,7 @@ $f''(x)\le 0$ &
 \end{solution}
 \end{tcolorbox}
 
-\subsubsection{市场摩擦与无摩擦假设}
+\subsubsection{市场摩擦与无摩擦假设}\label{sec:wj-two-frictions}
 \begin{tcolorbox}[knowledge,title=市场摩擦与无摩擦假设]
 交易成本、头寸限制（如卖空约束）、个体交易对价格的影响以及税收等，都会妨碍交易，统称为\textbf{市场摩擦}。\textbf{无摩擦市场}满足以下假设：
     \begin{enumerate}
@@ -617,7 +617,7 @@ e_{k,1}=X\bar{\theta}_k
 
 为简化起见，在以后的讨论中有时会局限于证券市场经济的情形。
 
-\section{市场均衡}
+\section{市场均衡}\label{sec:wj-two-equilibrium}
 
 在证券市场中，资源配置通过以下两方面的相互作用来实现：
 \begin{enumerate}
@@ -637,7 +637,7 @@ e_{k,1}=X\bar{\theta}_k
     其中 $S^{\mathsf T}\theta_k>0$ 表示净支出、减少当前消费，$S^{\mathsf T}\theta_k<0$ 表示净收入。在只有正价格债券时，买入债券对应储蓄，卖出债券对应借款；在一般证券组合中，$S^{\mathsf T}\theta_k$ 统一表示交易的净支出。
 \begin{tcolorbox}[knowledge,title=预算集]
 \textbf{预算集}是在给定禀赋、证券支付和价格后，能够通过交易实现的消费计划集合。要判断一个计划是否在预算集内，就看是否存在一组净购买量 $\theta_k$，既能在 $0$ 期付清交易支出，也能在 $1$ 期的每个状态兑现该计划的消费。
-    \[
+    \begin{equation*}
         B(e_k,\{X,S\})
         =\biggl\{(c_0,c_1)\ge 0\;\bigg|\;
         \exists\,\theta_k\in\mathrm{R}^{N}:
@@ -646,14 +646,15 @@ e_{k,1}=X\bar{\theta}_k
          c_1&=e_{k,1}+X\theta_k
         \end{aligned}
         \biggr\}.
-    \]
+    \tag{2.5}\label{eq:wj-2-5}
+    \end{equation*}
 \end{tcolorbox}
 
 取 $\theta_k=0$，就得到不交易时的消费计划 $c_k=e_k$。因此，只要最优解存在，参与者在预算集内能达到的最高效用至少为 $U_k(e_k)$。
 
 % 教材印刷第 24 页，式（2.6）与（2.7）：证券净购买与可达消费的两种等价写法。
 参与者选择证券净购买向量 $\theta_k$ 以最大化效用：
-\[
+\begin{equation*}
 \begin{aligned}
     &\max_{\theta_k\in\mathrm R^N} U_k(c_k) \\
     &\text{s.t.}\quad
@@ -663,7 +664,8 @@ e_{k,1}=X\bar{\theta}_k
         c_{k,0}&\ge0,\quad c_{k,1}\ge0.
     \end{aligned}\right.
 \end{aligned}
-\]
+\tag{2.6}\label{eq:wj-2-6}
+\end{equation*}
 
 等价地，也可以直接在预算集内选择消费计划：
 \[

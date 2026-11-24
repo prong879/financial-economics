@@ -135,38 +135,38 @@
 \begin{enumerate}
  \item \textbf{市场组合是权重可观测的均值--方差有效组合。} 由\WJRef{thm:wj-twelve-12}{定理~}[（切点组合的有效性）]，切点组合位于纯风险证券的有效前沿，因而均衡中的市场组合也在这条前沿上。根据\WJEqRef{eq:wj-13-2}{市场组合的市值权重公式~}，用各只风险证券的市值就能确定这个有效组合的权重，无须估计预期收益率和协方差矩阵。
  \item \textbf{个人最优配置由无风险证券和市场组合构成。} 将两基金表示中的切点组合换成市场组合，投资者 $k$ 在市场组合上的配置比例为 $\alpha_k$，在无风险证券上的配置比例为 $1-\alpha_k$。各人可以根据自己的偏好决定两者的配置比例。这为投资代表市场组合的指数基金提供了理论依据。
- \item \textbf{市场组合成为资产定价的基准。} 均衡中，可以用市场组合代替第十二讲\WJEqRef{eq:wj-12-10}{切点贝塔关系~}中的切点组合。下一节据此说明证券的风险溢价如何由市场贝塔决定。
+ \item \textbf{市场组合成为资产定价的基准。} 均衡中，可以用市场组合代替第十二讲\WJEqRef{eq:wj-12-10}{切点贝塔关系~}中的切点组合（$\bar r_q-r_F
+ =\underbrace{\beta_{q,T}}_{\text{切点贝塔}}\,\underbrace{(\bar r_T-r_F)}_{\text{每单位贝塔的风险溢价}}$）。下一节据此说明证券的风险溢价如何由市场贝塔决定。
 \end{enumerate}
 
+\Needspace{12\baselineskip}
 \section{CAPM给出的资产定价关系}\label{sec:wj-thirteen-3}
 \subsection{市场贝塔与证券市场线}
+% 来源：教材 13.3，印刷页 200—203。
+上一节通过市场出清得到，均衡中的市场组合就是投资者共同持有的切点组合（\WJRef{thm:wj-thirteen-1}{定理~}）。切点组合是均值--方差有效的，所以市场组合也有效。第十二讲的\WJEqRef{eq:wj-12-10}{切点贝塔关系~}用证券相对于切点组合的贝塔解释其风险溢价。在均衡中，可以用市场组合代替切点组合，从而得到以市场贝塔表示的资产定价关系。
+
 \begin{tcolorbox}[knowledge]
 \WJThirteenTheorem{thm:wj-thirteen-2} 若市场组合方差 $\sigma_M^2>0$，则对价格非零的任意证券 $n$，CAPM均衡满足
 \begin{equation}
  \bar r_n-r_F
  =\underbrace{\beta_{n,M}}_{\text{市场贝塔}}\quad
-  \underbrace{(\bar r_M-r_F)}_{\text{基准收益差}},\qquad
+  \underbrace{(\bar r_M-r_F)}_{\text{市场风险溢价}},\qquad
  \beta_{n,M}=\frac{\operatorname{Cov}(\widetilde r_n,\widetilde r_M)}{\sigma_M^2}.
  \label{eq:wj-13-3}
 \end{equation}
+
+\WJEqRef{eq:wj-13-3}{式~}称为 CAPM 定价式，其中 $\beta_{n,M}$ 为证券 $n$ 的市场贝塔。
 \end{tcolorbox}
 
-先对只持有证券 $n$ 的组合应用切点贝塔关系，再用市场出清把切点换成市场组合。
-
 \begin{solution}[label-content={证明},blank-type=none]
-在\WJEqRef{eq:wj-12-10}{以切点为参照的贝塔关系~}（$\bar r_q-r_F=\beta_{q,T}(\bar r_T-r_F)$）中，取 $q$ 为全部资金投在证券 $n$ 上的组合，得到 $\bar r_n-r_F=\beta_{n,T}(\bar r_T-r_F)$。由\WJRef{thm:wj-thirteen-1}{定理~}，均衡中 $z_T=z_M$，所以 $\widetilde r_T=\widetilde r_M$，从而
-\[
- \bar r_T=\bar r_M,\qquad
- \beta_{n,T}=\frac{\operatorname{Cov}(\widetilde r_n,\widetilde r_T)}{\sigma_T^2}
- =\frac{\operatorname{Cov}(\widetilde r_n,\widetilde r_M)}{\sigma_M^2}
- =\beta_{n,M}.
-\]
-把这两项分别代回 $\beta_{n,T}(\bar r_T-r_F)$，即得\WJEqRef{eq:wj-13-3}{式~}。
+对只持有证券 $n$ 的组合应用\WJEqRef{eq:wj-12-10}{式~}，得到 $\bar r_n-r_F=\beta_{n,T}(\bar r_T-r_F)$。由 $z_T=z_M$，有 $\widetilde r_T=\widetilde r_M$。因此 $\bar r_T-r_F=\bar r_M-r_F$，且由贝塔的定义有 $\beta_{n,T}=\beta_{n,M}$。将这两项代入，即得\WJEqRef{eq:wj-13-3}{式~}。
 \end{solution}
 
-证券的风险溢价等于其市场贝塔乘以市场风险溢价。贝塔衡量证券对市场组合风险的贡献，$\bar r_M-r_F$ 是每单位市场贝塔的风险价格；市场组合自身的贝塔为1。
+定理 13.2 表明，证券的风险溢价与其市场贝塔成正比。市场贝塔 $\beta_{n,M}$ 衡量证券对市场风险的暴露。它把证券收益与市场收益的协方差除以市场收益的方差，使不同证券的风险暴露可以在同一尺度上比较。所有证券面对同一个比例系数，即市场组合的风险溢价 $\bar r_M-r_F$。
 
-以市场贝塔为横轴、期望风险溢价为纵轴，\WJEqRef{eq:wj-13-3}{式~} 给出经过原点和 $(1,\bar r_M-r_F)$ 的\textbf{证券市场线}（SML），见\WJRef{fig:wj-thirteen-1}{图~}。若纵轴改画期望净收益率，整条线向上平移 $r_F$，斜率保持不变。
+市场收益与自身的协方差就是其方差，所以市场组合的贝塔为 $1$。持有市场组合意味着承担一单位的市场贝塔，相应得到的期望超额收益就是 $\bar r_M-r_F$。因此，市场风险溢价又称为\textbf{市场风险的价格}，即每承担一单位市场贝塔所对应的风险溢价。
+
+\WJRef{fig:wj-thirteen-1}{图~}把\WJEqRef{eq:wj-13-3}{定价式~}画成一条直线。横轴是证券的市场贝塔，纵轴是证券的风险溢价 $\bar r_n-r_F$。贝塔为零时，风险溢价为零，所以直线经过原点。市场组合对应点 $(1,\bar r_M-r_F)$，故直线的斜率就是市场风险的价格 $\bar r_M-r_F$。在 CAPM 均衡中，每只证券的贝塔与风险溢价都应落在这条直线上。这条直线称为\textbf{证券市场线}（Security Market Line, SML）。
 
 \begin{center}
 \begin{minipage}{\linewidth}
@@ -177,9 +177,9 @@
 \end{minipage}
 \end{center}
 
-第十讲从消费定价核的一阶展开得到\WJEqRef{eq:wj-10-risk-market-beta}{近似贝塔关系~}，其中的基准是总消费组合。这里的\WJEqRef{eq:wj-13-3}{式~}由均值--方差最优性和市场出清直接推出。在市场组合的支付等于总消费时，两种关系使用同一基准，区别在于推导所用的条件和公式是近似还是精确。接下来考察每期实际收益怎样围绕这个期望收益关系波动。
+第十讲把以消费为基础的资产定价关系作一阶近似，得到\WJEqRef{eq:wj-10-risk-market-beta}{近似贝塔关系~}，其中基准组合的支付是总消费。若市场组合的支付等于总消费，两处使用的是同一个基准组合。两种推导给出相同的经济含义：证券的风险溢价由它对共同风险的暴露和每单位风险的价格决定。本节在均值--方差模型下，由个人最优选择和市场出清推出的\WJEqRef{eq:wj-13-3}{定价式~}在均衡中精确成立。
 
-\WJRef{fig:wj-thirteen-lines}{图~}并列画出资本市场线（CML）和以期望净收益率为纵轴的 SML。CML 的横轴是总标准差，回答有效组合在给定总风险下能获得多少期望收益。SML 的横轴是市场贝塔，给出任一证券或组合的均衡期望收益。左图中的 $q$ 可以是低于 CML 的可行组合，它仍满足右图的定价关系。
+若把证券市场线的纵轴改为期望净收益率 $\bar r_n$，整条线向上平移 $r_F$，斜率保持不变。\WJRef{fig:wj-thirteen-lines}{图~}把这种画法与资本市场线（CML）并列。CML 的横轴是总标准差，回答有效组合在给定总风险下能获得多少期望收益。SML 的横轴是市场贝塔，给出任一证券或组合的均衡期望收益。左图中的 $q$ 可以是低于 CML 的可行组合，它仍满足右图的定价关系。
 
 \begin{center}
 \begin{minipage}{\linewidth}
@@ -191,18 +191,8 @@
 \end{minipage}
 \end{center}
 
-第十二讲在给出\WJEqRef{eq:wj-12-10}{以切点为参照的贝塔关系~}（$\bar r_q-r_F=\beta_{q,T}(\bar r_T-r_F)$）后，考察了借款小幅增持证券时的方差变化。将其中的切点组合换成市场组合，若以无风险借款增持证券 $n$，增持比例为 $t$，则
-\[
- \left.\frac{\mathrm d}{\mathrm dt}
- \operatorname{Var}[\widetilde r_M+t(\widetilde r_n-r_F)]
- \right|_{t=0}
- =2\operatorname{Cov}(\widetilde r_n,\widetilde r_M)
- =2\sigma_M^2\beta_{n,M}.
-\]
-同一市场组合下，贝塔越大，小幅增持对方差的边际影响越大。贝塔为负时，小幅增持会降低组合方差。
-
-\subsection{系统风险、剩余风险与市场回归}
-假定收益率的二阶矩有限，且市场收益方差为正。把证券的超额收益投影到常数和市场超额收益上，得到含截距的总体线性回归：
+\subsection{市场回归与风险分解}
+\WJEqRef{eq:wj-13-3}{CAPM 定价式~}给出的是期望收益关系。为了考察实际收益的波动，把证券的超额收益对市场超额收益作含截距的总体线性回归。假定收益率的二阶矩有限且市场收益方差为正，有
 \begin{equation}
  \widetilde r_n-r_F=\alpha_n+\beta_{n,M}(\widetilde r_M-r_F)+\widetilde\varepsilon_n,
  \qquad \mathrm E[\widetilde\varepsilon_n]=0,
@@ -210,98 +200,96 @@
  \label{eq:wj-13-4}
 \end{equation}
 
-% 数学参考：MIT 18.06SC，Projection Matrices and Least Squares。
-% https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/least-squares-determinants-and-eigenvalues/projection-matrices-and-least-squares/
-\begin{tcolorbox}[knowledge,title={总体最小二乘与残差正交}]
-对二阶矩有限的 $X,Y$，且 $\operatorname{Var}(X)>0$，含截距的总体回归求解
+% 来源：教材 13.3，印刷页 201—202。
+这称为\textbf{市场回归}（market regression）。它用市场超额收益对证券超额收益作线性拟合，$\widetilde\varepsilon_n$ 是实际超额收益与拟合值之间的差。残差的均值为零，且与市场收益的协方差为零，这两个性质都来自含截距的总体最小二乘。
+
+% 七条样本拟合性质参照 431 仓库《计量 500 题》第二章「普通最小二乘法」。
+\begin{tcolorbox}[knowledge,title={含截距的普通最小二乘法（OLS）}]
+设第 $i$ 个样本的观测值为 $Y_i$，拟合值为 $\widehat Y_i$，残差为 $e_i=Y_i-\widehat Y_i$。含截距的样本回归有以下性质。
+\begin{enumerate}
+ \item 残差之和为零，即 $\sum_i e_i=0$。
+ \item 残差与各解释变量正交，即对每个解释变量 $X_j$，有 $\sum_i X_{ji}e_i=0$。
+ \item 残差与拟合值正交，即 $\sum_i \widehat Y_i e_i=0$。
+ \item 一元样本回归线经过样本均值点 $(\bar X,\bar Y)$。
+ \item OLS 选择使残差平方和 $\sum_i e_i^2$ 最小的回归系数。
+ \item 总离差平方和等于解释平方和与残差平方和之和，即 $\mathrm{TSS}=\mathrm{ESS}+\mathrm{RSS}$。
+ \item 拟合值之和等于观测值之和，即 $\sum_i\widehat Y_i=\sum_i Y_i$。
+\end{enumerate}
+
+对照\WJEqRef{eq:wj-13-4}{总体市场回归式~}，前两条分别对应截距和斜率的一阶条件：
 \[
- \min_{\alpha,\beta}\;\mathrm E[(Y-\alpha-\beta X)^2].
+ \mathrm E[\widetilde\varepsilon_n]=0,\qquad
+ \mathrm E[(\widetilde r_M-r_F)\widetilde\varepsilon_n]=0.
 \]
-用 $\mathrm E[UV]$ 作内积时，这是把 $Y$ 投影到由 $1,X$ 张成的空间。残差对 $1$ 正交给出零均值，对 $X$ 正交给出零协方差。斜率为 $\operatorname{Cov}(X,Y)/\operatorname{Var}(X)$，截距为 $\mathrm E[Y]-\beta\mathrm E[X]$。
+结合残差的均值为零，第二个条件给出 $\operatorname{Cov}(\widetilde\varepsilon_n,\widetilde r_M)=0$。
 \end{tcolorbox}
 
-先对总体最小二乘的截距和斜率求一阶条件，确定残差的正交性质。再对市场回归式取方差，看交叉项为何消失。
+对\WJEqRef{eq:wj-13-4}{市场回归式~}取期望，利用残差均值为零，得到
+\[
+ \alpha_n=\bar r_n-r_F-\beta_{n,M}(\bar r_M-r_F).
+\]
+因此，$\alpha_n$ 是证券的期望超额收益扣除市场贝塔所对应的风险溢价后的差额。\WJEqRef{eq:wj-13-3}{CAPM 定价式~}要求证券的期望超额收益恰好等于贝塔项，所以均衡中的总体截距为 $\alpha_n=0$。
 
-\begin{solution}[label-content={证明（总体回归与方差分解）},blank-type=none]
-令 $X=\widetilde r_M-r_F$、$Y=\widetilde r_n-r_F$，并记 $\widetilde\varepsilon_n=Y-\alpha-\beta X$。对框中的最小二乘目标分别就截距和斜率求导，得到
-\[
- -2\mathrm E[\widetilde\varepsilon_n]=0,\qquad
- -2\mathrm E[X\widetilde\varepsilon_n]=0.
-\]
-目标的 Hessian 沿任意非零方向 $(a,b)$ 的二次型为 $2\mathrm E[(a+bX)^2]>0$，因为 $\operatorname{Var}(X)>0$。因此目标严格凸，一阶条件给出唯一的总体最小二乘解。两条一阶条件代入协方差定义，给出
-\[
- \operatorname{Cov}(X,\widetilde\varepsilon_n)
- =\mathrm E[X\widetilde\varepsilon_n]-\mathrm E[X]\mathrm E[\widetilde\varepsilon_n]=0.
-\]
-在 $Y=\alpha+\beta X+\widetilde\varepsilon_n$ 两边分别与 $X$ 取协方差和取期望，得到
-\[
- \beta=\frac{\operatorname{Cov}(X,Y)}{\operatorname{Var}(X)}=\beta_{n,M},
- \qquad \alpha_n=\bar r_n-r_F-\beta_{n,M}(\bar r_M-r_F).
-\]
-再对回归式取方差。常数项不影响方差，交叉项由上述正交条件消失：
-\[
- \operatorname{Var}(Y)
- =\beta_{n,M}^2\operatorname{Var}(X)
- +\underbrace{2\beta_{n,M}\operatorname{Cov}(X,\widetilde\varepsilon_n)}_{0}
- +\operatorname{Var}(\widetilde\varepsilon_n).
-\]
-\end{solution}
+回归式把证券超额收益的波动分为两部分。市场成分 $\beta_{n,M}(\widetilde r_M-r_F)$ 随市场组合的收益波动，这一共同的风险来源称为\textbf{系统风险}（systematic risk）。同一市场波动对各证券的影响大小和方向，由各自的市场贝塔决定。市场成分之外的波动由 $\widetilde\varepsilon_n$ 表示，它与市场收益不相关，称为\textbf{剩余风险}（residual risk），也称\textbf{非系统风险}（nonsystematic risk）。
 
-\WJEqRef{eq:wj-13-4}{市场回归式~}的分解来自最小二乘。CAPM 进一步用\WJEqRef{eq:wj-13-3}{期望收益关系~}限制总体截距为 $\alpha_n=0$，即期望超额收益全部由市场贝塔项解释。
+CAPM 按证券承担的市场风险定价，剩余风险没有风险溢价。因此，即使一只证券的剩余波动很大，只要它的市场贝塔为零，其期望超额收益就为零。
 
 \begin{tcolorbox}[knowledge]
-对\WJEqRef{eq:wj-13-4}{式~} 取方差。由于市场收益与残差的协方差为零，资产收益的总风险可分为\textbf{系统风险}和\textbf{剩余风险}（非系统风险）：
+记总风险方差 $\sigma_n^2=\operatorname{Var}(\widetilde r_n)$，剩余风险方差 $\sigma_{\varepsilon_n}^2=\operatorname{Var}(\widetilde\varepsilon_n)$。对\WJEqRef{eq:wj-13-4}{式~}取方差，常数 $r_F$ 和 $\alpha_n$ 不影响方差，残差与市场收益不相关，故展开后的协方差项为零。
 \begin{equation*}
- \sigma_n^2=\underbrace{\beta_{n,M}^2\sigma_M^2}_{\text{系统风险方差}}
- +\underbrace{\sigma_{\varepsilon_n}^2}_{\text{剩余风险方差}}.
+ \begin{aligned}[b]
+ \sigma_n^2
+ &=\beta_{n,M}^2\sigma_M^2+\sigma_{\varepsilon_n}^2
+   +2\beta_{n,M}\underbrace{\operatorname{Cov}(\widetilde r_M,\widetilde\varepsilon_n)}_{=0}\\
+ &=\underbrace{\beta_{n,M}^2\sigma_M^2}_{\text{系统风险方差}}
+   +\underbrace{\sigma_{\varepsilon_n}^2}_{\text{剩余风险方差}}.
+ \end{aligned}
  \tag{13.I}\label{eq:wj-13-market-variance}
 \end{equation*}
-当 $\sigma_n^2>0$ 时，市场回归的决定系数为
+
+在含截距的样本 OLS 回归中，残差之和为零，所以拟合值的均值 $\overline{\widehat Y}$ 等于观测值的均值 $\bar Y$。解释平方和 $\mathrm{ESS}$ 衡量拟合值围绕 $\bar Y$ 的波动，总离差平方和 $\mathrm{TSS}$ 衡量观测值围绕 $\bar Y$ 的波动。设样本量为 $N$，将两个平方和同时除以 $N$，有
 \[
- R_n^2=\frac{\beta_{n,M}^2\sigma_M^2}{\sigma_n^2}.
+ R^2=\frac{\mathrm{ESS}}{\mathrm{TSS}}
+ =\frac{N^{-1}\sum_i(\widehat Y_i-\bar Y)^2}
+        {N^{-1}\sum_i(Y_i-\bar Y)^2}.
 \]
+
+上式的分子和分母分别是拟合值和观测值以 $N$ 为分母的样本方差。对应到总体，$R^2$ 就是拟合值的方差与因变量的方差之比。在\WJEqRef{eq:wj-13-4}{市场回归式~}中，$\alpha_n$ 和 $r_F$ 都是常数，取方差时消去。市场超额收益乘以 $\beta_{n,M}$，其方差就乘以 $\beta_{n,M}^2$。当 $\sigma_n^2>0$ 时，
+\[
+ R_n^2
+ =\frac{\operatorname{Var}[\alpha_n+\beta_{n,M}(\widetilde r_M-r_F)]}
+        {\operatorname{Var}(\widetilde r_n-r_F)}
+ =\frac{\beta_{n,M}^2\sigma_M^2}{\sigma_n^2}.
+\]
+因此，市场回归的 $R_n^2$ 就是系统风险方差占证券收益总方差的比例。
 \end{tcolorbox}
 
-\WJEqRef{eq:wj-13-market-variance}{市场回归的方差分解~}使用贝塔的平方，反映系统风险在总方差中的比重。CAPM 的风险溢价只补偿市场风险，并保留贝塔的符号。正贝塔资产与市场的协方差为正，负贝塔资产与市场负相关，具有对冲作用。不同证券的剩余收益仍可能彼此相关，剩余风险能分散多少取决于这些相关性。
+系统风险方差衡量市场成分的波动大小，因而取决于 $\beta_{n,M}^2$。CAPM 风险溢价还反映证券与市场同向还是反向波动，因而取决于带符号的 $\beta_{n,M}$。当市场风险溢价为正时，绝对值相同、符号相反的两个贝塔对应相同的系统风险方差，却分别得到正、负风险溢价。下面的例子把三种不同的市场暴露放在一起比较。
 
-\subsubsection{从单只证券到投资组合}
-设 $w=[w_1,\ldots,w_N]^{\mathsf T}$ 为风险证券的完全投资权重，$\iota^{\mathsf T}w=1$。令 $\beta_M$ 和 $\widetilde\varepsilon$ 分别为按证券顺序排列的市场贝塔和剩余收益列向量，$\Sigma_\varepsilon=\operatorname{Cov}(\widetilde\varepsilon)$。将\WJEqRef{eq:wj-13-4}{市场回归式~}按 $w_n$ 加总，得到组合贝塔与组合剩余方差：
-\[
- \beta_{w,M}=w^{\mathsf T}\beta_M,\qquad
- \operatorname{Var}(w^{\mathsf T}\widetilde\varepsilon)=w^{\mathsf T}\Sigma_\varepsilon w.
-\]
-特别地，对市场组合有 $z_M^{\mathsf T}\beta_M=1$，且 $z_M^{\mathsf T}\widetilde\varepsilon=0$。
 
-按投资权重加总\WJEqRef{eq:wj-13-4}{各证券的市场回归式~}，就能读出组合贝塔与组合剩余项。对后者取方差时要保留证券间的残差协方差。
-
-\begin{solution}[label-content={证明（组合的市场贝塔与剩余风险）},blank-type=none]
-记 $\alpha$ 为各证券总体回归截距的列向量。按 $w_n$ 加总各式，利用权重和为 $1$，得到
-\[
- \widetilde r_w-r_F
- =w^{\mathsf T}\alpha+(w^{\mathsf T}\beta_M)(\widetilde r_M-r_F)
-  +w^{\mathsf T}\widetilde\varepsilon.
-\]
-因为 $\operatorname{Cov}(w^{\mathsf T}\widetilde\varepsilon,\widetilde r_M)=0$，所以斜率就是组合贝塔。取 $w=z_M$，左边变成市场超额收益；市场对自身回归的斜率为 $1$、截距为 $0$，残差恒为零。由总体回归系数的唯一性，得到上述市场权重关系。这个抵消性质只需市场收益由这些证券加权得到，推导未使用 CAPM 的截距限制。
-
-对组合剩余项取方差，展开其二次型：
-\[
- w^{\mathsf T}\Sigma_\varepsilon w
- =\sum_n w_n^2\operatorname{Var}(\widetilde\varepsilon_n)
-  +2\sum_{i<j} w_iw_j\operatorname{Cov}(\widetilde\varepsilon_i,\widetilde\varepsilon_j).
-\]
-交叉项的系数 $2$ 来自协方差矩阵的对称性。
-\end{solution}
-
-每只证券的残差都与市场收益正交。\WJRef{sec:wj-fourteen-1}{第~}[~节]的因子模型还对不同证券的剩余项施加两两不相关的条件，二次型展开中的交叉项才因此为零。若以这里的市场收益作因子，市场权重下的剩余项已经精确相消。
-
-\Needspace{19\baselineskip}
 \begin{tcolorbox}[example]
 \begin{question}
-\WJThirteenExample{example:wj-thirteen-1} 资产 $A,B,C$ 的年收益率标准差均为 $50\%$，市场贝塔分别为 $0,1.5,-1.5$。市场收益均值为 $12\%$、标准差为 $20\%$，无风险利率为 $4\%$。计算三只资产的CAPM风险溢价，并比较它们的风险构成。
+\WJThirteenExample{example:wj-thirteen-1} 考虑 $3$ 个资产，$A$、$B$ 以及 $C$。它们具有如下的风险特征：它们年收益率的标准差为 $50\%$，$\beta$ 值分别为 $0$、$1.5$ 以及 $-1.5$。另外，市场年收益率的均值为 $\bar r_M=12\%$、标准差为 $\sigma_M=20\%$，无风险利率为 $4\%$。由 CAPM，这三个资产的风险溢价是多少？
 
 \end{question}
 \begin{solution}
-市场风险溢价为 $12\%-4\%=8\%$。分别代入\WJEqRef{eq:wj-13-3}{CAPM 定价式~}。再用\WJEqRef{eq:wj-13-market-variance}{系统风险方差~}除以总方差计算 $R^2$，得到
+市场风险溢价为 $12\%-4\%=8\%$。将三只资产的贝塔分别代入\WJEqRef{eq:wj-13-3}{CAPM 定价式~}，得到
+\[
+ \bar r_A-r_F=0\times 8\%=0,\quad
+ \bar r_B-r_F=1.5\times 8\%=12\%,\quad
+ \bar r_C-r_F=(-1.5)\times 8\%=-12\%.
+\]
+\end{solution}
+\end{tcolorbox}
+
+% 来源：教材 13.3，印刷页 202—203。按教材勘误将正、负 12% 分别归于 B、C。
+三个资产的总风险相同，为什么风险溢价会不同？它们的年收益率标准差都是 $50\%$，总方差均为 $(0.5)^2=0.25$。先看风险的构成。资产 $A$ 的贝塔为零，全部波动都来自剩余风险。CAPM 给它的风险溢价为零，因此期望收益率等于无风险利率 $4\%$。
+
+资产 $B$ 和 $C$ 都有相当一部分波动来自市场。它们的贝塔绝对值相同，所以系统风险方差同为 $(1.5)^2(0.2)^2=0.09$。按\WJEqRef{eq:wj-13-market-variance}{方差分解式~}，两者的剩余风险方差都是 $0.25-0.09=0.16$，剩余风险标准差都是 $40\%$。市场成分解释了两者各自总方差的 $36\%$，即
+\[
+ R_B^2=R_C^2=\frac{(1.5)^2(0.2)^2}{(0.5)^2}=0.36.
+\]
+将风险溢价加上无风险利率，得到表中的期望收益率。
 \begin{center}
 \begin{tabular}{ccccc}
 \toprule
@@ -314,84 +302,139 @@ $C$&$-1.5$&$-12\%$&$-8\%$&$0.36$\\
 \end{tabular}
 \end{center}
 
-资产 $A$ 的全部波动都是剩余风险，故其期望收益等于无风险利率。资产 $B,C$ 的系统风险方差均为 $1.5^2\times0.2^2=0.09$，占总方差 $0.5^2=0.25$ 的 $36\%$；两者剩余风险标准差均为 $\sqrt{0.25-0.09}=40\%$。它们具有相同的总风险和系统风险方差，却因贝塔方向不同而分别取得正、负风险溢价。资产 $C$ 的期望净收益率比无风险利率低 $12$ 个百分点。
+为什么 $B$ 和 $C$ 的总风险、系统风险方差和 $R^2$ 都相同，风险溢价却一正一负？对已经持有市场组合的投资者来说，还要看资产的收益怎样随市场变动。$B$ 的贝塔为正。当市场表现较差时，$B$ 的市场成分也随之走低。增持 $B$ 会增加持仓对市场波动的暴露，投资者因此要求正的风险溢价，本例中为 $12\%$。
 
+$C$ 的贝塔为负，市场表现较好时，它的市场拟合成分较低，市场表现较差时则较高。对于持有市场组合的人，增持 $C$ 有助于缓冲市场下跌带来的损失。用第十二讲的边际方差结果来看，按无风险利率借款小幅增持 $C$，会降低市场持仓的方差。投资者愿意接受较低的期望收益来换取这种保险，所以 $C$ 的风险溢价是 $-12\%$，期望年收益率为
+\[
+ \bar r_C=r_F+(\bar r_C-r_F)=4\%-12\%=-8\%.
+\]
+
+这个期望年收益率比无风险利率低 $12$ 个百分点，体现了投资者为获得市场风险对冲而愿意放弃的期望收益。
+
+% 数学参考：MIT 18.06SC，Projection Matrices and Least Squares。
+% https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/least-squares-determinants-and-eigenvalues/projection-matrices-and-least-squares/
+\Needspace{5\baselineskip}
+为什么\WJEqRef{eq:wj-13-4}{市场回归式~}的斜率恰好是市场贝塔？从总体最小二乘的一阶条件出发，可以先得到残差与市场收益不相关，再求出回归斜率。
+
+\begin{solution}[label-content={推导（市场回归）},blank-type=none]
+令 $X=\widetilde r_M-r_F$、$Y=\widetilde r_n-r_F$，总体最小二乘选择 $\alpha,\beta$ 使 $\mathrm E[(Y-\alpha-\beta X)^2]$ 最小。对截距和斜率求导，得到一阶条件 $\mathrm E[\widetilde\varepsilon_n]=0$ 和 $\mathrm E[X\widetilde\varepsilon_n]=0$，其中 $\widetilde\varepsilon_n=Y-\alpha-\beta X$。市场收益方差为正，最小二乘目标严格凸，故这两个条件确定唯一解。由此
+\[
+ \operatorname{Cov}(X,\widetilde\varepsilon_n)
+ =\mathrm E[X\widetilde\varepsilon_n]-\mathrm E[X]\mathrm E[\widetilde\varepsilon_n]=0.
+\]
+在 $Y=\alpha+\beta X+\widetilde\varepsilon_n$ 两边与 $X$ 取协方差，得到 $\beta=\operatorname{Cov}(X,Y)/\operatorname{Var}(X)=\beta_{n,M}$。
 \end{solution}
 
-\end{tcolorbox}
+持有多只证券时，组合的市场贝塔和剩余风险怎样从各证券的回归结果得到？先按投资权重加总各证券的回归式，就能读出组合的贝塔和残差。
 
-资产 $C$ 与市场收益负相关，为持有市场组合的人提供对冲。相对于无风险证券，投资者愿意放弃部分期望收益，以换取市场表现较差时的风险缓冲。
+令 $w=[w_1,\ldots,w_N]^{\mathsf T}$ 为风险证券的完全投资权重，$\iota^{\mathsf T}w=1$。记 $\alpha$、$\beta_M$ 和 $\widetilde\varepsilon$ 为各证券的截距、市场贝塔和残差列向量。按 $w_n$ 加总\WJEqRef{eq:wj-13-4}{各证券的市场回归式~}，得到
+\[
+ \widetilde r_w-r_F
+ =w^{\mathsf T}\alpha+(w^{\mathsf T}\beta_M)(\widetilde r_M-r_F)
+  +w^{\mathsf T}\widetilde\varepsilon.
+\]
+各证券的残差都与市场收益不相关，其加权和也是如此，所以组合的市场贝塔为 $w^{\mathsf T}\beta_M$。取 $w=z_M$，左边变成市场超额收益。市场对自身回归的斜率为 $1$、截距为 $0$、残差恒为零，由总体回归解的唯一性可得 $z_M^{\mathsf T}\beta_M=1$，且 $z_M^{\mathsf T}\widetilde\varepsilon=0$。
+
+对一般组合，若 $\Sigma_\varepsilon=\operatorname{Cov}(\widetilde\varepsilon)$，其剩余风险方差为
+\[
+ \operatorname{Var}(w^{\mathsf T}\widetilde\varepsilon)
+ =w^{\mathsf T}\Sigma_\varepsilon w
+ =\sum_n w_n^2\operatorname{Var}(\widetilde\varepsilon_n)
+  +2\sum_{i<j}w_iw_j\operatorname{Cov}(\widetilde\varepsilon_i,\widetilde\varepsilon_j).
+\]
+单只证券的残差与市场收益不相关，但不同证券的残差仍可彼此相关。\WJRef{sec:wj-fourteen-1}{第~}[~节]的因子模型另行假定不同证券的剩余项两两不相关，因此该模型的组合方差公式中没有剩余项之间的协方差。
 
 \section{不存在无风险资产的CAPM}\label{sec:wj-thirteen-4}
-\subsection{市场组合的前沿性质}
-无风险资产缺席时，个人可以选不同的风险组合。市场出清要把这些组合按投资财富加总，因此先要说明加总后的市场组合为什么仍在前沿。第十二讲的前沿权重是一条仿射直线，财富权重为正且和为 $1$，所以它们的加权平均仍在这条直线上。
+% 来源：教材 13.4，印刷页 203。
+存在无风险证券时，投资者把财富配置在无风险证券和切点组合之间。在收益--标准差平面上，这些有效配置位于经过无风险点和切点的上方射线。由\WJRef{thm:wj-thirteen-1}{定理~}，每个人的风险投资都按同一个切点组合配置，市场出清使该组合成为市场组合。现在只考虑风险证券。个人的最优风险组合可以不同，市场出清要求把这些不同的组合按投资财富加总。
+
+沿用共同收益预期、相同交易机会和均值--方差偏好，假定允许卖空、$\Sigma$ 正定，并且各人的投资财富为正、最优解存在。先考虑风险证券期望收益率不全相同的情形（$d>0$）。第十二讲的\WJEqRef{eq:wj-12-4}{前沿权重表示~}说明，每个均值--方差前沿（MVF）组合都可以用两个基准前沿组合 $z_0,z_1$ 表示，其期望收益率分别为 $0$ 和 $1$。各人面对同一条前沿，因此可以使用同一对基准组合。个人选择的是前沿上的有效组合，具体选择由各自的偏好决定。
 
 \begin{tcolorbox}[knowledge]
-\textbf{没有无风险证券时的市场组合}\quad 在共同信念、相同交易机会和上述均值--方差偏好下，若允许卖空、$\Sigma$ 正定，且各人的投资财富为正、最优解存在，市场组合位于共同的有效前沿。若 $d=0$，市场组合就是 MVP。
+\textbf{没有无风险证券时的市场组合}\quad 在上述条件下，市场出清使市场组合位于共同的均值--方差前沿上。
 \end{tcolorbox}
 
 \begin{solution}[label-content={证明},blank-type=none]
-先考虑 $\Sigma\succ0$、$d>0$ 的情形。在共同信念、允许卖空且具有相同交易机会、个人最优解存在的条件下，各人选择同一条均值--方差前沿上的组合。由\WJEqRef{eq:wj-12-4}{前沿权重关于目标均值的仿射表示~}，参与者 $k$ 的最优组合可写成 $z_k=z_0+\bar r_k(z_1-z_0)$\footnote{第十二讲在仅有风险证券、协方差矩阵正定、允许卖空且证券期望收益不全相同（$d>0$）时，求出了每个目标均值对应的唯一最小方差权重。其中 $z_0,z_1$ 是目标均值为 $0,1$ 的两个前沿组合。同均值下严格偏好较低风险的人，其最优组合若存在，就必须具有这一形式。共同信念和相同的交易机会使各人采用同一组 $z_0,z_1$。}。令 $w_k>0$ 为其投资财富，市场出清要求
+每位投资者都持有一个均值--方差有效（MVE）组合。设投资者 $k$ 的组合期望收益率为 $\bar r_k$。把 $\bar r_k$ 代入第十二讲的\WJEqRef{eq:wj-12-4}{前沿权重公式~}，得到其组合权重向量
 \[
- \sum_kw_k[z_0+\bar r_k(z_1-z_0)]=v_Mz_M,\qquad \sum_kw_k=v_M.
+ z_k=z_0+\bar r_k(z_1-z_0).
 \]
 
-相除得到
+投资者 $k$ 的投资金额为 $w_k$。将权重乘以投资金额，得到他对各只证券的需求金额向量
 \[
- z_M=z_0+\underbrace{\left[\sum_k\frac{w_k}{v_M}\bar r_k\right]}_{\text{财富加权的组合均值}}(z_1-z_0).
+ w_kz_k=w_k[z_0+\bar r_k(z_1-z_0)].
 \]
 
-把风险资产出清条件除以 $v_M$，也可写成 $z_M=\sum_k(w_k/v_M)z_k$。两边左乘期望收益向量的转置 $\bar r^{\mathsf T}$，得到
+在需求端，对所有投资者加总，得到全市场对各只证券的需求金额向量 $\sum_k w_kz_k$。在供给端，市场组合的总市值 $v_M$ 乘以权重向量 $z_M$，得到各只证券的供给市值向量 $v_Mz_M$。市场出清要求每只证券的需求金额等于其供给市值，因此
 \[
- \bar r_M=\sum_k\frac{w_k}{v_M}\bar r_k.
+ \sum_k w_kz_k
+ =\sum_k w_k[z_0+\bar r_k(z_1-z_0)]
+ =v_Mz_M.
 \]
-因此上面的仿射式正是\WJEqRef{eq:wj-12-4}{前沿权重表示~}（$z_p=z_0+\bar r_p(z_1-z_0)$）在目标均值 $\bar r_M$ 处的写法，市场组合仍在共同的最小方差前沿上。这里用到了同一条仿射直线和财富权重之和为 $1$。
 
-进一步判断市场组合是否有效。在共同信念与相同交易机会下，各人选择有效组合，故 $\bar r_k\ge\bar r_{\mathrm{MVP}}$。由于 $w_k/v_M>0$ 且权重之和为 $1$，市场组合的均值也不低于 $\bar r_{\mathrm{MVP}}$，因此它位于有效上半支。若 $d=0$，所有完全投资组合的期望收益率相同。每个人都选择同一个最小方差组合（MVP），市场出清也就给出 $M=\mathrm{MVP}$。
+各投资者及市场组合的权重之和均为 $1$，即 $\iota^{\mathsf T}z_k=\iota^{\mathsf T}z_M=1$。对出清式两边左乘 $\iota^{\mathsf T}$，就是把各只证券的金额相加，从而得到 $\sum_k w_k=v_M$。再将出清式两边除以 $v_M$，把共同的 $z_0$ 和 $z_1-z_0$ 分别提出，得到
+\[
+ \begin{aligned}
+ z_M
+ &=\underbrace{\left(\sum_k\frac{w_k}{v_M}\right)}_{=1}z_0
+   +\left(\sum_k\frac{w_k}{v_M}\bar r_k\right)(z_1-z_0)\\
+ &=z_0+\left(\sum_k\frac{w_k}{v_M}\bar r_k\right)(z_1-z_0).
+ \end{aligned}
+\]
+
+接下来确定 $z_1-z_0$ 前面的系数。将各只证券的期望收益率排成列向量 $\bar r$。任何组合的期望收益率都是各只证券期望收益率的加权和，因此市场组合的期望收益率为 $\bar r^{\mathsf T}z_M$，投资者 $k$ 的组合期望收益率为 $\bar r^{\mathsf T}z_k$。把出清式 $z_M=\sum_k(w_k/v_M)z_k$ 代入，得到
+\[
+ \bar r_M
+ =\bar r^{\mathsf T}z_M
+ =\bar r^{\mathsf T}\left(\sum_k\frac{w_k}{v_M}z_k\right)
+ =\sum_k\frac{w_k}{v_M}\underbrace{\bar r^{\mathsf T}z_k}_{\bar r_k}
+ =\sum_k\frac{w_k}{v_M}\bar r_k.
+\]
+
+因此，$z_1-z_0$ 前面的系数就是市场组合的期望收益率 $\bar r_M$。代回市场组合的权重式，有
+\[
+ z_M=z_0+\bar r_M(z_1-z_0).
+\]
+由\WJEqRef{eq:wj-12-4}{前沿权重公式~}，右边正是期望收益率为 $\bar r_M$ 的最小方差组合的权重。因此，\textbf{市场组合 $M$ 位于均值--方差前沿上}。
+
+各人都在有效上半支，故 $\bar r_k\ge\bar r_{\mathrm{MVP}}$。财富权重 $w_k/v_M$ 都为正且加总为 $1$，因此各人期望收益率的加权平均 $\bar r_M$ 也不低于 $\bar r_{\mathrm{MVP}}$，市场组合仍位于有效上半支。
 \end{solution}
 
-\Needspace{12\baselineskip}
-\subsection{零贝塔CAPM}
-沿用 $\Sigma\succ0$、$d>0$。当市场组合非MVP时，\WJRef{thm:wj-twelve-9}{定理~}[（非 MVP 前沿组合的零协方差伙伴存在且唯一）]给出唯一的前沿组合 $zcm$，与市场收益的协方差为零。在第十二讲\WJEqRef{eq:wj-12-zero-covariance-mean}{零协方差组合的均值公式~}（$\bar r_{zcp}=a/c-d/[c^2(\bar r_p-a/c)]$）中取 $p=M$。将 $M$ 和 $zcm$ 代入\WJEqRef{eq:wj-12-frontier-covariance}{两个前沿组合的协方差公式~}，也可得到同一结果
-\[
- \underbrace{\operatorname{Cov}(\widetilde r_M,\widetilde r_{zcm})}_{0}
- =\frac1c+\frac cd\left(\bar r_M-\frac ac\right)
-                    \left(\bar r_{zcm}-\frac ac\right)
- \quad\Longrightarrow\quad
- \bar r_{zcm}=\frac ac-\frac{d}{c^2(\bar r_M-a/c)}.
-\]
-其中 $a,c,d$ 沿用第十二讲仅有风险证券时的前沿参数，$a/c$ 是 MVP 的期望收益。这里能解出唯一的前沿均值，正是因为 $M\ne\mathrm{MVP}$，所以 $\bar r_M-a/c\ne0$。
-
-若 $M$ 位于 MVP 上方，则 $\bar r_M-a/c>0$，上式给出 $\bar r_{zcm}<a/c$，所以零贝塔组合位于前沿下支。这里的唯一性针对前沿组合，其他可行组合也可能与市场零协方差。
-
-即使 $d>0$，市场组合也可能恰为 MVP。此时，\WJRef{thm:wj-twelve-8}{定理~} 给出任意完全投资组合与它的协方差都等于其方差 $1/c$。因此这些组合的市场贝塔都等于 $1$，无法选出零贝塔组合用作定价基准。
+市场出清确定了市场组合的前沿性质。下面以市场组合为参照，利用第十二讲的零贝塔收益关系，得到没有无风险证券时的 CAPM。
 
 \begin{tcolorbox}[knowledge]
-\WJThirteenTheorem{thm:wj-thirteen-3} 不存在无风险证券时，对非MVP的市场组合 $M$，任意组合 $q$ 满足
+\WJThirteenTheorem{thm:wj-thirteen-3} 在上述纯风险证券经济中，若市场组合 $M\ne\mathrm{MVP}$，则对任意完全投资组合 $q$，有
 \begin{equation}
  \bar r_q-\bar r_{zcm}
  =\underbrace{\beta_{q,M}}_{\text{市场贝塔}}\quad
-  \underbrace{(\bar r_M-\bar r_{zcm})}_{\text{基准收益差}},\qquad
+  \underbrace{(\bar r_M-\bar r_{zcm})}_{\text{每单位贝塔的收益差}},\qquad
  \beta_{q,M}=\frac{\operatorname{Cov}(\widetilde r_q,\widetilde r_M)}{\sigma_M^2}.
  \label{eq:wj-13-5}
 \end{equation}
+
+其中 $\bar r_{zcm}$ 是与市场组合收益的协方差为零的前沿组合 $zcm$ 的期望收益率。
 \end{tcolorbox}
 
-市场出清已经说明 $M$ 在共同前沿上。将 $M$ 取作纯风险前沿零贝塔关系中的参照组合，就能读出市场贝塔和零贝塔基准。
-
 \begin{solution}[label-content={证明},blank-type=none]
-上一小节已证明 $M$ 是前沿组合。由于 $M$ 非 MVP，可在\WJEqRef{eq:wj-12-6}{纯风险前沿的零贝塔关系~}（$\bar r_q-\bar r_{zcp}=\beta_{q,p}(\bar r_p-\bar r_{zcp})$）中取 $p=M$。代入 $p=M$ 后，$p$ 的零协方差伙伴 $zcp$ 变为 $zcm$，$\bar r_p$ 变为 $\bar r_M$，而
+由前面的市场出清论证，市场组合 $M$ 位于共同前沿。本定理又假定 $M\ne\mathrm{MVP}$，因此 $M$ 可以作为第十二讲零贝塔收益关系中的参照组合。
+
+具体来说，对任意非 MVP 的前沿组合 $p$，\WJRef{thm:wj-twelve-9}{定理~}保证存在唯一一个与 $p$ 收益的协方差为零的前沿组合 $zcp$。\WJRef{thm:wj-twelve-10}{定理~}以 $\bar r_{zcp}$ 为共同基准，给出任意完全投资组合 $q$ 的\WJEqRef{eq:wj-12-6}{零贝塔收益关系~}
 \[
- \beta_{q,p}=\frac{\operatorname{Cov}(\widetilde r_q,\widetilde r_p)}{\sigma_p^2}
- \quad\text{在 }p=M\text{ 时等于}\quad
- \frac{\operatorname{Cov}(\widetilde r_q,\widetilde r_M)}{\sigma_M^2}=\beta_{q,M}.
+ \bar r_q-\bar r_{zcp}=\beta_{q,p}(\bar r_p-\bar r_{zcp}),
+ \qquad
+ \beta_{q,p}=\frac{\operatorname{Cov}(\widetilde r_q,\widetilde r_p)}{\sigma_p^2}.
 \]
-将这些量代回前沿的零贝塔关系，得到\WJEqRef{eq:wj-13-5}{零贝塔 CAPM 收益关系~}（$\bar r_q-\bar r_{zcm}=\beta_{q,M}(\bar r_M-\bar r_{zcm})$）。
+
+在上式中取 $p=M$，参照组合的期望收益率 $\bar r_p$ 就是 $\bar r_M$，其唯一的零协方差前沿组合 $zcp$ 就是 $zcm$。贝塔定义中的协方差和方差也都以 $M$ 为参照，因而 $\beta_{q,p}$ 取为市场贝塔 $\beta_{q,M}$。代入这三项，得到\WJEqRef{eq:wj-13-5}{式~}。
 \end{solution}
 
-零贝塔组合的市场协方差为零，自身仍有波动。它的期望收益 $\bar r_{zcm}$ 是\WJEqRef{eq:wj-13-5}{式~} 中市场贝塔为零时的定价基准。对任一与市场零协方差的完全投资组合，\WJEqRef{eq:wj-13-5}{式~}给出相同的期望收益 $\bar r_{zcm}$。前沿伙伴恰好是在这个期望收益下方差最小的组合，因此可用它代表零贝塔定价基准。在标准 CAPM 中，无风险证券的市场贝塔为零、收益率为 $r_F$，因此\WJEqRef{eq:wj-13-3}{式~} 以 $r_F$ 为基准。
+给定组合 $q$、市场组合 $M$ 及其联合收益分布，市场贝塔 $\beta_{q,M}$ 由协方差和方差确定，因而在各收益状态下取同一个值。在\WJEqRef{eq:wj-13-5}{式~}中，它衡量 $q$ 对市场风险的暴露，而 $\bar r_{zcm}$ 提供零贝塔时的期望收益基准。将等式改写为
+\[
+ \bar r_q=\bar r_{zcm}+\beta_{q,M}(\bar r_M-\bar r_{zcm}).
+\]
+以市场贝塔为横轴、期望收益率为纵轴，证券市场线的截距是 $\bar r_{zcm}$，即贝塔为零时的期望收益率。斜率是 $\bar r_M-\bar r_{zcm}$，表示市场贝塔每增加一单位所对应的期望收益率变化。仅有风险证券时，$zcm$ 的收益与市场收益不相关，自身的收益仍有波动。
 
-在\WJRef{fig:wj-thirteen-zero-beta}{图~}左侧，$M$ 与 $zcm$ 分居 MVP 上下两侧，$zcm$ 的横坐标仍为正。右侧用同一市场点 $M$ 比较两种定价式的截距，$\beta=0$ 处分别读出 $r_F$ 和 $\bar r_{zcm}$。右图叠画的是两种经济的定价线，并把各自的市场点画在同一位置，便于比较截距。图中截距的相对高低只作示意。
+\WJRef{fig:wj-thirteen-zero-beta}{图~}在两个平面上标出同一组组合。左图的 $M$ 和 $zcm$ 分别位于前沿的上、下两支，且 $\sigma_{zcm}>0$。在右图中，$zcm$ 的市场贝塔为 $0$，$M$ 对自身的贝塔为 $1$，两点确定零贝塔证券市场线。图中的可行组合 $q$ 位于左图前沿右侧，期望收益率取在 $\bar r_{zcm}$ 和 $\bar r_M$ 的中点。按\WJEqRef{eq:wj-13-5}{式~}，它的市场贝塔为 $1/2$，所以同一个 $q$ 位于右图证券市场线的两点之间，两图中的 $\bar r_q$ 高度相同。
 
 \begin{center}
 \begin{minipage}{\linewidth}
@@ -399,273 +442,386 @@ $C$&$-1.5$&$-12\%$&$-8\%$&$0.36$\\
 \renewcommand{\thewjFigure}{\thechapter.S\arabic{wjFigure}}%
 \WJFigureStart{fig:wj-thirteen-zero-beta}%
 \WJInputFigure{13_零贝塔组合与定价基准}\par
-\WJFigureCaption{零贝塔组合的位置与两种证券市场线的截距}
+\WJFigureCaption{没有无风险证券时的均值--标准差前沿与证券市场线。左图阴影为三只或更多风险证券时的可行区域示意。}
 \end{minipage}
 \end{center}
 
-\section{作为均衡结果的CAPM}\label{sec:wj-thirteen-5}
-前面从均值--方差偏好出发，利用组合选择和市场出清得到定价关系。本节从两种具体经济出发。二次效用使个人 Euler 方程可以按消费加总，CARA 效用与联合正态支付使个人证券需求可以直接按持仓加总。
+加入无风险证券后，它的收益恒为 $r_F$，与市场收益的协方差为零，故市场贝塔为零。它的方差也为零，因此在期望收益率 $r_F$ 处，全投无风险证券就是一个最小方差组合。此时由无风险证券提供零贝塔基准，证券市场线写成 $\bar r_q=r_F+\beta_{q,M}(\bar r_M-r_F)$，即标准 CAPM 的\WJEqRef{eq:wj-13-3}{式~}。在这个意义上，标准 CAPM 是零贝塔定价关系的特例。
 
-\subsection{二次型效用函数}
-考虑证券市场经济，无风险证券可交易且净供给为零，未来总消费等于市场组合支付。设参与者 $k$ 的两期期望效用为
+零贝塔组合的前沿位置及市场组合为 MVP 的情形，见\WJLink{supp:wj-thirteen-zero-beta}{本章补充阅读}。
+
+\section{作为均衡结果的CAPM}\label{sec:wj-thirteen-5}
+% 来源：教材 13.5，印刷页 203—207。
+前几节从均值--方差偏好出发，由个人选择有效组合和市场出清得到 CAPM。现在进一步问，在什么样的效用和支付分布假设下，可以从个人的期望效用最大化直接推出这一均衡定价关系？下面考察两种经济。二次型效用使个人的 Euler 方程可以按消费加总，CARA 效用配合联合正态支付使个人的证券需求可以按持仓加总。
+
+\subsection{二次型效用函数}\label{sec:wj-thirteen-quadratic}
+% 来源：教材 13.5 A，印刷页 204—205。
+沿用第六讲的\WJEqRef{eq:wj-six-3}{时间可加设定~}，每位参与者 $k=1,\ldots,K$ 在预算约束下选择当期消费和证券持仓，以最大化两期期望效用。这里 $c_{k,0}$ 是确定的当期消费，$\widetilde c_{k,1}$ 是随状态变化的未来消费。
+
+第 $0$ 期效用 $u_{k,0}$ 采用一般形式，第 $1$ 期采用\WJRef{sec:wj-twelve-1}{第~}[~节（均值--方差偏好）]介绍的二次型效用，即 $u_{k,1}(\widetilde c_{k,1})=-\frac{a_k}{2}(\widetilde c_{k,1}-\bar c_k)^2$。将它代入未来效用的期望，并把常数 $-a_k/2$ 提到期望之外，得到
 \[
- u_{k,0}(c_{k,0})+\mathrm E[u_{k,1}(\widetilde c_{k,1})],
- \qquad u_{k,1}(c)=-\frac{a_k}{2}(c-\bar c_k)^2,\quad a_k>0,
+ U_k(c_{k,0},\widetilde c_{k,1})
+ =u_{k,0}(c_{k,0})+\mathrm E[u_{k,1}(\widetilde c_{k,1})]
+ =u_{k,0}(c_{k,0})-\frac{a_k}{2}\mathrm E\!\left[(\widetilde c_{k,1}-\bar c_k)^2\right].
 \]
 
-其中 $\bar c_k$ 是边际效用为零的消费水平，$a_k$ 衡量二次效用的曲率。以下在 $c<\bar c_k$ 的递增区间内求内点选择。买入一元组合 $q$，同时按无风险利率借入一元，当期的支出和借款收入恰好抵消。到期收到组合的总支付并偿还借款本息，净支付为
+\begin{tcolorbox}[knowledge,title={第 1 期二次型效用及其边际效用}]
+\hyperlink{wj-twelve-quadratic-utility-example}{\textcolor{WJReferenceColor}{第十二讲的例子 $u(y)=y-ay^2/2$}} 配方后为 $1/(2a)-a(y-1/a)^2/2$。这里将最高效用归一化为零。对随机消费 $\widetilde c_{k,1}$，逐状态写出效用及其导数
 \[
- \underbrace{(1+\widetilde r_q)}_{\text{组合到期支付}}
+ \begin{aligned}
+ u_{k,1}(\widetilde c_{k,1})   &=-\frac{a_k}{2}(\widetilde c_{k,1}-\bar c_k)^2,
+    \qquad a_k>0,\\
+ u'_{k,1}(\widetilde c_{k,1})  &=a_k(\bar c_k-\widetilde c_{k,1}),
+    \qquad u''_{k,1}(\widetilde c_{k,1})=-a_k.
+ \end{aligned}
+\]
+
+$\bar c_k$ 是边际效用为零的\textbf{饱和点}。如\WJRef{fig:wj-thirteen-quadratic-utility}{图~}所示，消费从左侧接近饱和点时，效用上升，曲线逐渐变平。中图的斜率 $-a_k$ 表示消费每增加一单位，边际效用减少 $a_k$。
+
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\renewcommand{\thewjFigure}{\thechapter.S\arabic{wjFigure}}%
+\WJFigureStart{fig:wj-thirteen-quadratic-utility}%
+\WJInputFigure{13_二次效用与边际效用}\par
+\WJFigureCaption{二次效用及其一、二阶导数。实线对应正边际效用的区间，虚线为饱和点右侧的延伸。}
+\end{minipage}
+\end{center}
+\end{tcolorbox}
+
+以下考察未来消费在各状态下均低于饱和点、持仓可以双向微调的内点最优选择。参与者可以按同一无风险利率 $r_F$ 借贷。对任意组合 $q$，把借入一元并买入一元组合 $q$ 的操作视为一笔交易 $n$。其当期成本为 $S_n=0$，到期净支付为
+\[
+ \widetilde X_n
+ =\underbrace{(1+\widetilde r_q)}_{\text{组合到期支付}}
  -\underbrace{(1+r_F)}_{\text{借款本息}}
  =\widetilde r_q-r_F.
 \]
 
-用 $t$ 表示这笔零成本交易的规模。它使未来消费变为 $\widetilde c_{k,1}+t(\widetilde r_q-r_F)$，当期消费固定，因此 $u_{k,0}(c_{k,0})$ 对 $t$ 的导数为零。内点处可在 $t=0$ 附近双向调整。因此只需考察 $\mathrm E[u_{k,1}(\widetilde c_{k,1}+t(\widetilde r_q-r_F))]$ 在 $t=0$ 附近的变化。
-
-要从个人最优得到市场定价关系，先用零成本交易写出个人 Euler 方程，再利用二次边际效用可以加总的性质，把个人消费换成市场组合支付。
-
-\begin{solution}[label-content={证明（二次效用下的均衡定价）},blank-type=none]
-对这一期望效用关于 $t$ 求导，在 $t=0$ 处令导数为零，得到 Euler 方程
+对参与者 $k$，第八讲的\WJEqRef{eq:wj-8-2}{Euler 方程~}写为
 \[
- 0=\mathrm E[u'_{k,1}(\widetilde c_{k,1})(\widetilde r_q-r_F)]
- =-a_k\mathrm E[(\widetilde c_{k,1}-\bar c_k)(\widetilde r_q-r_F)].
+ \underbrace{u'_{k,0}(c_{k,0})S_n}_{\text{当期边际效用损失}}
+ =\underbrace{\mathrm E\!\left[u'_{k,1}(\widetilde c_{k,1})\widetilde X_n\right]}
+              _{\text{未来期望边际效用增益}},
+ \qquad n=1,\ldots,N.
 \]
 
-先除以 $-a_k$，使每个人消费项的系数相同，再对参与者求和。记 $\widetilde C_1=\sum_k\widetilde c_{k,1}$、$\bar C=\sum_k\bar c_k$，得到
+把这条方程用于上面的交易。左边的当期边际效用项因 $S_n=0$ 而消失，右边依次代入净支付 $\widetilde X_n$ 和框中的一期边际效用，得到
 \[
- 0=\mathrm E[(\widetilde C_1-\bar C)(\widetilde r_q-r_F)]
- =(\mathrm E[\widetilde C_1]-\bar C)(\bar r_q-r_F)
- +\operatorname{Cov}(\widetilde C_1,\widetilde r_q).
+ \begin{aligned}
+ 0=u'_{k,0}(c_{k,0})S_n
+ &=\mathrm E\!\left[u'_{k,1}(\widetilde c_{k,1})\widetilde X_n\right]\\
+ &=\mathrm E\!\left[u'_{k,1}(\widetilde c_{k,1})(\widetilde r_q-r_F)\right]\\
+ &=\mathrm E\!\left[a_k(\bar c_k-\widetilde c_{k,1})(\widetilde r_q-r_F)\right]\\
+ &=-a_k\mathrm E\!\left[(\widetilde c_{k,1}-\bar c_k)(\widetilde r_q-r_F)\right].
+ \end{aligned}
 \]
 
-上一式使用了 $\mathrm E[XY]=\mathrm E[X]\mathrm E[Y]+\operatorname{Cov}(X,Y)$，减去常数 $\bar C$ 和 $r_F$ 不改变协方差。由商品市场出清，$\widetilde C_1=\underbrace{v_M(1+\widetilde r_M)}_{\text{市场组合总支付}}$，所以 $\operatorname{Cov}(\widetilde C_1,\widetilde r_q)=v_M\operatorname{Cov}(\widetilde r_M,\widetilde r_q)$。递增区间条件给出
+对每位参与者，将等式两边除以各自的 $-a_k$，得到个人的最优条件
 \[
- \bar C-\mathrm E[\widetilde C_1]=\sum_k\mathrm E[\bar c_k-\widetilde c_{k,1}]>0.
+ \mathrm E\!\left[(\widetilde c_{k,1}-\bar c_k)(\widetilde r_q-r_F)\right]=0,
+ \qquad k=1,\ldots,K.
 \]
 
-因而
+每个人的消费差额现在都乘以同一个超额收益率 $\widetilde r_q-r_F$。记 $\widetilde C_1=\sum_k\widetilde c_{k,1}$ 为一期总消费，$\bar C=\sum_k\bar c_k$ 为各人饱和点之和。利用期望的线性性质，对参与者求和得到
 \[
- \bar r_q-r_F=\frac{v_M}{\bar C-\mathrm E[\widetilde C_1]}
- \operatorname{Cov}(\widetilde r_M,\widetilde r_q).
+ \begin{aligned}
+ 0
+ &=\sum_{k=1}^K\mathrm E\!\left[(\widetilde c_{k,1}-\bar c_k)(\widetilde r_q-r_F)\right]\\
+ &=\mathrm E\!\left[\left(\sum_{k=1}^K(\widetilde c_{k,1}-\bar c_k)\right)
+                         (\widetilde r_q-r_F)\right]\\
+ &=\mathrm E\!\left[(\widetilde C_1-\bar C)(\widetilde r_q-r_F)\right].
+ \end{aligned}
 \]
 
-这个协方差系数对所有组合都相同。先取 $q=M$，再用市场风险溢价把共同系数写出来：
+\Needspace{8\baselineskip}
+用 $\mathrm E[XY]=\mathrm E[X]\mathrm E[Y]+\operatorname{Cov}(X,Y)$ 展开。减去常数 $\bar C$ 和 $r_F$ 会改变均值，协方差仍为 $\operatorname{Cov}(\widetilde C_1,\widetilde r_q)$。于是
+\[
+ \begin{aligned}
+ 0 &=\mathrm E\!\left[(\widetilde C_1-\bar C)(\widetilde r_q-r_F)\right]\\
+   &=\bigl(\mathrm E[\widetilde C_1]-\bar C\bigr)(\bar r_q-r_F)
+     +\operatorname{Cov}(\widetilde C_1,\widetilde r_q),\\
+ \bigl(\bar C-\mathrm E[\widetilde C_1]\bigr)(\bar r_q-r_F)
+   &=\operatorname{Cov}(\widetilde C_1,\widetilde r_q).
+ \end{aligned}
+\]
+
+在第二讲\WJRef{def:wj-two-6}{定义~}[（证券市场经济）]所描述的经济中，参与者的未来禀赋来自初始证券组合的支付。由一期商品市场出清，每个状态下的总消费等于总禀赋。设无风险证券的净供给为零，其支付在全市场相抵。按\WJRef{sec:wj-thirteen-1}{第~}[~节]的市场收益率定义，风险证券市场组合的总支付为 $\theta_M^{\mathsf T}\widetilde X=v_M(1+\widetilde r_M)$，其中 $v_M$ 是市场组合的零期市值。因此
+\[
+ \widetilde C_1=v_M(1+\widetilde r_M),\qquad
+ \operatorname{Cov}(\widetilde C_1,\widetilde r_q)
+ =v_M\operatorname{Cov}(\widetilde r_M,\widetilde r_q).
+\]
+
+各人的未来消费都低于其饱和点，故 $\bar C-\mathrm E[\widetilde C_1]=\sum_k\mathrm E[\bar c_k-\widetilde c_{k,1}]>0$。将市场协方差代入上面的总消费定价关系，并除以这一差额，得到
+\[
+ \begin{aligned}
+ \bar r_q-r_F
+ &=\frac{\operatorname{Cov}(\widetilde C_1,\widetilde r_q)}{\bar C-\mathrm E[\widetilde C_1]}\\
+ &=\frac{v_M}{\bar C-\mathrm E[\widetilde C_1]}
+     \operatorname{Cov}(\widetilde r_M,\widetilde r_q).
+ \end{aligned}
+\]
+
+协方差前的系数对所有组合都相同。取 $q=M$，协方差变为市场收益的方差 $\sigma_M^2$。当 $\sigma_M^2>0$ 时，用市场自身的风险溢价求出这个共同系数
 \[
  \bar r_M-r_F=\frac{v_M}{\bar C-\mathrm E[\widetilde C_1]}\sigma_M^2
  \quad\Longrightarrow\quad
  \frac{v_M}{\bar C-\mathrm E[\widetilde C_1]}=\frac{\bar r_M-r_F}{\sigma_M^2}.
 \]
-这里要求 $\sigma_M^2>0$。代回任意组合 $q$ 的关系，得到
-\[
- \bar r_q-r_F
- =\frac{\operatorname{Cov}(\widetilde r_q,\widetilde r_M)}{\sigma_M^2}
-  (\bar r_M-r_F)=\beta_{q,M}(\bar r_M-r_F).
-\]
-\end{solution}
 
-将个人 Euler 方程除以各自的 $a_k$ 后加总，得到共同的消费权重 $\bar C-\widetilde C_1$。每个人的期末消费都在边际效用为正的区间，所以 $\bar C-\widetilde C_1>0$，从而 $\bar C-\mathrm E[\widetilde C_1]>0$。用单位无风险支付的价格 $1/(1+r_F)$ 归一化，得到二次效用模型的定价核：
+把共同系数代回任意组合 $q$ 的定价关系，并用\WJRef{thm:wj-thirteen-2}{定理~}中的市场贝塔定义，得到标准 CAPM 的\WJEqRef{eq:wj-13-3}{定价式~}
+\[
+ \begin{aligned}
+ \bar r_q-r_F
+ &=\frac{\bar r_M-r_F}{\sigma_M^2}\operatorname{Cov}(\widetilde r_q,\widetilde r_M)\\
+ &=\beta_{q,M}(\bar r_M-r_F).
+ \end{aligned}
+\]
+
+\subsection{CARA 效用与联合正态支付}
+% 来源：教材 13.5 B，印刷页 205—207。价格符号按教材勘误统一为 S。
+沿用第二讲\WJRef{def:wj-two-6}{定义~}[（证券市场经济）]的设定。$K$ 位参与者各有当期禀赋 $e_{k,0}$ 和风险证券初始持仓 $\bar\theta_k$，未来禀赋全部来自初始持仓的支付。市场交易 $N$ 只风险证券，单位支付组成列向量 $\widetilde v\sim N(\bar v,\Sigma)$，其中支付协方差矩阵 $\Sigma$ 正定。市场还交易一只在第 $1$ 期支付 $1$ 的无风险证券，其净供给为零。参与者可以卖空，并按同一无风险利率 $r_F$ 借贷。
+
+每位参与者在预算约束下选择当期消费和证券持仓，以最大化两期期望效用
+\[
+ u_{k,0}(c_{k,0})+\mathrm E[u_{k,1}(\widetilde c_{k,1})],
+ \qquad u_{k,1}(\widetilde c_{k,1})=-e^{-a_k\widetilde c_{k,1}},
+ \qquad a_k>0.
+\]
+第 $0$ 期效用采用一般形式，第 $1$ 期采用第七讲的\WJLink{sec:wj-seven-cara}{负指数效用}，其绝对风险厌恶系数恒为 $a_k$。这里允许一期消费取实数值。
+
+先给定风险证券价格向量 $S$、无风险总收益率 $R=1+r_F>0$ 和当期消费 $c_{k,0}$，求个人的风险证券需求。无风险证券的零期价格为 $1/R$。将当期禀赋与初始持仓市值相加，再扣除当期消费，得到可投资财富 $w_k=e_{k,0}+S^{\mathsf T}\bar\theta_k-c_{k,0}$。若调整后的风险证券持仓为 $\theta_k$，其余资金 $w_k-S^{\mathsf T}\theta_k$ 按无风险利率贷出或借入。于是第 $1$ 期消费等于期末财富
+\[
+ \begin{aligned}
+ \widetilde c_{k,1}=\widetilde w_k
+ &=\underbrace{(w_k-S^{\mathsf T}\theta_k)R}_{\text{无风险头寸的支付}}
+   +\underbrace{\theta_k^{\mathsf T}\widetilde v}_{\text{风险证券的支付}}\\
+ &=Rw_k+\theta_k^{\mathsf T}(\widetilde v-RS).
+ \end{aligned}
+\]
+
+$Rw_k$ 是把全部投资财富按无风险利率投资时的期末财富。买入一单位风险证券 $n$，就用 $\widetilde v_n$ 替代同样金额按无风险利率投资的本息 $RS_n$，故 $\widetilde v-RS$ 是各证券的单位超额支付。期末财富是联合正态支付的线性组合加上常数。对上式取期望，并用第十二讲的\WJEqRef{eq:wj-12-portfolio-variance}{组合方差公式~}计算随机部分 $\theta_k^{\mathsf T}\widetilde v$ 的方差，得到
+\[
+ \mathrm E[\widetilde w_k]=Rw_k+\theta_k^{\mathsf T}(\bar v-RS),
+ \qquad
+ \operatorname{Var}(\widetilde w_k)=\theta_k^{\mathsf T}\Sigma\theta_k.
+\]
+
+\begin{tcolorbox}[knowledge,title={CARA 效用下正态财富的确定性等值}]
+若 $W$ 为均值 $\mu$、方差 $s^2$ 的正态变量，则 $\mathrm E[e^{tW}]=e^{t\mu+t^2s^2/2}$，推导见\WJLink{supp:wj-thirteen-normal-mgf}{本章补充阅读}。取 $W=\widetilde w_k$、$t=-a_k$，按第六讲的\hyperlink{wj-six-certainty-equivalent}{\textcolor{WJReferenceColor}{确定性等值定义}}，令确定财富的效用等于随机财富的期望效用
+\[
+ -e^{-a_k\mathrm{CE}_k}
+ =\mathrm E[-e^{-a_k\widetilde w_k}]
+ =-\exp\!\left[-a_k\mathrm E[\widetilde w_k]
+     +\frac{a_k^2}{2}\operatorname{Var}(\widetilde w_k)\right].
+\]
+令两端指数相等，再除以 $-a_k$，得到
+\begin{equation*}
+ \mathrm{CE}_k=\mathrm E[\widetilde w_k]-\frac{a_k}{2}\operatorname{Var}(\widetilde w_k).
+ \tag{13.III}\label{eq:wj-13-normal-ce}
+\end{equation*}
+\end{tcolorbox}
+
+给定当期消费，$u_{k,0}(c_{k,0})$ 和 $Rw_k$ 均为常数。由于 $-e^{-a_k x}$ 严格递增，最大化两期期望效用等价于在 $\theta_k\in\mathbb R^N$ 上最大化确定性等值 $\mathrm{CE}_k$。先代入期末财富的均值和方差，再利用 $\Sigma$ 对称与 $\nabla_{\theta_k}(\theta_k^{\mathsf T}\Sigma\theta_k)=2\Sigma\theta_k$ 写出一阶条件
+\[
+ \begin{aligned}
+ \mathrm{CE}_k
+ &=Rw_k+\theta_k^{\mathsf T}(\bar v-RS)
+             -\frac{a_k}{2}\theta_k^{\mathsf T}\Sigma\theta_k,\\
+ 0=\nabla_{\theta_k}\mathrm{CE}_k
+ &=(\bar v-RS)-a_k\Sigma\theta_k.
+ \end{aligned}
+\]
+
+因为 $a_k>0$ 且 $\Sigma$ 正定，Hessian $-a_k\Sigma$ 负定，目标函数严格凹。将一阶条件移项、左乘 $\Sigma^{-1}$ 并除以 $a_k$，得到唯一的最优风险证券需求
+\begin{equation*}
+ \theta_k=\frac1{a_k}\Sigma^{-1}(\bar v-RS).
+ \tag{13.IV}\label{eq:wj-13-normal-demand}
+\end{equation*}
+
+记 $g=\Sigma^{-1}(\bar v-RS)$。所有人的需求都是同一个向量 $g$ 乘以各自的风险容忍度 $1/a_k$。若 $S^{\mathsf T}g\ne0$，则 $g/(S^{\mathsf T}g)$ 是一只成本为 $1$ 的共同风险基金。它和无风险证券构成第九讲\WJRef{def:wj-nine-5}{定义~}[（基金货币分离）]中的两只基金。
+
+\Needspace{8\baselineskip}
+给定 $R$，风险证券的均衡价格 $S$ 使总需求等于总供给。市场组合持仓 $\theta_M=\sum_k\bar\theta_k$ 就是风险证券的总供给。记总风险容忍度为 $1/a=\sum_k1/a_k$，将\WJEqRef{eq:wj-13-normal-demand}{个人需求式~}逐项加总，得到
+\[
+ \begin{aligned}
+ \theta_M
+ &=\sum_{k=1}^K\theta_k
+ =\sum_{k=1}^K\frac1{a_k}\Sigma^{-1}(\bar v-RS)\\
+ &=\frac1a\,\Sigma^{-1}(\bar v-RS).
+ \end{aligned}
+\]
+
+将出清式两边左乘 $a\Sigma$，得到单位支付差额。再移项并除以 $R$，得到价格向量。
+
+\begin{tcolorbox}[knowledge,title={CARA--正态均衡价格}]
+\begin{align}
+ \bar v-RS &= a\Sigma\theta_M, \tag{\ensuremath{*}}\label{eq:wj-13-normal-price}\\
+ S &= \frac{\bar v-a\Sigma\theta_M}{R}. \tag{13.V}\label{eq:wj-13-normal-equilibrium-price}
+\end{align}
+\end{tcolorbox}
+
+将\WJEqRef{eq:wj-13-normal-price}{支付单位的均衡定价式~}代回个人需求，有 $\theta_k^*=\frac{1/a_k}{\sum_j1/a_j}\,\theta_M$。均衡中的共同风险基金就是市场组合，各人的持有份额等于自己的风险容忍度占总风险容忍度的比例。完整的两期均衡还要由跨期消费最优条件与无风险证券出清共同确定 $R$。
+
+接下来把单位证券的均衡支付差额换算成每元投资的风险溢价。设 $\theta_M\ne0$，市场总支付为 $\widetilde X_M=\theta_M^{\mathsf T}\widetilde v$。用 $\theta_M^{\mathsf T}$ 左乘均衡价格向量，得到市场组合的市值
+\[
+ v_M=\theta_M^{\mathsf T}S
+ =\frac{\theta_M^{\mathsf T}\bar v-a\theta_M^{\mathsf T}\Sigma\theta_M}{R}.
+\]
+设 $v_M>0$，对价格 $S_n\ne0$ 的证券，有
+\[
+ \widetilde r_n=\frac{\widetilde v_n}{S_n}-1,\qquad
+ \widetilde r_M=\frac{\widetilde X_M}{v_M}-1.
+\]
+
+对\WJEqRef{eq:wj-13-normal-price}{式~}取第 $n$ 个分量后除以 $S_n$，得到个股风险溢价
+\begin{equation*}
+ \bar r_n-r_F
+ =\frac{\bar v_n-RS_n}{S_n}
+ =\frac{a}{S_n}(\Sigma\theta_M)_n.
+ \tag{\ensuremath{**}}\label{eq:wj-13-normal-premium}
+\end{equation*}
+
+为计算市场贝塔，先把 $\Sigma$ 的第 $n$ 行与市场持仓相乘。按协方差的线性性质，
+\[
+ \begin{aligned}
+ (\Sigma\theta_M)_n
+ &=\sum_j\operatorname{Cov}(\widetilde v_n,\widetilde v_j)(\theta_M)_j\\
+ &=\operatorname{Cov}\!\left(\widetilde v_n,\sum_j(\theta_M)_j\widetilde v_j\right)
+ =\operatorname{Cov}(\widetilde v_n,\widetilde X_M).
+ \end{aligned}
+\]
+因此个股的风险补偿取决于它的支付与市场总支付的协方差。按收益率定义分别除以 $S_n$ 和 $v_M$，常数 $-1$ 不影响协方差和方差，得到
+\[
+ \begin{aligned}
+ \operatorname{Cov}(\widetilde r_n,\widetilde r_M)
+ &=\frac{\operatorname{Cov}(\widetilde v_n,\widetilde X_M)}{S_nv_M}
+ =\frac{(\Sigma\theta_M)_n}{S_nv_M},\\
+ \sigma_M^2
+ &=\frac{\operatorname{Var}(\widetilde X_M)}{v_M^2}
+ =\frac{\theta_M^{\mathsf T}\Sigma\theta_M}{v_M^2}>0.
+ \end{aligned}
+\]
+
+最后一个不等号来自 $\Sigma$ 正定且 $\theta_M\ne0$。把协方差和方差代入\WJRef{thm:wj-thirteen-2}{定理~}中的市场贝塔定义，得到
+\begin{equation*}
+ \beta_{n,M}
+ =\frac{\operatorname{Cov}(\widetilde r_n,\widetilde r_M)}{\sigma_M^2}
+ =\frac{v_M(\Sigma\theta_M)_n}{S_n\theta_M^{\mathsf T}\Sigma\theta_M}.
+ \tag{13.VI}\label{eq:wj-13-normal-market-beta}
+\end{equation*}
+
+市场风险溢价也来自\WJEqRef{eq:wj-13-normal-price}{同一个均衡定价式~}。用 $\theta_M^{\mathsf T}$ 左乘该式，按市场持仓加总支付差额，再除以市值 $v_M$。利用 $\theta_M^{\mathsf T}\bar v=\mathrm E[\widetilde X_M]$，得到
+\begin{equation*}
+ \bar r_M-r_F
+ =\frac{\mathrm E[\widetilde X_M]}{v_M}-R
+ =\frac{\mathrm E[\widetilde X_M]-Rv_M}{v_M}
+ =\frac{a\theta_M^{\mathsf T}\Sigma\theta_M}{v_M}.
+ \tag{13.VII}\label{eq:wj-13-normal-market-premium}
+\end{equation*}
+
+将\WJEqRef{eq:wj-13-normal-market-beta}{市场贝塔~}与\WJEqRef{eq:wj-13-normal-market-premium}{市场风险溢价~}相乘，约去 $v_M$ 和 $\theta_M^{\mathsf T}\Sigma\theta_M$，再用\WJEqRef{eq:wj-13-normal-premium}{个股风险溢价式~}替换，得到\WJEqRef{eq:wj-13-3}{CAPM 定价式~}
+\[
+ \begin{aligned}
+ \beta_{n,M}(\bar r_M-r_F)
+ &=\frac{v_M(\Sigma\theta_M)_n}{S_n\theta_M^{\mathsf T}\Sigma\theta_M}
+   \frac{a\theta_M^{\mathsf T}\Sigma\theta_M}{v_M}\\
+ &=\frac{a}{S_n}(\Sigma\theta_M)_n
+ =\bar r_n-r_F.
+ \end{aligned}
+\]
+
+本节从两组假设出发得到同一个 CAPM 定价式。二次型效用使个人的 Euler 方程可以按消费加总，CARA 效用与联合正态支付使个人的最优证券需求可以按持仓加总。两种推导都用市场出清把个人选择与市场组合联系起来，说明 CAPM 如何在特定的偏好或支付分布条件下成为第十讲和第十一讲所述的一般均衡定价关系。与第十讲消费定价的具体对照见\WJLink{supp:wj-thirteen-consumption-pricing}{本章补充阅读}。
+
+\WJChapterSummary
+\begin{tcolorbox}[summary]
+\begin{enumerate}
+ \item 市场组合是全部风险证券的总供给，可用总持仓或市场价值权重表示。
+ \item 存在无风险证券时，在共同信念、自由交易且正超额收益的切点组合存在的均值--方差模型中，市场出清使市场组合等于切点组合，证券风险溢价由市场贝塔定价。
+ \item \WJEqRef{eq:wj-13-3}{式~} 给出标准 CAPM：$\bar r_n-r_F=\beta_{n,M}(\bar r_M-r_F)$。按\WJEqRef{eq:wj-13-4}{式~} 分解收益率后，总风险分为系统风险和剩余风险。系统风险方差使用贝塔平方，风险溢价保留贝塔符号。
+ \item 无风险资产缺席时，市场组合仍在前沿。若 $M$ 非 MVP，\WJEqRef{eq:wj-13-5}{式~} 以零贝塔组合的期望收益 $\bar r_{zcm}$ 为基准：$\bar r_q-\bar r_{zcm}=\beta_{q,M}(\bar r_M-\bar r_{zcm})$。
+ \item 在本讲设定下，二次效用的 Euler 方程加总，以及 CARA--正态模型的个人需求加总，分别给出由均衡导出 CAPM 的两种充分情形。
+
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+比较对象 & 第一种关系 & 第二种关系\\
+\midrule
+横轴 & CML：总标准差 & SML：市场贝塔\\
+零贝塔时的期望收益 & 标准 CAPM：$r_F$ & 零贝塔 CAPM：$\bar r_{zcm}$\\
+回归截距 & 最小二乘：$\alpha_n$ 由总体矩决定 & CAPM：$\alpha_n=0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\Needspace{6\baselineskip}
+\section*{本章补充阅读}
+\addcontentsline{toc}{section}{本章补充阅读}
+
+\subsection*{零贝塔组合的位置与 MVP 情形}
+\label{supp:wj-thirteen-zero-beta}
+\addcontentsline{toc}{subsection}{零贝塔组合的位置与 MVP 情形}
+\WJRef{thm:wj-thirteen-3}{定理~} 用零贝塔组合 $zcm$ 的期望收益率作为定价基准。要找到 $zcm$ 在前沿上的位置，沿用第十二讲的纯风险前沿参数 $a,c,d$，其中 $a/c$ 是 MVP 的期望收益率。当 $d>0$ 且 $M\ne\mathrm{MVP}$ 时，将 $M$ 与 $zcm$ 代入\WJEqRef{eq:wj-12-frontier-covariance}{两个前沿组合的协方差公式~}，得到
+\[
+ \underbrace{\operatorname{Cov}(\widetilde r_M,\widetilde r_{zcm})}_{0}
+ =\frac1c+\frac cd\left(\bar r_M-\frac ac\right)
+                    \left(\bar r_{zcm}-\frac ac\right).
+\]
+由于 $\bar r_M-a/c\ne0$，可以解出
+\[
+ \bar r_{zcm}=\frac ac-\frac{d}{c^2(\bar r_M-a/c)}.
+\]
+这也就是在\WJEqRef{eq:wj-12-zero-covariance-mean}{零协方差组合的均值公式~}中取 $p=M$。当 $M$ 在 MVP 上方时，$\bar r_M-a/c>0$，因而 $\bar r_{zcm}<a/c$，所以 $zcm$ 位于前沿下支。所有与市场零协方差的完全投资组合都由\WJEqRef{eq:wj-13-5}{式~}得到同一预期收益率 $\bar r_{zcm}$。在该预期收益率下，$zcm$ 是唯一的最小方差组合。
+
+若 $M=\mathrm{MVP}$，由\WJRef{thm:wj-twelve-8}{定理~}，任意完全投资组合与市场的协方差都等于市场方差 $1/c$。因此市场贝塔一律为 $1$，此时没有可用作定价基准的零贝塔组合。另一个边界情形是 $d=0$。这时所有完全投资组合的期望收益率相同，每位投资者都选择唯一的最小方差组合，市场出清也就给出 $M=\mathrm{MVP}$。
+
+\subsection*{二次效用定价核}
+\label{supp:wj-thirteen-quadratic-kernel}
+\addcontentsline{toc}{subsection}{二次效用定价核}
+由\WJRef{sec:wj-thirteen-quadratic}{第~}[~节]加总后的 Euler 方程，$\bar C-\widetilde C_1$ 可用来给超额收益定价。在边际效用为正的区间内，这一权重为正。将它乘以一个常数，使所得定价核的期望等于单位无风险支付的价格 $1/(1+r_F)$，得到
 \begin{equation*}
  \widetilde\pi_Q
  =\frac{\bar C-\widetilde C_1}{(1+r_F)(\bar C-\mathrm E[\widetilde C_1])}.
  \tag{13.II}\label{eq:wj-13-quadratic-kernel}
 \end{equation*}
 
-加总后的 Euler 方程使 $\mathrm E[\widetilde\pi_Q(\widetilde r_q-r_F)]=0$，而归一化给出 $\mathrm E[\widetilde\pi_Q](1+r_F)=1$。将两式相加得到 $\mathrm E[\widetilde\pi_Q(1+\widetilde r_q)]=1$，说明它按每元投资的到期支付定价。再代入 $\widetilde C_1=v_M(1+\widetilde r_M)$，分子变为 $(\bar C-v_M)-v_M\widetilde r_M$。定价核因而是市场收益的仿射函数，总消费与资产超额收益的协方差给出\WJEqRef{eq:wj-13-3}{精确定价关系~}。
+将 $\widetilde C_1=v_M(1+\widetilde r_M)$ 代入，分子变为 $(\bar C-v_M)-v_M\widetilde r_M$。因此定价核是市场收益的仿射函数。
 
-\subsection{正态分布的支付}
-\subsubsection{经济设定与个人证券需求}
-设风险证券支付列向量为 $\widetilde v\sim N(\bar v,\Sigma)$，其支付协方差矩阵 $\Sigma=\operatorname{Cov}(\widetilde v)$ 正定，无风险证券净供给为零。这里 $\Sigma$ 按每股支付计算。第十二讲的收益率协方差还需按各证券价格换算。参与者 $k$ 的初始禀赋由当期消费品 $e_{k,0}$ 和风险证券持仓 $\bar\theta_k$ 构成，风险证券总供给为 $\theta_M=\sum_k\bar\theta_k$。个人一期效用为 $-e^{-a_kc}$，其中 $a_k=-u''_{k,1}(c)/u'_{k,1}(c)>0$ 与消费水平无关，这就是第七讲的\mbox{\WJLink{sec:wj-seven-cara}{常数绝对风险厌恶}}（CARA）。后面改用收益率计算贝塔时，要先把证券支付除以各自价格，把市场总支付除以市场总市值。
+加总后的 Euler 方程使 $\mathrm E[\widetilde\pi_Q(\widetilde r_q-r_F)]=0$，而归一化给出 $\mathrm E[\widetilde\pi_Q](1+r_F)=1$。将两式相加得到 $\mathrm E[\widetilde\pi_Q(1+\widetilde r_q)]=1$，说明它按每元投资的到期支付定价。
 
-沿用\WJRef{sec:wj-twelve-1}{第~}[~节（均值--方差偏好）]的正态模型，一期消费取实数值。非退化的正态期末财富有正概率为负，CARA 效用在整个实数域上都有定义。允许卖空，并允许按同一无风险利率自由借贷。
-
-给定均衡无风险利率 $r_F$，记 $R=1+r_F>0$。一份无风险证券在一期支付 $1$，零期价格为 $1/R$，因此每投资一元到期收回 $R$ 元。本节以 $S$ 表示风险证券价格向量。参与者 $k$ 将当期禀赋 $e_{k,0}$ 和初始证券持仓的市值合计，扣除当期消费 $c_{k,0}$，得到投资财富
-\[
- w_k=e_{k,0}+S^{\mathsf T}\bar\theta_k-c_{k,0}.
-\]
-
-若 $\theta_k$ 表示风险证券总持仓，则一期财富为
-\[
- \widetilde w_k=\underbrace{(w_k-S^{\mathsf T}\theta_k)R}_{\text{无风险证券的支付}}
- +\underbrace{\theta_k^{\mathsf T}\widetilde v}_{\text{风险证券的支付}}
- =Rw_k+\theta_k^{\mathsf T}(\widetilde v-RS).
-\]
-
-由财富式，
-\[
- \mathrm E[\widetilde w_k]=Rw_k+\theta_k^{\mathsf T}(\bar v-RS),\qquad
- \operatorname{Var}(\widetilde w_k)=\theta_k^{\mathsf T}\Sigma\theta_k.
-\]
-
-一期消费就是期末财富。由第十二讲的\WJRef{thm:wj-twelve-2}{定理~}[（正态财富的均值--标准差表示）]，计算期望效用时，可用同分布的 $\mathrm E[\widetilde w_k]+\sqrt{\operatorname{Var}(\widetilde w_k)}Z$，其中 $Z\sim N(0,1)$。
-
+\subsection*{正态变量的指数矩}
+\label{supp:wj-thirteen-normal-mgf}
+\addcontentsline{toc}{subsection}{正态变量的指数矩}
 % 概率参考：University of Washington, STAT 512, Lecture 3。
 % https://faculty.washington.edu/yenchic/20A_stat512/Lec3_Expectation.html
-\begin{tcolorbox}[knowledge,title={联合正态的线性组合与正态指数矩}]
-若 $\widetilde v\sim N(\bar v,\Sigma)$，固定向量 $h$ 和常数 $c$ 所确定的 $W=c+h^{\mathsf T}\widetilde v$ 服从正态分布，均值为 $\mu=c+h^{\mathsf T}\bar v$，方差为 $s^2=h^{\mathsf T}\Sigma h$。对任意实数 $t$，
+若 $W$ 服从均值为 $\mu$、方差为 $s^2$ 的正态分布，则 $W$ 与 $\mu+sZ$ 同分布，其中 $Z\sim N(0,1)$。把标准正态密度乘以 $e^{tsz}$，并在指数中配方，得到
 \[
- \mathrm E[e^{tW}]=\exp(t\mu+t^2s^2/2).
+ \begin{aligned}
+ \mathrm E[e^{tW}]
+ &=e^{t\mu}\int_{\mathbb R}\frac{1}{\sqrt{2\pi}}
+       \exp\bigl(-z^2/2+tsz\bigr)\,\mathrm dz\\
+ &=e^{t\mu+t^2s^2/2}\int_{\mathbb R}\frac{1}{\sqrt{2\pi}}
+       \exp\bigl(-(z-ts)^2/2\bigr)\,\mathrm dz
+ =e^{t\mu+t^2s^2/2}.
+ \end{aligned}
 \]
-把 $W$ 写成与 $\mu+sZ$ 同分布，再对标准正态密度的指数配方，即可得到这个公式。$s=0$ 时，$W=\mu$ 几乎处处，公式仍成立。取 $t=-a_k$ 就可以计算本节的期望效用。
-\end{tcolorbox}
+最后一个积分是均值为 $ts$、方差为 $1$ 的正态密度在整个实数轴上的积分，等于 $1$。当 $s=0$ 时，$W=\mu$，公式同样成立。
 
-把期末财富写成均值加标准差乘以标准正态变量，再对指数配方，可以算出确定性等价中的方差折减项。
-
-\begin{solution}[label-content={证明（CARA 效用的确定性等价）},blank-type=none]
-标准正态密度乘以 $e^{tZ}$ 后，将指数 $tZ-Z^2/2$ 配方为 $-(Z-t)^2/2+t^2/2$，积分得到 $\mathrm E[e^{tZ}]=e^{t^2/2}$。代入 $t=-a_k\sqrt{\operatorname{Var}(\widetilde w_k)}$，得
-\[
- \mathrm E[-e^{-a_k\widetilde w_k}]
- =-\exp\left[-a_k\mathrm E[\widetilde w_k]
- +\frac{a_k^2}{2}\operatorname{Var}(\widetilde w_k)\right].
-\]
-
-把指数中的 $-a_k$ 提出来，右侧即为确定性等价对应的效用。
-\end{solution}
-
-因此，期末财富的期望效用等于 $-e^{-a_k\mathrm{CE}_k}$，其中确定性等价为
-\begin{equation*}
- \mathrm{CE}_k=\mathrm E[\widetilde w_k]-\frac{a_k}{2}\operatorname{Var}(\widetilde w_k).
- \tag{13.III}\label{eq:wj-13-normal-ce}
-\end{equation*}
-
-由于指数效用随确定性等价严格递增，最大化期望效用等价于求解
-\[
- \max_{\theta_k\in\mathbb R^N}\quad
- Rw_k+\theta_k^{\mathsf T}(\bar v-RS)
- -\frac{a_k}{2}\theta_k^{\mathsf T}\Sigma\theta_k.
-\]
-
-唯一的最优风险证券需求为
-\begin{equation*}
- \theta_k=\frac1{a_k}\Sigma^{-1}(\bar v-RS).
- \tag{13.IV}\label{eq:wj-13-normal-demand}
-\end{equation*}
-
-对\WJEqRef{eq:wj-13-normal-ce}{正态财富的确定性等价~}求梯度，得到风险证券需求的候选解，再用协方差矩阵的正定性验证唯一性。
-
-\begin{solution}[label-content={证明（个人证券需求）},blank-type=none]
-对 $\theta_k$ 求梯度，线性项给出 $\bar v-RS$，对称的二次型给出 $-a_k\Sigma\theta_k$：
-\[
- \nabla_{\theta_k}\mathrm{CE}_k=(\bar v-RS)-a_k\Sigma\theta_k=0.
-\]
-两边移项，再左乘 $\Sigma^{-1}/a_k$，得到上面的证券需求。Hessian 为 $-a_k\Sigma$，由于 $a_k>0$ 且 $\Sigma$ 正定，Hessian 负定，目标严格凹。这一驻点是唯一的全局最大点。
-\end{solution}
-
-\subsubsection{均衡价格与收益率关系}
-令 $a$ 为总风险容忍度的倒数，即 $1/a=\sum_k1/a_k$。
-
-\begin{tcolorbox}[knowledge]
-\textbf{CARA--正态均衡价格}\quad 给定无风险总收益率 $R$，风险证券的均衡价格满足
-\begin{equation*}
- \bar v-RS=a\Sigma\theta_M.
- \tag{\ensuremath{*}}\label{eq:wj-13-normal-price}
-\end{equation*}
-
-\begin{equation*}
- S=\frac{\bar v-a\Sigma\theta_M}{R}.
- \tag{13.V}\label{eq:wj-13-normal-equilibrium-price}
-\end{equation*}
-\end{tcolorbox}
-
-把\WJEqRef{eq:wj-13-normal-demand}{个人证券需求~}对所有参与者加总，再用风险证券市场出清，就能直接解出价格向量。
-
-\begin{solution}[label-content={证明},blank-type=none]
-将\WJEqRef{eq:wj-13-normal-demand}{个人需求式~}对参与者加总，再用市场出清 $\sum_k\theta_k=\theta_M$，得到
-\[
- \left(\sum_k\frac1{a_k}\right)\Sigma^{-1}(\bar v-RS)=\theta_M.
-\]
-
-两边左乘 $a\Sigma$，得 $\bar v-RS=a\Sigma\theta_M$。移项并除以 $R$，得到价格向量：
-\[
- \boxed{S=\frac{\bar v-a\Sigma\theta_M}{R}}.
-\]
-\end{solution}
-
-将\WJEqRef{eq:wj-13-normal-price}{支付单位的均衡定价式~}代回\WJEqRef{eq:wj-13-normal-demand}{个人需求式~}，得到
-\[
- \theta_k^*=\frac{1/a_k}{\sum_j1/a_j}\,\theta_M.
-\]
-
-所有人的风险持仓都是市场组合的同方向倍数，各人持有的份额等于自己的风险容忍度占总风险容忍度的比例。上式的价格关系以均衡无风险利率为给定。若要确定整个两期均衡，还需给定当期效用和禀赋，由跨期消费最优条件与无风险证券出清共同确定 $R$。
-
-为把价格关系改写成收益率关系，先用 $\theta_M^{\mathsf T}$ 左乘\WJEqRef{eq:wj-13-normal-equilibrium-price}{均衡价格向量~}，得到市场总市值
-\[
- v_M=\theta_M^{\mathsf T}S
- =\frac{\theta_M^{\mathsf T}\bar v-a\theta_M^{\mathsf T}\Sigma\theta_M}{R}.
-\]
-
-设 $\theta_M\ne0$、$v_M>0$。记市场总支付为 $\widetilde X_M=\theta_M^{\mathsf T}\widetilde v$，于是 $\widetilde r_M=\widetilde X_M/v_M-1$。对价格 $S_n\ne0$ 的证券，$\widetilde r_n=\widetilde v_n/S_n-1$。下面从同一个均衡价格关系分别求出个股和市场的风险溢价。
-
-取\WJEqRef{eq:wj-13-normal-price}{支付单位的均衡定价式~}的第 $n$ 个分量，再除以 $S_n$，得到
-\begin{equation*}
- \bar r_n-r_F=\frac{\bar v_n-RS_n}{S_n}
- =\frac{a}{S_n}(\Sigma\theta_M)_n.
- \tag{\ensuremath{**}}\label{eq:wj-13-normal-premium}
-\end{equation*}
-
-\begin{tcolorbox}[knowledge]
-\textbf{CARA--正态经济的市场贝塔与风险溢价}\quad 当 $\theta_M\ne0$、$v_M>0$ 且 $S_n\ne0$ 时，市场贝塔和市场风险溢价分别为
-\begin{equation*}
- \beta_{n,M}=\frac{v_M(\Sigma\theta_M)_n}{S_n\theta_M^{\mathsf T}\Sigma\theta_M}.
- \tag{13.VI}\label{eq:wj-13-normal-market-beta}
-\end{equation*}
-
-\begin{equation*}
- \bar r_M-r_F=\frac{a\theta_M^{\mathsf T}\Sigma\theta_M}{v_M}.
- \tag{13.VII}\label{eq:wj-13-normal-market-premium}
-\end{equation*}
-两者相乘得到\WJEqRef{eq:wj-13-normal-premium}{个股风险溢价~}，从而得到\WJEqRef{eq:wj-13-3}{CAPM 定价式~}。
-\end{tcolorbox}
-
-先把支付协方差按各自的初始市值换算成收益率协方差，求出市场贝塔。再用市场总持仓对\WJEqRef{eq:wj-13-normal-price}{均衡定价式~}加总，求出市场风险溢价。
-
-\begin{solution}[label-content={证明},blank-type=none]
-由 $\Sigma$ 的第 $n$ 行乘市场持仓列向量，
-\[
- (\Sigma\theta_M)_n
- =\sum_j\operatorname{Cov}(\widetilde v_n,\widetilde v_j)\bar\theta_j
- =\operatorname{Cov}\!\left(\widetilde v_n,\sum_j\bar\theta_j\widetilde v_j\right)
- =\operatorname{Cov}(\widetilde v_n,\widetilde X_M).
-\]
-因此，\WJEqRef{eq:wj-13-normal-premium}{式~}的风险调整来自单只证券支付与市场总支付的协方差。接下来用证券价格和市场总市值把支付换成收益率，再计算市场贝塔。若各证券价格非零，记 $D_S=\operatorname{diag}(S_1,\ldots,S_N)$。净收益率列向量为 $D_S^{-1}\widetilde v-\iota$，因此其协方差矩阵为
+\subsection*{从证券支付到收益率的换算}
+\addcontentsline{toc}{subsection}{从证券支付到收益率的换算}
+设各证券价格均非零，记 $D_S=\operatorname{diag}(S_1,\ldots,S_N)$。由净收益率向量 $D_S^{-1}\widetilde v-\iota$，每股支付的协方差矩阵 $\Sigma$ 可换算为收益率的协方差矩阵
 \[
  \Sigma_r=D_S^{-1}\Sigma D_S^{-1}.
 \]
-其中 $\Sigma$ 仍是本节的支付协方差矩阵，第 $(i,j)$ 项换算成收益率协方差时除以 $S_iS_j$。市场组合的总支付另除以总市值 $v_M$。把个股和市场收益率的定义代入协方差和方差，常数 $-1$ 消去，得到
-\[
- \begin{aligned}
- \operatorname{Cov}(\widetilde r_n,\widetilde r_M)
- &=\frac{\operatorname{Cov}(\widetilde v_n,\theta_M^{\mathsf T}\widetilde v)}{S_nv_M}
- =\frac{(\Sigma\theta_M)_n}{S_nv_M},\\
- \sigma_M^2
- &=\frac{\operatorname{Var}(\theta_M^{\mathsf T}\widetilde v)}{v_M^2}
- =\frac{\theta_M^{\mathsf T}\Sigma\theta_M}{v_M^2}>0.
- \end{aligned}
-\]
-
-方差为正来自 $\Sigma$ 正定且 $\theta_M\ne0$。将协方差除以方差，得到
-\[
- \beta_{n,M}=\frac{v_M(\Sigma\theta_M)_n}{S_n\theta_M^{\mathsf T}\Sigma\theta_M}.
-\]
-
-为了求市场风险溢价，用 $\theta_M^{\mathsf T}$ 左乘\WJEqRef{eq:wj-13-normal-price}{式~}。利用 $\theta_M^{\mathsf T}\bar v=\mathrm E[\widetilde X_M]$ 和 $\theta_M^{\mathsf T}S=v_M$，得到
-\[
- \mathrm E[\widetilde X_M]-Rv_M=a\theta_M^{\mathsf T}\Sigma\theta_M,\qquad
- \bar r_M-r_F=\frac{a\theta_M^{\mathsf T}\Sigma\theta_M}{v_M}.
-\]
-第二式是第一式两边除以 $v_M$ 的结果，因为 $\mathrm E[\widetilde X_M]/v_M-R=\bar r_M-r_F$。将\WJEqRef{eq:wj-13-normal-market-premium}{市场风险溢价~}与\WJEqRef{eq:wj-13-normal-market-beta}{市场贝塔~}相乘，消去 $v_M$ 和 $\theta_M^{\mathsf T}\Sigma\theta_M$：
-\[
- \beta_{n,M}(\bar r_M-r_F)
- =\frac{v_M(\Sigma\theta_M)_n}{S_n\theta_M^{\mathsf T}\Sigma\theta_M}
-   \frac{a\theta_M^{\mathsf T}\Sigma\theta_M}{v_M}
- =\frac{a}{S_n}(\Sigma\theta_M)_n.
-\]
-最后一项正是\WJEqRef{eq:wj-13-normal-premium}{个股风险溢价公式~}给出的结果，因此得到 \WJEqRef{eq:wj-13-3}{CAPM 定价式~}。
-\end{solution}
-
-二次效用和 CARA 效用配合正态支付，分别给出了从个人最优和市场出清推出 CAPM 的充分条件。两种推导都把市场组合的风险溢价写成由投资者偏好与市场总风险决定的均衡结果。
+其中第 $(i,j)$ 项是在支付协方差的基础上除以 $S_iS_j$。计算市场组合的收益率方差时，用的是市场总支付和市场总市值 $v_M$。
 
 \Needspace{18\baselineskip}
-\begin{tcolorbox}[example,title=补充算例：从均衡价格验证CAPM]
+\begin{tcolorbox}[example,title={从均衡价格验证 CAPM}]
 沿用本节的 CARA 效用与联合正态支付设定。两只风险证券的支付均值和协方差为
 \[
  \bar v=\begin{bmatrix}4\\8\end{bmatrix},\qquad
@@ -695,39 +851,16 @@ $C$&$-1.5$&$-12\%$&$-8\%$&$0.36$\\
 \end{solution}
 \end{tcolorbox}
 
-\subsection{与消费定价的联系}
+\subsection*{与消费定价的联系}
+\label{supp:wj-thirteen-consumption-pricing}
+\addcontentsline{toc}{subsection}{与消费定价的联系}
 第十讲把\WJEqRef{eq:wj-10-23}{式~} 的定价核近似 $\widetilde\pi\approx\rho-\rho R\tilde g$ 代入\WJEqRef{eq:wj-10-21}{式~} 的风险溢价 $-(1+r_F)\operatorname{Cov}(\widetilde\pi,\tilde r_n)$，得到\footnote{对价格为正的证券，精确的协方差关系来自定价核对该证券和单位无风险支付同时定价，即 $\mathrm E[\widetilde\pi(1+\tilde r_n)]=1$、$\mathrm E[\widetilde\pi]=1/(1+r_F)$。近似则来自将边际效用比 $\widetilde\pi=\rho u'(\widetilde C_1)/u'(C_0)$ 在 $C_0>0$ 附近作一阶展开，要求 $u'(C_0)>0$、效用在附近二阶连续可微、各状态的消费增长率均足够小。}
 \[
  \bar r_n-r_F\approx (1+r_F)\rho R\operatorname{Cov}(\tilde g,\tilde r_n),
 \]
-此处沿用第十讲的记号，$R$ 表示相对风险厌恶系数。13.5.2 节用 $R$ 表示无风险总收益率 $1+r_F$。用总消费组合 $m$ 的收益表示消费增长，即 $\tilde g=(v_m/C_0)(1+\tilde r_m)-1$。代入后，上式的协方差变为 $(v_m/C_0)\operatorname{Cov}(\tilde r_m,\tilde r_n)$。取 $n=m$，在 $\operatorname{Var}(\tilde r_m)>0$ 时，用组合 $m$ 自身的风险溢价替换共同系数与 $\operatorname{Var}(\tilde r_m)$ 的乘积，便得到\WJEqRef{eq:wj-10-risk-market-beta}{式~}[（以总消费组合为基准的近似贝塔关系）]。当未来总禀赋由风险证券的市场总持仓支付、无风险证券净供给为零时，$m$ 与 $M$ 是同一个基准组合。若还有劳动收入，总消费的风险来源可能超出股票市场组合所包含的风险，见\WJRef{exer:wj-thirteen-2}{练习~}。本讲的\WJEqRef{eq:wj-13-3}{式~} 由均值--方差最优性和市场出清推出，在上述均衡条件下精确成立。
+此处沿用第十讲的记号，$R$ 表示相对风险厌恶系数。前面的 CARA--正态模型用 $R$ 表示无风险总收益率 $1+r_F$。用总消费组合 $m$ 的收益表示消费增长，即 $\tilde g=(v_m/C_0)(1+\tilde r_m)-1$。代入后，上式的协方差变为 $(v_m/C_0)\operatorname{Cov}(\tilde r_m,\tilde r_n)$。取 $n=m$，在 $\operatorname{Var}(\tilde r_m)>0$ 时，用组合 $m$ 自身的风险溢价替换共同系数与 $\operatorname{Var}(\tilde r_m)$ 的乘积，便得到\WJEqRef{eq:wj-10-risk-market-beta}{式~}[（以总消费组合为基准的近似贝塔关系）]。当未来总禀赋由风险证券的市场总持仓支付、无风险证券净供给为零时，$m$ 与 $M$ 是同一个基准组合。若还有劳动收入，总消费的风险来源可能超出股票市场组合所包含的风险，见\WJRef{exer:wj-thirteen-2}{练习~}。本讲的\WJEqRef{eq:wj-13-3}{式~} 由均值--方差最优性和市场出清推出，在上述均衡条件下精确成立。
 
 与\WJRef{sec:wj-ten-5}{第~}[~节（基于消费的资本资产定价模型）]的消费定价关系相比，CAPM用市场收益的贝塔概括资产的风险溢价\footnote{第十讲先用总消费的边际效用比作为定价核，以 $S_n=\mathrm E[\widetilde\pi\,\widetilde X_n]$ 对证券定价。若总消费可由收益方差为正的组合复制，且定价核是总消费的仿射函数，资产和该组合的风险溢价都等于各自与该组合收益的协方差乘以同一个系数。这个系数等于该组合的风险溢价除以其收益方差。代回便得到精确的贝塔关系。}。二次效用下，\WJEqRef{eq:wj-13-quadratic-kernel}{定价核~}直接具有这一仿射形式。第十讲的一阶展开给出消费风险的近似价格。\WJRef{sec:wj-fourteen-5}{第~}[~节]进一步考察当定价核由多个共同因子决定时，哪些协方差项会进入资产的风险溢价。
-
-\WJChapterSummary
-\begin{tcolorbox}[summary]
-\begin{enumerate}
- \item 市场组合是全部风险证券的总供给，可用总持仓或市场价值权重表示。
- \item 存在无风险证券时，在共同信念、自由交易且正超额收益的切点组合存在的均值--方差模型中，市场出清使市场组合等于切点组合，证券风险溢价由市场贝塔定价。
- \item \WJEqRef{eq:wj-13-3}{式~} 给出标准 CAPM：$\bar r_n-r_F=\beta_{n,M}(\bar r_M-r_F)$。按\WJEqRef{eq:wj-13-4}{式~} 分解收益率后，总风险分为系统风险和剩余风险。系统风险方差使用贝塔平方，风险溢价保留贝塔符号。
- \item 无风险资产缺席时，市场组合仍在前沿。若 $M$ 非 MVP，\WJEqRef{eq:wj-13-5}{式~} 以零贝塔组合的期望收益 $\bar r_{zcm}$ 为基准：$\bar r_q-\bar r_{zcm}=\beta_{q,M}(\bar r_M-\bar r_{zcm})$。
- \item 在本讲设定下，二次效用的 Euler 方程加总，以及 CARA--正态模型的个人需求加总，分别给出由均衡导出 CAPM 的两种充分情形。
-
-\end{enumerate}
-\end{tcolorbox}
-
-\begin{center}
-\small
-\begin{tabular}{@{}lll@{}}
-\toprule
-比较对象 & 第一种关系 & 第二种关系\\
-\midrule
-横轴 & CML：总标准差 & SML：市场贝塔\\
-零贝塔时的期望收益 & 标准 CAPM：$r_F$ & 零贝塔 CAPM：$\bar r_{zcm}$\\
-回归截距 & 最小二乘：$\alpha_n$ 由总体矩决定 & CAPM：$\alpha_n=0$\\
-\bottomrule
-\end{tabular}
-\end{center}
 
 % 来源：教材印刷页211及该章所列三篇论文原文。
 \begin{tcolorbox}[knowledge,breakable=false,title={参考文献与本章贡献}]

@@ -31,51 +31,80 @@
 
 \ifdefined\WJHandoutKnowledge
 
-前章从 Arrow--Debreu 市场讨论均衡与效率。本章从一般支付矩阵 $X$ 出发，研究无套利对证券价格的约束，再建立状态价格、风险中性定价与鞅之间的联系。
+% 教材印刷第 49 页的章首导言，参照教师课件第 2 页。
+在\WJRef{chap:wj-three}{第}[讲（Arrow--Debreu 经济）]中，每个未来状态都有一只只在该状态支付一单位的阿罗证券，因而支付矩阵为单位矩阵（$X=I_\Omega$）。参与者可以分别买卖各状态的支付，每一项未来消费都有直接对应的状态价格。借助第三讲的\WJEqRef{eq:wj-three-budget}{状态商品预算约束~}（$c_0+\phi^{\mathsf T}c_1\le e_0+\phi^{\mathsf T}e_1$），我们可以先分析给定价格时个人怎样选择消费和持仓，再考察价格怎样影响各人的选择，以及各人的需求如何在\WJRef{sec:wj-three-equilibrium}{第三讲第~}[~节（市场均衡）]所讨论的条件下出清。
+
+一般证券市场上，一只证券可以在多个状态有支付，参与者能否单独调整某个状态的消费，取决于现有证券能组合出哪些支付。为把第三讲的分析推广到这种市场，本讲回到\WJRef{chap:wj-two}{第}[讲（基本框架）]，用一般支付矩阵 $X$ 描述市场。参与者通过证券净交易 $\theta$ 调整两期消费（$c_0=e_0-S^{\mathsf T}\theta$、$c_1=e_1+X\theta$，见\WJEqRef{eq:wj-2-6}{第二讲的个人效用最大化问题~}）。
+
+接下来的分析先在尽可能一般的条件下研究哪些结论成立，再逐步加入关于偏好、收益分布和市场结构的假设，以取得更具体的结果。证券使参与者能够在不同时期和状态之间转移资源，价格决定取得这些支付要付出多少当期资源，因而影响消费选择和资源配置。本讲以一般的 $X$ 为出发点，重点讨论证券价格的基本性质和定价原理。我们先问市场能生成哪些支付，再考察无套利如何约束这些支付的价格，并据此引入状态价格、风险中性定价与鞅。
+
+后续各讲再详细研究参与者如何选择最优消费与投资组合，以及不同市场结构下，个人选择怎样汇成市场均衡、均衡价格怎样形成。
+
 \begin{tcolorbox}[knowledge,title=市场假设]
-本章采用有限状态、两期、无摩擦的证券市场，允许任意实数的证券组合；各状态的真实概率均为正。
+本讲采用有限状态、两期、无摩擦的证券市场，允许任意实数的证券组合。各状态的真实概率均为正。
 \end{tcolorbox}
 
 \section{一般市场结构}\label{sec:wj-four-market}
 \subsection{复合证券与支付矩阵}
-\begin{tcolorbox}[knowledge,title=复合证券]
-在多个状态下有非零支付的证券称为\textbf{复合证券}。在两状态市场里，支付 $[2,1]^{\mathsf T}$ 的一份证券可以看成两份第一状态阿罗证券和一份第二状态阿罗证券合在一起。复合证券把多个状态的支付打包成一份合约。
-\end{tcolorbox}
-\begin{tcolorbox}[knowledge,title=支付矩阵与行列约定]
-设 1 期有 $\Omega$ 个状态，市场上有 $N$ 只证券（$n=1,\dots,N$），第 $n$ 只证券的支付向量为 $X_n=\begin{bmatrix}x_{1,n} \\ \vdots \\ x_{\Omega,n}\end{bmatrix}$，\textbf{支付矩阵}以状态为行、证券为列：
+无风险债券在每个状态支付同一固定金额，股票在不同状态的支付可以不同。这些证券（无风险债券、股票）通常在多个状态有支付，称为\textbf{复合证券}（composite security）。
+
+\begin{tcolorbox}[knowledge,title=复合证券的状态支付]
+按\WJRef{def:wj-three-claim}{第三讲的定义~}[（阿罗证券）]，状态 $\omega$ 的阿罗证券只在该状态支付 $1$，其支付列向量记为 $\mathbf 1_\omega$。任何证券 $n$ 的支付都可按状态分解为
 \[
-    X=[X_{\cdot,1},\,\cdots,\,X_{\cdot,N}]=
-    \begin{bmatrix}
-        x_{1,1}   & \cdots & x_{1,N}   \\
-        \vdots    & \ddots & \vdots    \\
-        x_{\omega,1} & \cdots & x_{\omega,N} \\
-        \vdots    & \ddots & \vdots    \\
-        x_{\Omega,1} & \cdots & x_{\Omega,N}
-    \end{bmatrix}.
+ X_{\cdot,n}=\sum_{\omega=1}^{\Omega}x_{\omega,n}\mathbf 1_\omega.
 \]
+例如，两状态下的支付 $[2,1]^{\mathsf T}$ 可看成两份第一状态阿罗证券与一份第二状态阿罗证券的支付相加。这一分解只用到各状态的支付，阿罗证券是否可交易取决于具体市场。
 \end{tcolorbox}
+
+沿用\WJRef{sec:wj-two-marketed}{第二讲第~}[~节（市场化支付）]的口径，证券组合 $\theta$ 能实现的支付为 $X\theta$。市场有 $\Omega$ 个未来状态和 $N$ 只可交易证券，将第 $n$ 只证券的支付列向量 $X_{\cdot,n}=[x_{1,n},\ldots,x_{\Omega,n}]^{\mathsf T}$ 并排放置，就得到描述市场结构的支付矩阵
+\[
+ X=[X_{\cdot,1},\ldots,X_{\cdot,n},\ldots,X_{\cdot,N}]
+ =\begin{bmatrix}
+ x_{1,1}&\cdots&x_{1,n}&\cdots&x_{1,N}\\
+ \vdots&\ddots&\vdots&\ddots&\vdots\\
+ x_{\omega,1}&\cdots&x_{\omega,n}&\cdots&x_{\omega,N}\\
+ \vdots&\ddots&\vdots&\ddots&\vdots\\
+ x_{\Omega,1}&\cdots&x_{\Omega,n}&\cdots&x_{\Omega,N}
+ \end{bmatrix}.
+\]
+
+第 $n$ 列列出这只证券在各状态的支付，第 $\omega$ 行列出各证券在该状态的支付。市场可生成的支付就是 $X$ 的列空间（$\{X\theta:\theta\in\mathbb R^N\}$）。
 
 \subsection{冗余证券与复制组合}
-\begin{tcolorbox}[knowledge,title=冗余证券]
-记 $x_j=X_j=X_{\cdot,j}$ 为第 $j$ 只证券按状态排列的支付列向量。记 $X_{\setminus j}$ 为从 $X$ 中删去第 $j$ 列后得到的矩阵，$\theta_{\setminus j}$ 为从持仓 $\theta$ 中删去第 $j$ 项后得到的列向量。若存在一组固定持仓 $\theta^*_{\setminus j}$，使其余证券能够复制 $x_j$，
-\[
-    x_j=X_{\setminus j}\theta^*_{\setminus j},
-\]
+% 教材印刷第 50—51 页、教师课件第 4—5 页。
+市场上有 $N$ 只证券，它们的支付列可能线性相关。若某只证券 $j$ 的支付可以由其余证券线性组合得到，$X$ 的列就不独立（$\operatorname{rank}(X)<N$）。反过来，若列线性相关，便存在一组不全为零的系数 $\lambda_n$ 使 $\sum_n\lambda_n x_n=0$。取一个 $\lambda_j\ne0$ 的分量并移项，就能把 $x_j$ 写成其余支付的线性组合（$x_j=\sum_{n\ne j}(-\lambda_n/\lambda_j)x_n$）。接下来考察删去这样一只证券后，原组合的支付能否全部保留。
 
-则称 $\theta^*_{\setminus j}$ 为\textbf{复制组合}（replicating portfolio），称 $j$ 为\textbf{支付意义上的冗余证券}。
-\end{tcolorbox}
-对任意原组合 $\theta$，
+\begin{tcolorbox}[knowledge,title=冗余证券]
+记 $x_n=X_{\cdot,n}$ 为第 $n$ 只证券按状态排列的支付列向量。删去证券 $j$ 后，余下的支付矩阵为
+\[
+ X_{\setminus j}=[x_1,\ldots,x_{j-1},x_{j+1},\ldots,x_N].
+\]
+对原组合 $\theta\in\mathbb R^N$，记 $\theta_{\setminus j}$ 为删去第 $j$ 项后保留的 $N-1$ 项持仓。若存在一组只用其余证券的持仓 $\theta^*_{\setminus j}$，满足
+\[
+ x_j=X_{\setminus j}\theta^*_{\setminus j},
+\]
+则称 $\theta^*_{\setminus j}$ 为证券 $j$ 的\textbf{复制组合}（replicating portfolio），称证券 $j$ 为\textbf{支付意义上的冗余证券}（redundant security）。
+
+对任意原组合 $\theta$，把证券 $j$ 的支付单独列出，再代入复制关系，得到
 \[
  X\theta=X_{\setminus j}\theta_{\setminus j}+\theta_jx_j
- =X_{\setminus j}(\theta_{\setminus j}+\theta_j\theta^*_{\setminus j}),
+ =X_{\setminus j}(\theta_{\setminus j}+\theta_j\theta^*_{\setminus j}).
 \]
 
-其中 $\theta^*_{\setminus j}$ 给出复制 $x_j$ 所需的持仓数量。这说明删去冗余列不改变可达支付集合。将价格列向量 $S$ 的第 $j$ 项删去，得到与 $\theta^*_{\setminus j}$ 顺序相同的 $S_{\setminus j}$。若市场无摩擦且满足一价定律，还必须有
+括号内就是删去证券 $j$ 后的新持仓。它保留原来在其余证券上的持仓 $\theta_{\setminus j}$，再按原来的持有量 $\theta_j$ 加上相应的复制组合。反过来，删减后能实现的任何支付，也可以在原市场将证券 $j$ 的持仓设为零来实现。因此删减前后能生成同一支付空间（$\operatorname{Im}X=\operatorname{Im}X_{\setminus j}$）。
+\end{tcolorbox}
+
+\textbf{无摩擦市场中，满足一价定律的冗余证券可以剔除。}在同一报价下自由买卖时，可以用框内的持仓替代证券 $j$。由\WJRef{thm:wj-four-3}{本讲 4.4 节的定理~}[（一价定律）]，一份证券 $j$ 与其复制组合的当期成本相等（$S_j=S_{\setminus j}^{\mathsf T}\theta^*_{\setminus j}$）。因此替换任意原组合 $\theta$ 中的证券 $j$，也会保持整个组合的当期成本
 \[
- S_j=S_{\setminus j}^{\mathsf T}\theta^*_{\setminus j},
+ S^{\mathsf T}\theta
+ =S_{\setminus j}^{\mathsf T}\theta_{\setminus j}+\theta_j S_j
+ =S_{\setminus j}^{\mathsf T}(\theta_{\setminus j}+\theta_j\theta^*_{\setminus j}),
 \]
 
-所以替换前后的支付与成本相同。相应地将证券禀赋换算为复制组合，就得到相同的消费机会。交易成本或卖空限制会改变实际可实施的组合集合。
+其中 $S_{\setminus j}$ 是其余证券的价格向量。替换前后的当期成本和未来各状态的支付相同，所以由\WJEqRef{eq:wj-2-6}{第二讲个人选择问题~}的预算关系（$c_0=e_0-S^{\mathsf T}\theta$、$c_1=e_1+X\theta$），两套证券可以实现相同的消费计划。初始证券持仓也按相同规则换算。就资源配置而言，$X$ 与 $X_{\setminus j}$ 提供了等价的市场结构。
+
+\Needspace{5\baselineskip}
+\textbf{有摩擦时，支付冗余的证券仍可能有用。}直接买一份证券可能比逐笔买卖其余证券来复制它更便宜。若复制需要卖空，而市场限制卖空，这个组合甚至可能无法建立。因此，保留这只证券可能让参与者以更低的成本、或在交易限制下获得原本难以取得的支付。此时，判断这只证券在经济上是否冗余，要看有它和没有它时的均衡配置是否相同。
 
 % 来源：教师 PPT 第 4—5 页。
 \begin{tcolorbox}[example,title=课堂例题：第三只证券是否增加支付维度]
@@ -100,43 +129,94 @@
 \end{tcolorbox}
 
 \subsection{证券市场的等价描述}
-上一小节用复制组合替换了一只冗余证券。删去冗余证券后，还可以用原证券的若干组合来描述同一个市场。例如，留下 $A,B$ 后，也可以改用 $A$ 和 $C=2A+B$，因为用 $C-2A$ 就能换回 $B$。
+沿用上一小节的无摩擦市场设定。由一价定律，可逐一删去能由其余证券复制的冗余证券。记保留的证券数为 $N$，其支付矩阵为 $X\in\mathbb R^{\Omega\times N}$，当期价格列向量为 $S\in\mathbb R^N$。$X$ 的 $N$ 列线性无关，因此 $\operatorname{rank}(X)=N\le\Omega$。这个秩就是原市场的可达支付空间的维数，保留证券的支付向量构成该空间的一组基。
 
-\begin{tcolorbox}[knowledge,title=证券市场的等价基底]
-删去冗余证券后，设原支付矩阵 $X$ 有 $N$ 个独立列，原证券的 0 期价格向量为 $S$。用原证券构造 $N$ 个线性无关的组合 $h_1,\ldots,h_N$。每组持仓有 $N$ 个分量，按列排成 $N\times N$ 矩阵 $H=[h_1,\ldots,h_N]$，列线性无关使 $H$ 可逆。把这 $N$ 个组合当作新证券，就能以同样的成本实现原市场的每一种支付，反过来也成立。
-\end{tcolorbox}
-
-第 $j$ 只新证券由原证券按 $h_j$ 配出，支付为 $Xh_j$，组建成本为 $S^{\mathsf T}h_j$。按这个成本为新证券定价，得到新支付矩阵 $X_\theta=XH$ 和新价格向量 $S_\theta=H^{\mathsf T}S$。
-
-记 $\theta$ 为按原证券计的持仓，$\eta$ 为按新证券计的持仓。买入 $\eta_j$ 份新证券 $j$，相当于持有 $\eta_jh_j$ 的原证券。把各项相加，得到原持仓 $\theta=H\eta$。反过来，给定 $\theta$，也能唯一解出 $\eta=H^{-1}\theta$。代入这两个关系，
+\textbf{用保留证券构造新证券。}选取 $N$ 个线性无关的持仓列向量 $\theta_1,\ldots,\theta_N$，把每个组合视为一只新证券。$\theta_j$ 的第 $i$ 个分量 $\theta_{i,j}$ 表示构造一份第 $j$ 只新证券时，第 $i$ 只保留证券的持仓份数。将这些列向量并排，得到 $N\times N$ 的持仓矩阵 $H$，其行对应保留证券，列对应新证券。
 \[
- \underbrace{X_\theta\eta=X(H\eta)=X\theta}_{\text{1 期各状态支付相同}},
+ \theta_j=\begin{bmatrix}\theta_{1,j}\\\vdots\\\theta_{N,j}\end{bmatrix},
  \qquad
- \underbrace{S_\theta^{\mathsf T}\eta=S^{\mathsf T}(H\eta)=S^{\mathsf T}\theta}_{\text{0 期成本相同}}.
+ H=[\theta_1,\ldots,\theta_N]
+ =\begin{bmatrix}
+ \theta_{1,1}&\cdots&\theta_{1,N}\\
+ \vdots&\ddots&\vdots\\
+ \theta_{N,1}&\cdots&\theta_{N,N}
+ \end{bmatrix}.
 \]
 
-从支付矩阵看，$X_\theta=XH$ 表明新证券的支付由原证券生成，$X=X_\theta H^{-1}$ 则表明原证券的支付也由新证券生成。具体地，$H^{-1}$ 的第 $j$ 列就是用新证券复制第 $j$ 只原证券的持仓。因此两组证券张成同一个支付空间，维数也相同，
+第 $j$ 只新证券的支付列向量为 $X_{\theta_j}=X\theta_j$。将各只新证券的支付列向量并排，得到新支付矩阵
 \[
- \operatorname{rank}(X_\theta)=\operatorname{rank}(X)=N.
+ X_{\theta}
+ =[X_{\theta_1},\ldots,X_{\theta_N}]
+ =[X\theta_1,\ldots,X\theta_N]
+ =X[\theta_1,\ldots,\theta_N]=XH.
 \]
 
-这就是支付空间的换基。接下来考察这个空间何时能覆盖全部 $\Omega$ 个状态的支付方向。
+这里 $X_\theta$ 的下标指整组构造新证券的持仓组合。右乘 $H$ 是对 $X$ 的列做线性变换：$H$ 的第 $j$ 列给出组合系数，$XH$ 的第 $j$ 列就是用这些系数组合得到的新证券支付。
+
+\textbf{在两组证券之间换算持仓。}由于 $H$ 的 $N$ 列线性无关，$\operatorname{rank}(H)=N$。$H$ 是满秩方阵，因而可逆，可以在两组证券之间双向换算持仓。将 $X_{\theta}=XH$ 两边右乘 $H^{-1}$，得到 $X=X_{\theta}H^{-1}$。再两边右乘按保留证券计的任意持仓列向量 $\theta$，得到
+\[
+ X\theta=X_{\theta}(H^{-1}\theta).
+\]
+
+因此，用新证券复制这笔支付时，持仓为 $\eta=H^{-1}\theta$。反过来，若按新证券持有 $\eta$，其中 $\eta_j$ 份第 $j$ 只新证券相当于按 $\eta_j\theta_j$ 持有保留证券。加总得到保留证券的持仓 $H\eta$，支付为 $XH\eta=X_\theta\eta$。两组证券由此生成同一个支付空间。
+
+\textbf{判断新支付矩阵的秩。}由 $X_\theta=XH$ 和 $X=(XH)H^{-1}$，分别比较 $XH$ 与 $X$ 的秩。矩阵乘积的秩不超过任一因子的秩，因此
+\[
+ \operatorname{rank}(X)
+ =\operatorname{rank}\bigl((XH)H^{-1}\bigr)
+ \le\operatorname{rank}(XH)
+ \le\operatorname{rank}(X).
+\]
+
+不等式链的两端相等，所以 $\operatorname{rank}(X_\theta)=\operatorname{rank}(X)=N$。$X_\theta$ 恰有 $N$ 列，因而新证券的支付向量线性无关。它们都由 $X$ 的列线性组合得到，故构成原支付空间的一组新基。
+
+复制一只保留证券是上述换算的特例。取 $\theta=e_j$，即只持有一份第 $j$ 只保留证券，则 $H^{-1}e_j$ 是 $H^{-1}$ 的第 $j$ 列，给出所需的新证券持仓。例如，若以 $A$ 和 $C=2A+B$ 为新证券，卖空两份 $A$、持有一份 $C$ 就能复制 $B$。
+
+\textbf{核对当期成本。}在无摩擦市场中，一份第 $j$ 只新证券的组建成本是 $S^{\mathsf T}\theta_j$。若新证券单独交易，由一价定律，其价格等于这一成本。记新证券的当期价格列向量为 $S_\theta$，将各只新证券的价格并成一行，得到
+\[
+ S_{\theta}^{\mathsf T}
+ =[S^{\mathsf T}\theta_1,\ldots,S^{\mathsf T}\theta_N]
+ =S^{\mathsf T}[\theta_1,\ldots,\theta_N]
+ =S^{\mathsf T}H.
+\]
+
+转置得到 $S_{\theta}=H^{\mathsf T}S$。代入新持仓 $\eta=H^{-1}\theta$，得到
+\[
+ S_{\theta}^{\mathsf T}\eta
+ =S^{\mathsf T}H(H^{-1}\theta)
+ =S^{\mathsf T}\theta.
+\]
+
+因此，在无摩擦市场中，改用独立持仓组合 $\theta_1,\ldots,\theta_N$ 构成的证券，任意持仓都可以双向换算，换算前后的当期成本和各状态支付都相同。这两组证券等价地描述了同一个市场，可以根据分析需要选用更方便的一组。下一节将在 $N=\Omega$ 时取 $H=X^{-1}$，使新支付矩阵成为单位矩阵，对应逐状态支付的阿罗证券。
 
 \subsection{生成与完全市场}\label{sec:wj-four-complete}
-对一般支付矩阵 $X\in\mathrm R^{\Omega\times N}$，记 $\mathbf{1}_\omega$ 为第 $\omega$ 分量为 1、其余为 0 的列向量（状态 $\omega$ \WJLink{def:wj-three-claim}{阿罗证券}的支付）。若 $\mathrm{rank}(X)=\Omega$ 且 $N\ge\Omega$，则对每一 $\omega$ 存在组合 $\theta_\omega$ 使 $X\theta_\omega=\mathbf{1}_\omega$。当 $X$ 为 $\Omega\times\Omega$ 可逆方阵时，解唯一：
+若 $\operatorname{rank}(X)=N=\Omega$，则 $X$ 是可逆方阵。取\WJRef{def:wj-three-claim}{第三讲的阿罗证券~}为新证券。第 $\omega$ 只阿罗证券仅在状态 $\omega$ 支付 $1$，故复制它的持仓 $\theta_\omega$ 满足 $X\theta_\omega=\mathbf 1_\omega$。
+
+把各只阿罗证券的复制持仓按列排成 $H=[\theta_1,\ldots,\theta_\Omega]$。由上一小节的新证券支付矩阵公式，
 \[
-    \theta_\omega=X^{-1}\mathbf{1}_\omega.
+ X_\theta=XH=[X\theta_1,\ldots,X\theta_\Omega]
+ =[\mathbf 1_1,\ldots,\mathbf 1_\Omega]=I_\Omega.
+\]
+左乘 $X^{-1}$ 得 $H=X^{-1}$，其第 $\omega$ 列给出用保留证券复制第 $\omega$ 只阿罗证券的唯一持仓。
+
+目标支付 $y=[y_1,\ldots,y_\Omega]^{\mathsf T}$ 对应各只阿罗证券的持仓。换算为保留证券的持仓，有
+\[
+ \theta=\sum_{\omega=1}^{\Omega} y_\omega\theta_\omega=Hy=X^{-1}y,
+ \qquad
+ X\theta=y.
 \]
 
-此时证券支付\textbf{生成}（span）整个状态支付空间，市场与完全的阿罗证券市场具有相同的可达支付集合。
+因此，保留证券能够生成任意状态支付。
 
 \begin{tcolorbox}[knowledge]
-\WJFourTheorem{thm:wj-four-1}证券市场完全，当且仅当 $\operatorname{rank}(X)=\Omega$，即独立支付方向的个数等于状态数。删去冗余证券后，可取 $N=\Omega$，此时支付矩阵为可逆方阵。
+\WJFourTheorem{thm:wj-four-1}当且仅当具有独立支付的证券数等于状态数时，证券市场是完全的。
 \end{tcolorbox}
 
-\textbf{（完全市场 $\Rightarrow$ 独立支付数等于状态数）}每个单位状态支付都能复制，故 $X$ 的列空间包含 $\mathrm R^\Omega$ 的一组基，其维数为 $\Omega$。
+这里的证券数指最多能选出多少只支付线性独立的证券，即 $\operatorname{rank}(X)$。即使保留冗余证券，判据仍是 $\operatorname{rank}(X)=\Omega$。这对应\WJRef{sec:wj-three-rank}{第三讲第~}[~节（完全性的判别）]的行满秩条件。
 
-\textbf{（独立支付数等于状态数 $\Rightarrow$ 完全市场）}这些独立列构成 $\mathrm R^\Omega$ 的基，每个目标支付都可由它们线性表示。有限价格下，相应组合的成本也有限，满足\WJRef{def:wj-three-complete}{定义~}[（任一有限消费计划均可通过有限成本的证券组合融资）]。这也是\WJRef{sec:wj-three-rank}{第~}[~节（完全性的判别）]的行满秩判据。
+\textbf{（完全市场 $\Rightarrow$ 独立支付数等于状态数）}按\WJRef{def:wj-three-complete}{第三讲的定义~}[（完全市场）]，任何有限的未来消费计划都能以有限成本融资。特别地，每个单位状态支付 $\mathbf 1_\omega$ 都能实现。它们构成 $\mathbb R^\Omega$ 的一组基，因此 $X$ 的列空间就是整个状态支付空间，维数为 $\Omega$。
+
+\textbf{（独立支付数等于状态数 $\Rightarrow$ 完全市场）}选出 $\Omega$ 只支付独立的证券，就得到上面用来复制阿罗证券的可逆方阵。由逐状态复制可实现任意有限支付，在证券价格有限时相应成本也有限，所以市场完全。此时称市场证券\textbf{生成}（span）了经济中全部状态的支付。
 
 \WJRef{fig:wj-payoff-span}{图~} 对比了支付共线与线性无关时的生成空间。
 
@@ -151,63 +231,118 @@
  X^{-1}=\frac1{13}\begin{bmatrix}-1&3\\5&-2\end{bmatrix}.
 \]
 
-求复制两只阿罗证券及支付 $y=[5,2]^{\mathsf T}$ 的组合与成本。
+设两只证券的当期价格分别为 $S_1,S_2$。先求两只阿罗证券的复制持仓与成本，再求目标支付 $y$ 的复制持仓与成本，其中
+\[
+ y=\begin{bmatrix}5\\2\end{bmatrix}.
+\]
 \end{question}
 \begin{solution}
-由 $X^{-1}$ 的两列，$\theta_1=[-1,5]^{\mathsf T}/13$、$\theta_2=[3,-2]^{\mathsf T}/13$ 分别复制 $[1,0]^{\mathsf T}$、$[0,1]^{\mathsf T}$。要复制支付 $y=[5,2]^{\mathsf T}$，先把它写成五份第一状态阿罗证券加两份第二状态阿罗证券，再换成可交易证券：
+\textbf{（1）逐状态复制阿罗证券。}设 $\theta=[a,b]^{\mathsf T}$，其中 $a,b$ 分别是第一、第二只可交易证券的持仓份数。由 $X$ 的两行，组合在状态 1 的支付为 $2a+3b$，在状态 2 的支付为 $5a+b$。两只阿罗证券分别只在自己的状态支付 $1$，因此各自的复制持仓满足
 \[
- \theta=X^{-1}y=5\theta_1+2\theta_2
- =\frac1{13}\begin{bmatrix}1\\21\end{bmatrix},\qquad
- X\theta=\frac1{13}\begin{bmatrix}2+63\\5+21\end{bmatrix}
- =\begin{bmatrix}5\\2\end{bmatrix}.
+ \text{状态 1 的阿罗证券}\quad
+ \begin{cases}
+  2a+3b=1,\\
+  5a+b=0,
+ \end{cases}
+ \qquad
+ \text{状态 2 的阿罗证券}\quad
+ \begin{cases}
+  2a+3b=0,\\
+  5a+b=1.
+ \end{cases}
+\]
+两个方程组的系数矩阵都是 $X$，右端分别是单位支付列向量 $\mathbf 1_1,\mathbf 1_2$。将右端列向量分别左乘 $X^{-1}$，得到唯一的复制持仓
+\[
+ \theta_1=X^{-1}\begin{bmatrix}1\\0\end{bmatrix}
+ =\frac1{13}\begin{bmatrix}-1\\5\end{bmatrix},
+ \qquad
+ \theta_2=X^{-1}\begin{bmatrix}0\\1\end{bmatrix}
+ =\frac1{13}\begin{bmatrix}3\\-2\end{bmatrix}.
+\]
+这正是 $H=X^{-1}$ 的两列。负分量表示卖空对应的可交易证券。记 $S=[S_1,S_2]^{\mathsf T}$，两只阿罗证券的复制成本分别为
+\[
+ S^{\mathsf T}\theta_1=\frac{-S_1+5S_2}{13},
+ \qquad
+ S^{\mathsf T}\theta_2=\frac{3S_1-2S_2}{13}.
 \]
 
-复制成本为 $(S_1+21S_2)/13$。阿罗证券不必实际挂牌交易，能用已有证券复制即可。
+\textbf{（2）复制目标支付 $y$。}由于 $y=5\mathbf 1_1+2\mathbf 1_2$，把第一只阿罗证券的复制持仓取五份、第二只取两份，再相加，得到
+\[
+ \theta=5\theta_1+2\theta_2=X^{-1}y
+ =\frac1{13}\left(5\begin{bmatrix}-1\\5\end{bmatrix}
+                  +2\begin{bmatrix}3\\-2\end{bmatrix}\right)
+ =\frac1{13}\begin{bmatrix}1\\21\end{bmatrix}.
+\]
+代回 $X$ 逐状态核对支付，并按同一持仓计算当期成本，
+\[
+ X\theta
+ =\frac1{13}\begin{bmatrix}2\cdot1+3\cdot21\\5\cdot1+1\cdot21\end{bmatrix}
+ =\begin{bmatrix}5\\2\end{bmatrix},
+ \qquad
+ S^{\mathsf T}\theta=\frac{S_1+21S_2}{13}.
+\]
+
+这里用阿罗证券分解目标支付，实际交易只需按 $\theta$ 持有两只可交易证券。
 \end{solution}
 \end{tcolorbox}
 
 \section{套利}\label{sec:wj-four-arbitrage}
-\subsection{组合成本与套利的定义}
-\begin{tcolorbox}[knowledge,title=组合成本、支付与有限责任]
-记交易证券的 0 期价格向量为 $S=\begin{bmatrix}S_1 \\ \vdots \\ S_N\end{bmatrix}$。组合 $\theta=\begin{bmatrix}\theta_1 \\ \vdots \\ \theta_N\end{bmatrix}$ 的 0 期成本为 $S^{\mathsf T}\theta$，1 期支付为 $X\theta$。从支付 $X$ 到价格 $S$ 的映射称为\textbf{资产定价关系}（资产定价模型）。若 $X\theta\ge 0$，称该组合在 1 期满足\textbf{有限责任}。
-\end{tcolorbox}
-
-\begin{tcolorbox}[knowledge,title=向量不等号与净现金流]
-对列向量 $z$，$z\ge0$ 指各分量非负，$z>0$ 指 $z\ge0$ 且 $z\ne0$（至少一个分量为正），$z\gg0$ 才指每个分量都严格为正。套利的净现金流在各时点、各状态均非负，且至少一项严格为正。
-\end{tcolorbox}
-
-\begin{tcolorbox}[knowledge]
-\WJFourDefinition{def:wj-four-1}组合 $\theta$ 构成\textbf{套利机会}，若同时满足：
-\begin{enumerate}
-    \item $S^{\mathsf T}\theta\le 0$（0 期净支出非正）；
-    \item $X\theta\ge 0$（1 期各状态支付非负）；
-    \item 上述两式中\textbf{至少有一个严格不等式}成立（0 期严格收入或某状态严格正支付）。
-\end{enumerate}
-把价格的负值行 $-S^{\mathsf T}$ 放在未来支付矩阵 $X$ 上方，得到扩展支付矩阵 $A$。它将持仓 $\theta$ 换算成扩展支付向量
+% 教材印刷第 52—55 页，教师课件第 12—14 页。
+上一节给定 $\Omega\times N$ 的支付矩阵 $X$，考察交易证券可以组合出哪些未来支付。$X$ 的行按未来状态排列，列按证券排列，元素 $x_{\omega,n}$ 是一份证券 $n$ 在状态 $\omega$ 的支付金额。现在引入 $N\times1$ 的当期价格列向量
 \[
- A=\begin{bmatrix}-S^{\mathsf T}\\ X\end{bmatrix},
- \qquad
- A\theta=\begin{bmatrix}-S^{\mathsf T}\theta\\ X\theta\end{bmatrix}.
+ S=\begin{bmatrix}S_1\\\vdots\\S_N\end{bmatrix},
 \]
-向量的第一项是 0 期净收入，其余各项是 1 期各状态的净支付。等价地，套利要求 $A\theta\ge0$ 且 $A\theta\ne0$。
+其中每个 $S_n$ 是一份证券 $n$ 的价格。
+
+从证券支付 $X$ 到价格 $S$ 的映射称为\textbf{资产定价关系}（asset pricing relation），也称\textbf{资产定价模型}（asset pricing model）。第二讲在给定价格、偏好和禀赋下分析个人选择，第三讲进一步要求个人选择在均衡价格下能够出清。本节先把偏好、禀赋等具体设定搁置，直接比较同一证券组合的当期成本与未来支付，看哪些报价会带来套利机会。
+
+组合的净交易量记为 $N\times1$ 的列向量
+\[
+ \theta=\begin{bmatrix}\theta_1\\\vdots\\\theta_N\end{bmatrix}\in\mathbb R^N.
+\]
+
+每个分量 $\theta_n$ 是一个实数，表示第 $n$ 只证券的净交易份数。$\theta_n>0$ 表示买入，$\theta_n<0$ 表示卖空。在无摩擦市场中，可按同一报价买入或卖空任意数量的证券，因此各分量可取任意实数。
+
+把各证券的买入支出与卖空收入合计，得到第 $0$ 期的净成本 $S^{\mathsf T}\theta=\sum_n S_n\theta_n$，是一个数。未来支付则要逐状态记录。用每只证券的净交易份数 $\theta_n$ 乘它的支付列 $X_{\cdot,n}$，再把各列加总，得到 $\Omega\times 1$ 的净支付列向量 $X\theta=\sum_n\theta_n X_{\cdot,n}$。它的第 $\omega$ 个分量 $(X\theta)_\omega=\sum_n x_{\omega,n}\theta_n$ 是该状态的净支付金额。
+
+因此，交易带来的消费改变量，当期是数值 $-S^{\mathsf T}\theta$，未来是列向量 $X\theta$。按\WJEqRef{eq:wj-2-6}{第二讲个人选择问题的预算关系~}，$c_0=e_0-S^{\mathsf T}\theta$ 是当期消费金额，$c_1=e_1+X\theta$ 是按状态排列的未来消费列向量。
+
+单只证券或证券组合的未来支付都可能在某个状态为负，负的未来支付称为\textbf{责任}（liability）。若 $(X\theta)_\omega<0$，持有该组合的人须在状态 $\omega$ 净交付 $-(X\theta)_\omega$ 单位消费品。若 $X\theta\ge0$，则每个状态的净支付都非负，称这个组合具有\textbf{有限责任}（limited liability，即组合在任何未来状态都无须净交付）。若获得这样的组合还无须当期净支出，并且至少有一处能收到正的净支付，就出现了套利。
+
+沿用第二讲的向量不等式约定，$z\ge0$ 表示所有分量非负，$z>0$ 表示所有分量非负且至少一项为正，$z\gg0$ 表示每一项均严格为正。
+
+\Needspace{6\baselineskip}
+\begin{tcolorbox}[knowledge]
+\WJFourDefinition{def:wj-four-1}满足下列条件的证券组合 $\theta$ 称为\textbf{套利}（arbitrage）或\textbf{套利机会}（arbitrage opportunity）：
+\begin{enumerate}
+    \item 当期净成本 $S^{\mathsf T}\theta\le0$；
+    \item 未来净支付 $X\theta\ge0$，即每个分量都非负；
+    \item 至少有一个不等式严格成立。
+\end{enumerate}
 \end{tcolorbox}
 
-\subsection{三类套利与融资方式}
-\begin{tcolorbox}[knowledge,title=三类套利]
-按 0 期净收入和 1 期各状态支付，套利机会分为三类。
+把价格行 $-S^{\mathsf T}$ 放在 $X$ 上方，得到 $(\Omega+1)\times N$ 的扩展支付矩阵 $A$。它乘以净交易列向量 $\theta$，得到 $(\Omega+1)\times1$ 的扩展支付列向量 $A\theta$
+\[
+ A=\begin{bmatrix}-S^{\mathsf T}\\X\end{bmatrix},
+ \qquad
+ A\theta=\begin{bmatrix}-S^{\mathsf T}\theta\\X\theta\end{bmatrix}.
+\]
+
+套利条件等价于 $A\theta>0$。首项非负对应当期无须净支出，其余各项非负对应未来各状态均无净支付义务。至少一个分量为正，意味着当期有净收入、未来至少一个状态有正支付，或两者兼有。
+
+按正的净流入出现在哪里，套利分为三类。
 \begin{itemize}
-    \item \textbf{第 1 类套利}满足 $S^{\mathsf T}\theta<0$ 且 $X\theta=0$。0 期有净收入，1 期支付恒为零。\mbox{即“当期白捡钱”。}
-    \item \textbf{第 2 类套利}满足 $S^{\mathsf T}\theta=0$ 且 $X\theta>0$。0 期净成本为零，1 期各状态支付均非负，且至少有一个状态为正。即“空手套回报”。
-    \item \textbf{第 3 类套利}满足 $S^{\mathsf T}\theta<0$ 且 $X\theta>0$。0 期有净收入，1 期各状态支付均非负，且至少有一个状态为正。即“当期白捡钱，未来还有机会赚钱”。
+    \item \textbf{第 1 类套利}（$S^{\mathsf T}\theta<0$ 且 $X\theta=0$）。建立组合时就收到一笔正的净收入（“白捡钱”），未来每个状态的净支付都是零。因此，这笔收入是确定的，未来也无须履行任何净支付义务。
+    \item \textbf{第 2 类套利}（$S^{\mathsf T}\theta=0$ 且 $X\theta>0$）。建立组合无须当期净投入，未来各状态均无净支付义务，且至少有一个状态能收到正支付（“空手套白狼”）。这类零净成本的头寸也称为\textbf{套利组合}（arbitrage portfolio）。若支付随状态变化，不确定的是将来收到多少，某些状态可能收到零。
+    \item \textbf{第 3 类套利}（$S^{\mathsf T}\theta<0$ 且 $X\theta>0$）。建立组合时有净收入，未来各状态支付非负且至少一项为正，兼有前两类的特征。若市场上同时有第 1 类和第 2 类套利，把两笔交易合并就会得到第 3 类套利。
 \end{itemize}
-\end{tcolorbox}
 
-教材把第 2 类中初始净成本为零的组合也称为\textbf{套利组合}（arbitrage portfolio）。初始净成本为零时，卖空收入恰好覆盖买入成本。初始净成本为负时，卖空收入覆盖买入成本后还有余额。三类套利都无需投入自己的初始资金，也没有负的未来净支付，这就是把套利比作“免费的午餐”的原因。
+下面的例子用同一组报价说明前两类套利如何产生。买入与卖空可以使未来支付完全抵消，也可以在当期收支相抵的同时留下正的未来支付。
 
 \Needspace{10\baselineskip}
-\begin{tcolorbox}[example]
+\begin{tcolorbox}[example,breakable]
 \begin{question}
-\WJFourExample{ex:wj-four-1}三只证券的价格写在树的根上，支付写在各枝：
+\WJFourExample{ex:wj-four-1}市场有 $A,B,C$ 三只证券。各树的根节点标出当期价格，三条枝依次标出状态 $1,2,3$ 的支付。
 \begin{center}
 \begin{tabular}{@{}c@{\quad}c@{\quad}c@{}}
 \textbf{A} & \textbf{B} & \textbf{C} \\[0.35em]
@@ -216,102 +351,181 @@
 \WJEventTree[left={$2$},stem]{2,0,0}
 \end{tabular}
 \end{center}
-即 $S^{\mathsf T}=[1,\,1,\,2]$，$X=\begin{bmatrix}1&0&2\\1&2&0\\1&2&0\end{bmatrix}$。找出第 1 类和第 2 类套利组合。
+因此，当期价格列向量 $S$ 为 $3\times1$，支付矩阵 $X$ 为 $3\times3$。$X$ 的行按状态 $1,2,3$ 排列，列按证券 $A,B,C$ 排列。
+\[
+ S=\begin{bmatrix}1\\1\\2\end{bmatrix},
+ \qquad
+ X=\begin{bmatrix}1&0&2\\1&2&0\\1&2&0\end{bmatrix}.
+\]
+找出一个第 1 类和一个第 2 类套利组合，分别说明当期成本和未来支付。
 \end{question}
 \begin{solution}
+% 例中教材用下标 1、2 编号组合，改用括号上标以区分一般向量的分量下标。
+将两组净交易记为 $\theta^{(1)}$、$\theta^{(2)}$，括号上标是组合编号。每个列向量都按 $A,B,C$ 的顺序记录交易份数。
 
-组合 $\theta_1=[2;\,-1;\,-1]$ 买入 $2$ 单位证券 $A$，卖出 $B,C$ 各 $1$ 单位。组合 $\theta_2=[2;\,0;\,-1]$ 买入 $2$ 单位证券 $A$，卖出 $1$ 单位 $C$。用\WJRef{def:wj-four-1}{定义~}[（套利机会）] 的扩展支付矩阵计算，
+\textbf{第 1 类套利。}取 $\theta^{(1)}=[2,-1,-1]^{\mathsf T}$，买入两份 $A$ 付出 $2$，卖空 $B,C$ 各一份分别收到 $1$ 和 $2$。逐状态将买入的支付减去卖空要交付的支付，得到
 \[
- A\theta_1=\begin{bmatrix}1\\0\\0\\0\end{bmatrix},
+ S^{\mathsf T}\theta^{(1)}=2-1-2=-1,
  \qquad
- A\theta_2=\begin{bmatrix}0\\0\\2\\2\end{bmatrix}.
+ X\theta^{(1)}=\begin{bmatrix}2-0-2\\2-2-0\\2-2-0\end{bmatrix}
+           =\begin{bmatrix}0\\0\\0\end{bmatrix}.
 \]
 
-读每列的第一项可知，$\theta_1$ 当期净收入为 $1$，$\theta_2$ 当期净收入为零。其余三项是未来支付，因此 $\theta_1$ 是第 1 类套利，$\theta_2$ 是第 2 类套利。第 1 类套利来自相同支付的价格差异。支付 $[2;2;2]$ 可由 $2$ 单位证券 $A$ 以成本 $2$ 复制，也可由 $B,C$ 各 $1$ 单位以成本 $3$ 复制。
+所以当期净收入为 $1$，三个未来状态的净支付都是零。要看出为什么选这个头寸，把两份 $A$ 和各买一份 $B,C$ 的组合分别列出。它们的持仓分别为 $[2,0,0]^{\mathsf T}$ 和 $[0,1,1]^{\mathsf T}$，支付与成本为
+\[
+ \begin{array}{c|c|c}
+  \text{组合} & \text{未来支付} & \text{当期成本}\\ \hline
+  2A & [2,2,2]^{\mathsf T} & 2\\
+  B+C & [0,2,2]^{\mathsf T}+[2,0,0]^{\mathsf T}=[2,2,2]^{\mathsf T} & 1+2=3
+ \end{array}
+\]
+
+两边复制同一笔支付，成本却相差 $1$。买入较便宜的两份 $A$，同时卖空较贵的 $B+C$，就是把两组持仓相减，得到 $\theta^{(1)}$。未来的收付逐状态抵消，价差成为当期净收入。
+
+\textbf{第 2 类套利。}再比较两份 $A$ 和一份 $C$。两者都值 $2$，且都在状态 $1$ 支付 $2$，但在状态 $2$ 和 $3$，两份 $A$ 各支付 $2$，一份 $C$ 的支付为零。于是买入两份 $A$、卖空一份 $C$，得到 $\theta^{(2)}=[2,0,-1]^{\mathsf T}$。当期成本和未来净支付为
+\[
+ S^{\mathsf T}\theta^{(2)}=2-2=0,
+ \qquad
+ X\theta^{(2)}=\begin{bmatrix}2-2\\2-0\\2-0\end{bmatrix}
+           =\begin{bmatrix}0\\2\\2\end{bmatrix}.
+\]
+
+卖空所得恰好支付买入成本。状态 $1$ 的收付相抵，状态 $2$ 和 $3$ 各留下 $2$，所以 $\theta^{(2)}$ 是第 2 类套利。
 \end{solution}
 \end{tcolorbox}
+
+在\WJRef{ex:wj-four-1}{例~}中，只需用公开报价和各可能状态的支付，就能检验两笔交易是否满足套利条件。以买入两份 $A$、卖空一份 $C$ 的第 2 类套利为例。只要三个状态仍是可能状态，改变状态概率可能影响收到 $2$ 的概率和未来支付的期望值，各状态的支付仍为 $[0,2,2]^{\mathsf T}$。因此，套利判断只依赖 $S$ 和 $X$，无须知道每个状态发生的概率，也无须掌握关于未来状态的私有预测。
+
+这里假定所有参与者都知道证券的报价和逐状态支付。在无摩擦市场中，只要发现套利机会，任何参与者都能按同一报价建立相应组合。生产者独自掌握一种成本更低的生产方法时，只有能使用这项技术的人能赚取这笔利润。交易者若掌握别人不知道的未来信息，也可能凭更准确的判断在交易中获利，但这种机会取决于他特有的信息。套利所需的价格和支付信息为所有人共有，利用机会的交易也向所有人开放。
+
+给定 $X$，如果报价 $S$ 允许套利，参与者就可以在原有交易上加做这笔组合，使当期和未来各状态的消费都不减少，并至少在一处增加。下一节据此考察这样的报价能否成为均衡价格。
 
 \section{无套利原理}\label{sec:wj-four-no-arbitrage}
-\begin{tcolorbox}[knowledge]
-\WJFourDefinition{def:wj-four-2}证券市场上不存在套利机会，称为满足\textbf{无套利原理}（no-arbitrage principle）。
-\end{tcolorbox}
-\subsection{均衡排除套利}
-套利机会只依赖公开的支付 $X$ 与价格 $S$，不依赖私人信息或对状态概率的主观信念。
+% 教材印刷第 55—56 页，教师课件第 15—20 页。
+\textbf{给定支付矩阵 $X$，证券价格 $S$ 不能任意设定，否则可能出现套利机会。}回到\WJRef{ex:wj-four-1}{例~}的第 2 类套利。按例中的报价，卖空一份 $C$ 的收入恰好付清买入两份 $A$ 的成本，状态 $1$ 的收付相抵，状态 $2$ 和 $3$ 各有 $2$ 单位的净支付。
+
+给定这组报价，在无摩擦市场中，参与者可以在原有头寸上按 $2:1$ 的比例继续买入 $A$、卖空 $C$。每追加一份组合，状态 $2$ 和 $3$ 的消费就各增加 $2$，当期和状态 $1$ 的消费保持原样。对满足不满足性公理的参与者来说，追加交易后的消费计划严格更好。任意有限的头寸都能这样改进，因此这组报价下没有最优头寸，也就无法成为均衡报价。
+
+从全市场看，有同样偏好的参与者也会想做这笔交易。对 $A$ 的买入需求会给 $S_A$ 带来上行压力，对 $C$ 的卖出意愿会给 $S_C$ 带来下行压力。两种变化都会抬高组合的净成本。一旦建立这个组合需要投入当期资源，这笔交易就不再是套利。下面的定理将例子中的理由推广到任意套利组合。
 
 \begin{tcolorbox}[knowledge]
-\WJFourTheorem{thm:wj-four-2}在无摩擦市场中，若至少一名参与者对每个非负、非零的消费增量均严格偏好，则\WJLink{sec:wj-three-equilibrium}{市场均衡}中不存在套利机会。
+\WJFourTheorem{thm:wj-four-2}在市场均衡中不存在套利机会。
+
+这一结论要求市场无摩擦，并且至少一名参与者的偏好满足不满足性公理。
 \end{tcolorbox}
 
-% 来源：教材第 54 页、教师 PPT 第 15—20 页。以一次消费改进证明最优性矛盾。
 \begin{solution}[label-content={证明},blank-type=none]
-反设均衡价格下存在套利 $\theta$。给任一参与者原有证券头寸再加上 $\theta$，同时把初始净收入用于 0 期消费，消费可由 $c_k$ 提高为
+用反证法。给定支付矩阵 $X$，设 $S$ 是均衡价格，$\{c_k\}_{k=1}^K$ 是均衡消费配置，并假设在这组价格下存在套利组合 $\theta$。按\WJRef{def:wj-four-1}{定义~}[（套利机会）]，它满足
 \[
- c'_k=c_k+A\theta
- \ge c_k,\qquad c'_k\ne c_k.
+ S^{\mathsf T}\theta\le 0,\qquad X\theta\ge 0,
+ \qquad \text{且 }S^{\mathsf T}\theta<0\text{ 或 }X\theta>0.
 \]
 
-这里 $A\theta$ 是\WJRef{def:wj-four-1}{定义~}[（套利机会）] 中的扩展支付向量，恰好给出两个时期的消费增量。取满足定理单调性条件的参与者，便有 $U_k(c'_k)>U_k(c_k)$，与其均衡消费最优矛盾。
+其中，$X\theta>0$ 表示各状态的净支付都非负，且至少一个状态的净支付为正。
+
+取一名满足\WJRef{axiom:wj-two-1}{第二讲的公理~}[（不满足性）]的参与者 $k$，记实现其均衡消费计划 $c_k$ 的净交易为 $\theta_k^*$。在无摩擦市场中，他可以按同一组价格 $S$ 在原交易上追加 $\theta$。把新交易 $\theta_k^*+\theta$ 代入\WJEqRef{eq:wj-2-6}{第二讲的证券交易预算关系~}，得到
+\[
+ c'_k=\begin{bmatrix}
+   e_{k,0}-S^{\mathsf T}(\theta_k^*+\theta)\\
+   e_{k,1}+X(\theta_k^*+\theta)
+  \end{bmatrix}
+ =\underbrace{\begin{bmatrix}
+   e_{k,0}-S^{\mathsf T}\theta_k^*\\
+   e_{k,1}+X\theta_k^*
+  \end{bmatrix}}_{c_k}
+  +\underbrace{\begin{bmatrix}-S^{\mathsf T}\theta\\ X\theta\end{bmatrix}}_{A\theta}
+  =c_k+A\theta.
+\]
+
+先检查新计划是否可行。由于 $S^{\mathsf T}\theta\le0$，追加交易无须投入额外的当期资源，当期消费不会减少。由于 $X\theta\ge0$，未来各状态的消费也不会减少。因此 $c'_k\ge c_k\ge0$。新计划可以由净交易 $\theta_k^*+\theta$ 实现，因而仍在参与者的预算集内。
+
+再看哪一处消费严格增加。按当期净成本分两种情形。
+\begin{enumerate}
+    \item \textbf{净成本为零（第 2 类套利）。}若 $S^{\mathsf T}\theta=0$，追加交易在当期收支相抵，当期消费不变。套利条件此时要求 $X\theta>0$，所以至少有一个未来状态的消费严格增加。
+    \item \textbf{净成本为负（第 1 类或第 3 类套利）。}若 $S^{\mathsf T}\theta<0$，追加交易带来净收入 $-S^{\mathsf T}\theta>0$，所以当期消费严格增加。未来消费在 $X\theta=0$ 时保持原样，在 $X\theta>0$ 时至少有一个状态也会增加。
+\end{enumerate}
+
+两种情形下，$c'_k-c_k=A\theta>0$，即消费逐项不减且至少一项严格增加。由不满足性，$c'_k\succ_k c_k$。而\WJRef{sec:wj-two-equilibrium}{第二讲第~}[~节（市场均衡）]要求参与者 $k$ 在给定价格和禀赋下，从预算集中选出最优消费计划。既然 $c'_k$ 可行且严格优于 $c_k$，原计划就无法满足个人最优条件。这与 $c_k$ 是均衡消费计划矛盾，所以均衡中不存在套利机会。
 \end{solution}
 
-\subsection{价格约束与市场均衡}
-市场均衡同时要求个人最优与市场出清，无套利是其中的必要条件。信息有效性考察价格对信息的反映程度，本章的无套利条件则直接比较逐状态支付与价格。无摩擦描述买卖与融资的交易条件，无套利约束给定支付下的证券价格。例如，\WJRef{ex:wj-four-1}{例~} 的市场允许自由交易，但其报价产生套利。
-% PPT 第 17 页将无套利与无摩擦等同；此处按制度条件与价格约束区分。
+均衡要求每个人都选到了最优计划，因此只需一名参与者满足不满足性，套利就会与均衡相矛盾。证明只用到参与者对消费改进的偏好，无须指定效用函数的形式、状态概率或禀赋分布。这使无套利可以作为一般的定价原理。
 
-% 来源：教师 PPT 第 18—20 页。
-\begin{tcolorbox}[example,title=课堂例题：跨市场的一价定律]
-设同一时刻、同一可交割黄金在两个市场分别报价 $1900$ 与 $1905$ 美元。假设可同时成交、自由卖空和交割，且没有交易与运输成本。买入低价黄金、卖出高价黄金，立即收入 $5$ 美元，净实物头寸为零，构成第 1 类套利。
+\begin{tcolorbox}[knowledge]
+\WJFourDefinition{def:wj-four-2}\textbf{无套利原理}（principle of no-arbitrage）：证券市场中不存在套利机会。
 \end{tcolorbox}
-买入使低价市场的需求增加，卖出使高价市场的供给增加，价差因此受到收窄的压力。有交易成本时，可执行的净价差须扣除交易、运输等成本。
-% PPT 第 19 页的中点报价是调整示意，均衡价格并非由两地初始报价唯一确定。
 
-\section{资产定价基本原理}\label{sec:wj-four-pricing}
-给定各只证券在不同状态下的支付，什么样的报价能排除套利？我们先从一笔可复制的支付入手，看看它的价格如何确定。
+无套利原理把证券的未来支付与当期价格联系起来。以两份 $A$ 减一份 $C$ 为例，给定支付矩阵，这个组合的未来净支付为 $[0,2,2]^{\mathsf T}$。如果当期净成本 $2S_A-S_C$ 为零或为负，这笔交易就满足\WJRef{def:wj-four-1}{定义~}[（套利机会）]。因此，要排除这笔套利，报价必须满足 $2S_A>S_C$。其他组合的支付也会对报价施加相应的限制。
 
-\subsection{定价算子与一价定律}
-给定一笔可复制的未来支付 $x$，自然会想到用复制组合的当期成本给它定价。同一笔支付有时可以用不同的组合复制，这些组合的成本会一样吗？
+在上述假设下，无套利是市场均衡的必要条件。要由一组无套利报价确认市场均衡，还须在这组报价下求出各参与者的最优净交易 $\theta_k^*$，并检验这些交易能否使每只证券出清，即 $\sum_k\theta_k^*=0$。
 
-% 教材印刷第 56—57 页及手写批注、教师 PPT 第 21 页：由未来支付映射到当期价格。
+% 教材第 56 页与课件第 17 页从建模角度联系无套利与无摩擦。
+定理用到两个前提。一是：\textbf{至少一名参与者满足不满足性}，使他愿意为了增加消费而追加套利交易。二是：\textbf{\WJLink{sec:wj-two-frictions}{市场无摩擦}}，使他能够按给定报价、无须支付交易费用地把这个组合加到原头寸上。把不满足性视为通常成立的偏好条件时，采用无套利原理所依赖的主要市场简化就是忽略交易摩擦。有交易成本时，需要按实际买卖价格和费用计算净成本。有卖空限制时，还要检查交易能否执行。
+
+商品和劳动力市场中的交易成本与交易限制往往较为明显。相比之下，许多证券的发行和交易成本较低，在相关定价问题中可以近似忽略。因此，无摩擦市场中的无套利条件可以作为证券定价的起点。
+
+% 教师课件第 18—20 页。
+\begin{tcolorbox}[example,title=课件补充：黄金跨市场套利]
+设同一时刻，伦敦和纽约对同一种可交割黄金的报价分别为每盎司 $1900$ 和 $1905$ 美元，并且可以同时成交、自由卖空和交割，交易与运输均无成本。在伦敦买入一盎司，在纽约卖出一盎司，当期净收入为 $1905-1900=5$ 美元。用买入的黄金完成卖出合同的交割，便没有剩余的实物头寸或未来净支付义务，构成第 1 类套利。
+
+买入增加伦敦的需求，卖出增加纽约的供给，价差因而有收窄的压力。如果存在确定的交易和运输成本，就要从价差中扣除这些成本。价差降到刚好覆盖成本时，按这个方向交易已无净收益。
+\end{tcolorbox}
+
+给定支付矩阵，无套利究竟对价格施加哪些约束？\WJRef{sec:wj-four-pricing}{第~}[~节（资产定价基本定理）]先从复制同一笔未来支付的不同组合入手，考察它们的当期成本必须满足什么关系。
+
+\section{资产定价基本定理}\label{sec:wj-four-pricing}
+% 教材印刷第 56—59 页，教师课件第 21—24 页。
+按\WJRef{sec:wj-four-arbitrage}{第~}[~节（套利）]，资产定价关系描述证券的未来支付与当期价格如何对应。对市场上的 $N$ 只证券，支付矩阵 $X$ 的第 $n$ 列是 $x_n$，价格向量 $S$ 的第 $n$ 项是 $S_n$。若能用同一个函数 $V$ 按支付定价，就有 $S_n=V(x_n)$。本节从\WJRef{def:wj-four-2}{定义~}[（无套利原理）]出发，考察这个函数具有什么性质，以及能否用一组状态价格表示。
+
+\subsection{定价算子的基本性质}
 % 原书式 (4.1) 用标量 S 表示单只证券价格，此处用 s 与价格向量 S 区分。
 \begin{tcolorbox}[knowledge,title=定价算子]
-\textbf{定价算子}（估值算子）$V$ 把一笔可复制的未来支付 $x$ 映射为它的 0 期价格 $s$，即
+将一笔可复制的未来支付 $x$ 映射为它的当期价格 $s$ 的函数，称为\textbf{定价算子}（pricing operator），也称\textbf{估值算子}（valuation operator）。记为
 \begin{equation}
     s=V(x).
  \label{eq:wj-four-1}
 \end{equation}
 \end{tcolorbox}
 
-$x$ 列出各个未来状态下的支付金额，$s$ 则是为整笔支付给出的当期价格。由现有证券的组合所能实现的支付构成\textbf{可达支付空间}
+$x$ 是按未来状态排列的支付向量，$s$ 是这笔支付的当期价格。按\WJRef{sec:wj-four-market}{第~}[~节（一般市场结构）]，可达支付空间为
 \[
- \mathcal M=\{X\theta:\theta\in\mathrm R^N\}.
+ \mathcal M=\{X\theta:\theta\in\mathbb R^N\}.
 \]
 
-若 $x=X\theta$，则 $S^{\mathsf T}\theta$ 是组合 $\theta$ 复制支付 $x$ 的当期成本。用复制成本定义 $V(x)$ 的前提是，所有复制 $x$ 的组合成本都相同。
+给定 $x\in\mathcal M$，可以从复制组合 $\theta$ 的当期成本 $S^{\mathsf T}\theta$ 出发。要使\WJEqRef{eq:wj-four-1}{式~}给出只取决于 $x$ 的价格，必须先说明所有复制 $x$ 的组合成本相同。
 
-\WJRef{ex:wj-four-1}{例~} 中，两份证券 $A$ 与证券 $B,C$ 各一份都产生支付 $[2,2,2]^{\mathsf T}$，当期成本却分别为 $2$ 和 $3$。在这组报价下，同一笔支付的复制成本会随所选组合而变。
+\WJRef{ex:wj-four-1}{本讲的例~}[（三只证券的套利）]中，两份证券 $A$ 与证券 $B,C$ 各一份都产生支付 $[2,2,2]^{\mathsf T}$，当期成本却分别为 $2$ 和 $3$。在这组报价下，同一笔支付的复制成本会随所选组合而变。
 
 \begin{tcolorbox}[knowledge]
-\WJFourTheorem{thm:wj-four-3}\textbf{（一价定律）}在无套利市场中，具有相同支付的两个证券（或证券组合）的价格相同。即
+\WJFourTheorem{thm:wj-four-3}\textbf{（一价定律）}两个证券（或证券组合）如果在未来每个状态的支付都相同，那么它们的当期价格必定相同。即
 \begin{equation}
     x=y\implies V(x)=V(y).
  \label{eq:wj-four-2}
 \end{equation}
 
-这里的支付相同，是指 1 期每个状态的支付都相同。若两笔支付分别由组合 $\theta$ 和 $\eta$ 复制，那么 $X\theta=X\eta$ 时，两种复制方式的 0 期成本也相同，即 $S^{\mathsf T}\theta=S^{\mathsf T}\eta$。
+在无摩擦市场中，由不存在\WJRef{sec:wj-four-arbitrage}{第~}[~节所述的第 1 类套利]（当期有净收入，$S^{\mathsf T}\theta<0$，未来各状态的净支付为零$X\theta=0$）即可推出一价定律。
+
+\textbf{推论。}未来各状态的支付都为零的证券或证券组合，其当期价格为零，即 $V(0)=0$。
 \end{tcolorbox}
 
 \begin{solution}[label-content={证明},blank-type=none]
-若 $X\theta=X\eta$ 却 $S^{\mathsf T}\theta>S^{\mathsf T}\eta$，就卖出昂贵的组合 $\theta$，买入便宜的组合 $\eta$。两边的未来支付在每个状态都恰好抵消，当期却赚取了价差，构成第 1 类套利。成本差反向时，交换买卖即可。
+\textbf{一价定律。}取两个未来支付相同的组合 $\theta$ 和 $\eta$，即 $X\theta=X\eta$。假设它们的当期成本不同，把较贵的组合记为 $\theta$，则 $S^{\mathsf T}\theta>S^{\mathsf T}\eta$。在无摩擦市场中，可以按给定报价买入便宜的组合 $\eta$，同时卖空较贵的组合 $\theta$。合并后得到净头寸 $\eta-\theta$，它的当期净成本和未来净支付分别为
+\[
+ S^{\mathsf T}(\eta-\theta)=S^{\mathsf T}\eta-S^{\mathsf T}\theta<0,
+ \qquad
+ X(\eta-\theta)=X\eta-X\theta=0.
+\]
+
+卖空所得超过买入支出，差额是当期净收入。到了第 1 期，买入组合收到的支付恰好抵消卖空组合在每个状态的交付义务。因此这笔交易构成第 1 类套利，与假设矛盾。所以，只要 $X\theta=X\eta$，就有 $S^{\mathsf T}\theta=S^{\mathsf T}\eta$。这就使同一笔支付只有一个价格，得到\WJEqRef{eq:wj-four-2}{式~}。
+
+\textbf{零支付推论。}零持仓的未来支付和当期成本都为零。任取一个未来各状态支付都为零的组合，它与零持仓的支付相同。由一价定律，这个组合的当期成本也为零，因此 $V(0)=0$。
 \end{solution}
 
-因此，在无套利市场中，\textbf{为一笔可达支付定价，只要找到一种复制方式就够了}。可以定义 $V(X\theta)=S^{\mathsf T}\theta$，因为换用另一种复制方式会得到同一个价格。第 $n$ 只证券本身就能实现其支付 $X_n$，所以 $V(X_n)=S_n$。零持仓以零成本实现零支付，所以 $V(0)=0$。
+因此，给定可达支付 $x\in\mathcal M$，任选一个满足 $X\theta=x$ 的复制组合，都可用 $V(x)=S^{\mathsf T}\theta$ 定价。单独持有一份证券 $n$ 就得到支付 $x_n$，所以 $V(x_n)=S_n$。
 
-若一笔支付在每个状态都不低于另一笔，它的价格也至少一样高吗？这就要考察定价算子的单调性。
-
-\subsection{正性、单调性与线性}
-先把其中一笔取为零支付。它的价格为零，另一笔如果在各状态下都不低于零、且至少在一个状态下有正支付，价格就必须严格为正。然后再比较任意两笔可达支付。
+排除第 1 类套利保证同一支付有唯一价格。再排除第 2 类和第 3 类套利，就能确定正支付的价格符号，并按逐状态的支付大小比较价格。沿用\WJRef{sec:wj-four-arbitrage}{第~}[~节（套利）]的约定，$x>0$ 表示各状态支付都非负且至少一项为正，$x\gg0$ 表示每一项都严格为正。
 
 \begin{tcolorbox}[knowledge]
-\WJFourTheorem{thm:wj-four-4}\textbf{正性：}无套利时，非负、非零支付的证券价格严格为正：
+\WJFourTheorem{thm:wj-four-4}\textbf{（正性）}无套利时，若证券或组合在每个状态的支付都非负，且至少有一个状态的支付为正，则其价格严格为正：
 \begin{equation}
     x>0\implies V(x)>0.
  \label{eq:wj-four-3}
@@ -319,134 +533,67 @@ $x$ 列出各个未来状态下的支付金额，$s$ 则是为整笔支付给出
 \end{tcolorbox}
 
 \begin{tcolorbox}[knowledge]
-\WJFourTheorem{thm:wj-four-5}\textbf{单调性：}无套利时，定价算子 $V$ 递增：
+\WJFourTheorem{thm:wj-four-5}\textbf{（单调性）}无套利时，定价算子 $V$ 递增：
 \begin{equation}
     x_1\ge x_2\implies V(x_1)\ge V(x_2).
  \label{eq:wj-four-4}
 \end{equation}
 
-两笔可达支付中，若第一笔在每个状态下的支付都不低于第二笔，那么第一笔的当期价格也不低于第二笔。
+若 $x_1$ 在每个状态的支付都至少与 $x_2$ 一样多，价格也至少一样高。若至少有一个状态的支付更高，则 $V(x_1)>V(x_2)$。
 \end{tcolorbox}
 
 \begin{solution}[label-content={证明},blank-type=none]
-若 $x>0$ 而 $V(x)\le0$，买入它即为第 2 或第 3 类套利，故必须 $V(x)>0$。
+若 $x>0$，取一个复制它的组合。若其成本 $V(x)=0$，这是第 2 类套利。若成本 $V(x)<0$，这是第 3 类套利。排除这两种情形，便得到 $V(x)>0$。
 
-若 $x_1\ge x_2$ 却 $V(x_1)<V(x_2)$，买入 $x_1$、卖出 $x_2$，当期赚取价差，未来各状态的净支付也都非负，构成套利。若 $x_1-x_2>0$，两笔支付价格相等也会构成第 2 类套利，因为同一笔交易的当期净成本为零，未来至少在一个状态下有正支付。因此，这时有 $V(x_1)>V(x_2)$。
+若 $x_1=x_2$，一价定律给出价格相等。若 $x_1>x_2$，则买入复制 $x_1$ 的组合、卖出复制 $x_2$ 的组合。净支付 $x_1-x_2>0$，净成本为 $V(x_1)-V(x_2)$。由\WJRef{thm:wj-four-4}{定理~}[（正性）]，这样的净支付必须有正的成本，因此 $V(x_1)>V(x_2)$。合起来便得到\WJEqRef{eq:wj-four-4}{式~}。
 \end{solution}
 
-单调性比较两笔支付的价格。若把几笔支付按比例组合起来，又该如何定价？一价定律让我们可以直接用组成这笔新支付的组合成本来回答。
+一价定律还有一个直接应用。若一笔支付可以拆成几部分分别买卖，整笔交易的价格须等于各部分的成本之和。
 
 \begin{tcolorbox}[knowledge]
-\WJFourTheorem{thm:wj-four-6}\textbf{线性：}无摩擦且无套利市场中，可达支付上的定价算子是递增的线性算子：对任意 $a,b\in\mathrm{R}$ 以及支付 $x$、$y$，
+\WJFourTheorem{thm:wj-four-6}\textbf{（线性）}在无摩擦且无套利的市场中，定价算子是可达支付空间 $\mathcal M$ 上的递增线性算子。对任意 $a,b\in\mathbb R$ 以及可达支付 $x$、$y$，
 \begin{equation}
     V(ax+by)=aV(x)+bV(y).
  \label{eq:wj-four-5}
 \end{equation}
-
-从而 $V(0)=0$，并且存在向量 $\phi\in\mathrm{R}^{\Omega}$ 使 $V(x)=\phi^{\mathsf T}x$。
 \end{tcolorbox}
 
 \begin{solution}[label-content={证明},blank-type=none]
-分别复制 $x$、$y$，再持有 $a$ 倍与 $b$ 倍组合，得到支付 $ax+by$，成本为 $aV(x)+bV(y)$；一价定律要求它等于 $V(ax+by)$。允许负系数用到了卖空不受限的无摩擦假设。
-
-\textbf{向量表示。}在 $\mathcal M$ 中取一组基 $b_1,\ldots,b_r$，令 $B=[b_1,\ldots,b_r]$、$v=[V(b_1),\ldots,V(b_r)]^{\mathsf T}$。要用状态权重 $\phi$ 给每个基支付定价，就要同时满足 $b_j^{\mathsf T}\phi=V(b_j)$，合起来是 $B^{\mathsf T}\phi=v$。$B$ 的 $r$ 列线性无关，所以 $B^{\mathsf T}$ 的 $r$ 行线性无关，方程可解。任意可达支付 $x=Ba$ 都是这些基支付的线性组合，由线性定价可得
+设 $\theta$、$\eta$ 分别复制 $x$、$y$（$X\theta=x$，$X\eta=y$）。在无摩擦市场中，可以按任意实数 $a,b$ 持有这两个组合，负系数对应反向持有。新组合的支付和成本分别为
 \[
- V(x)=v^{\mathsf T}a=\phi^{\mathsf T}Ba=\phi^{\mathsf T}x.
+ X(a\theta+b\eta)=ax+by,\qquad
+ S^{\mathsf T}(a\theta+b\eta)=aV(x)+bV(y).
 \]
+
+由\WJRef{thm:wj-four-3}{定理~}[（一价定律）]，这个成本就是 $V(ax+by)$。特别地，若还有一只证券直接支付 $z=ax+by$，它的报价也必须等于同样的复制成本。再结合\WJRef{thm:wj-four-5}{定理~}[（单调性）]，可知 $V$ 是递增的线性算子。
 \end{solution}
 
-% 教材印刷第 57 页及教师 PPT 第 22 页：与 Arrow--Debreu 市场的状态价格公式对照。
-这个加权和与\WJRef{sec:wj-three-prices}{第~}[~节（状态价格）]的定价公式形式相同。在 Arrow--Debreu 市场，$\phi_\omega$ 就是\WJLink{def:wj-three-claim}{状态 $\omega$ 的阿罗证券}的价格，这只证券只在状态 $\omega$ 支付一单位。一般证券市场中，若有些阿罗证券既不直接交易，也无法由现有证券复制，就不能逐个用复制成本确定这些权重。无套利能否保证我们仍能找到一组严格为正的状态价格，同时解释所有交易证券的报价？
+线性也给出 $V(0)=0$。进一步，可从 $\mathcal M$ 选出一组基支付 $b_1,\ldots,b_r$。由于这些支付线性独立，$r$ 条方程 $b_j^{\mathsf T}\phi=V(b_j)$ 对 $\Omega$ 维权重 $\phi$ 至少有一组解。于是，对任意可达支付 $x=\sum_j a_jb_j$，线性给出
+\[
+ V(x)=\sum_{j=1}^r a_jV(b_j)
+ =\phi^{\mathsf T}\sum_{j=1}^r a_jb_j
+ =\phi^{\mathsf T}x=\sum_{\omega=1}^{\Omega}\phi_\omega x_\omega.
+\]
+
+% 原书第 57 页从表示式直接过渡到正权重；严格正表示的存在性由定理 4.7 保证。
+这个加权和与\WJEqRef{eq:wj-three-wealth}{第三讲的禀赋财富式~}中未来禀赋的市值 $\phi^{\mathsf T}e_1$ 形式相同。在 Arrow--Debreu 市场，阿罗证券直接交易，代入单位支付 $\mathbf1_\omega$ 就得到 $\phi_\omega=V(\mathbf1_\omega)>0$。一般市场上，若某个单位支付无法复制，前面的正性定理只能约束可达支付的价格，解基支付的方程也只保证得到一组权重。接下来要问的是，在无套利市场中，能否选到一组每个分量都严格为正的权重？
 
 \Needspace{9\baselineskip}
-\subsection{资产定价基本定理与 Stiemke 引理}
+\subsection{无套利与严格正状态价格}
 % 教材印刷第 57—58 页及手写批注、教师 PPT 第 22—23 页：强调同一组状态价格为所有交易证券定价。
 \begin{tcolorbox}[knowledge]
-\WJFourTheorem{thm:wj-four-7}\textbf{（资产定价基本定理）}市场\textbf{无套利}，当且仅当存在一组严格为正的状态价格 $\phi\gg0$，能同时给所有交易证券定价，即 0 期价格向量 $S$ 满足
+\WJFourTheorem{thm:wj-four-7}\textbf{（资产定价基本定理，Fundamental Theorem of Asset Pricing）}市场\textbf{无套利}，当且仅当存在一组严格为正的状态价格 $\phi\gg0$，能同时给所有交易证券定价，即 0 期价格向量 $S$ 满足
 \begin{equation}
-    S=X^{\mathsf T}\phi
-    =[X_{\cdot,1},\,\ldots,\,X_{\cdot,n},\,\ldots,\,X_{\cdot,N}]^{\mathsf T}\phi
-    =\begin{bmatrix}
-        X_{\cdot,1}^{\mathsf T}\\
-        \vdots\\
-        X_{\cdot,n}^{\mathsf T}\\
-        \vdots\\
-        X_{\cdot,N}^{\mathsf T}
-    \end{bmatrix}\phi.
+    S=(\phi^{\mathsf T}X)^{\mathsf T}=X^{\mathsf T}\phi.
  \label{eq:wj-four-6}
 \end{equation}
-
-状态价格 $\phi_\omega$ 是只在状态 $\omega$ 支付一单位的 0 期价值。支付矩阵 $X$ 的每一列对应一只交易证券。例如，$X_{\cdot,1}$ 是证券 $1$ 在各状态的支付列向量。
-
-证券 $n$ 在状态 $\omega$ 支付 $x_{\omega,n}$ 单位，按每单位 $\phi_\omega$ 计价，这笔支付的现值是 $x_{\omega,n}\phi_\omega$。加总各状态的现值，得到证券 $n$ 的价格 $S_n=\sum_{\omega=1}^{\Omega}x_{\omega,n}\phi_\omega=X_{\cdot,n}^{\mathsf T}\phi$。
-
-$X^{\mathsf T}$ 的第 $n$ 行正是 $X_{\cdot,n}^{\mathsf T}$。因此，用同一个 $\phi$ 与 $X^{\mathsf T}$ 的各行相乘，就依次得到全部 $N$ 只证券的价格，组成列向量 $S=[S_1,\ldots,S_N]^{\mathsf T}$。
 % 教材式 (4.6) 写作 S=(phi^T X)^T，与本式等价。
 \end{tcolorbox}
 
-如果能找到满足\WJEqRef{eq:wj-four-6}{式~} 的严格正状态价格 $\phi$（各未来状态的单位支付现值），一笔未来净支付非负且至少在一个状态下为正的组合就必须付出正成本。反过来，要从无套利推出 $\phi$ 的存在，可以先用 Stiemke 引理得到严格正的权重向量 $y$（$y_0$ 给 0 期净收入加权，$y_1$ 给 1 期各状态的净支付加权），再取 $\phi=y_1/y_0$。
+\WJEqRef{eq:wj-four-6}{状态价格公式~}的第 $n$ 个分量是 $S_n=\sum_{\omega=1}^{\Omega}\phi_\omega x_{\omega,n}$。同一个 $\Omega$ 维向量 $\phi$ 必须同时满足全部 $N$ 条定价等式。$\phi_\omega$ 是状态 $\omega$ 的单位支付的当期定价权重。若该单位支付可以复制，$\phi_\omega$ 就是它的复制成本。
 
-% 在跨页框外缓存图面，避免将框内的 XeTeX 颜色栈指令带入缓存 PDF。
-\newsavebox{\WJStiemkeFigure}
-\sbox{\WJStiemkeFigure}{\WJInputFigure{04_Stiemke引理}}
-
-% 教材引理 4.1（第 57—58 页）的扩展矩阵形式；一般引理证明见教材附录 F。
-\begin{tcolorbox}[knowledge]
-\WJFourLemma{lem:wj-four-stiemke}\textbf{（Stiemke 引理）}设 $m,n$ 为正整数，$A\in\mathrm R^{m\times n}$，以下两种情况恰有一种成立：
-\begin{enumerate}
- \item \textbf{存在非负且非零的输出向量。}存在 $\theta\in\mathrm R^n$，使 $A\theta\ge0$ 且 $A\theta\ne0$。
- \item \textbf{存在统一的严格正权重。}存在 $y\in\mathrm R^m$，使 $y\gg0$ 且 $A^{\mathsf T}y=0$。因此对任意 $\theta$，都有 $y^{\mathsf T}A\theta=0$。
-\end{enumerate}
-
-将引理用于套利问题时，沿用\WJRef{def:wj-four-1}{定义~}[（套利机会）] 中的扩展支付矩阵及对应的现金流向量。
-\[
- A=\begin{bmatrix}-S^{\mathsf T}\\ X\end{bmatrix},
- \qquad
- A\theta=\begin{bmatrix}-S^{\mathsf T}\theta\\ X\theta\end{bmatrix}.
-\]
-
-对这个 $A$，向量 $A\theta$ 的第一项是 0 期净收入，其余各项是 1 期各状态的净支付。情形（1）就是存在套利组合：任何一项都没有净支出，至少一项有净收入。
-
-市场无套利时，情形（2）保证所有组合可以用同一组正权重计价。0 期买入成本和未来各状态的支付按各自权重计值后，恰好相抵。把 0 期权重归一为 $1$，未来各状态的权重就是状态价格。
-\tcbline
-令 $L=\operatorname{Im}(A)$，$K=\{z\in\mathrm R^m:z\ge0,\ \mathbf1^{\mathsf T}z=1\}$。当两集合不相交时，取它们的最近点 $z^*\in K$、$\ell^*\in L$，并令 $y=z^*-\ell^*$。\WJRef{fig:wj-stiemke-separation}{图~} 给出一个二维示例。灰色虚线经过 $z^*$ 且平行于 $L$，$K$ 整体位于虚线上或箭头 $y$ 指向的一侧。
-\begin{center}
-\begin{minipage}{\linewidth}
-\WJFigureStart{fig:wj-stiemke-separation}%
-\centering
-\usebox{\WJStiemkeFigure}%
-\WJFigureCaption{由 $L$ 与 $K$ 的最近点构造权重向量}
-\end{minipage}
-\end{center}
-
-\begin{solution}[label-content={证明},blank-type=none]
-两种情况互相排斥。
-
-若 $A\theta$ 非负且非零，按严格为正的 $y$ 加权，$y^{\mathsf T}A\theta$ 必定大于零。但 $A^{\mathsf T}y=0$ 会使这个加权和等于零。
-
-令 $L=\operatorname{Im}(A)$，它收集所有能够写成 $A\theta$ 的向量。若 $L$ 中有一个非负且非零的向量，把它除以各分量之和，就得到单位单纯形中的一个点
-\[
- K=\{z\in\mathrm R^m:z\ge0,\ \mathbf1^{\mathsf T}z=1\}.
-\]
-
-缩放后的点仍属于子空间 $L$。反过来，$L\cap K$ 中的点本身就是 $L$ 中非负且非零的向量。因此，情形（1）不成立等价于 $L\cap K=\varnothing$。$K$ 紧且 $L$ 为闭子空间，二者在某对最近点 $z^*\in K$、$\ell^*\in L$ 处取得严格为正的距离。
-
-取从 $\ell^*$ 指向 $z^*$ 的向量 $y=z^*-\ell^*$。由于 $\ell^*$ 是 $z^*$ 在 $L$ 上的正交投影，$y$ 与 $L$ 垂直，所以 $A^{\mathsf T}y=0$。对任意 $z\in K$，沿 $z^*+t(z-z^*)$ 向 $z$ 移动仍在 $K$ 内。到 $\ell^*$ 的距离平方在 $t=0$ 处最小，因此右导数 $2y^{\mathsf T}(z-z^*)$ 非负。由此得到
-\[
- y^{\mathsf T}(z-z^*)\ge0,
- \qquad y^{\mathsf T}z\ge y^{\mathsf T}z^*
- =y^{\mathsf T}(\ell^*+y)=\|y\|^2>0.
-\]
-
-每个单位向量都在 $K$ 里。依次取 $z$ 为各单位向量，上式左端分别给出 $y$ 的各分量，所以 $y_i\ge\|y\|^2>0$。至此得到情形（2）。
-\end{solution}
-% 上述为教材附录分离结论的有限维几何展开：分离支付子空间与非负单位单纯形。
-\end{tcolorbox}
-
-\begin{solution}[label-content={证明},blank-type=none]
-
-
-\textbf{（存在严格为正的状态价格 $\Rightarrow$ 无套利）}若存在一组严格为正的状态价格 $\phi\gg0$，满足\WJEqRef{eq:wj-four-6}{式~}[（$S=X^{\mathsf T}\phi$）]，则任意组合 $\theta$ 都满足
+\begin{solution}[label-content={充分性（严格正状态价格推出无套利）},blank-type=none]
+若存在一组严格为正的状态价格 $\phi\gg0$，满足\WJEqRef{eq:wj-four-6}{式~}[（$S=X^{\mathsf T}\phi$）]，则任意组合 $\theta$ 都满足
 \[
  \underbrace{S^{\mathsf T}\theta}_{\text{0 期组合成本}}
  =(X^{\mathsf T}\phi)^{\mathsf T}\theta
@@ -456,75 +603,75 @@ $X^{\mathsf T}$ 的第 $n$ 行正是 $X_{\cdot,n}^{\mathsf T}$。因此，用同
 \]
 
 若未来支付全为零，上式给出的当期成本也为零，排除第 1 类套利。若未来支付非负且至少一个状态有正支付，由于每个 $\phi_\omega>0$，右边各项都非负，且至少一项严格为正。因此组合当期必须付出正成本，排除第 2、3 类套利。
-
-\textbf{（无套利 $\Rightarrow$ 存在严格为正的状态价格）}设市场 \textbf{无套利}。按\WJRef{def:wj-four-1}{定义~}[（套利机会）]，将 0 期净收入与 1 期各状态的净支付合在一起，得到
-\[
- A=\begin{bmatrix}-S^{\mathsf T}\\ X\end{bmatrix},
- \qquad
- A\theta=\begin{bmatrix}
- -S^{\mathsf T}\theta\\ X\theta
- \end{bmatrix}.
-\]
-
-其中 $-S^{\mathsf T}\theta$ 是 0 期净收入，所以 $A\theta\ge0$ 就是要求当期净收入和未来各状态的净支付都非负。在此基础上，$A\theta\ne0$ 要求至少有一项严格为正。存在这样的持仓 $\theta$，恰好就是存在套利。
-
-因此，无套利条件可写为
-\[
- \text{市场无套利}
- \quad\Longleftrightarrow\quad
- \nexists\,\theta\in\mathrm R^N\ \text{使得}\ A\theta\ge0\ \text{且}\ A\theta\ne0 \text{（即不存在持仓 $\theta$ 使 $A\theta>0$）}.
-\]
-
-在\WJRef{lem:wj-four-stiemke}{引理~}[（Stiemke 引理）]中，取 $m=1+\Omega$、$n=N$，矩阵就取上面的扩展支付矩阵 $A$。它有一行当期净收入、$\Omega$ 行未来各状态的净支付，每一列对应一只证券。引理的情形（1）要求存在这样的持仓 $\theta$，上式中的无套利条件恰好排除了它。两种情形恰有一种成立，因此情形（2）成立，存在 $y\in\mathrm R^{1+\Omega}$，使 $y\gg0$ 且 $A^{\mathsf T}y=0$。
-
-对每个持仓 $\theta$，都有 $y^{\mathsf T}A\theta=(A^{\mathsf T}y)^{\mathsf T}\theta=0$。因此同一组 $y$ 可用于所有组合，使当期与未来的净现金流在加权后恰好相抵。
-
-将 $y$ 写成当期权重 $y_0>0$ 和未来各状态的权重向量 $y_1\gg0$，展开矩阵等式，得到
-\[
- 0=A^{\mathsf T}y
- =\begin{bmatrix}-S & X^{\mathsf T}\end{bmatrix}
- \begin{bmatrix}y_0\\ y_1\end{bmatrix}
- =-y_0S+X^{\mathsf T}y_1.
-\]
-
-移项得 $y_0S=X^{\mathsf T}y_1$。两边除以 $y_0$，就把当期权重归一为 $1$。令 $\phi=y_1/y_0$，则 $S=X^{\mathsf T}\phi$。由于 $y_0>0$ 且 $y_1$ 的各分量都严格为正，所以 $\phi\gg0$。这就得到一组满足\WJEqRef{eq:wj-four-6}{式~} 的严格为正的状态价格。
 \end{solution}
 
-每只证券的报价都对 $\phi$ 加上一条约束。检验市场是否无套利，就是看这些约束能否被同一个严格正向量同时满足。市场不完全时，满足所有约束的向量可以有多个。
+反过来，从无套利推出严格正状态价格，要把任何组合都无法产生套利的条件转化成一组线性方程有严格正解。这一步用到以下引理。
+
+\begin{tcolorbox}[knowledge]
+\WJFourLemma{lem:wj-four-stiemke}\textbf{（Stiemke 引理）}设 $X\in\mathbb R^{m\times n}$、$S\in\mathbb R^n$。当且仅当存在 $\phi\in\mathbb R^m$ 满足 $\phi\gg0$ 且 $S=X^{\mathsf T}\phi$ 时，下面的集合为空：
+\[
+ \left\{\theta\in\mathbb R^n:
+ \begin{bmatrix}-S^{\mathsf T}\theta\\ X\theta\end{bmatrix}>0\right\}.
+\]
+\end{tcolorbox}
+
+这里的向量 $>0$ 指各分量非负且至少一项为正。一般矩阵形式及其证明见\WJLink{sec:wj-four-stiemke-proof}{本讲附录（Stiemke 引理的证明）}。
+
+\begin{solution}[label-content={必要性（无套利推出严格正状态价格）},blank-type=none]
+按\WJRef{def:wj-four-1}{本讲的定义~}[（套利机会）]，引理中的扩展支付向量 $[-S^{\mathsf T}\theta,(X\theta)^{\mathsf T}]^{\mathsf T}$ 包含一项当期净收入及各状态的未来净支付。无套利意味着不存在 $\theta$ 能让这些分量全部非负、至少一项为正，所以引理中的集合为空。取 $m=\Omega$、$n=N$，由\WJRef{lem:wj-four-stiemke}{本讲的引理~}[（Stiemke 引理）]得到一组 $\phi\gg0$，满足 $S=X^{\mathsf T}\phi$，从而同时为所有交易证券定价。
+\end{solution}
+
+定理给出的是严格正状态价格的存在性。计算时，每增加一只交易证券，就多出一条必须同时满足的定价等式。下面沿用\WJRef{ex:wj-four-1}{例~}的价格与支付，看看加入证券怎样改变严格正解的集合。
 
 \Needspace{5\baselineskip}
-\begin{tcolorbox}[example]
+\begin{tcolorbox}[example,breakable]
 \begin{question}
-\WJFourExample{ex:wj-four-2}市场依次加入\WJRef{ex:wj-four-1}{例~} 的证券 $A$、$B$、$C$。求每一步能为全部已有证券定价的严格正向量集合，并判断是否存在套利。
+\WJFourExample{ex:wj-four-2}市场依次加入\WJRef{ex:wj-four-1}{本讲的例~}[（三只证券的套利）]中的证券 $A,B,C$。三只证券的价格和三个状态下的支付如下。
+\begin{center}
+\begin{tabular}{@{}c@{\quad}c@{\quad}c@{}}
+\textbf{A} & \textbf{B} & \textbf{C} \\[0.35em]
+\WJEventTree[left={$1$},stem]{1,1,1} &
+\WJEventTree[left={$1$},stem]{0,2,2} &
+\WJEventTree[left={$2$},stem]{2,0,0}
+\end{tabular}
+\end{center}
+求每一步能为全部已交易证券定价的严格正向量集合，并判断是否存在套利。
 \end{question}
 \begin{solution}
-先只有证券 $A$，价格为 $1$，三个状态下支付均为 $1$。任一满足 $\phi_1+\phi_2+\phi_3=1$ 的 $\phi\gg 0$ 都能为它定价：
+先只有证券 $A$，价格为 $1$，三个状态下支付均为 $1$。买入任意正数量的 $A$ 都须在当期付费，卖空则在所有未来状态都有交付义务，所以单凭 $A$ 无法套利。定价时，将三个状态的单位支付现值相加，要求其和等于报价 $1$。全部严格正解为
 \[
     \Phi_A=\{\phi\gg 0:\phi_1+\phi_2+\phi_3=1\}.
 \]
 
-再加入证券 $B$，价格为 $1$，支付为 $[0;\,2;\,2]$。能为它定价的是
+$\Phi_A$ 包含无穷多组严格正解，例如 $[1/3,1/3,1/3]^{\mathsf T}$。按\WJRef{thm:wj-four-7}{定理~}[（资产定价基本定理）]，解集非空也说明只有 $A$ 的市场无套利。
+
+再加入证券 $B$，报价为 $1$，支付为 $[0,2,2]^{\mathsf T}$，所以它单独要求 $2\phi_2+2\phi_3=1$。能为它定价的是
 \[
     \Phi_B=\{\phi\gg 0:2\phi_2+2\phi_3=1\}.
 \]
 
-同时给 $A$、$B$ 定价的状态价格是交集
+由 $B$ 的报价得到 $\phi_2+\phi_3=\tfrac12$。把这个和代入 $A$ 的定价等式，得到 $\phi_1=\tfrac12$。同时给 $A$、$B$ 定价的状态价格是交集
 \[
     \Phi_A\cap\Phi_B=\{\phi\gg 0:\phi_1=\tfrac12,\;\phi_2+\phi_3=\tfrac12\},
 \]
 
-交集中包含 $[1/2,1/4,1/4]^{\mathsf T}\gg0$，所以 $A$、$B$ 的价格无套利；令 $\phi_2=t$、$\phi_3=1/2-t$，其中 $0<t<1/2$，还可得到多支严格正解。
+取 $\phi_2=t$、$\phi_3=1/2-t$，其中 $0<t<1/2$，便得到无穷多组严格正解，例如 $[1/2,1/4,1/4]^{\mathsf T}$。因此，加入 $B$ 缩小了定价权重的解集，市场仍然无套利。
 
-再加入证券 $C$，价格为 $2$，支付为 $[2;\,0;\,0]$。条件变成 $\phi_1=1$，
+再加入证券 $C$，报价为 $2$，支付为 $[2,0,0]^{\mathsf T}$，因此它单独要求 $2\phi_1=2$，即
 \[
     \Phi_C=\{\phi\gg 0:\phi_1=1\}.
 \]
 
-三者的交集是空集：$A,B$ 的报价要求 $\phi_1=\tfrac12$，$C$ 的报价却要求 $\phi_1=1$。这正是\WJRef{ex:wj-four-1}{例~} 中的价格冲突：两份 $A$ 与各一份 $B,C$ 的支付相同，报价分别为 $2$ 和 $3$。
+$A,B$ 的报价要求 $\phi_1=\tfrac12$，$C$ 的报价却要求 $\phi_1=1$，所以
+\[
+ \Phi_A\cap\Phi_B\cap\Phi_C=\varnothing.
+\]
+
+由资产定价基本定理，三只证券同时交易时存在套利。回到持仓看，$C$ 的支付可由 $2A-B$ 复制，因此加入 $C$ 时，可达支付空间保持原样，但它的报价 $2$ 与复制成本 $2\cdot1-1=1$ 冲突。按报价 $2$ 卖空 $C$、同时买入复制组合，当期净收入为 $1$，未来净支付为零。这就是\WJRef{ex:wj-four-1}{例~}中的第 1 类套利。
 \end{solution}
 \end{tcolorbox}
 
-\subsection{完全市场中的唯一性}
+\subsection{完全市场中的状态价格唯一性}
 \WJRef{ex:wj-four-2}{例~} 中，只有证券 $A,B$ 时，任何组合在状态 2 和状态 3 的支付都相同。对这两个状态，报价只确定了价格之和 $\phi_2+\phi_3$。同一笔可达支付的价格仍由一价定律确定。若能分别复制这两个状态的阿罗证券，就能用各自的复制成本确定 $\phi_2$ 和 $\phi_3$。完全市场对每个状态都能做到这一点。
 
 \begin{tcolorbox}[knowledge]
@@ -532,32 +679,53 @@ $X^{\mathsf T}$ 的第 $n$ 行正是 $X_{\cdot,n}^{\mathsf T}$。因此，用同
 \end{tcolorbox}
 
 \begin{solution}[label-content={证明},blank-type=none]
-设 $\theta_\omega$ 复制状态 $\omega$ 的阿罗证券，$X\theta_\omega=\mathbf{1}_\omega$。则 $\phi_\omega=S^{\mathsf T}\theta_\omega$，由市场价格唯一给定；即使存在冗余证券而复制组合不唯一，一价定律仍保证所有复制组合成本相同。若有两支不同的定价向量 $\phi,\psi$，必有状态 $\omega$ 满足 $\phi_\omega\ne\psi_\omega$；但该阿罗证券已可复制，两支向量却给同一复制支付不同价格，与一价定律矛盾。方阵可逆时，直接有 $\phi=(X^{\mathsf T})^{-1}S$。因此，完全市场中每个支付的复制成本唯一确定其价格。
+由\WJRef{thm:wj-four-7}{本讲的定理~}[（资产定价基本定理）]，无套利保证存在 $\phi\gg0$ 满足 $S=X^{\mathsf T}\phi$。\WJRef{thm:wj-four-1}{本讲的定理~}[（完全性判据：$\operatorname{rank}(X)=\Omega$）]保证每个阿罗证券都有复制组合 $\theta_\omega$（$X\theta_\omega=\mathbf1_\omega$）。因此对任何能给现有证券定价的 $\phi$，都有
+\[
+ \phi_\omega=\phi^{\mathsf T}\mathbf1_\omega
+ =\phi^{\mathsf T}X\theta_\omega
+ =S^{\mathsf T}\theta_\omega.
+\]
+
+右边是用既定报价 $S$ 算出的复制成本，所以每个分量都唯一确定。即使有多种复制持仓，\WJRef{thm:wj-four-3}{定理~}[（一价定律）]也保证复制成本相同。
 \end{solution}
 
+具体计算时，可选出 $\Omega$ 只支付线性独立的证券，记其支付矩阵与报价为 $\widetilde X$ 和 $\widetilde S$。解方程 $\widetilde X^{\mathsf T}\phi=\widetilde S$ 得 $\phi=(\widetilde X^{\mathsf T})^{-1}\widetilde S$。在无套利条件下，这组解也能给其余证券定价。下一节把状态价格用于无风险债券，从它的价格出发，将逐状态加权的定价公式改写为折现公式。
+
 \section{风险中性定价和鞅}\label{sec:wj-four-risk-neutral}
-\subsection{无风险利率与贴现}
+\subsection{无风险债券与折现}
 % 教材印刷第 59—60 页、教师 PPT 第 25—27 页：同一笔确定支付的两种定价写法。
 沿用前文的记号，$S_n$ 表示第 $n$ 只证券的 0 期价格。本节将一只无风险债券编号为 $1$，其 0 期价格为 $S_1$。该债券在 1 期的每个状态都支付 $1$ 单位，故其支付向量是按状态排列的 $\Omega$ 维全 $1$ 列向量 $\iota=[1,\ldots,1]^{\mathsf T}$。
 
-若市场无套利，由\WJRef{thm:wj-four-7}{定理~}[（资产定价基本定理）]，存在一组严格为正的状态价格 $\phi$，能为所有交易证券定价。用这组状态价格给债券定价，得到 $S_1=\phi^{\mathsf T}\iota>0$。
+由\WJRef{thm:wj-four-7}{定理~}[（资产定价基本定理）]，无套利时，同一组严格为正的状态价格 $\phi$ 能给所有交易证券定价，包括这只债券。把债券支付 $x_1=\iota$ 代入\WJEqRef{eq:wj-four-6}{状态价格公式~}，得到
+\[
+ S_1=\phi^{\mathsf T}\iota=\sum_{\omega=1}^{\Omega}\phi_\omega>0.
+\]
+
+这个等式把确定支付一单位的现值写成了各状态的单位支付现值之和。
 
 \begin{tcolorbox}[knowledge,title=无风险利率与折现因子]
-买入一份 1 号债券，0 期支付 $S_1$，1 期确定收到 $1$ 单位。将净收益 $1-S_1$ 除以买入成本 $S_1$，得到\textbf{无风险利率} $r_F$
+买入一份债券，0 期支付 $S_1$，1 期确定收到 $1$ 单位。净收益 $1-S_1$ 除以买入成本，就是债券的净收益率，称为\textbf{无风险利率} $r_F$。
 \[
     r_F=\frac{1-S_1}{S_1},\qquad S_1(1+r_F)=1.
 \]
 
-同一笔确定支付既可以按状态价格逐项加总，也可以按无风险利率折现。两种写法给出同一个债券价格
+解出债券价格 $S_1=1/(1+r_F)$，与前面按状态价格算出的同一价格相等。因此
 \begin{equation}
-    S_1=\phi^{\mathsf T}\iota
-       =\sum_{\omega=1}^{\Omega}\phi_{\omega}
-       =\frac{1}{1+r_F}.
+    \frac{1}{1+r_F}=\sum_{\omega=1}^{\Omega}\phi_\omega.
  \label{eq:wj-four-7}
 \end{equation}
 \end{tcolorbox}
 
-投入一单位当期消费品可以买入 $1/S_1$ 份债券，到期确定收到 $1/S_1=1+r_F$ 单位。反过来，要在到期时确定收到 $c$ 单位，可以买入 $c$ 份债券，现值为 $cS_1=c/(1+r_F)$。因此\textbf{折现因子}是把未来确定支付换算成当期价值的系数。\textbf{无风险利率确定了状态价格的总和}。要给随状态变化的支付定价，还需要知道各状态的相对权重。
+投入一单位当期消费品可以买入 $1/S_1$ 份债券，到期确定收到 $1/S_1=1+r_F$ 单位。无风险利率 $r_F$ 衡量今天放弃一单位资源、换取未来确定资源所得到的净回报，体现了\textbf{货币的时间价值}（time value of money）。
+
+反过来，要在到期时确定收到 $c$ 单位，可以买入 $c$ 份债券。它的支付向量是 $c\iota$，因此现值为
+\[
+ V(c\iota)=\phi^{\mathsf T}(c\iota)
+ =c\sum_{\omega=1}^{\Omega}\phi_\omega
+ =\frac{c}{1+r_F}.
+\]
+
+把未来确定支付换算成现值称为\textbf{折现}（discounting）。这里 $1/(1+r_F)$ 是\textbf{折现因子}，$r_F$ 是\textbf{折现率}。\WJEqRef{eq:wj-four-7}{本讲的无风险债券定价式~}说明，折现与逐状态按状态价格加总是同一个定价关系的两种写法。无风险利率确定了状态价格的总和。给随状态变化的支付定价时，各状态的相对权重也会影响结果。
 
 % 来源：教师 PPT 第 27 页。
 \begin{tcolorbox}[example,title=课堂例题：从状态价格读出利率]
@@ -569,15 +737,15 @@ $X^{\mathsf T}$ 的第 $n$ 行正是 $X_{\cdot,n}^{\mathsf T}$。因此，用同
 \end{solution}
 \end{tcolorbox}
 
-\subsection{风险中性概率与定价公式}\label{sec:wj-four-risk-neutral-probability}
+\subsection{风险中性测度与定价公式}\label{sec:wj-four-risk-neutral-probability}
 % 教材印刷第 60—61 页、教师 PPT 第 28—29 页：从状态价格推出共同折现与风险中性期望。
-证券 $n$ 的支付向量 $x_n=[x_{1n},\ldots,x_{\Omega n}]^{\mathsf T}$ 列出了所有状态的支付。将同一支付记为 $\tilde{x}_n$ 时，波浪号表示把支付看作随机变量，其在状态 $\omega$ 下的取值为 $\tilde{x}_n(\omega)=x_{\omega n}$。按状态价格计价，
+证券 $n$ 的支付向量 $x_n=[x_{1n},\ldots,x_{\Omega n}]^{\mathsf T}$ 列出了所有状态的支付。将同一支付记为 $\tilde{x}_n$ 时，波浪号表示把支付看作随机变量，其在状态 $\omega$ 下的取值为 $\tilde{x}_n(\omega)=x_{\omega n}$。由\WJEqRef{eq:wj-four-6}{本讲的状态价格公式~}（$S=X^{\mathsf T}\phi$），取第 $n$ 个分量，得到
 \[
     S_n=\phi^{\mathsf T}x_n=\sum_{\omega=1}^{\Omega}\phi_{\omega}x_{\omega n}.
 \]
 
 \begin{tcolorbox}[knowledge,title=风险中性概率与风险中性测度]
-由\WJEqRef{eq:wj-four-7}{式~}[（无风险折现因子）]，状态价格之和等于单位无风险债券的价格 $S_1$。将每个状态价格除以这个总和，得到\textbf{风险中性概率}
+债券的支付在每个状态都等于 $1$，所以它的价格只用到状态价格的总和。其他证券在各状态的支付可以不同，定价时还要知道状态价格如何分配。由\WJEqRef{eq:wj-four-7}{折现因子与状态价格的关系~}，可用债券价格 $S_1$ 将各状态价格归一化，得到\textbf{风险中性概率}
 \begin{equation}
     q_{\omega}=\frac{\phi_{\omega}}{\sum_{\omega'}\phi_{\omega'}}
               =\frac{\phi_\omega}{S_1}.
@@ -585,13 +753,13 @@ $X^{\mathsf T}$ 的第 $n$ 行正是 $X_{\cdot,n}^{\mathsf T}$。因此，用同
 \end{equation}
 $\phi_\omega$ 是只在状态 $\omega$ 收到一单位的现值，$S_1$ 是在 1 期确定收到一单位的现值。因此，$q_\omega$ 衡量前者占后者的份额，也就是状态 $\omega$ 的相对定价权重。
 
-各状态的权重都为正，加总为 $1$，因此确定了一个概率测度 $Q$，称为\textbf{风险中性测度}。单个状态的概率为 $Q(\{\omega\})=q_\omega$。对由若干状态组成的事件 $A$，将其中各状态的概率相加，就得到 $Q(A)=\sum_{\omega\in A}q_\omega$。
+由 $\phi_\omega>0$ 和 $S_1>0$ 可知 $q_\omega>0$，而 $\sum_\omega q_\omega=\sum_\omega\phi_\omega/S_1=1$。因此这组权重在同一个状态空间上确定了一个概率测度 $Q$，称为\textbf{风险中性测度}（risk-neutral measure）。单个状态的概率为 $Q(\{\omega\})=q_\omega$。对由若干状态组成的事件 $A$，将其中各状态的概率相加，就得到 $Q(A)=\sum_{\omega\in A}q_\omega$。
 \end{tcolorbox}
 
-真实概率测度 $P$ 描述各状态实际发生的可能性，风险中性测度 $Q$ 则由状态价格确定，用于计算定价所需的期望支付。例如，上一例中晴天和雨天的状态价格分别为 $0.3$ 和 $0.5$，除以总和 $0.8$，得到晴天和雨天在 $Q$ 下的概率分别为 $3/8$ 和 $5/8$。
+例如，上一例中晴天和雨天的状态价格分别为 $0.3$ 和 $0.5$，除以总和 $0.8$，得到 $q_{\text{晴}}=3/8$、$q_{\text{雨}}=5/8$。两者说明每个状态占总定价权重的比例。
 
 \begin{tcolorbox}[knowledge,title=风险中性定价]
-\WJEqRef{eq:wj-four-8}{式~} 给出 $q_\omega=\phi_\omega/S_1$。两边乘以 $S_1$，得到 $\phi_\omega=S_1q_\omega$。再代入\WJEqRef{eq:wj-four-7}{式~} 的 $S_1=1/(1+r_F)$，就得到状态价格的分解
+把\WJEqRef{eq:wj-four-8}{本讲的风险中性权重式~}（$q_\omega=\phi_\omega/S_1$）两边乘以 $S_1$，再用债券价格 $S_1=1/(1+r_F)$，就得到状态价格的分解
 \[
  \phi_\omega=S_1q_\omega
  =\underbrace{\frac{1}{1+r_F}}_{\text{共同的折现因子}}
@@ -600,33 +768,51 @@ $\phi_\omega$ 是只在状态 $\omega$ 收到一单位的现值，$S_1$ 是在 1
 
 将上式逐项代入证券 $n=1,\ldots,N$ 的定价式，再提出共同的折现因子，得到
 \begin{equation}
- S_n = \phi^{\mathsf T}x_n
-     = \sum_{\omega=1}^{\Omega}\phi_\omega x_{\omega n}
-     = \sum_{\omega=1}^{\Omega}\left(\frac{1}{1+r_F}q_\omega\right)x_{\omega n}
-     = \frac{1}{1+r_F}
-       \underbrace{\sum_{\omega=1}^{\Omega}q_\omega x_{\omega n}}_{\mathrm{E}^{Q}[\tilde{x}_n]}.
+ \begin{aligned}
+ S_n&=\sum_{\omega=1}^{\Omega}\phi_\omega x_{\omega n}
+     =S_1\sum_{\omega=1}^{\Omega}q_\omega x_{\omega n}\\
+    &=\frac{\mathrm E^Q[\tilde x_n]}{1+r_F},
+      \qquad n=1,\ldots,N.
+ \end{aligned}
  \label{eq:wj-four-9}
 \end{equation}
 \end{tcolorbox}
-\WJEqRef{eq:wj-four-9}{风险中性定价式~}把\WJEqRef{eq:wj-four-6}{式~}[（状态价格加权定价，$S=X^{\mathsf T}\phi$）]分成两步。先用 $Q$ 计算期望支付，再按无风险利率折现。将\WJEqRef{eq:wj-four-9}{式~} 两边乘以 $1+r_F$，可得
+
+这里 $\mathrm E^Q[\tilde x_n]=\sum_\omega q_\omega x_{\omega n}$，表示按 $Q$ 的权重求期望支付。\WJEqRef{eq:wj-four-9}{风险中性定价式~}把\WJEqRef{eq:wj-four-6}{状态价格公式~}写成两步。先按同一个 $Q$ 求各只证券的期望支付，再统一用无风险利率折现。相同的折现率既适用于无风险债券，也适用于风险证券，式（4.9）由此称为\textbf{风险中性定价}（risk-neutral pricing）公式。
+
+真实概率测度 $P$ 描述状态发生的可能性，$Q$ 的权重来自市场价格。在共同的折现因子之外，风险如何反映在价格里，要看证券在哪些状态支付，以及这些状态在 $Q$ 下各占多大权重。对当期价格为正的证券，净收益率为 $\tilde r_n=\tilde x_n/S_n-1$。由式（4.9）可得 $\mathrm E^Q[\tilde r_n]=\mathrm E^Q[\tilde x_n]/S_n-1=r_F$。这里相等的是按 $Q$ 算出的期望净收益率，具体到每个状态，风险证券的收益率仍可不同。
+
+% 教材印刷第 61 页例 4.3、教师 PPT 第 29 页：比较真实期望支付与风险中性定价。
+\Needspace{8\baselineskip}
+\begin{tcolorbox}[example]
+\begin{question}
+\WJFourExample{ex:wj-four-3}1 期有两个状态 $a$、$b$，在真实测度 $P$ 下等可能。树的根节点标出当期价格，两条枝依次标出状态 $a$、$b$ 的到期支付。
+\begin{center}
+\begin{tabular}{@{}c@{\quad}c@{}}
+\textbf{证券 1} & \textbf{证券 2} \\[0.35em]
+\WJEventTree[left={$1$},stem]{1,1} &
+\WJEventTree[left={$\tfrac12$},stem]{2,0}
+\end{tabular}
+\end{center}
+比较两只证券在真实概率下的期望支付，求风险中性概率，并验证定价公式。
+\end{question}
+\begin{solution}
+证券 $1$ 是无风险债券。当期价格和到期支付都等于 $1$，所以 $1+r_F=1/1$，即 $r_F=0$。在真实概率 $P=(1/2,1/2)$ 下，证券 $1$ 确定支付 $1$，证券 $2$ 的期望支付为 $\tfrac12\cdot2+\tfrac12\cdot0=1$。两只证券的真实期望支付相同，市场价格却分别为 $1$ 和 $1/2$。证券 $1$ 在两个状态都支付 $1$，证券 $2$ 则把支付集中在状态 $a$。要解释两者的价格差，必须看市场怎样给各状态的支付定价。
+
+由两只证券的价格得 $\phi_a+\phi_b=1$、$2\phi_a=1/2$，故 $\phi_a=1/4$、$\phi_b=3/4$。状态价格之和为 $1$，所以归一化后得到 $q_a=1/4$、$q_b=3/4$。用 $Q$ 的权重计算期望支付，再按 $r_F=0$ 折现，得到
 \[
-\mathrm E^Q[\tilde x_n]=(1+r_F)S_n.
+    \frac{\mathrm{E}^{Q}[\tilde{x}_1]}{1+0}
+    =\tfrac14\cdot 1+\tfrac34\cdot 1=1,
+    \qquad
+    \frac{\mathrm{E}^{Q}[\tilde{x}_2]}{1+0}
+    =\tfrac14\cdot 2+\tfrac34\cdot 0=\tfrac12.
 \]
 
-% 教材印刷第 60—61 页及第 61 页页顶批注、教师 PPT 第 29—31 页。
-有风险和无风险的证券都可以按同一个无风险利率折现其在 $Q$ 下的期望支付，因此这种写法称为\textbf{风险中性定价}（risk-neutral pricing）。风险调整体现在 $Q$ 的权重里，时间价值体现在共同的折现因子里。有风险证券的到期支付及实现收益仍随状态而变。
+证券 $1$ 在两种状态下都支付 $1$，改变概率权重仍给出同样的期望支付。证券 $2$ 只在状态 $a$ 支付，而市场价格给这个状态的定价权重 $q_a=1/4$ 低于真实概率 $p_a=1/2$。以 $1/2$ 买入证券 $2$，按 $P$ 计算的期望净收益率是 $1/(1/2)-1=100\%$，比 $r_F=0$ 高 $100$ 个百分点，这个差就是风险溢价。按 $Q$ 计算，期望净收益率则是 $(1/2)/(1/2)-1=0$。两种计算用的是同一只证券，到期仍然是状态 $a$ 支付 $2$、状态 $b$ 支付 $0$。
+\end{solution}
+\end{tcolorbox}
 
-\Needspace{5\baselineskip}
-给定证券的 0 期价格 $S_n>0$，净收益率的取值由 1 期支付 $\tilde x_n$ 决定，因此也用波浪号标记这个随机变量，记为 $\tilde r_n=\tilde x_n/S_n-1$。在 $Q$ 下取期望，代入\WJEqRef{eq:wj-four-9}{式~} 给出的期望支付，得
-\[
- \mathrm E^Q[\tilde r_n]
- =\frac{\mathrm E^Q[\tilde x_n]}{S_n}-1
- =(1+r_F)-1=r_F.
-\]
-
-按 $Q$ 计算的期望超额收益 $\mathrm E^Q[\tilde r_n]-r_F$ 为零。
-
-按真实概率 $P$ 计算，证券的期望超额收益称为\textbf{风险溢价}。用上式把 $r_F$ 写成 $\mathrm E^Q[\tilde r_n]$，有
+\WJRef{ex:wj-four-3}{例~}中的风险溢价还可以直接从两组概率权重读出。对价格 $S_n>0$ 的证券，按真实概率 $P$ 计算的期望净收益率减去无风险利率，就是它的\textbf{风险溢价}。用 $r_F=\mathrm E^Q[\tilde r_n]$ 代入，有
 % 下式由教材式 (4.9) 推出，用于说明例 4.3 中真实概率下的风险溢价。
 \[
  \mathrm E^P[\tilde r_n]-r_F
@@ -636,14 +822,14 @@ $\phi_\omega$ 是只在状态 $\omega$ 收到一单位的现值，$S_1$ 是在 1
 
 风险溢价取决于证券在哪些状态支付，以及真实概率 $p_\omega$ 与定价权重 $q_\omega$ 在这些状态上相差多少。确定支付在各状态都相同，两种权重给出的期望支付相同，因此风险溢价为零。
 
-\WJRef{sec:wj-three-equilibrium}{第~}[~节（均衡的定义与市场出清）]讨论证券报价如何在市场均衡中形成，投资者的风险偏好与禀赋会影响这些报价\footnote{第三章的竞争均衡要求两件事同时成立。给定状态价格，每个人在自己的预算内选择最优消费计划。所有人的选择加总后，当期和未来各状态的总需求分别等于该处的总资源。状态价格由这些条件共同确定，证券报价再由各状态支付按相应状态价格加权得到。}。这里把已有证券的报价 $S$ 和支付矩阵 $X$ 作为已知条件，反过来求能复现这些报价的风险中性权重。令 $q=[q_1,\ldots,q_\Omega]^{\mathsf T}$，将 $\phi=S_1q$ 代入\WJEqRef{eq:wj-four-6}{式~}，得到
+\WJRef{sec:wj-three-equilibrium}{第三讲第~}[~节（均衡的定义与市场出清）]用个人最优与市场出清解释报价如何形成，投资者的风险偏好和禀赋会影响这些报价。本节把市场报价和支付矩阵作为已知条件，反过来求能复现这些报价的风险中性权重。令 $q=[q_1,\ldots,q_\Omega]^{\mathsf T}$，将 $\phi=S_1q$ 代入\WJEqRef{eq:wj-four-6}{式~}，得到
 \[
  X^{\mathsf T}q=\frac{S}{S_1}=(1+r_F)S,
  \qquad q_\omega>0\ (\omega=1,\ldots,\Omega),\qquad
  \sum_{\omega=1}^{\Omega}q_\omega=1.
 \]
 
-方程 $X^{\mathsf T}q=S/S_1$ 要求同一组权重同时复现每只交易证券的报价。可以直接求 $q$，也可以先由 $X^{\mathsf T}\phi=S$ 求状态价格，再按\WJEqRef{eq:wj-four-8}{式~} 归一化。在无套利的完全市场中，由\WJRef{thm:wj-four-8}{定理~}[（状态价格唯一性）]，状态价格向量唯一，因此 $Q$ 也唯一。
+方程 $X^{\mathsf T}q=S/S_1$ 要求同一组权重同时复现每只交易证券的报价。其中第 1 条就是 $\iota^{\mathsf T}q=1$。可以直接求 $q$，也可以先由 $X^{\mathsf T}\phi=S$ 求状态价格，再按\WJEqRef{eq:wj-four-8}{式~}归一化。在无套利的完全市场中，由\WJRef{thm:wj-four-8}{定理~}[（状态价格唯一性）]，状态价格向量唯一，因此 $Q$ 也唯一。
 
 用能复现已有报价的 $Q$，也可以为新支付定价。若目标支付能由已有证券复制，它与复制组合在每个状态下的支付都相同。用同一个 $Q$ 对两者的支付加权并折现，得到的价格都等于复制组合的成本。即使不完全市场中有多组可行的 $Q$，每一组也都给出这个复制成本。无法复制的支付则可能因所用的 $Q$ 不同而得到不同估值。下例用两种方法计算可复制支付的价格。
 
@@ -659,40 +845,11 @@ $\phi_\omega$ 是只在状态 $\omega$ 收到一单位的现值，$S_1$ 是在 1
 \end{solution}
 \end{tcolorbox}
 
-% 教材印刷第 61 页例 4.3、教师 PPT 第 29 页：比较真实期望支付与风险中性定价。
-\begin{tcolorbox}[example]
-\begin{question}
-\WJFourExample{ex:wj-four-3}1 期有两个等可能状态 $a$、$b$。
-\begin{center}
-\begin{tabular}{@{}c@{\quad}c@{}}
-\textbf{证券 1} & \textbf{证券 2} \\[0.35em]
-\WJEventTree[left={$1$},stem]{1,1} &
-\WJEventTree[left={$\tfrac12$},stem]{2,0}
-\end{tabular}
-\end{center}
-比较两只证券在真实概率下的期望支付，求风险中性概率，并验证定价公式。
-\end{question}
-\begin{solution}
-证券 $1$ 是无风险债券，$r_F=0$。在真实概率 $P=(1/2,1/2)$ 下，证券 $1$ 确定支付 $1$，证券 $2$ 的期望支付为 $\tfrac12\cdot2+\tfrac12\cdot0=1$。两只证券的真实期望支付相同，市场价格却分别为 $1$ 和 $1/2$。
-
-由两只证券的价格得 $\phi_a+\phi_b=1$、$2\phi_a=1/2$，故 $\phi_a=1/4$、$\phi_b=3/4$。状态价格之和为 $1$，所以归一化后得到 $q_a=1/4$、$q_b=3/4$。用 $Q$ 的权重计算期望支付，再按 $r_F=0$ 折现，得到
-\[
-    \frac{\mathrm{E}^{Q}[\tilde{x}_1]}{1+0}
-    =\tfrac14\cdot 1+\tfrac34\cdot 1=1,
-    \qquad
-    \frac{\mathrm{E}^{Q}[\tilde{x}_2]}{1+0}
-    =\tfrac14\cdot 2+\tfrac34\cdot 0=\tfrac12.
-\]
-
-证券 $1$ 在两种状态下都支付 $1$，改变概率权重仍给出同样的期望支付。证券 $2$ 只在状态 $a$ 支付，而市场价格给这个状态的定价权重 $q_a=1/4$ 低于真实概率 $p_a=1/2$。以 $1/2$ 买入证券 $2$，按 $P$ 计算的期望净收益率是 $1/(1/2)-1=100\%$，比 $r_F=0$ 高 $100$ 个百分点，这个差就是风险溢价。按 $Q$ 计算，期望净收益率则是 $(1/2)/(1/2)-1=0$。两种计算用的是同一只证券，到期仍然是状态 $a$ 支付 $2$、状态 $b$ 支付 $0$。
-\end{solution}
-\end{tcolorbox}
-
 \subsection{债券计价与等价鞅测度}
 % 教材印刷第 61—62 页、教师 PPT 第 32—33 页：债券计价与鞅条件。
-用无风险债券计价，就是把一份证券的价值写成相当于几份债券。0 期，一份证券 $n$ 值 $S_n$ 单位消费品，一份债券值 $S_1$ 单位消费品，所以一份证券值 $S_n/S_1$ 份债券。1 期，两者都已到期。证券支付 $\tilde x_n$，每份债券支付 $\tilde x_1=1$，所以证券的支付相当于 $\tilde x_n/\tilde x_1$ 份债券的到期支付。
+前面的定价公式把价格和未来支付都以消费品表示。现在改用无风险债券作为计价单位，把证券的价值写成相当于几份债券。0 期，一份证券 $n$ 值 $S_n$ 单位消费品，一份债券值 $S_1$ 单位消费品，所以一份证券值 $S_n/S_1$ 份债券。1 期，证券的价值就是到期支付 $\tilde x_n$，每份债券支付 $\tilde x_1=1$，所以证券的支付相当于 $\tilde x_n/\tilde x_1$ 份债券的到期支付。
 
-\WJEqRef{eq:wj-four-9}{式~} 可写为 $S_n=S_1\mathrm E^Q[\tilde x_n]$，其中 $S_1=1/(1+r_F)$。两边除以 $S_1$，再利用 $\tilde x_1=1$，就把等式两边都写成了债券单位
+\WJEqRef{eq:wj-four-9}{本讲的风险中性定价式~}可写为 $S_n=S_1\mathrm E^Q[\tilde x_n]$，其中 $S_1=1/(1+r_F)$。两边除以 $S_1$，再利用 $\tilde x_1=1$，就把等式两边都写成了债券单位
 \[
  \frac{S_n}{S_1}=\mathrm E^Q[\tilde x_n]
  =\mathrm E^Q\!\left[\frac{\tilde x_n}{\tilde x_1}\right].
@@ -703,17 +860,18 @@ $\phi_\omega$ 是只在状态 $\omega$ 收到一单位的现值，$S_1$ 是在 1
 \[
  \hat S_{n,0}=\frac{S_{n,0}}{S_{1,0}}=\frac{S_n}{S_1},
  \qquad
- \hat S_{n,1}=\frac{S_{n,1}}{S_{1,1}}=\frac{\tilde{x}_n}{\tilde{x}_1}.
+ \hat S_{n,1}=\frac{S_{n,1}}{S_{1,1}}
+   =\frac{\tilde x_n}{\tilde x_1}=\tilde x_n.
 \]
 
 用这两个记号重写上面的定价式，得到
 \begin{equation}
-    \hat{S}_{n,0}=\mathrm{E}^{Q}[\hat{S}_{n,1}].
+    \hat S_{n,t}=\mathrm E^Q[\hat S_{n,t+1}],\qquad t=0.
  \label{eq:wj-four-10}
 \end{equation}
 \end{tcolorbox}
 
-把各期以债券计价的证券价值按时间排列，得到随机过程 $(\hat S_{n,t})$。\WJEqRef{eq:wj-four-10}{债券计价鞅条件~}说明它的 0 期值等于 $Q$ 下的 1 期期望值。鞅定义把这一关系写成给定当期信息时的条件期望。
+把各期以债券计价的证券价值按时间排列，得到随机过程 $(\hat S_{n,t})$。\WJEqRef{eq:wj-four-10}{本讲的债券计价关系~}说明该过程的 0 期值等于 $Q$ 下的 1 期期望值。在多期表述中，每一期都要用当时已经掌握的信息预测下一期，因此要用条件期望。
 
 \begin{tcolorbox}[knowledge]
 \WJFourDefinition{def:wj-four-3}设 $\mathcal F_t$ 表示截至 $t$ 期已知的信息。若随机过程 $z_t$ 的每期取值都由当期信息确定（即适应于 $(\mathcal F_t)$），各期均满足 $\mathrm E^Q|z_t|<\infty$，且在每个有下一期的时点满足
@@ -723,15 +881,15 @@ $\phi_\omega$ 是只在状态 $\omega$ 收到一单位的现值，$S_1$ 是在 1
 则称为测度 $Q$ 下的\textbf{鞅}。因为 $z_t$ 在给定 $\mathcal F_t$ 时已经知道，上式也可写为 $\mathrm E^Q[z_{t+1}-z_t\mid\mathcal F_t]=0$。也就是说，用当前掌握的信息和 $Q$ 的权重预测下一期，平均变动为零，各状态下的实际变动仍可以不同。
 \end{tcolorbox}
 
-0 期的信息 $\mathcal F_0$ 无法进一步区分未来状态，因此 $\mathrm E^Q[\hat S_{n,1}\mid\mathcal F_0]=\mathrm E^Q[\hat S_{n,1}]$，\WJEqRef{eq:wj-four-10}{式~} 就是本章的鞅条件。证券的 $Q$ 期望到期价值为 $(1+r_F)S_n$，债券的到期价值为 $(1+r_F)S_1=1$。用债券计价时，共同的因子 $1+r_F$ 在比值中抵消。
+两期模型中只有从 0 期到 1 期这一步。$\mathcal F_0$ 尚未区分任何未来状态，$\mathcal F_1$ 则揭示实现的状态。价格过程在 0 期取已知报价，在 1 期取已实现的支付，两期的取值都由当期信息确定。状态有限且支付有限，期望值存在。由于 $\mathrm E^Q[\hat S_{n,1}\mid\mathcal F_0]=\mathrm E^Q[\hat S_{n,1}]$，\WJEqRef{eq:wj-four-10}{债券计价关系~}正是\WJRef{def:wj-four-3}{定义~}[（鞅）]在 $t=0$ 的情形。改用债券计价后，共同的时间价值已包含在计价单位中，当前相对价值等于未来相对价值的 $Q$ 期望。
 
 \begin{tcolorbox}[knowledge,title=等价鞅测度]
 若 $Q$ 与真实概率测度 $P$ 有相同的零概率事件，则称二者\textbf{等价}。在有限状态空间中，这等价于 $p_\omega=0$ 当且仅当 $q_\omega=0$。两种测度保留同一组可能状态，赋给这些状态的概率大小可以不同。本章只列出真实概率为正的状态，且 $\phi\gg0$ 给出 $q\gg0$，所以 $Q$ 与 $P$ 等价。
 
-若一个测度 $Q$ 既与 $P$ 等价，又使以无风险债券计价的证券价格成为鞅，就称它为\textbf{等价鞅测度}。
+若一个测度 $Q$ 既与 $P$ 等价，又使所有交易证券以无风险债券计价的价格成为鞅，就称它为\textbf{等价鞅测度}（equivalent martingale measure）。
 \end{tcolorbox}
 
-由\WJRef{thm:wj-four-7}{定理~}[（资产定价基本定理）] 可知，在无风险债券价格 $S_1>0$ 的两期市场中，无套利当且仅当存在等价鞅测度。无套利时，把定理给出的严格正状态价格除以 $S_1$，就得到上面的 $Q$。反过来，等价性保证各可能状态的 $q_\omega>0$，鞅条件给出 $S_n=S_1\mathrm E^Q[\tilde x_n]$。于是 $\phi_\omega=S_1q_\omega>0$ 满足\WJEqRef{eq:wj-four-6}{式~}，由定理可知市场无套利。
+等价性在定价中有一个直接含义。只要某个事件有可能发生，在这个事件上支付一单位的合约，用 $Q$ 计算就会得到正的期望支付。
 
 % PPT 第 34 页将“低估破产风险后廉价买保险”直接称为套利；改用可复制事件支付给出严格的零成本例子。
 \begin{tcolorbox}[example,title=课堂例题：零概率与状态支付]
@@ -751,19 +909,66 @@ $\phi_\omega$ 是只在状态 $\omega$ 收到一单位的现值，$S_1$ 是在 1
 \end{solution}
 \end{tcolorbox}
 
-\WJEqRef{eq:wj-four-10}{式~} 为多期定价提供了同样的思路。若证券有中间支付，就把证券价值和现金流都换成无风险账户单位。每笔现金流按收到时的账户价值换算。到任一时点，将此前和当期收到的各笔现金流的换算值加总，再加上以账户单位表示的当期除息价格。在相应的等价鞅测度 $Q$ 下，这个计入累计支付的过程满足鞅条件，即给定当期信息，下一期的条件期望等于当期值。
+由\WJRef{thm:wj-four-7}{本讲的定理~}[（资产定价基本定理）]可知，在无风险债券价格 $S_1>0$ 的两期市场中，无套利当且仅当存在等价鞅测度。无套利时，把定理给出的严格正状态价格除以 $S_1$，就得到上面的 $Q$。反过来，等价性保证各可能状态的 $q_\omega>0$，鞅条件给出 $S_n=S_1\mathrm E^Q[\tilde x_n]$。于是 $\phi_\omega=S_1q_\omega>0$ 满足\WJEqRef{eq:wj-four-6}{式~}，由定理可知市场无套利。
 
+本节用价格过程写出两期定价，是为了与动态模型衔接。两期模型已经展示了背后的经济含义：选定无风险资产作为计价单位后，风险中性定价就表现为相对价值的条件期望关系。推广到多期时，同样在每一期用当时已知的信息取条件期望。有中间支付时，在适用的等价鞅测度下，应把各期支付按收到时的无风险账户价值换算，并与除息价格一同计入鞅关系。
+
+% 教材印刷第 62—63 页、教师课件第 35—36 页，沿用原书八条的顺序。
 \WJChapterSummary
 \begin{tcolorbox}[summary]
 \begin{enumerate}
-    \item 无摩擦时，线性无关的证券组合给出市场结构的等价描述。市场完全当且仅当独立支付的证券数等于状态数。
-    \item 套利是 $S^{\mathsf T}\theta\le 0$、$X\theta\ge 0$ 且至少一处严格。它由公开的支付和价格确定。
-    \item 均衡中不存在套利。前提是市场无摩擦，且至少有人严格偏好非负、非零的消费增加。无套利是均衡的必要条件。
-    \item 资产定价基本定理：无套利当且仅当存在 $\phi\gg 0$ 使 $S=X^{\mathsf T}\phi$。完全市场中这个 $\phi$ 唯一。
-    \item 风险中性定价 $S_n=\mathrm{E}^{Q}[\tilde{x}_n]/(1+r_F)$ 是同一公式的改写。$Q$ 是规范化的状态价格，真实概率 $P$ 则描述状态发生的可能性。
-    \item 用无风险债券计价后，价格在 $Q$ 下是鞅，$Q$ 是等价鞅测度。
+    \item \textbf{市场结构的等价描述。}在无摩擦市场中，若原有 $N$ 只证券的支付线性独立，则任取 $N$ 个线性独立的原证券组合，都可用来描述同一市场结构。记这些组合为 $\theta_1,\ldots,\theta_N$，令 $H=[\theta_1,\ldots,\theta_N]$，则新支付矩阵为 $X_{\theta}=XH$，原组合 $\theta$ 可由新持仓 $H^{-1}\theta$ 复制。见\WJRef{sec:wj-four-market}{本讲第~}[~节（一般市场结构）]。
+    \item \textbf{市场完全性。}由\WJRef{thm:wj-four-1}{本讲的定理~}[（完全性判据）]，证券市场完全，当且仅当独立支付的证券数等于状态数（$\operatorname{rank}(X)=\Omega$）。此时可以复制每一只阿罗证券，从而生成任意状态支付。
+    \item \textbf{套利。}按\WJRef{def:wj-four-1}{本讲的定义~}[（套利机会）]，若组合 $\theta$ 满足 $S^{\mathsf T}\theta\le0$、$X\theta\ge0$，且至少一个分量对应的不等式严格成立，就是套利。套利由公开的价格和逐状态支付决定。在无摩擦的假设下，每位参与者都能建立这样的组合。
+    \item \textbf{无套利原理。}证券市场中不存在套利机会时，市场满足\WJRef{def:wj-four-2}{本讲的定义~}[（无套利原理）]。无摩擦且至少一名参与者满足不满足性时，均衡中不存在套利机会，因而无套利是市场均衡的必要条件。见\WJRef{thm:wj-four-2}{本讲的定理~}[（市场均衡排除套利）]。
+    \item \textbf{资产定价基本定理。}证券市场无套利，当且仅当存在同一组严格为正的状态价格 $\phi\gg0$ 为所有交易证券定价（$S=X^{\mathsf T}\phi$）。见\WJRef{thm:wj-four-7}{本讲的定理~}[（资产定价基本定理）]和\WJEqRef{eq:wj-four-6}{状态价格公式~}。
+    \item \textbf{状态价格的唯一性。}由\WJRef{thm:wj-four-8}{本讲的定理~}[（完全市场中的唯一性）]，无套利的完全市场中，状态价格向量唯一。若 $\theta_\omega$ 复制状态 $\omega$ 的阿罗证券（$X\theta_\omega=\mathbf 1_\omega$），则复制成本唯一确定该状态的价格（$\phi_\omega=S^{\mathsf T}\theta_\omega$）。
+    \item \textbf{风险中性定价。}用单位无风险债券的价格 $S_1=\sum_\omega\phi_\omega=1/(1+r_F)$ 归一化状态价格，得到风险中性测度 $Q$（$q_\omega=\phi_\omega/S_1$）。所有交易证券都可以先按 $Q$ 求期望支付，再用无风险利率折现（$S_n=\mathrm E^Q[\tilde x_n]/(1+r_F)$）。真实概率 $P$ 描述状态发生的可能性。见\WJEqRef{eq:wj-four-8}{本讲的风险中性权重式~}与\WJEqRef{eq:wj-four-9}{定价式~}。
+    \item \textbf{等价鞅测度。}以无风险债券为计价单位（$\hat S_{n,t}=S_{n,t}/S_{1,t}$），证券的相对价格过程在 $Q$ 下为鞅。在本章的两期模型中，这就是\WJEqRef{eq:wj-four-10}{本讲的债券计价关系~}（$\hat S_{n,0}=\mathrm E^Q[\hat S_{n,1}]$）。$Q$ 与真实测度 $P$ 有相同的零概率事件，因而 $Q$ 是等价鞅测度。
 \end{enumerate}
 \end{tcolorbox}
+
+\Needspace{6\baselineskip}
+\section*{本章附录：Stiemke 引理的证明}\label{sec:wj-four-stiemke-proof}
+\addcontentsline{toc}{section}{本章附录：Stiemke 引理的证明}
+先给出\WJRef{lem:wj-four-stiemke}{引理~}[（Stiemke 引理）]的一般矩阵形式。对任意一个 $m$ 行、$n$ 列的实矩阵 $A$，以下两种情形恰有一种成立。
+\begin{enumerate}
+ \item 存在 $\theta$，使 $A\theta\ge0$ 且 $A\theta\ne0$。
+ \item 存在 $y\gg0$，使 $A^{\mathsf T}y=0$。
+\end{enumerate}
+
+应用到本讲的扩展支付矩阵 $A=\bigl[\begin{smallmatrix}-S^{\mathsf T}\\X\end{smallmatrix}\bigr]$ 时，写 $y=[y_0,y_1^{\mathsf T}]^{\mathsf T}$，其中 $y_0>0$ 对应当期，$y_1\gg0$ 对应未来各状态。则情形（2）等价于 $-y_0S+X^{\mathsf T}y_1=0$。将当期权重归一为 $1$，得到 $\phi=y_1/y_0\gg0$ 和 $S=X^{\mathsf T}\phi$。反过来，满足定价关系的 $\phi\gg0$ 给出 $y=[1,\phi^{\mathsf T}]^{\mathsf T}\gg0$，因此这一矩阵形式与引理等价。
+
+% 在跨页框外缓存图面，避免将框内的 XeTeX 颜色栈指令带入缓存 PDF。
+\newsavebox{\WJStiemkeFigure}
+\sbox{\WJStiemkeFigure}{\WJInputFigure{04_Stiemke引理}}
+
+下面用几何方法证明这两个情形的择一关系。令 $L=\operatorname{Im}(A)$，$K=\{z\in\mathrm R^m:z\ge0,\ \mathbf1^{\mathsf T}z=1\}$。当两集合不相交时，取它们的最近点 $z^*\in K$、$\ell^*\in L$，并令 $y=z^*-\ell^*$。\WJRef{fig:wj-stiemke-separation}{图~} 给出一个二维示例。灰色虚线经过 $z^*$ 且平行于 $L$，$K$ 整体位于虚线上或箭头 $y$ 指向的一侧。
+\begin{center}
+\begin{minipage}{\linewidth}
+\WJFigureStart{fig:wj-stiemke-separation}%
+\centering
+\usebox{\WJStiemkeFigure}%
+\WJFigureCaption{由 $L$ 与 $K$ 的最近点构造权重向量}
+\end{minipage}
+\end{center}
+
+\begin{solution}[label-content={证明},blank-type=none]
+先看两个情形为什么互斥。
+
+若 $A\theta$ 非负且非零，按严格为正的 $y$ 加权，$y^{\mathsf T}A\theta$ 必定大于零。但 $A^{\mathsf T}y=0$ 会使这个加权和等于零。
+
+若 $L$ 中有一个非负且非零的向量，把它除以各分量之和，就得到单位单纯形 $K$ 中的一个点。缩放后的点仍属于子空间 $L$。反过来，$L\cap K$ 中的点本身就是 $L$ 中非负且非零的向量。因此，情形（1）不成立等价于 $L\cap K=\varnothing$。$K$ 紧且 $L$ 为闭子空间，二者在某对最近点 $z^*\in K$、$\ell^*\in L$ 处取得严格为正的距离。
+
+取从 $\ell^*$ 指向 $z^*$ 的向量 $y=z^*-\ell^*$。由于 $\ell^*$ 是 $z^*$ 在 $L$ 上的正交投影，$y$ 与 $L$ 垂直，所以 $A^{\mathsf T}y=0$。对任意 $z\in K$，沿 $z^*+t(z-z^*)$ 向 $z$ 移动仍在 $K$ 内。到 $\ell^*$ 的距离平方在 $t=0$ 处最小，因此右导数 $2y^{\mathsf T}(z-z^*)$ 非负。由此得到
+\[
+ y^{\mathsf T}(z-z^*)\ge0,
+ \qquad y^{\mathsf T}z\ge y^{\mathsf T}z^*
+ =y^{\mathsf T}(\ell^*+y)=\|y\|^2>0.
+\]
+
+每个单位向量都在 $K$ 里。依次取 $z$ 为各单位向量，上式左端分别给出 $y$ 的各分量，所以 $y_i\ge\|y\|^2>0$。至此得到情形（2）。
+\end{solution}
 \fi
 
 \WJChapterExercises

@@ -1,0 +1,38 @@
+% !TeX root = ../../../金融经济学_王江_讲义及习题.tex
+% 横坐标按饱和点缩放，三个纵坐标分别按 a_k \bar c_k^2/2、a_k \bar c_k 和 a_k 缩放。
+\begin{tikzpicture}[>=Stealth,font=\small,x=1.90cm,y=1.52cm,
+    active/.style={blue!70!black,very thick},
+    extended/.style={gray,thick,dashed}]
+ \draw[->] (-.08,0)--(1.70,0) node[right] {$c_{k,1}$};
+ \draw[->] (0,-1.13)--(0,1.20) node[above] {$u_{k,1}$};
+ \node[above left,inner sep=2pt] at (0,0) {$0$};
+
+ \draw[active,domain=0:1,samples=32] plot (\x,{-1*(\x-1)^2});
+ \draw[extended,domain=1:1.60,samples=24] plot (\x,{-1*(\x-1)^2});
+ \fill[blue!70!black] (1,0) circle(1.5pt);
+ \node[above,inner sep=3pt] at (1,0) {$\bar c_k$};
+ \node at (.85,-1.35) {(a) 一期效用};
+
+ \begin{scope}[xshift=4.30cm]
+   \draw[->] (-.08,0)--(1.70,0) node[right] {$c_{k,1}$};
+   \draw[->] (0,-1.13)--(0,1.20) node[above] {$u'_{k,1}$};
+   \node[above left,inner sep=2pt] at (0,0) {$0$};
+   \draw[active] (0,1)--(1,0);
+   \draw[extended] (1,0)--(1.60,-.60);
+   \fill[blue!70!black] (1,0) circle(1.5pt);
+   \node[above,inner sep=3pt] at (1,0) {$\bar c_k$};
+   \node at (.85,-1.35) {(b) 一期边际效用};
+ \end{scope}
+
+ \begin{scope}[xshift=8.60cm]
+   \draw[->] (-.08,0)--(1.70,0) node[right] {$c_{k,1}$};
+   \draw[->] (0,-1.13)--(0,1.20) node[above] {$u''_{k,1}$};
+   \node[above left,inner sep=2pt] at (0,0) {$0$};
+   \node[above,inner sep=3pt] at (1,0) {$\bar c_k$};
+   \draw[gray,densely dotted] (1,0)--(1,-1);
+   \draw[active] (0,-1)--(1,-1);
+   \draw[extended] (1,-1)--(1.60,-1);
+   \node[left,inner sep=2pt] at (0,-1) {$-a_k$};
+   \node at (.85,-1.35) {(c) 一期效用的二阶导数};
+ \end{scope}
+\end{tikzpicture}
