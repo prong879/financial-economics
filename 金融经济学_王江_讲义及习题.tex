@@ -15,6 +15,7 @@
 
 % 完整版：latexmk 默认，或 -usepretex -pretex='\\def\\WJHandoutKnowledge{}'
 % 仅习题：-usepretex -pretex='\\def\\WJExercisesOnly{}' -jobname=金融经济学_王江_exercises_only
+% A4 横向版：-usepretex -pretex='\def\WJLandscape{}' -jobname=金融经济学_王江_讲义及习题_A4横向
 \ifdefined\WJExercisesOnly
 \else
   \ifdefined\WJHandoutKnowledge
@@ -27,6 +28,11 @@
   \SetupFourThreeOneDocument{金融经济学·王江·习题}
 \else
   \SetupFourThreeOneDocument{金融经济学·王江·讲义及习题}
+\fi
+
+\ifdefined\WJLandscape
+  % exam-zh 在导言区末尾应用默认页面设置，横向版在其后设置纸型。
+  \AtEndPreamble{\geometry{a4paper,landscape}}
 \fi
 
 \ifdefined\WJStudentBlank
