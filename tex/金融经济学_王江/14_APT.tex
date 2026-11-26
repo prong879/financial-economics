@@ -32,36 +32,82 @@
 
 % 教材印刷页213—225，PDF物理页228—240。收益载荷用B记，原书用b。
 % 复核印刷页217：补足标准化市场因子下APT与CAPM的系数对应。
-% 定义14.1按原书采用正的有限期望极限；定理14.3证明用Q^{-1}归一化。
+% 定义 14.1 补明零成本条件；定理 14.3 保留教材的 Q^{-2/3} 缩放并补上归一化。
 % 14.4据勘误将正态变量改为epsilon，显式设债券价格为1，重新求均衡价格。
 % 定理14.5补出条件期望与总禀赋条件；以个人Euler及残差价格加总补全原书证明。
-CAPM以市场收益衡量系统风险。本章从收益的因子结构出发，先研究精确复制下的套利定价，再通过分散剩余风险得到大市场中的近似定价，最后讨论这些关系的均衡基础。
+% 章首及 14.1 对照教材印刷页 213--215。
+上一讲的\WJEqRef{eq:wj-13-4}{市场回归式~}把证券收益率的波动分成\textbf{市场风险}和\textbf{剩余风险}。市场贝塔衡量证券对市场风险的暴露，\WJEqRef{eq:wj-13-3}{CAPM 定价式~}则把这种暴露与期望收益联系起来：证券的风险溢价等于市场贝塔乘以市场风险溢价。CAPM 的均衡推导依赖于均值--方差偏好，或者依赖于可推出该定价关系的效用与支付分布条件，见\WJRef{sec:wj-thirteen-5}{第~}[~节]。其中的经济直觉可以推广：当共同风险来自多个来源时，能否仍用资产对共同风险的暴露解释其期望收益？
+
+本章从资产收益的风险结构出发，用共同因子描述系统风险，用与这些因子不相关的剩余项描述特殊风险。给定这个结构，套利定价理论先用无套利约束研究因子载荷与期望收益的关系。剩余风险为零时，可以用因子载荷匹配支付。剩余风险存在时，则考察能否通过分散投资把它压低，以及由此得到怎样的近似定价关系。最后再讨论这些关系的均衡基础。
 
 \section{资产收益风险的因子模型}\label{sec:wj-fourteen-1}
 \begin{tcolorbox}[knowledge]
-设 $N$ 只资产有 $F<N$ 个共同因子，收益满足
+设市场有 $N$ 只资产，资产收益率的风险由 $F$ 个共同因子和各资产的剩余项描述。称下式为\textbf{线性因子模型}（linear factor model）：
 \begin{equation}
  \widetilde r_n=\bar r_n+\sum_{k=1}^F b_{n,k}\widetilde f_k+\widetilde\varepsilon_n,
  \qquad n=1,\ldots,N.\label{eq:wj-14-1}
 \end{equation}
-因子均值为零、协方差矩阵为 $I$；剩余项均值为零，与全部因子不相关，且两两不相关，$\operatorname{Var}(\widetilde\varepsilon_n)\le\bar\sigma^2$。其中 $b_{n,k}$ 是资产 $n$ 对因子 $k$ 的\textbf{载荷}。
+因子与剩余项满足以下矩条件。
+\begin{enumerate}
+ \item 各因子与各剩余项的均值均为零，即 $\mathrm E[\widetilde f_k]=0$、$\mathrm E[\widetilde\varepsilon_n]=0$。
+ \item 各因子的方差标准化为 $1$，即 $\mathrm E[\widetilde f_k^2]=1$。各资产的剩余方差 $\mathrm E[\widetilde\varepsilon_n^2]=\sigma_n^2$ 有共同的有限上界 $\bar\sigma^2$。
+ \item 不同因子互不相关，不同资产的剩余项互不相关，并且每个因子与每只资产的剩余项都不相关，即
+ \[
+ \begin{aligned}
+  \mathrm E[\widetilde f_k\widetilde f_{k'}]&=0 &&(k\ne k'),\\
+  \mathrm E[\widetilde\varepsilon_n\widetilde\varepsilon_{n'}]&=0 &&(n\ne n'),\\
+  \mathrm E[\widetilde f_k\widetilde\varepsilon_n]&=0 &&(\text{任意 } k,n).
+ \end{aligned}
+ \]
+\end{enumerate}
 \end{tcolorbox}
 
-共同因子描述跨资产的系统风险，剩余项描述各资产的特殊风险。将\WJEqRef{eq:wj-14-1}{单资产因子模型~}两边与第 $k$ 个因子取协方差，只有第 $k$ 项保留下来。因子方差为 $1$，所以 $b_{n,k}=\operatorname{Cov}(\widetilde r_n,\widetilde f_k)$。
+对\WJEqRef{eq:wj-14-1}{式~}取期望，两个随机项的均值均为零，得到 $\bar r_n=\mathrm E[\widetilde r_n]$。因此，收益率相对于期望值的波动来自两个部分。第一部分 $\sum_{k=1}^F b_{n,k}\widetilde f_k$ 由所有资产共同面对的因子产生，称为\textbf{因子风险}（factor risk），也就是这里的系统风险。同一次因子冲击可以影响多只资产，但影响的大小和方向由各自的\textbf{因子载荷}（loading）$b_{n,k}$ 决定。具体地，将\WJEqRef{eq:wj-14-1}{式~}两边与 $\widetilde f_k$ 取协方差，其他因子和剩余项的协方差都为零，只留下 $b_{n,k}\operatorname{Var}(\widetilde f_k)=b_{n,k}$。因此，在这个标准化下，载荷就是 $\operatorname{Cov}(\widetilde r_n,\widetilde f_k)$。
 
-将各资产的收益率、期望收益率和剩余项按资产顺序排成 $N$ 维列向量 $\widetilde r,\bar r,\widetilde\varepsilon$，将共同因子排成 $F$ 维列向量 $\widetilde f=[\widetilde f_1,\ldots,\widetilde f_F]^{\mathsf T}$。第 $n$ 只资产的载荷列向量为 $b_n=[b_{n,1},\ldots,b_{n,F}]^{\mathsf T}$，其转置是 $N\times F$ 载荷矩阵 $B$ 的第 $n$ 行。记 $\Sigma_\varepsilon$ 为剩余项协方差矩阵，则
+第二部分 $\widetilde\varepsilon_n$ 是与各因子不相关的剩余项。不同资产的剩余项之间也不相关，所以剩余项协方差矩阵是对角阵。这些波动反映各资产的非系统风险，也称\textbf{特殊风险}（idiosyncratic risk）。因子模型用少数共同冲击描述许多资产的系统风险，因而这里要求 $F<N$，尤其关注 $N$ 很大而 $F$ 远小于 $N$ 的情形。
+
+因子互不相关且各有单位方差，是简化分析的标准化。若原来的中心化因子向量 $\widetilde g$ 的协方差矩阵 $C$ 正定，取 $\widetilde f=C^{-1/2}\widetilde g$，就有 $\operatorname{Cov}(\widetilde f)=I$。只要同时将原载荷矩阵 $B_g$ 改为 $B_gC^{1/2}$，因子收益 $B_g\widetilde g$ 就保持不变。剩余项互不相关的要求也可以放宽。\href{https://www.jstor.org/stable/1912275}{Chamberlain 与 Rothschild（1983）}允许剩余项相关，只要求其协方差矩阵的最大特征值有一个不随资产数增加而上升的有限上界。
+
+第九讲的\WJRef{thm:wj-nine-4}{定理~}[（Ross 两基金分离）]也用共同因子与残差描述收益，但它要说明何时一只共同风险基金加上无风险证券就能实现个人的最优组合。为此，它要求给定共同因子 $\tilde y$ 时各证券的残差满足 $\mathrm E[\tilde e_n\mid\tilde y]=0$，还要求存在权重和为 $1$、因子载荷非零的风险基金，使 $\sum_n w_n\tilde e_n=0$。该基金因而可以提供对共同因子的暴露，同时完全消除特殊风险。\WJEqRef{eq:wj-14-1}{式~}所用的条件是剩余项与各因子的协方差为零，也允许每个有限市场中都无法以一只风险基金完全消除剩余项。后面将分别考察剩余风险为零、剩余风险随分散投资趋于零的情形。\WJRef{sec:wj-fourteen-5}{第~}[~节]从均衡推导定价时，还会用到给定因子后剩余支付的条件均值为零这一较强条件。
+
+将\WJEqRef{eq:wj-13-4}{市场回归式~}减去它的期望式，可以直接对照这两种风险分解：
+\[
+ \widetilde r_n-\bar r_n
+ =\beta_{n,M}(\widetilde r_M-\bar r_M)+\widetilde\varepsilon_n.
+\]
+
+两种模型都把期望收益以外的波动写成系统风险与剩余风险之和，但有两点区别。
+\begin{itemize}
+ \item CAPM 的系统风险来自一个明确的因子，即市场组合的收益波动。\WJEqRef{eq:wj-14-1}{式~}允许多个共同因子，只假设它们能够描述资产的系统风险，因子的经济来源仍待确定。
+ \item CAPM 的市场回归使每只资产的剩余项与市场收益不相关，对不同资产之间的剩余项协方差没有额外限制。\WJEqRef{eq:wj-14-1}{式~}则对这部分协方差施加结构，以便控制组合的剩余风险。
+\end{itemize}
+
+CAPM 用市场贝塔解释证券的期望收益。本章也要建立一个定价关系：给定资产 $n$ 对共同因子的载荷 $b_{n,1},\ldots,b_{n,F}$，它们如何决定 $\bar r_n$？\WJEqRef{eq:wj-14-1}{式~}本身描述的是收益率围绕 $\bar r_n$ 如何波动，回答定价问题还需要无套利约束。为研究能同时消去多个因子暴露的组合，下面把单只资产的模型写成向量形式。
+
+将收益率、期望收益率和剩余项按资产顺序排成 $N\times 1$ 列向量 $\widetilde r,\bar r,\widetilde\varepsilon$，将共同因子排成 $F\times 1$ 列向量 $\widetilde f=[\widetilde f_1,\ldots,\widetilde f_F]^{\mathsf T}$。第 $n$ 只资产的载荷列向量为 $b_n=[b_{n,1},\ldots,b_{n,F}]^{\mathsf T}$，所以 $N\times F$ 载荷矩阵 $B$ 的第 $n$ 行是 $b_n^{\mathsf T}$，$B\widetilde f$ 的第 $n$ 项就是 $\sum_k b_{n,k}\widetilde f_k$。于是
 \begin{equation}
  \widetilde r=\bar r+B\widetilde f+\widetilde\varepsilon.
  \label{eq:wj-14-2}
 \end{equation}
 
-要把组合风险分成因子方差和剩余方差，先从收益率的向量式算出协方差矩阵。
+上述三个矩条件分别写成
+\[
+ \begin{aligned}
+  \mathrm E[\widetilde f]&=0, & \mathrm E[\widetilde\varepsilon]&=0,\\
+  \mathrm E[\widetilde f\widetilde f^{\mathsf T}]&=I_F,
+  & \mathrm E[\widetilde\varepsilon\widetilde\varepsilon^{\mathsf T}]
+    &=\Sigma_\varepsilon=\operatorname{diag}(\sigma_1^2,\ldots,\sigma_N^2),\\
+  \mathrm E[\widetilde f\widetilde\varepsilon^{\mathsf T}]&=0_{F\times N}. &&
+ \end{aligned}
+\]
+
+交叉矩阵的第 $(k,n)$ 项是 $\mathrm E[\widetilde f_k\widetilde\varepsilon_n]$，所以每项都为零。将\WJEqRef{eq:wj-14-2}{式~}中的 $B\widetilde f+\widetilde\varepsilon$ 与它的转置相乘再取期望，两个交叉项随之消失，只留下因子部分的 $BI_FB^{\mathsf T}$ 和剩余部分的 $\Sigma_\varepsilon$。因此
 \begin{equation*}
  \operatorname{Cov}(\widetilde r)=BB^{\mathsf T}+\Sigma_\varepsilon.
  \tag{14.I}\label{eq:wj-14-factor-covariance}
 \end{equation*}
 
-由因子与剩余项不相关，$\mathrm E[\widetilde f\widetilde\varepsilon^{\mathsf T}]=0$ 及其转置均为零，所以展开 $\mathrm E[(B\widetilde f+\widetilde\varepsilon)(B\widetilde f+\widetilde\varepsilon)^{\mathsf T}]$ 后，只留下 $BIB^{\mathsf T}$ 与 $\Sigma_\varepsilon$。设 $w$ 为组合的 $N$ 维权重列向量，$w_n$ 是配置于第 $n$ 只资产的资金比例，$\sum_n w_n=1$。组合的 $F$ 维因子载荷为 $B^{\mathsf T}w=\sum_n w_nb_n$。将\WJEqRef{eq:wj-14-factor-covariance}{资产收益的协方差矩阵~}代入组合方差，得到
+设 $w$ 为组合的 $N$ 维权重列向量，且 $\sum_n w_n=1$。将\WJEqRef{eq:wj-14-2}{式~}左乘 $w^{\mathsf T}$，可见组合的因子部分是 $(B^{\mathsf T}w)^{\mathsf T}\widetilde f$，因此组合的载荷向量为 $B^{\mathsf T}w=\sum_n w_nb_n$。将\WJEqRef{eq:wj-14-factor-covariance}{协方差矩阵~}代入 $w^{\mathsf T}\operatorname{Cov}(\widetilde r)w$，得到
 \begin{equation*}
  \operatorname{Var}(w^{\mathsf T}\widetilde r)
  =\underbrace{\|B^{\mathsf T}w\|^2}_{\text{因子方差}}
@@ -69,67 +115,77 @@ CAPM以市场收益衡量系统风险。本章从收益的因子结构出发，�
  \qquad \sigma_i^2=\operatorname{Var}(\widetilde\varepsilon_i).
  \tag{14.II}\label{eq:wj-14-portfolio-factor-variance}
 \end{equation*}
-第二项用到了 $\Sigma_\varepsilon$ 为对角阵。更一般地，即使剩余项相关，只要 $\Sigma_\varepsilon$ 的最大特征值有统一上界 $\bar\sigma^2$，仍有 $w^{\mathsf T}\Sigma_\varepsilon w\le\bar\sigma^2\|w\|^2$。因子的单位协方差是标准化约定，它表示因子互不相关。
 
-CAPM的\WJEqRef{eq:wj-13-4}{市场回归式~}以市场收益为共同因子，剩余项与市场收益不相关；本节的模型则允许多个共同因子，并对剩余项之间的相关性施加限制\footnote{第十三讲对资产超额收益作含截距的总体回归。在二阶矩有限且市场收益方差为正时，市场超额收益的回归斜率为 $\operatorname{Cov}(\widetilde r_n,\widetilde r_M)/\operatorname{Var}(\widetilde r_M)$。最小二乘使每只资产的残差与市场收益正交。不同资产的残差是否彼此不相关，还需要单独判断。}。第九讲的\WJRef{thm:wj-nine-4}{定理~}[（Ross 两基金分离）]要求 $\mathrm E[\tilde e_n\mid\tilde y]=0$，其中 $\tilde y$ 是共同因子、$\tilde e_n$ 是第 $n$ 只证券的残差。该定理还要求存在一只权重和为 $1$ 的基金，满足 $\sum_n w_n\tilde e_n=0$，使基金的残差完全抵消\footnote{Ross 定理的充分方向假定存在无风险证券，各风险证券的总收益为无风险总收益加共同因子项和残差。若残差的条件均值为零，并且上述共同基金的因子载荷非零，则递增凹效用的投资者在最优解存在时，都能用无风险证券与这只基金配出一个最优组合。给定因子后，去掉零均值的剩余风险不会降低期望效用。}。本节用上述二阶矩条件分解方差。\WJRef{sec:wj-fourteen-5}{第~}[~节]证明均衡定价时，将用条件均值为零来计算给定因子的消费期望，并应用条件 Jensen 不等式。
-\WJRef{fig:wj-fourteen-1}{图~} 取载荷相同、剩余方差相同的单因子资产。将 $w_i=1/N$ 代入\WJEqRef{eq:wj-14-portfolio-factor-variance}{组合方差分解~} 后，组合载荷仍为 $b$，而剩余方差为 $N(1/N)^2\sigma_\varepsilon^2=\sigma_\varepsilon^2/N$。
+第二项用到了 $\Sigma_\varepsilon$ 为对角阵。若允许剩余项相关，只要 $\Sigma_\varepsilon$ 的最大特征值仍有共同上界 $\bar\sigma^2$，就有 $w^{\mathsf T}\Sigma_\varepsilon w\le\bar\sigma^2\|w\|^2$。这样，只要组合的权重平方和随资产数增加而趋于零，剩余方差也趋于零。
+
+\WJRef{fig:wj-fourteen-1}{图~}用载荷都是 $b$、剩余方差都是 $\sigma_\varepsilon^2$ 的单因子资产说明这一点。将 $w_i=1/N$ 代入\WJEqRef{eq:wj-14-portfolio-factor-variance}{组合方差分解~}，组合每增加一只资产仍面对同一个因子冲击，载荷一直为 $b$。各资产的剩余项互不相关，等权组合的剩余方差为 $N(1/N)^2\sigma_\varepsilon^2=\sigma_\varepsilon^2/N$。
 
 \WJInputFigure{14_风险分散}
 
+接下来先把各资产的剩余项设为零。此时，只要两组资产头寸的成本和因子载荷相同，二者终期支付的差就是确定的。下一节用无套利约束这一收益差，建立因子载荷与期望收益的定价关系。
+
 \section{精确因子模型和套利定价理论}\label{sec:wj-fourteen-2}
+% 教材印刷页 215--217。原文个别展开式以 a_n 表示期望收益，统一沿用式 (14.3) 的 \bar r_n；
+% 多因子模型中的载荷矩阵沿用 14.1 的 B。
+先考虑\WJEqRef{eq:wj-14-1}{线性因子模型~}中 $\widetilde\varepsilon_n=0$ 对所有资产都成立的情形，称为\textbf{精确因子模型}。此时，资产收益率的波动全部来自共同因子。持有相同的因子载荷，就承担相同的随机收益波动。下面从一个因子入手，构造两只基准组合，再用它们解释期望收益如何由载荷决定。
+
 \subsection{精确单因子模型}
-令所有剩余项为零，只有一个因子：
+只有一个因子时，模型为
 \begin{equation}
- \widetilde r_n=\bar r_n+b_n\widetilde f.\label{eq:wj-14-3}
+ \widetilde r_n=\bar r_n+b_n\widetilde f,\qquad n=1,\ldots,N.\label{eq:wj-14-3}
 \end{equation}
 
-允许自由多空交易，且有两只资产 $i,j$ 满足 $b_i\ne b_j$。由它们构造成本为1的组合，权重为 $\omega,1-\omega$，其载荷为 $\omega b_i+(1-\omega)b_j$。
+假定允许自由买卖和卖空，并且至少有两只资产 $i,j$ 的因子载荷非零且不同，即 $b_i,b_j\ne0$、$b_i\ne b_j$。净投资为 $1$ 元时，可以分别持有这两只资产 $\omega$ 元和 $1-\omega$ 元。自由卖空使 $\omega$ 可以取 $[0,1]$ 以外的值。
+
 \begin{tcolorbox}[knowledge]
-\WJFourteenLemma{lem:wj-fourteen-1} 存在因子载荷为零的无风险组合 $p_0$。取资产 $i$ 的权重为 $\omega_0=b_j/(b_j-b_i)$，该组合的收益率为
+\WJFourteenLemma{lem:wj-fourteen-1} 存在成本为 $1$、因子载荷为零的无风险组合 $p_0$。
+
+\WJFourteenLemma{lem:wj-fourteen-2} 存在成本为 $1$、因子载荷为 $1$ 的因子组合 $p_1$。
+\end{tcolorbox}
+
+\begin{solution}[label-content={证明（零载荷组合）},blank-type=none]
+将\WJEqRef{eq:wj-14-3}{两只资产的收益率~}代入组合收益率：
+\[
+ \begin{aligned}
+ \widetilde r_p
+ &=\omega\widetilde r_i+(1-\omega)\widetilde r_j\\
+ &=[\omega\bar r_i+(1-\omega)\bar r_j]
+   +\underbrace{[\omega b_i+(1-\omega)b_j]}_{\text{组合载荷}}\widetilde f.
+ \end{aligned}
+\]
+
+令 $\omega b_i+(1-\omega)b_j=0$，解得 $\omega_0=b_j/(b_j-b_i)$，从而 $1-\omega_0=-b_i/(b_j-b_i)$。
+\end{solution}
+
+取资产 $i$ 的权重为 $\omega_0=b_j/(b_j-b_i)$，组合 $p_0$ 的净收益率在所有状态下均为
 \begin{equation*}
  r_F=\omega_0\bar r_i+(1-\omega_0)\bar r_j
  =\frac{b_j\bar r_i-b_i\bar r_j}{b_j-b_i}.
  \tag{14.III}\label{eq:wj-14-zero-loading-return}
 \end{equation*}
 
-\WJFourteenLemma{lem:wj-fourteen-2} 存在因子载荷为1的因子组合 $p_1$。
-\end{tcolorbox}
+无套利保证所有成本为 $1$ 的无风险组合都有相同的收益率。否则，买入收益率较高的组合，同时卖出收益率较低的组合，净成本为零，终期支付在所有状态都为正。若已有无风险证券，同样的论证表明其收益率也等于 $r_F$。
 
-用两只载荷不同的资产，可以在总权重为 $1$ 的条件下把组合载荷调到零。精确模型下，剩下的支付就是确定的。
-
-\begin{solution}[label-content={证明（零载荷组合）},blank-type=none]
-两资产组合的收益为
-\[
- \widetilde r_p=\omega\bar r_i+(1-\omega)\bar r_j
- +\underbrace{[\omega b_i+(1-\omega)b_j]}_{\text{组合载荷}}\widetilde f.
-\]
-
-令 $\omega b_i+(1-\omega)b_j=0$。由于 $b_i\ne b_j$，解得 $\omega_0=b_j/(b_j-b_i)$。代回组合收益，并用一价定律将成本为 $1$ 的确定收益与无风险收益率对应，得到
-\[
- r_F=\omega_0\bar r_i+(1-\omega_0)\bar r_j
- =\frac{b_j\bar r_i-b_i\bar r_j}{b_j-b_i}.
-\]
-\end{solution}
-
-将\WJEqRef{eq:wj-14-zero-loading-return}{零载荷组合的收益率公式~}移项，有 $b_j(\bar r_i-r_F)=b_i(\bar r_j-r_F)$。当 $b_i,b_j\ne0$ 时，两边除以 $b_i b_j$，得到每单位因子载荷对应的期望超额收益：
+将\WJEqRef{eq:wj-14-zero-loading-return}{零载荷组合的收益率公式~}两边乘以 $b_j-b_i$ 并移项，得 $b_j(\bar r_i-r_F)=b_i(\bar r_j-r_F)$。两边再除以 $b_i b_j$，得到
 \begin{equation}
  \frac{\bar r_i-r_F}{b_i}=\frac{\bar r_j-r_F}{b_j}=\lambda.
  \label{eq:wj-14-4}
 \end{equation}
 
-若其中一个载荷为零，该资产本身的收益率就是 $r_F$，用另一只资产的超额收益除以其载荷定义 $\lambda$。两种情形都给出 $\bar r_\ell=r_F+b_\ell\lambda$（$\ell=i,j$）。现在调整两只资产的权重，让组合恰好承担一单位因子风险。
-
-要构造单位载荷组合，用同一个两资产组合，把目标载荷从零改成一，再算组合的期望收益。
-
 \begin{solution}[label-content={证明（单位载荷组合）},blank-type=none]
-令 $\omega b_i+(1-\omega)b_j=1$，解得 $\omega_1=(1-b_j)/(b_i-b_j)$。代入两只资产的期望收益关系，得到
+仍用 $i,j$ 两只资产，将目标载荷改为 $1$。由 $\omega b_i+(1-\omega)b_j=1$，解得 $\omega_1=(1-b_j)/(b_i-b_j)$。用\WJEqRef{eq:wj-14-4}{式~}把 $\bar r_i,\bar r_j$ 写成 $r_F+b_i\lambda$、$r_F+b_j\lambda$，得到
 \[
- \bar r_{p_1}=r_F+\lambda[\omega_1b_i+(1-\omega_1)b_j]=r_F+\lambda.
+ \begin{aligned}
+ \bar r_{p_1}
+ &=\omega_1(r_F+b_i\lambda)+(1-\omega_1)(r_F+b_j\lambda)\\
+ &=r_F+\lambda[\omega_1 b_i+(1-\omega_1)b_j]=r_F+\lambda.
+ \end{aligned}
 \]
+
+所以该组合的随机收益率是 $\widetilde r_{p_1}=(r_F+\lambda)+\widetilde f$。
 \end{solution}
 
-所以单位载荷组合的随机收益为 $\widetilde r_{p_1}=r_F+\lambda+\widetilde f$。
-$p_1$ 是成本为 $1$、因子载荷为 $1$ 的\textbf{因子组合}。它相对无风险组合 $p_0$ 的期望收益差 $\lambda=\bar r_{p_1}-r_F$ 称为\textbf{因子风险溢价}，表示承担一单位因子暴露获得的期望超额收益。
+成本为 $1$、载荷为 $1$ 的 $p_1$ 称为\textbf{因子组合}（factor portfolio）。它比无风险组合多承担一单位因子暴露，相应的期望超额收益 $\lambda=\bar r_{p_1}-r_F$ 称为\textbf{因子溢价}（factor premium），即该因子的风险价格。换一对资产构造因子组合，得到的仍是同一个 $\lambda$。因为两只单位载荷组合的成本均为 $1$，随机项均为 $\widetilde f$，若期望收益率不同，做多收益较高的一只并做空另一只，就能以零成本获得确定的正支付。
 
 \begin{tcolorbox}[knowledge]
 \WJFourteenTheorem{thm:wj-fourteen-1} 精确单因子模型中，\WJLink{def:wj-four-2}{无套利}要求
@@ -138,17 +194,24 @@ $p_1$ 是成本为 $1$、因子载荷为 $1$ 的\textbf{因子组合}。它相�
 \end{equation}
 \end{tcolorbox}
 
-用单位载荷组合匹配资产的因子暴露，再用零载荷组合匹配初始成本。若两边的期望收益有差，交易方向可以选到零成本且终期支付为正。
+由\WJEqRef{eq:wj-14-5}{式~}可见，资产 $n$ 的风险溢价等于因子载荷 $b_n$ 乘以因子的风险价格 $\lambda$。这就是精确单因子模型下的\textbf{套利定价理论}（Arbitrage Pricing Theory，APT）。证明的关键是用 $p_1$ 匹配资产的载荷，再用 $p_0$ 补足初始成本。
 
 \begin{solution}[label-content={证明},blank-type=none]
-买入 1 元的资产 $n$，卖出 $b_n$ 元的 $p_1$ 与 $1-b_n$ 元的 $p_0$，净投入为 $1-b_n-(1-b_n)=0$。终期支付中的本金也按同样比例抵消，因此
+取资产 $n$、$p_1$、$p_0$ 的投资金额分别为 $1,-b_n,-(1-b_n)$ 元。金额为正表示买入，为负表示卖空。净投资额为 $1-b_n-(1-b_n)=0$。各头寸的终期支付等于投资金额乘以总收益率，因此
 \[
- \widetilde r_n-b_n(r_F+\lambda+\widetilde f)-(1-b_n)r_F
- =\bar r_n-r_F-b_n\lambda
- +\underbrace{(b_n-b_n)\widetilde f}_{\text{因子支付相消}}.
+ \begin{aligned}
+ \text{终期净支付}
+ &=(1+\bar r_n+b_n\widetilde f)
+   -b_n(1+r_F+\lambda+\widetilde f)
+   -(1-b_n)(1+r_F)\\
+ &=\bar r_n-(r_F+b_n\lambda).
+ \end{aligned}
 \]
-若常数为正，上述头寸就是套利。若为负，则把三个头寸同时反向。无套利要求该常数为零，包括 $b_n=0$ 的情形。
+
+本金随净成本一起抵消，因子支付也因载荷相同而抵消。若 $\bar r_n>r_F+b_n\lambda$，上述头寸给出零成本、各状态净支付均为正的\WJRef{def:wj-four-1}{套利机会（定义~}[）]。若 $\bar r_n<r_F+b_n\lambda$，将三个头寸同时反向就能套利。于是无套利要求等号成立，对载荷为零的资产同样如此。
 \end{solution}
+
+构造 $p_0$ 和 $p_1$ 本身只要求两只资产的载荷不同。若用来构造的其中一只资产载荷为零，它本身就是无风险组合。此时用另一只资产的期望超额收益除以其非零载荷定义 $\lambda$，再按同样的头寸证明\WJEqRef{eq:wj-14-5}{式~}。
 
 若 $\sigma_M>0$，且精确单因子模型的共同因子是标准化市场收益 $\widetilde f=(\widetilde r_M-\bar r_M)/\sigma_M$，在\WJEqRef{eq:wj-14-1}{单资产因子模型~}中与共同因子取协方差可得，
 \[
@@ -157,10 +220,26 @@ $p_1$ 是成本为 $1$、因子载荷为 $1$ 的\textbf{因子组合}。它相�
  =\beta_{n,M}\sigma_M.
 \]
 
-市场组合的收益为 $\widetilde r_M=\bar r_M+\sigma_M\widetilde f$，所以载荷为 $\sigma_M$。先对市场组合应用\WJEqRef{eq:wj-14-5}{式~}，得到 $\bar r_M-r_F=\sigma_M\lambda$。把 $\lambda=(\bar r_M-r_F)/\sigma_M$ 和上面的 $b_n$ 代入同一式的个股风险溢价 $b_n\lambda$，约去 $\sigma_M$，得到 CAPM 的\WJEqRef{eq:wj-13-3}{式~}。
+市场组合的收益为 $\widetilde r_M=\bar r_M+\sigma_M\widetilde f$，所以载荷为 $\sigma_M$。将\WJEqRef{eq:wj-14-5}{式~}按市场组合的权重加总，得到 $\bar r_M-r_F=\sigma_M\lambda$。把 $\lambda=(\bar r_M-r_F)/\sigma_M$ 和上面的 $b_n$ 代入资产的因子风险溢价，有
+\[
+ \bar r_n-r_F=b_n\lambda=\beta_{n,M}(\bar r_M-r_F).
+\]
+
+这与\WJEqRef{eq:wj-13-3}{CAPM 定价式~}相同。这里的推导依靠精确单因子收益结构与无套利；第十三讲的 CAPM 则由均值--方差偏好下的个人最优选择和市场出清得到。
 
 \subsection{精确F因子模型}
-令 $\iota$ 为 $N$ 维全 $1$ 列向量。以 $z\in\mathbb R^N$ 记录各资产的投资金额，$z_n$ 以当期货币计量，组合的初始净成本为 $z^{\mathsf T}\iota$。终期支付对各因子的载荷为 $B^{\mathsf T}z$。
+将单因子论证推广到 $F$ 个因子，需要同时抵消每个因子的载荷。令\WJEqRef{eq:wj-14-2}{向量因子模型~}的剩余项为零，得到
+\[
+ \widetilde r=\bar r+B\widetilde f,\qquad \mathrm E[\widetilde f]=0.
+\]
+
+令 $\iota$ 为 $N$ 维全 $1$ 列向量，$z\in\mathbb R^N$ 为各资产的投资金额列向量。零成本头寸的净投资为零，因此这里直接用金额 $z$ 描述持仓。它的初始净成本是 $z^{\mathsf T}\iota$，终期支付为
+\[
+ z^{\mathsf T}(\iota+\widetilde r)
+ =z^{\mathsf T}\iota+z^{\mathsf T}\bar r+(B^{\mathsf T}z)^{\mathsf T}\widetilde f.
+\]
+
+若成本和所有因子载荷均为零，支付只剩下常数 $z^{\mathsf T}\bar r$。无套利要求这个常数为零，否则可选取 $z$ 或 $-z$ 获得正支付。下面把这个限制写成关于整个期望收益向量的条件。
 
 % 线性代数参考：MIT 18.06，Lecture 10: The four fundamental subspaces。
 % https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-10-the-four-fundamental-subspaces/index.html
@@ -169,16 +248,15 @@ $p_1$ 是成本为 $1$、因子载荷为 $1$ 的\textbf{因子组合}。它相�
 \end{tcolorbox}
 
 \begin{tcolorbox}[knowledge]
-\WJFourteenTheorem{thm:wj-fourteen-2} 精确 $F$ 因子模型中，无套利要求存在标量截距 $\lambda_0$ 和 $F$ 维因子风险溢价列向量 $\lambda=[\lambda_1,\ldots,\lambda_F]^{\mathsf T}$，使
+\WJFourteenTheorem{thm:wj-fourteen-2} 精确 $F$ 因子模型中，无套利要求存在标量 $\lambda_0$ 和列向量 $\lambda=[\lambda_1,\ldots,\lambda_F]^{\mathsf T}$，使
 \begin{equation}
- \bar r=\lambda_0\iota+\sum_{j=1}^F B_{\cdot j}\lambda_j=\lambda_0\iota+B\lambda.\label{eq:wj-14-6}
+ \bar r=\lambda_0\iota+\sum_{k=1}^F B_{\cdot k}\lambda_k=\lambda_0\iota+B\lambda,\label{eq:wj-14-6}
 \end{equation}
+其中 $B_{\cdot k}$ 是 $B$ 的第 $k$ 列，收集所有资产对因子 $k$ 的载荷。
 \end{tcolorbox}
 
-先考察零成本、零因子载荷的头寸。无套利要求其期望支付也为零，于是期望收益向量必须落在常数列与载荷列张成的空间。
-
 \begin{solution}[label-content={证明},blank-type=none]
-任取 $z$ 满足 $z^{\mathsf T}\iota=0$、$B^{\mathsf T}z=0$。终期支付为 $z^{\mathsf T}(\iota+\widetilde r)=z^{\mathsf T}\iota+z^{\mathsf T}\bar r+(B^{\mathsf T}z)^{\mathsf T}\widetilde f=z^{\mathsf T}\bar r$。若该常数非零，$z$ 或 $-z$ 就是套利。记 $A=[\iota\ B]$，所有零成本、零因子载荷的头寸组成 $\ker A^{\mathsf T}$，所以无套利要求
+记 $A=[\iota\ B]$。零成本、零因子载荷的头寸 $z$ 正好是同时与 $\iota,B_{\cdot 1},\ldots,B_{\cdot F}$ 正交的向量，也就是 $\ker A^{\mathsf T}$ 中的向量。由无套利，$z^{\mathsf T}\bar r=0$ 对每个这样的 $z$ 都成立。因此 $\bar r$ 与整个零空间正交，即
 \[
  \bar r\in(\ker A^{\mathsf T})^\perp=\operatorname{col}(A).
 \]
@@ -186,22 +264,32 @@ $p_1$ 是成本为 $1$、因子载荷为 $1$ 的\textbf{因子组合}。它相�
 列空间中的向量都能写成 $A$ 各列的线性组合。将第一列的系数记为 $\lambda_0$，其余系数记为 $\lambda$，即得\WJEqRef{eq:wj-14-6}{式~}。
 \end{solution}
 
-若 $[\iota\ B]$ 列满秩，线性方程 $z^{\mathsf T}\iota=1$、$B^{\mathsf T}z=d$ 对任意 $d\in\mathbb R^F$ 有解。取 $d=0$ 得无风险组合，取 $d=e_k$（第 $k$ 个坐标单位向量）得因子组合 $p_k$。将定价式左乘 $z^{\mathsf T}$，得到组合期望收益 $\lambda_0+d^{\mathsf T}\lambda$。代入 $d=0$，该收益为 $\lambda_0$，也是无风险收益率 $r_F$。若市场已包含无风险证券，直接取该证券的单位金额头寸即可得到这个等式。代入 $d=e_k$，得 $\bar r_{p_k}=r_F+\lambda_k$。
+要把 $\lambda_0$、$\lambda_k$ 分别解释为无风险收益率和因子溢价，可以推广\WJRef{lem:wj-fourteen-1}{引理~}与\WJRef{lem:wj-fourteen-2}{引理~}的构造。设至少有 $F+1$ 只资产的收益率作为随机变量线性无关。若这 $F+1$ 只资产在 $[\iota\ B]$ 中对应的行线性相关，就可用它们构造一个非零头寸 $z$，使 $z^{\mathsf T}\iota=0$、$B^{\mathsf T}z=0$。由\WJEqRef{eq:wj-14-6}{式~}，此时也有 $z^{\mathsf T}\bar r=0$，所以 $z^{\mathsf T}\widetilde r=0$，与这些收益率线性无关矛盾。因此 $[\iota\ B]$ 满列秩。
 
-\WJEqRef{eq:wj-14-6}{式~} 排除了成本和因子载荷均为零的头寸产生套利的可能。若头寸仍有因子暴露，还须根据因子的取值判断终期支付能否恒为非负。\WJRef{exer:wj-fourteen-2}{练习~} 给出了线性关系成立而仍有套利的例子。
+在满列秩条件下，对任意目标载荷 $d\in\mathbb R^F$，都可解出满足 $z^{\mathsf T}\iota=1$、$B^{\mathsf T}z=d$ 的投资金额。将\WJEqRef{eq:wj-14-6}{式~}左乘 $z^{\mathsf T}$，得该组合的期望收益率为 $\lambda_0+d^{\mathsf T}\lambda$。
+\begin{itemize}
+ \item 取 $d=0$，得到成本为 $1$ 的无风险组合 $p_0$，因此 $\lambda_0=r_F$。如果市场已有无风险证券，直接对该证券应用\WJEqRef{eq:wj-14-6}{式~}也可得到 $\lambda_0=r_F$。
+ \item 取 $d=e_k$，其中 $e_k$ 仅第 $k$ 项为 $1$，得到只承担一单位因子 $k$ 风险的组合 $p_k$。它的随机收益率为 $r_F+\lambda_k+\widetilde f_k$，所以 $\lambda_k=\bar r_{p_k}-r_F$ 是第 $k$ 个因子的风险溢价。
+\end{itemize}
+
+于是，单只资产的风险溢价 $\bar r_n-r_F=\sum_{k=1}^F b_{n,k}\lambda_k$，就是它对各因子的暴露乘以相应因子溢价，再逐项加总。\WJEqRef{eq:wj-14-6}{式~}排除了成本和因子载荷均为零的头寸产生套利的可能。若头寸仍有因子暴露，还须根据因子的取值判断终期支付能否恒为非负。\WJRef{exer:wj-fourteen-2}{练习~}给出了线性关系成立而仍有套利的例子。
 
 \Needspace{16\baselineskip}
 \section{极限套利和APT}\label{sec:wj-fourteen-3}
-\subsection{极限套利与风险分散}
-带有剩余项时，零因子载荷组合的支付仍含 $z^{\mathsf T}\widetilde\varepsilon$。当资产数增加，充分分散的组合可以压低这部分方差，从而形成近似复制。
+% 教材印刷页 217--219。
+在\WJRef{sec:wj-fourteen-2}{第~}[~节]的精确因子模型中，用 $F$ 只因子组合匹配资产的载荷，再用无风险组合补足初始成本，两个头寸的终期支付之差就是常数。无套利要求这个常数为零，因而两者的支付完全相同，并得到\WJEqRef{eq:wj-14-6}{精确定价关系~}。一般的因子模型还含有特殊风险。做多原资产、做空同成本同载荷的组合，只能抵消共同因子部分，净支付仍可能随剩余项变动。
 
-只交易前 $n$ 只资产时，记 $z^{(n)}$ 为这 $n$ 只资产的投资金额向量，$\widetilde r^{(n)}$ 为净收益率向量，$\bar r^{(n)}=\mathrm E[\widetilde r^{(n)}]$。组合的期末支付是 $z^{(n)\mathsf T}(\iota+\widetilde r^{(n)})$。若初始净成本 $\iota^{\mathsf T}z^{(n)}=0$，本金项相互抵消，期末支付便是 $z^{(n)\mathsf T}\widetilde r^{(n)}$。
+当因子数固定而可交易的资产越来越多，可以同时调整头寸以抵消因子载荷，并把头寸分散到许多资产上。由\WJEqRef{eq:wj-14-portfolio-factor-variance}{组合方差分解~}可见，在剩余方差有共同上界且剩余项互不相关时，剩余方差由头寸的平方和控制。若这样的组合序列能把终期支付的方差压到零，同时让零成本头寸的期望支付保持为正，就能用类似精确模型的无套利论证约束定价。
+
+\subsection{极限套利与风险分散}
+给定同一列资产 $1,2,\ldots$，第 $n$ 个市场包含前 $n$ 只资产。记 $z^{(n)}$ 为在这些资产上的投资金额列向量，$\widetilde r^{(n)}$ 为净收益率向量，$\bar r^{(n)}=\mathrm E[\widetilde r^{(n)}]$，$\iota$ 为相应维数的全 $1$ 列向量。净成本为零时，终期支付 $z^{(n)\mathsf T}(\iota+\widetilde r^{(n)})$ 中的本金项抵消，以下将这一支付记为 $\widetilde X_n=z^{(n)\mathsf T}\widetilde r^{(n)}$。
+
 \begin{tcolorbox}[knowledge]
-\WJFourteenDefinition{def:wj-fourteen-1} 对前 $n$ 只资产，若存在组合序列 $z^{(n)}$，满足
+\WJFourteenDefinition{def:wj-fourteen-1} 若存在一列投资组合 $z^{(n)}$，第 $n$ 项由前 $n$ 只资产构成且初始净成本 $\iota^{\mathsf T}z^{(n)}=0$，并且当 $n\to\infty$ 时，
 \[
- \iota^{\mathsf T}z^{(n)}=0,\qquad
- z^{(n)\mathsf T}\bar r^{(n)}\longrightarrow\delta>0,\qquad
- \operatorname{Var}(z^{(n)\mathsf T}\widetilde r^{(n)})\longrightarrow0,
+ \mathrm E[\widetilde X_n]=z^{(n)\mathsf T}\bar r^{(n)}\longrightarrow\delta\in(0,\infty),
+ \qquad
+ \operatorname{Var}(\widetilde X_n)\longrightarrow0,
 \]
 
 则称存在\textbf{极限套利机会}。
@@ -209,42 +297,32 @@ $p_1$ 是成本为 $1$、因子载荷为 $1$ 的\textbf{因子组合}。它相�
 
 % 概率参考：MIT RES.6-012，Lecture 18: Inequalities, Convergence, and the Weak Law of Large Numbers。
 % https://ocw.mit.edu/courses/res-6-012-introduction-to-probability-spring-2018/d39c57e82b51b495f67aa61cbc29d054_MITRES_6_012S18_L18.pdf
-\begin{tcolorbox}[knowledge,title={切比雪夫不等式}]
-若 $X$ 的均值 $\mu$ 和方差有限，则对任意 $a>0$，
-\[
- \Pr(|X-\mu|\ge a)\le \frac{\operatorname{Var}(X)}{a^2}.
-\]
-这是对非负随机变量 $(X-\mu)^2$ 应用马尔可夫不等式的结果。若 $\mu>0$，事件 $X\le0$ 包含在 $|X-\mu|\ge\mu$ 内，因此可以用 $a=\mu$ 控制支付非正的概率。
-\end{tcolorbox}
-
-令 $\widetilde X_n=z^{(n)\mathsf T}\widetilde r^{(n)}$。当 $n$ 充分大时，$\mathrm E[\widetilde X_n]>0$。支付非正意味着支付偏离其均值至少 $\mathrm E[\widetilde X_n]$，由切比雪夫不等式得到
+在单个有限市场里，这样的头寸仍可能亏损。记 $\mu_n=\mathrm E[\widetilde X_n]$，当 $n$ 充分大时 $\mu_n>0$，支付非正意味着支付偏离均值至少 $\mu_n$。由切比雪夫不等式，
 \[
  \Pr(\widetilde X_n\le0)
- \le \Pr\bigl(|\widetilde X_n-\mathrm E[\widetilde X_n]|
-                \ge\mathrm E[\widetilde X_n]\bigr)
- \le \frac{\operatorname{Var}(\widetilde X_n)}
-          {(\mathrm E[\widetilde X_n])^2}
- \longrightarrow 0.
+ \le \Pr(|\widetilde X_n-\mu_n|\ge\mu_n)
+ \le \frac{\operatorname{Var}(\widetilde X_n)}{\mu_n^2}
+ \longrightarrow0,
 \]
 
-这个概率上界随 $n$ 增大而趋于零，有限市场中仍可能出现亏损。若期望趋于无穷而方差趋于零，可将头寸除以其期望，得到期望为 $1$、方差趋于零的组合。
+其中第二个不等式来自对 $(\widetilde X_n-\mu_n)^2$ 应用马尔可夫不等式。由于 $\mu_n$ 趋于正数 $\delta$，支付非正的概率随市场扩大而趋于零。下面用这个定义说明定价误差为什么不能在大量资产上累积。
 
 \subsection{有限市场的近似定价}
-固定共同因子数 $F$，逐步增加资产。沿用\WJRef{sec:wj-fourteen-1}{第~}[~节]的剩余项假设，并设各资产的剩余方差有共同的有限上界 $\bar\sigma^2$。
+沿用\WJRef{sec:wj-fourteen-1}{第~}[~节]的 $F$ 因子模型。市场扩大时 $F$ 固定，每只资产的期望收益与载荷也固定，记前 $n$ 只资产的载荷矩阵为 $B^{(n)}$。剩余项两两不相关，且其方差有共同的有限上界 $\bar\sigma^2$。
 \begin{tcolorbox}[knowledge]
-\WJFourteenTheorem{thm:wj-fourteen-3} 若不存在极限套利，则对每个 $n$，存在 $\lambda_0^{(n)},\lambda^{(n)}$，且存在与 $n$ 无关的常数 $A$，使
+\WJFourteenTheorem{thm:wj-fourteen-3} 在上述因子模型中，若不存在极限套利，则存在与 $n$ 无关的有限常数 $A$，使对每个 $n$ 都能找到一组系数 $\lambda_0^{(n)},\lambda^{(n)}$，满足
 \[
  \sum_{i=1}^n\left(\bar r_i-\lambda_0^{(n)}-b_i^{\mathsf T}\lambda^{(n)}\right)^2\le A.
 \]
 \end{tcolorbox}
 
-定理允许每个市场单独选择拟合系数。对定理给出的这组系数，记
+对每个市场，可以用与\WJEqRef{eq:wj-14-6}{式~}形式相同的关系来近似资产的期望收益。系数可以随市场规模改变，但所有资产的定价误差平方加总后都受同一个 $A$ 约束。记资产 $i$ 的绝对定价误差为
 \[
  \Delta_i^{(n)}=\bigl|\bar r_i-\lambda_0^{(n)}-b_i^{\mathsf T}\lambda^{(n)}\bigr|.
 \]
-若有 $k$ 只资产的误差超过 $\epsilon>0$，它们至少贡献 $k\epsilon^2$ 的平方误差。由于总平方误差不超过 $A$，这类资产的占比不超过 $A/(n\epsilon^2)$，均方根误差也不超过 $\sqrt{A/n}$。
+若有 $k$ 只资产的误差超过 $\epsilon>0$，它们至少贡献 $k\epsilon^2$ 的平方误差。由 $k\epsilon^2\le A$ 得 $k/n\le A/(n\epsilon^2)$，所以超过这个固定误差阈值的资产占比随市场扩大而趋于零。市场的均方根误差也不超过 $\sqrt{A/n}$。
 
-为什么从投影残差构造头寸？投影的拟合部分由常数列和各因子载荷列组成。残差方向与这些列正交，沿它建仓可以同时消去初始成本和全部因子载荷，期望支付则由定价误差提供。
+证明沿用\WJRef{thm:wj-fourteen-2}{定理~}中寻找零成本、零载荷头寸的思路。将期望收益投影到常数列和载荷列张成的空间后，定价误差与这两类列正交。沿误差方向建仓就能同时消去成本和因子载荷。若误差大到足以产生极限套利，便与定理的假设矛盾。
 
 \begin{solution}[label-content={证明},blank-type=none]
 将 $\bar r^{(n)}$ 正交投影到 $\operatorname{col}[\iota\ B^{(n)}]$：
@@ -255,7 +333,7 @@ $p_1$ 是成本为 $1$、因子载荷为 $1$ 的\textbf{因子组合}。它相�
  \qquad \iota^{\mathsf T}\eta^{(n)}=0,\quad B^{(n)\mathsf T}\eta^{(n)}=0.
 \]
 
-$\eta^{(n)}$ 衡量各资产的期望收益偏离拟合值多少，$\widetilde\varepsilon^{(n)}$ 则是收益实现时的随机冲击。记 $Q_n=\|\eta^{(n)}\|^2$，即前 $n$ 只资产可达到的最小误差平方和。用前 $n+1$ 只资产拟合出的系数回算前 $n$ 只，所得误差平方和至少为 $Q_n$。再加上第 $n+1$ 只资产的非负平方误差，便有 $Q_{n+1}\ge Q_n$。因此即使新增资产后重新拟合，最小总误差平方和也不会下降。
+$\eta^{(n)}$ 是确定的期望收益误差，$\widetilde\varepsilon^{(n)}$ 是实际收益的随机剩余项。记 $Q_n=\|\eta^{(n)}\|^2$。任何其他拟合值与投影之差都在同一列空间内，与 $\eta^{(n)}$ 正交，因此改用其他拟合值只会加上一项非负的平方距离。故 $Q_n$ 是前 $n$ 只资产可达到的最小误差平方和。将前 $n+1$ 只资产拟合出的系数用于前 $n$ 只，误差平方和已至少为 $Q_n$，再加上第 $n+1$ 只的非负平方误差，得到 $Q_{n+1}\ge Q_n$。
 
 若 $Q_n$ 无界，便有 $Q_n\to\infty$。先取投资金额向量 $z^{(n)}=h_n\eta^{(n)}$，再选择缩放系数 $h_n>0$。投影残差的两个正交条件给出
 \[
@@ -265,17 +343,37 @@ $\eta^{(n)}$ 衡量各资产的期望收益偏离拟合值多少，$\widetilde\v
  =h_n B^{(n)\mathsf T}\eta^{(n)}=0.
 \]
 
-零成本使各头寸的本金相消，终期支付为 $\widetilde X_n=z^{(n)\mathsf T}\widetilde r^{(n)}$。共同因子已经抵消，且拟合的期望收益与头寸正交。于是期望支付来自定价误差，方差来自剩余项：
+将 $\widetilde r^{(n)}=\bar r^{(n)}+B^{(n)}\widetilde f+\widetilde\varepsilon^{(n)}$ 代入终期支付。本金和共同因子都已抵消，拟合的期望收益也与头寸正交，故
+\[
+ \widetilde X_n
+ =h_n\eta^{(n)\mathsf T}\bar r^{(n)}
+   +h_n\eta^{(n)\mathsf T}\widetilde\varepsilon^{(n)}
+ =h_nQ_n+h_n\eta^{(n)\mathsf T}\widetilde\varepsilon^{(n)}.
+\]
+
+剩余项均值为零。记其协方差矩阵为 $\Sigma_\varepsilon^{(n)}$，则
 \begin{align*}
- \mathrm E[\widetilde X_n]
- &=h_n\eta^{(n)\mathsf T}\bar r^{(n)}
- =h_n\|\eta^{(n)}\|^2=h_n Q_n,\\
+ \mathrm E[\widetilde X_n]&=h_nQ_n,\\
  \operatorname{Var}(\widetilde X_n)
  &=h_n^2\eta^{(n)\mathsf T}\Sigma_\varepsilon^{(n)}\eta^{(n)}
- \le h_n^2\bar\sigma^2 Q_n.
+ =h_n^2\sum_{i=1}^n \sigma_i^2(\eta_i^{(n)})^2
+ \le h_n^2\bar\sigma^2Q_n.
 \end{align*}
 
-教材取 $h_n=Q_n^{-2/3}$，于是期望支付为 $Q_n^{1/3}$，方差至多为 $\bar\sigma^2Q_n^{-1/3}$。为使期望支付收敛到\WJRef{def:wj-fourteen-1}{定义~} 要求的有限正数，把这组头寸除以其期望支付，等价于直接取 $h_n=1/Q_n$。代入上面两式，得到期望支付恒为 $1$，方差至多为 $\bar\sigma^2/Q_n\to0$。对其余有限个 $n$ 取零头寸，即得到极限套利序列，与假设矛盾。因此 $Q_n$ 有统一上界。
+期望支付随 $h_n$ 线性缩放，方差随 $h_n^2$ 缩放。取 $h_n=Q_n^{-2/3}$，则在 $Q_n>0$ 的市场中，
+\[
+ \mathrm E[\widetilde X_n]=Q_n^{1/3}\longrightarrow\infty,\qquad
+ \operatorname{Var}(\widetilde X_n)\le\bar\sigma^2Q_n^{-1/3}\longrightarrow0.
+\]
+
+为满足\WJRef{def:wj-fourteen-1}{定义~}中的有限正期望条件，再把这组头寸除以其期望支付 $Q_n^{1/3}$。归一化后的头寸为 $\eta^{(n)}/Q_n$，仍是零成本、零载荷，且
+\[
+ \mathrm E\!\left[\frac{\widetilde X_n}{Q_n^{1/3}}\right]=1,\qquad
+ \operatorname{Var}\!\left(\frac{\widetilde X_n}{Q_n^{1/3}}\right)
+ \le\frac{\bar\sigma^2}{Q_n}\longrightarrow0.
+\]
+
+由于 $Q_n\to\infty$，从某个市场起 $Q_n$ 恒为正，之前的有限个市场可用零头寸。这样便构造出极限套利，与假设矛盾。因此 $Q_n$ 有统一上界。
 \end{solution}
 
 \subsection{统一系数与定价误差}
@@ -286,10 +384,12 @@ $\eta^{(n)}$ 衡量各资产的期望收益偏离拟合值多少，$\widetilde\v
 \]
 \end{tcolorbox}
 
-\WJRef{thm:wj-fourteen-3}{定理~}[（有限市场的误差上界）]给出了一个对所有市场规模都适用的界。先用固定的载荷基控制拟合系数，再取收敛子列，让同一组极限系数适用于所有资产。
+定价系数固定以后，资产 $i$ 的绝对定价误差为 $\Delta_i=|\bar r_i-\lambda_0-b_i^{\mathsf T}\lambda|$。对任意 $\epsilon>0$，若有无穷多只资产满足 $\Delta_i>\epsilon$，误差平方和至少会累积无穷多个 $\epsilon^2$，与定理矛盾。因此超过任一给定误差阈值的资产只有有限只，且 $\Delta_i\to0$。这就给出了 APT 对大多数资产近似成立的含义。更具体地，记 $A_\infty=\sum_{i=1}^\infty\Delta_i^2$，前 $n$ 只资产中的超阈值占比不超过 $A_\infty/(n\epsilon^2)$，均方根误差不超过 $\sqrt{A_\infty/n}$。
+
+这一近似定价结论见 \href{https://doi.org/10.1016/0022-0531(76)90046-6}{Ross（1976）}。下面从\WJRef{thm:wj-fourteen-3}{定理~}出发，补出从有限市场各自的系数得到一组固定系数的步骤。关键是用一组固定资产的载荷控制每次拟合的系数，保证可取收敛子列。
 
 \begin{solution}[label-content={证明},blank-type=none]
-记 $a_i=[1,b_i^{\mathsf T}]^{\mathsf T}$，$\beta_n=[\lambda_0^{(n)},\lambda^{(n)\mathsf T}]^{\mathsf T}$，并从全部 $a_i$ 中选取一组基 $a_{i_1},\ldots,a_{i_d}$。把 $\beta_n$ 投影到该基张成的空间，不改变任何预测值 $a_i^{\mathsf T}\beta_n$。当 $n\ge\max_j i_j$ 时，\WJRef{thm:wj-fourteen-3}{定理~} 给出 $|a_{i_j}^{\mathsf T}\beta_n|\le|\bar r_{i_j}|+\sqrt A$。
+记 $a_i=[1,b_i^{\mathsf T}]^{\mathsf T}$，$\beta_n=[\lambda_0^{(n)},\lambda^{(n)\mathsf T}]^{\mathsf T}$，所以资产 $i$ 的拟合值为 $a_i^{\mathsf T}\beta_n$。从全部 $a_i$ 中选取张成同一空间的一组基 $a_{i_1},\ldots,a_{i_d}$，其中 $d\le F+1$。把 $\beta_n$ 投影到这个空间，去掉的部分与每个 $a_i$ 都正交，因而所有拟合值保持原样。当 $n\ge\max_j i_j$ 时，基向量对应的资产均已纳入拟合，其中每只的平方误差都不超过 $A$，所以 $|a_{i_j}^{\mathsf T}\beta_n|\le|\bar r_{i_j}|+\sqrt A$。
 
 令 $D=[a_{i_1}\ \cdots\ a_{i_d}]$。投影后的系数可写成 $\beta_n=D\gamma_n$，而有界的基上预测向量为 $D^{\mathsf T}\beta_n=(D^{\mathsf T}D)\gamma_n$。$D^{\mathsf T}D$ 是固定的可逆矩阵，所以 $\gamma_n$ 有界，进而 $\beta_n$ 有界。取收敛子列 $\beta_{n_j}\to\beta=[\lambda_0,\lambda^{\mathsf T}]^{\mathsf T}$。
 
@@ -301,58 +401,15 @@ $\eta^{(n)}$ 衡量各资产的期望收益偏离拟合值多少，$\widetilde\v
 同一组 $\beta$ 对每个 $m$ 都满足这个界。因各项非负，部分和随 $m$ 递增且有界，故无穷和有限。
 \end{solution}
 
-现在整条序列都使用同一组系数。记 $\Delta_i=|\bar r_i-\lambda_0-b_i^{\mathsf T}\lambda|$。用 $A_\infty=\sum_{i=1}^{\infty}\Delta_i^2$ 代替有限市场的上界，同样有超阈值占比不超过 $A_\infty/(n\epsilon^2)$、均方根误差不超过 $\sqrt{A_\infty/n}$。因为系数固定，每个给定阈值只会被有限只资产超过，故 $\Delta_i\to0$。这个结论仍允许个别资产具有非零定价误差。
-
-\subsubsection{教材附录 A 的方差最小化推导}
-% 数学参考：Boyd 与 Vandenberghe，Convex Optimization，例 5.1。
-% https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf
-\begin{tcolorbox}[knowledge,title={等式约束下的二次最小化}]
-对正定矩阵 $S$ 和满列秩矩阵 $X$，在 $X^{\mathsf T}z=d$ 下最小化 $z^{\mathsf T}Sz$。给约束配上乘子 $\gamma$，一阶条件为 $Sz=X\gamma$。代回约束得到 $(X^{\mathsf T}S^{-1}X)\gamma=d$。满列秩使括号内的矩阵正定可逆，目标严格凸，因此一阶条件给出唯一最小点。
-\end{tcolorbox}
-
-% 教材印刷页249—250，引理 A.2 及式 (A.1)；原书 max 按证明所需下界改作 min，约束右端的正数归一为 1。加入 I 的辅助目标单列。
-记 $X_n=[\bar r^{(n)}\ \iota\ B^{(n)}]$，$e_1$ 为第一个坐标单位向量。若每个 $n$ 的期望收益列都能由常数列和载荷列线性表示，则\WJRef{thm:wj-fourteen-3}{定理~} 中可取 $A=0$，并可由\WJRef{thm:wj-fourteen-4}{定理~} 得到精确定价。否则，从无限资产序列的常数列和载荷列中选一组固定的基列，保留期望收益列。删去的列由基列线性生成，所以零成本和零因子载荷的约束保持等价。从某个 $n_0$ 起，保留的列在前 $n$ 行已线性无关，以下仍以 $X_n$ 记这个满列秩的矩阵。此时可求解
-\begin{align}
- \min_z\quad &z^{\mathsf T}\Sigma_\varepsilon^{(n)}z,
- \tag{A.1a}\label{eq:wj-14-appendix-objective}\\
- \text{s.t.}\quad &X_n^{\mathsf T}z=
- \underbrace{e_1}_{\text{期望为 1，成本与载荷均为零}}.
- \tag{A.1b}\label{eq:wj-14-appendix-constraint}
-\end{align}
-将期望支付归一为 $1$ 后，\WJEqRef{eq:wj-14-appendix-objective}{实际剩余方差的目标函数~}与\WJEqRef{eq:wj-14-appendix-constraint}{成本、载荷和均值约束~}确定了要解的问题。为了使用逆矩阵求解，计算时另取正定矩阵 $S_n=\Sigma_\varepsilon^{(n)}+I$，以 $z^{\mathsf T}S_nz$ 作为辅助目标。
-
-先用无极限套利给归一化组合的方差建立正下界，再求同一约束下辅助目标的最小值。最后把这个下界换成定价误差的上界。
-
-\begin{solution}[label-content={证明},blank-type=none]
-加入 $I$ 使 $S_n$ 正定，即使某些剩余方差为零也有逆矩阵。若这些约束下的实际方差没有统一的正下界，可在递增的市场规模 $n_j$ 中选取方差趋于零的组合。对 $n_j\le n<n_{j+1}$，沿用前 $n_j$ 只资产的头寸，只将新增资产的头寸设为零。从 $n_1$ 起，这些组合的成本和因子载荷都为零，期望支付恒为 $1$，方差趋于零。此前有限个市场可取零头寸，由此得到极限套利序列。因此实际方差有统一的正下界，加入 $I$ 后的最小值也有同一正下界。
-
-拉格朗日函数为 $z^{\mathsf T}S_nz+2\gamma^{\mathsf T}(e_1-X_n^{\mathsf T}z)$，一阶条件给出 $S_nz=X_n\gamma$。代回约束和目标函数，
-\begin{align*}
- X_n^{\mathsf T}S_n^{-1}X_n\gamma&=e_1,
- &\gamma&=(X_n^{\mathsf T}S_n^{-1}X_n)^{-1}e_1,\\
- z^{\mathsf T}S_nz&=z^{\mathsf T}X_n\gamma
- =e_1^{\mathsf T}(X_n^{\mathsf T}S_n^{-1}X_n)^{-1}e_1 .
-\end{align*}
-
-下面展开教材引理 A.2 在这里的用法。记 $G_n=X_n^{\mathsf T}S_n^{-1}X_n$、$q_n=e_1^{\mathsf T}G_n^{-1}e_1$。对任意满足 $e_1^{\mathsf T}a=1$ 的系数向量 $a$，在 $G_n^{1/2}a$ 与 $G_n^{-1/2}e_1$ 上应用 Cauchy--Schwarz 不等式，得
-\[
- 1=(e_1^{\mathsf T}a)^2\le (a^{\mathsf T}G_na)q_n.
-\]
-
-取 $a_n=G_n^{-1}e_1/q_n$，等号成立，且 $a_n^{\mathsf T}G_na_n=1/q_n$。由于 $q_n$ 有统一正下界，且 $S_n^{-1}$ 的每个对角元都至少为 $1/(1+\bar\sigma^2)$，可得
-\[
- \|X_na_n\|^2\le(1+\bar\sigma^2)a_n^{\mathsf T}G_na_n
- =\frac{1+\bar\sigma^2}{q_n},
-\]
-
-故误差范数有统一上界。$X_{n_0}$ 是 $X_n$ 的前 $n_0$ 行，因而 $\|X_{n_0}a_n\|$ 也有界。由 $X_{n_0}$ 满列秩，可用其固定左逆恢复 $a_n$，所以 $a_n$ 有界。取一个收敛子列，其极限 $a$ 仍满足 $e_1^{\mathsf T}a=1$。固定任意 $m$，对足够大的子列项，$\|X_m a_n\|\le\|X_n a_n\|$。取极限后，$\|X_m a\|$ 仍受同一上界约束。把 $a$ 的第一项写成 $1$、其余项写成定价系数的负值，$X_m a$ 就是前 $m$ 项定价误差。还原删去的列时，把相应系数取为零即可。
-\end{solution}
+以上结论以不存在极限套利为前提。一个经济在每个有限市场中都达到均衡，随市场扩大时是否也能排除极限套利？下一节用一个均衡例子说明这两个层次的关系。方差最小化的另一种推导见\WJLink{supp:wj-fourteen-variance-min}{本章补充阅读}。
 
 \section{极限套利和均衡}\label{sec:wj-fourteen-4}
-% 教材印刷页219—220。先在r_F=0的设定下求解，再对照勘误补出一般利率下的价格。
+% 教材印刷页 219--220。按勘误统一剩余项记号，按终期支付重算极限。
+近似 APT 以不存在极限套利为条件。由第四讲的\WJRef{thm:wj-four-2}{定理~}，在无摩擦市场中，只要至少一名参与者的偏好满足不满足性，市场均衡就排除了普通套利。极限套利考察的是随市场规模扩大而变化的一列头寸。下面的例子说明，即使每个有限市场都有均衡，这列头寸仍可能构成极限套利。
+
 \begin{tcolorbox}[example]
 \begin{question}
-设无风险证券价格与支付均为1，$N$ 只风险证券的支付为 $v+\widetilde\varepsilon_n$，其中 $v>\sigma^2>0$，$\widetilde\varepsilon\sim N(0,\sigma^2I)$。经济中只有一位参与者，禀赋为每只风险证券各一单位，终期效用为 $-e^{-c_1}$。求均衡价格，并考察 $N$ 增大时的极限套利。
+设无风险证券价格与支付均为 $1$，故 $r_F=0$。$N$ 只风险证券的支付分别为 $v+\widetilde\varepsilon_n$，其中 $v>\sigma^2>0$，$\widetilde\varepsilon\sim N(0,\sigma^2I)$。各证券的剩余支付独立同分布。经济中只有一位参与者，禀赋为每只风险证券各一单位，终期效用为 $u_1(c_1)=-e^{-c_1}$。求均衡价格，考察市场扩大时是否出现极限套利。
 
 \end{question}
 \begin{solution}[blank-type=manual,blank-vsep=5\baselineskip]
@@ -375,14 +432,7 @@ $\eta^{(n)}$ 衡量各资产的期望收益偏离拟合值多少，$\widetilde\v
  +\underbrace{\frac{\widetilde\varepsilon_n}{v-\sigma^2}}_{\text{特殊风险}}.
 \]
 
-若保留一般无风险总收益率 $R=1+r_F>0$，可直接用第十三讲\WJEqRef{eq:wj-13-normal-price}{式~}[（CARA--正态均衡定价）]$\bar v-RS=a\Sigma\theta_M$\footnote{第十三讲假定风险证券支付联合正态、协方差矩阵 $\Sigma$ 正定，参与者具有指数效用，且可按同一无风险利率自由借贷与卖空。给定 $R$，个人的风险证券需求为 $a_k^{-1}\Sigma^{-1}(\bar v-RS)$。将需求加总并令其等于市场供给 $\theta_M$，便得到价格式，其中 $1/a=\sum_k1/a_k$ 是总风险容忍度。}。本例只有一位风险厌恶系数为 $1$ 的参与者，每只风险证券各供给一单位，所以代入 $a=1$、$\bar v=v\iota$、$\Sigma=\sigma^2 I$、$\theta_M=\iota$ 和 $S=\boldsymbol p$，得 $v\iota-R\boldsymbol p=\sigma^2\iota$。逐分量求解，得到
-\[
- p_R=\frac{v-\sigma^2}{R},\qquad
- \bar r_n-r_F=\frac{v-Rp_R}{p_R}=\frac{\sigma^2}{p_R},
-\]
-其中 $p_R$ 为每只风险证券在该利率下的均衡价格。买入一单位风险证券并借入 $p_R$ 元，终期支付为 $v+\widetilde\varepsilon_n-Rp_R$，所以无风险融资把收益率的比较基准固定在 $r_F$。\WJRef{thm:wj-fourteen-3}{定理~} 和\WJRef{thm:wj-fourteen-4}{定理~} 的一般拟合式中，截距 $\lambda_0$ 是待定系数。只对本例的风险证券拟合，取共同的期望收益率为截距就能拟合全部风险证券。检验极限套利还要把无风险融资纳入组合。以下回到题设 $R=1$、$p=v-\sigma^2$。
-
-各风险证券的剩余风险独立，期望超额收益均为正。任一有限市场中的非零风险头寸都有正方差，其正态支付有取负值的可能；纯无风险、零成本头寸的支付为零，故不存在常规套利。
+这些风险证券没有共同因子，收益率的波动全部来自特殊风险。以无风险利率为收益基准时，APT 定价式会要求每只证券的期望超额收益为零，而本例中 $\bar r_n-r_F=\sigma^2/(v-\sigma^2)>0$。为什么具有相互独立的特殊风险，仍能在均衡中获得这一笔溢价？对任意一个有限市场，含有非零风险头寸的组合支付具有正方差，正态分布使该支付有取负值的可能。纯无风险的零成本头寸支付恒为零。因此要考察的是市场扩大所带来的极限套利机会。
 
 对前 $n$ 只证券各买入 $x_n$ 单位（$n\le N$），花费 $nx_np$，并卖空 $nx_np$ 单位无风险证券融资。初始净投入为零，终期支付为
 \[
@@ -394,23 +444,21 @@ $\eta^{(n)}$ 衡量各资产的期望收益偏离拟合值多少，$\widetilde\v
  \mathrm E[\widetilde X_n]=\sigma^2n^{1/3},\qquad
  \operatorname{Var}(\widetilde X_n)=\sigma^2n^{-1/3}.
 \]
-将头寸除以 $\mathrm E[\widetilde X_n]$ 后，初始成本仍为零，终期支付的期望为 1，方差为 $1/(\sigma^2 n)$，所以符合\WJRef{def:wj-fourteen-1}{定义~}。本例没有共同因子，但每只证券的期望收益率始终高于 $r_F=0$。随着证券数增加，参与者的财富 $Np$ 和需要承受的总风险一同增加，\WJLink{sec:wj-seven-cara}{CARA偏好}下每单位新增风险的补偿仍然为正\footnote{第七讲的指数效用 $u(c)=-e^{-ac}$（$a>0$）具有常数绝对风险厌恶 $-u''/u'=a$。在本例的正态支付下，确定性等值为期望消费减去 $a/2$ 倍的消费方差。财富增加时，方差项的系数 $a/2$ 仍相同。}。由此可见，逐个有限市场的竞争均衡可以与跨市场的极限套利并存。
+当 $n\to\infty$ 时，可交易证券总数 $N$ 也随之增加。将整个头寸除以 $\mathrm E[\widetilde X_n]$，初始成本仍为零，终期支付的期望为 $1$，方差为 $1/(\sigma^2 n)\to0$。因此这列头寸符合\WJRef{def:wj-fourteen-1}{定义~}。
+
+随着 $N$ 增加，参与者的财富 $Np$ 上升。由于其偏好具有\WJLink{sec:wj-seven-cara}{常数绝对风险厌恶}，确定性等价中方差项的系数始终是 $1/2$。风险证券出清时，每只证券的持仓都是一单位，均衡价格仍要求每份证券提供 $v-p=\sigma^2$ 的期望超额支付。把这笔补偿在许多证券上加总，同时分散各证券的特殊风险，就形成了上述极限套利。
 \end{solution}
 \end{tcolorbox}
 
-这个例子把两个检验放在同一经济中。只对风险证券拟合时，所有风险证券的期望收益都相同，可以用一个截距拟合。检验极限套利时，把无风险融资纳入组合，才能看到同一笔交易的初始成本和终期支付。记归一后期望支付为 $1$ 的终期支付为 $\widetilde X_n^*$，则
-\[
- \text{初始净成本}=0,\qquad
- \mathrm E[\widetilde X_n^*]=1,\qquad
- \operatorname{Var}(\widetilde X_n^*)=\frac{1}{n\sigma^2}\longrightarrow0.
-\]
-每个有限市场中的非零风险头寸仍可能亏损。极限套利检验比较的是随着资产数增加而变化的一列头寸。
+这个例子说明两点。第一，在上述市场条件下，无套利是有限市场均衡的必要条件，无极限套利却不能由逐个有限市场的均衡推出。第二，无极限套利对参与者偏好和／或资产支付施加了额外限制。本例中，CARA 偏好使单只风险证券的均衡补偿在市场扩大时保持不变，独立的剩余支付则使组合有可能在保留正期望的同时把方差降至零。
+
+若无风险总收益率为一般的 $R=1+r_F>0$，由\WJEqRef{eq:wj-13-normal-price}{CARA--正态均衡定价式~}，代入绝对风险厌恶系数 $1$、协方差矩阵 $\sigma^2I$ 和市场持仓 $\iota$，得到 $p_R=(v-\sigma^2)/R$。每份风险证券的融资成本在终期为 $Rp_R$，所以预期超额支付仍为 $v-Rp_R=\sigma^2$，风险溢价为 $\sigma^2/p_R$。这里讨论的是以 $r_F$ 为基准的风险溢价。\WJRef{thm:wj-fourteen-3}{定理~}与\WJRef{thm:wj-fourteen-4}{定理~}允许估计自由截距，其平方误差界是无极限套利的必要结果，单凭拟合良好不能排除本例的极限套利。
 
 \section{作为均衡结果的APT}\label{sec:wj-fourteen-5}
-近似 APT 给出期望收益与因子载荷的关系。哪些经济变量充当共同因子，仍须通过经济模型或数据确定。下面进一步限制证券支付、总禀赋和偏好，说明什么时候均衡本身就能给出精确的 APT 定价关系。
+近似 APT 由线性因子结构与无极限套利推出，给出了因子载荷与期望收益的关系。它留下了三个问题。因子模型本身没有说明哪些经济风险充当因子，所得定价关系通常只是近似的，而且\WJRef{sec:wj-fourteen-4}{第~}[~节]表明均衡本身不能保证无极限套利。现在回到第二讲的\WJLink{chap:wj-two}{两期证券市场基本框架}，进一步限制证券支付和经济结构，考察什么条件下个人最优和市场出清能直接给出精确的 APT。
 
 \subsection{支付结构与经济条件}
-将各证券每份到期支付排成 $N$ 维列向量 $\widetilde x$，$\bar x$ 与 $\widetilde\varepsilon$ 分别收集各证券的期望支付与剩余支付。矩阵 $B_x$ 的第 $n$ 行记录第 $n$ 只证券每份支付对 $F$ 个因子的载荷。证券支付满足
+市场有一只到期支付为 $1$ 的无风险证券和 $N$ 只风险证券。将风险证券的到期支付排成 $N$ 维列向量 $\widetilde x$，$\bar x$ 和 $\widetilde\varepsilon$ 分别收集各证券的期望支付与剩余支付。矩阵 $B_x$ 的第 $n$ 行记录第 $n$ 只证券的支付对 $F$ 个共同因子的载荷。风险证券支付满足
 \begin{subequations}\label{eq:wj-14-7}
 \begin{align}
  \widetilde x&=\bar x+B_x\widetilde f+\widetilde\varepsilon,\label{eq:wj-14-7a}\\
@@ -430,18 +478,21 @@ $\eta^{(n)}$ 衡量各资产的期望收益偏离拟合值多少，$\widetilde\v
 因此 $\mathrm E[X\mid F]=0$ 可以消去 $X$ 与任意这类因子函数的乘积期望。若 $u$ 凹且相关期望存在，$\mathrm E[u(Y)\mid F]\le u(\mathrm E[Y\mid F])$。若 $u$ 严格凹，在给定信息后 $Y$ 仍有随机波动时，不等式严格。
 \end{tcolorbox}
 
-由此可见，\WJEqRef{eq:wj-14-7b}{式~} 还保证剩余支付与由因子决定的边际效用正交。\WJRef{sec:wj-fourteen-1}{第~}[~节]的二阶矩条件只要求剩余项与各因子不相关。
+由此可见，\WJEqRef{eq:wj-14-7b}{式~}比\WJRef{sec:wj-fourteen-1}{第~}[~节]的不相关条件更强。它不仅使剩余支付与各个因子的乘积期望为零，还能使剩余支付与因子的非线性函数的乘积期望为零。后面将用到由因子决定的边际效用。
 
-记 $\mathcal M$ 为可交易支付的线性空间，$\mathcal F=\operatorname{span}\{1,\widetilde f_1,\ldots,\widetilde f_F\}$，$\mathcal E=\operatorname{span}\{\widetilde\varepsilon_n\}$。
+记 $\mathcal M$ 为可交易支付的线性空间，$\mathcal F=\operatorname{span}\{1,\widetilde f_1,\ldots,\widetilde f_F\}$ 为常数支付与共同因子生成的空间，$\mathcal E=\operatorname{span}\{\widetilde\varepsilon_n\}$ 为剩余支付生成的空间。常数 $1$ 是无风险证券的到期支付。
+
+沿用基本框架中的两期预算约束与\WJLink{sec:wj-two-frictions}{无摩擦交易}。为写出下面证明所用的条件期望和个人 Euler 方程，设参与者使用共同概率信念，效用为 $u_{k,0}(c_{k,0})+\mathrm E[u_{k,1}(\widetilde c_{k,1})]$。两期效用函数均可微且严格递增，均衡处的当期边际效用为正，所用期望均有限。在这一框架下，定理对支付、消费、禀赋、风险厌恶和均衡配置作如下限制。
+
 \begin{tcolorbox}[knowledge]
 \WJFourteenTheorem{thm:wj-fourteen-5} 假设：
 \begin{enumerate}
  \item 证券支付满足\WJEqRef{eq:wj-14-7}{式~}，且含无风险证券；
  \item 各因子可由证券支付线性生成，即 $\mathcal F\subseteq\mathcal M$；
- \item 市场无摩擦，参与者可自由买卖证券，个人1期消费可由可交易支付生成；
- \item 总禀赋属于 $\mathcal F$；
- \item 参与者具有共同概率信念，个人效用为 $u_{k,0}(c_{k,0})+\mathrm E[u_{k,1}(\widetilde c_{k,1})]$，其中期望均按共同概率计算。两期效用均可微、严格递增且严格凹；
- \item 均衡为内点，相关期望存在。
+ \item 每个参与者的第 $1$ 期消费可由证券支付线性表出；
+ \item 第 $1$ 期总禀赋可由共同因子和无风险支付线性表出，即 $\widetilde C_1\in\mathcal F$；
+ \item 参与者严格风险厌恶，即终期效用函数 $u_{k,1}$ 严格凹；
+ \item 均衡配置为内点。
 \end{enumerate}
 则每个人的均衡终期消费只依赖共同因子，价格非零的证券的均衡期望收益率满足\WJEqRef{eq:wj-14-6}{多因子定价式~}，其中 $\lambda_0=r_F$。
 \end{tcolorbox}
@@ -450,7 +501,7 @@ $\eta^{(n)}$ 衡量各资产的期望收益偏离拟合值多少，$\widetilde\v
 % 教材印刷页221—222。用条件Jensen及剩余支付的价格加总补足个人预算依据。
 先用因子可交易的条件分解个人消费，再用条件 Jensen 不等式和个人预算说明为什么均衡会消去剩余消费。这样，个人定价核只依赖共同因子，可以在 Euler 方程中分别给各因子定价。
 
-\begin{solution}[label-content={证明},blank-type=none]
+\begin{solution}[label-content={证明（均衡消费）},blank-type=none]
 由支付结构，$\mathcal M\subseteq\mathcal F+\mathcal E$。由于 $\mathcal F\subseteq\mathcal M$，从每项可交易支付扣掉常数和因子部分，得到的剩余支付仍可交易，即 $\mathcal E\subseteq\mathcal M$。所以 $\mathcal M=\mathcal F+\mathcal E$。将个人终期消费分解为
 \[
  \widetilde c_{k,1}
@@ -467,7 +518,7 @@ $\eta^{(n)}$ 衡量各资产的期望收益偏离拟合值多少，$\widetilde\v
 \]
 若剩余项以正概率非零，严格凹性使取无条件期望后的不等式严格。按共同概率对市场出清式 $\sum_k\widetilde c_{k,1}=\widetilde C_1$ 取条件期望，由 $\widetilde C_1\in\mathcal F$ 得 $\sum_k\widetilde c_{k,1}^{\mathcal F}=\widetilde C_1$，两式相减得到 $\sum_k\widetilde\varepsilon_{c,k}=0$。
 
-还需核对个人预算。记 $p(\cdot)$ 为可交易支付的价格。由\WJRef{thm:wj-four-6}{定理~}[（无摩擦、无套利市场的线性定价）]，将零总剩余支付代入，有\footnote{对可以用证券组合复制的支付，第四讲用一价定律把支付的价格确定为复制成本。允许按任意实数比例组合持仓时，合并后的复制成本等于各部分成本按相同比例加总。因此 $p(ax+by)=ap(x)+bp(y)$，零支付的价格为零。这里各人的剩余支付都可交易，所以可以把它们的价格相加。}
+总剩余支付为零表明去除剩余项后的消费在总量上可行。要用个人最优排除剩余项，还需核对个人预算。记 $p(\cdot)$ 为可交易支付的价格。由第四讲的\WJRef{thm:wj-four-6}{定理~}[（线性定价）]，各人的剩余支付都可由证券组合复制，其总价格等于合并头寸的价格：
 \[
  \sum_k p(\widetilde\varepsilon_{c,k})
  =p\Bigl(\sum_k\widetilde\varepsilon_{c,k}\Bigr)=p(0)=0.
@@ -481,40 +532,44 @@ $\eta^{(n)}$ 衡量各资产的期望收益偏离拟合值多少，$\widetilde\v
  =(1-s)\widetilde c_{k,1}+s\widetilde c_{k,1}^{\mathcal F}.
 \]
 
-条件期望与原消费都在消费的可行区间内，因此两者的凸组合也可行。取足够小的 $s$，当期消费仍在定义域内。由凹性，新的未来期望效用至少为原消费和条件期望消费各自的期望效用按 $1-s,s$ 加权。后者严格更高，因此未来期望效用严格上升。这与个人最优矛盾，故均衡中每个人的剩余消费项均为零，即 $\widetilde c_{k,1}\in\mathcal F$。
+条件期望与原消费都在消费的可行区间内，因此两者的凸组合也可行。取足够小的 $s$，当期消费仍在定义域内。由凹性，新的终期期望效用至少等于原消费与条件期望消费的期望效用按 $1-s,s$ 加权。后者的期望效用严格更高，所以这一调整与个人最优矛盾。于是均衡中每个人的剩余消费项均为零，即 $\widetilde c_{k,1}\in\mathcal F$。
+\end{solution}
 
-令 $\widetilde m_k=u'_{k,1}(\widetilde c_{k,1})/u'_{k,0}(c_{k,0})$，它就是第十一讲的个人定价核 $\widetilde\pi_k$。由于 $\widetilde m_k$ 是因子的函数，有 $\mathrm E[\widetilde m_k\widetilde\varepsilon_n]=0$。买入一单位证券 $n$，同时取初始成本为 $-S_n$ 的无风险头寸，合计初始成本为零，终期支付为 $\widetilde x_n-(1+r_F)S_n$。将这笔净支付及其零价格代入\WJEqRef{eq:wj-11-2}{式~}[（个人证券定价的 Euler 方程）]，得\footnote{第十一讲在个人最优解为内点、证券头寸可双向微调且当期边际效用为正时，令买入证券的当期边际效用成本等于未来期望边际效用增益。除以当期边际效用，得到可交易支付 $\widetilde X$ 的价格 $p(\widetilde X)=\mathrm E[\widetilde m_k\widetilde X]$。这里取的头寸初始成本为零，所以右侧的期望也为零。}
+记 $\widetilde m_k=u'_{k,1}(\widetilde c_{k,1})/u'_{k,0}(c_{k,0})$ 为第十一讲的个人定价核，$m_k^*=\widetilde m_k/\mathrm E[\widetilde m_k]$ 为其均值归一化形式。均衡终期消费只依赖共同因子，因此 $\widetilde m_k$ 也是因子的函数。接下来用个人的一阶条件把风险溢价写成载荷的线性函数。
+
+\begin{solution}[label-content={证明（证券的风险溢价）},blank-type=none]
+买入一份证券 $n$，并在无风险证券中投入 $-S_n$ 元，得到净成本为零、终期支付为 $\widetilde x_n-(1+r_F)S_n$ 的头寸。均衡为内点，可以双向微调这个头寸。由第十一讲的\WJEqRef{eq:wj-11-2}{个人定价 Euler 方程~}，可交易支付的价格等于该支付与个人定价核的乘积期望。因此
 \[
  0=\mathrm E[\widetilde m_k(\widetilde x_n-(1+r_F)S_n)].
 \]
 
-对 $S_n\ne0$，除以 $S_n$ 得到 $0=\mathrm E[\widetilde m_k(\widetilde r_n-r_F)]$。这一步把证券的支付换成每元投资的收益率，$B_x$ 的第 $n$ 行也相应除以价格，得到收益率载荷 $b_n^{\mathsf T}=B_{x,n}/S_n$。展开可得
-\[
- 0=\underbrace{\mathrm E[\widetilde m_k](\bar r_n-r_F)}_{\text{平均超额收益项}}
- +b_n^{\mathsf T}\mathrm E[\widetilde m_k\widetilde f]
- +\underbrace{\mathrm E[\widetilde m_k\widetilde\varepsilon_n]/S_n}_{=0}.
-\]
-无风险证券满足 $(1+r_F)\mathrm E[\widetilde m_k]=1$，所以 $\mathrm E[\widetilde m_k]>0$。当期边际效用是确定的，归一化时分子和分母中的 $u'_{k,0}(c_{k,0})$ 约掉，得到
+对 $S_n\ne0$，两边除以 $S_n$ 得 $0=\mathrm E[\widetilde m_k(\widetilde r_n-r_F)]$。无风险证券满足 $(1+r_F)\mathrm E[\widetilde m_k]=1$，所以 $\mathrm E[\widetilde m_k]>0$。当期边际效用是确定的，归一化时可以约去：
 \[
  \frac{\widetilde m_k}{\mathrm E[\widetilde m_k]}
  =\frac{u'_{k,1}(\widetilde c_{k,1})}{\mathrm E[u'_{k,1}(\widetilde c_{k,1})]}.
 \]
 
-将收益率形式的 Euler 方程按乘积期望分解，并用 $r_F$ 为常数，得到
+将收益率形式的 Euler 方程按乘积期望分解，可得
 \[
  0=\mathrm E[\widetilde m_k](\bar r_n-r_F)
     +\operatorname{Cov}(\widetilde m_k,\widetilde r_n).
 \]
-把协方差移到右边，再除以 $\mathrm E[\widetilde m_k]$，得到以全部收益率计算的风险溢价 $-\operatorname{Cov}(m_k^*,\widetilde r_n)$。由\WJEqRef{eq:wj-14-7a}{式~} 除以 $S_n$ 后减 $1$，得 $\widetilde r_n=\bar r_n+b_n^{\mathsf T}\widetilde f+\widetilde\varepsilon_n/S_n$。代入协方差，常数项的贡献为零。\WJEqRef{eq:wj-14-7b}{式~} 又给出 $\mathrm E[\widetilde\varepsilon_n]=0$ 和 $\mathrm E[\widetilde m_k\widetilde\varepsilon_n]=0$，所以剩余项的协方差也为零。写成支付载荷后再换算为收益载荷，可明确看出价格只除一次：
+移项并除以 $\mathrm E[\widetilde m_k]$，得到 $\bar r_n-r_F=-\operatorname{Cov}(m_k^*,\widetilde r_n)$。对\WJEqRef{eq:wj-14-7a}{支付模型~}除以 $S_n$ 后减 $1$，有
 \[
- \operatorname{Cov}(m_k^*,\widetilde r_n)
- =\frac{1}{S_n}\operatorname{Cov}(m_k^*,B_{x,n}\widetilde f)
- =\operatorname{Cov}(m_k^*,b_n^{\mathsf T}\widetilde f),
- \qquad m_k^*=\frac{\widetilde m_k}{\mathrm E[\widetilde m_k]}.
+ \widetilde r_n=\bar r_n+b_n^{\mathsf T}\widetilde f+\frac{\widetilde\varepsilon_n}{S_n},
+ \qquad b_n^{\mathsf T}=\frac{B_{x,n}}{S_n}.
 \]
+
+所以收益率载荷是支付载荷除以价格。常数项的协方差为零。按\WJEqRef{eq:wj-14-7b}{式~}先给定共同因子，再取无条件期望，得
+\[
+ \mathrm E[m_k^*\widetilde\varepsilon_n]
+ =\mathrm E\!\left[m_k^*\,\mathrm E[\widetilde\varepsilon_n\mid\widetilde f]\right]=0,
+ \qquad \mathrm E[\widetilde\varepsilon_n]=0.
+\]
+所以剩余支付与定价核的协方差也为零，风险溢价只由因子项的协方差决定。
 \end{solution}
 
-记 $\widetilde m_k=u'_{k,1}(\widetilde c_{k,1})/u'_{k,0}(c_{k,0})$ 为个人定价核，$m_k^*=\widetilde m_k/\mathrm E[\widetilde m_k]$ 为其均值归一化形式。将收益率中的因子部分代入协方差，再逐项提出固定的载荷，得到
+记收益率的因子载荷为 $b_n^{\mathsf T}=B_{x,n}/S_n$。将因子项代入协方差，再逐项提出固定的载荷，得到
 \begin{equation}
  \begin{aligned}
  \bar r_n-r_F&=-\operatorname{Cov}(m_k^*,b_n^{\mathsf T}\widetilde f)\\
@@ -523,7 +578,7 @@ $\eta^{(n)}$ 衡量各资产的期望收益偏离拟合值多少，$\widetilde\v
  \label{eq:wj-14-8}
 \end{equation}
 
-均衡中个人终期消费只依赖共同因子，所以个人定价核也是共同因子的函数。第十三讲的\WJEqRef{eq:wj-13-quadratic-kernel}{二次效用定价核~}在总消费由市场组合支付时，则是市场收益的仿射函数。即使这个函数是非线性的，收益率的因子结构仍使风险溢价对载荷呈线性。要解释 $\lambda_j$，可构造一个只暴露于第 $j$ 个因子的组合，再用无风险证券把初始成本调到 $1$。它的期望超额收益就是这个因子的风险溢价。
+线性关系来自收益率的因子结构，定价核本身可以是共同因子的非线性函数。因为每个因子都可由证券支付复制，可以为每个因子构造一只单位成本、仅对该因子有单位载荷的组合。其期望超额收益就是对应的因子风险溢价。
 
 \begin{solution}[label-content={证明（因子组合的风险溢价）},blank-type=none]
 因子支付 $\widetilde f_j$ 可交易。买入复制它的组合，再投入 $1-p(\widetilde f_j)$ 元于无风险证券，得到成本为 1、终期支付为 $\widetilde f_j+(1+r_F)[1-p(\widetilde f_j)]$ 的因子组合。由于 $\mathrm E[\widetilde f_j]=0$，该组合的期望超额收益为 $-(1+r_F)p(\widetilde f_j)$。它的收益载荷为第 $j$ 个单位向量，且没有剩余项，故由\WJEqRef{eq:wj-14-8}{式~}，
@@ -538,26 +593,80 @@ $\eta^{(n)}$ 衡量各资产的期望收益偏离拟合值多少，$\widetilde\v
 \WJRef{exer:wj-fourteen-4}{练习~} 将因子坐标的第一轴选在非零溢价向量 $\lambda$ 的方向上。换坐标后，期望超额收益只取决于第一项载荷，其他载荷仍会贡献因子方差。因子对组合波动的贡献和它是否带来风险溢价，要分别由\WJEqRef{eq:wj-14-portfolio-factor-variance}{组合方差分解~}与\WJEqRef{eq:wj-14-8}{因子风险溢价关系~}判断。
 
 \WJChapterSummary
+% 对照教材 14.6，印刷页 223。
 \begin{tcolorbox}[summary]
 \begin{enumerate}
- \item \WJEqRef{eq:wj-14-1}{式~} 将收益分为期望收益、共同因子收益与剩余项。充分分散可压低剩余方差，见\WJEqRef{eq:wj-14-portfolio-factor-variance}{组合方差分解~}。
- \item 精确因子模型下，复制与无套利给出\WJEqRef{eq:wj-14-6}{式~}，即 $\bar r=\lambda_0\iota+B\lambda$。当 $[\iota\ B]$ 满列秩时，可构造成本为 $1$ 的无风险组合和各因子组合，因而 $\lambda_0=r_F$，$\lambda_k$ 为第 $k$ 个因子组合的风险溢价。
- \item 在剩余方差有界且不存在极限套利时，\WJRef{thm:wj-fourteen-3}{定理~} 给出误差平方和的统一上界，\WJRef{thm:wj-fourteen-4}{定理~} 进一步给出适用于同一无限资产序列的固定系数。
- \item 有限市场的竞争均衡可与跨市场的极限套利序列并存。\WJRef{sec:wj-fourteen-4}{第~}[~节]的例子用无风险证券融资，并通过增加持有的证券数使组合支付的方差趋于零。
- \item 当\WJRef{thm:wj-fourteen-5}{定理~} 的因子可交易、总禀赋由因子生成等条件成立时，均衡消费消除剩余风险。将收益因子模型代入个人 Euler 方程，得到\WJEqRef{eq:wj-14-8}{式~} 的精确 APT 关系。
+ \item \WJEqRef{eq:wj-14-1}{线性因子模型~}把收益率的波动分成共同因子产生的系统风险与剩余风险：
+ \[
+  \widetilde r_n=\bar r_n+\sum_{k=1}^F b_{n,k}\widetilde f_k+\widetilde\varepsilon_n.
+ \]
+ CAPM 以市场收益为共同因子，并不约束不同资产之间的剩余风险协方差。线性因子模型假定存在一组共同因子，约束剩余风险的协方差结构，具体因子仍待确定。
+ \item 精确 $F$ 因子模型中，资产只有因子风险。由无套利得到\WJEqRef{eq:wj-14-6}{式~}：
+ \[
+  \bar r=\lambda_0\iota+\sum_{k=1}^F B_{\cdot k}\lambda_k.
+ \]
+ 若至少有 $F+1$ 只资产的收益率线性无关，则可以构造无风险组合和各因子组合，因而 $\lambda_0=r_F$，$\lambda_k$ 是第 $k$ 个因子的风险溢价。
+ \item 在剩余方差有共同上界、剩余项互不相关的因子模型中，无极限套利保证每个有限市场都存在一个近似 APT 定价关系，且定价误差的平方和有共同上界，见\WJRef{thm:wj-fourteen-3}{定理~}。\WJRef{thm:wj-fourteen-4}{定理~}进一步给出对同一无限资产序列适用的一组固定系数。
+ \item 在无摩擦市场和不满足性条件下，普通无套利是市场均衡的必要条件。逐个有限市场的均衡仍可出现极限套利。无极限套利对参与者偏好和／或资产支付施加了额外限制，见\WJRef{sec:wj-fourteen-4}{第~}[~节]。
+ \item 当经济结构满足\WJRef{thm:wj-fourteen-5}{定理~}的支付、禀赋和偏好等条件时，均衡消费只依赖共同因子，精确的 APT 定价关系在均衡中成立。
 \end{enumerate}
 \end{tcolorbox}
 
-% 来源：教材印刷页225及该章所列五篇论文原文。Huberman 的原刊年份为 1982 年。
-\begin{tcolorbox}[knowledge,breakable=false,title={参考文献与本章贡献}]
+% 教材印刷页 225；出版信息以各论文原刊为准。Huberman 原刊为 1982 年，pp. 183--191。
+\section*{参考文献}
+\addcontentsline{toc}{section}{参考文献}
+Ross 提出 APT，Huberman 发展了基于极限套利的证明，Chamberlain 及 Chamberlain 与 Rothschild 研究了分散化和近似因子结构。本章关于均衡定价的讨论基于 Connor。
 \begin{itemize}
- \item \textbf{Ross（1976）}提出 APT。零成本、零因子暴露的头寸在剩余风险足够小时可以利用定价偏差。这一思路导出本章的近似线性定价与误差平方和界。
- \item \textbf{Huberman（1982）}以定价拟合的投影残差构造上述头寸，简化了误差上界的证明，并给出适用于同一无限资产序列的固定系数，对应本章的极限套利分析。
- \item \textbf{Chamberlain 与 Rothschild（1983）}将 APT 推广到近似因子结构。在剩余协方差的最大特征值有界时，残差可以相关。随资产数增加而发散的特征值所对应的主成分，可用于识别共同因子空间。
- \item \textbf{Chamberlain（1983）}给出定价误差的上下界，并说明在其设定下，精确 APT 等价于存在一只充分分散的风险组合位于均值--方差前沿。若所有有效组合均充分分散，还可得到基金分离。
- \item \textbf{Connor（1984）}从投资者最优与市场出清推出精确线性定价，是本章均衡推导的来源。因子风险可由交易组合复制且总禀赋仅含因子风险时，均衡消费可消除剩余风险。
+ \item Chamberlain, G. (1983). \href{https://www.jstor.org/stable/1912276}{Funds, Factors, and Diversification in Arbitrage Pricing Models}. \emph{Econometrica}, 51(5), 1305--1323.
+ \item Chamberlain, G. and Rothschild, M. (1983). \href{https://www.jstor.org/stable/1912275}{Arbitrage, Factor Structure, and Mean-Variance Analysis on Large Asset Markets}. \emph{Econometrica}, 51(5), 1281--1304.
+ \item Connor, G. (1984). \href{https://doi.org/10.1016/0022-0531(84)90159-5}{A Unified Beta Pricing Theory}. \emph{Journal of Economic Theory}, 34(1), 13--31.
+ \item Huberman, G. (1982). \href{https://doi.org/10.1016/0022-0531(82)90098-9}{A Simple Approach to Arbitrage Pricing Theory}. \emph{Journal of Economic Theory}, 28(1), 183--191.
+ \item Ross, S. A. (1976). \href{https://doi.org/10.1016/0022-0531(76)90046-6}{The Arbitrage Theory of Capital Asset Pricing}. \emph{Journal of Economic Theory}, 13(3), 341--360.
 \end{itemize}
-\end{tcolorbox}
+\Needspace{6\baselineskip}
+\section*{本章补充阅读}
+\addcontentsline{toc}{section}{本章补充阅读}
+\subsection*{教材附录 A 的方差最小化推导}
+\label{supp:wj-fourteen-variance-min}
+\addcontentsline{toc}{subsection}{教材附录 A 的方差最小化推导}
+% 等式约束下的二次最小化参照 Boyd 与 Vandenberghe，Convex Optimization，例 5.1。
+% https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf
+% 教材印刷页249—250，引理 A.2 及式 (A.1)；原书 max 按证明所需下界改作 min，约束右端的正数归一为 1。加入 I 的辅助目标单列。
+记 $X_n=[\bar r^{(n)}\ \iota\ B^{(n)}]$，$e_1$ 为第一个坐标单位向量。若每个 $n$ 的期望收益列都能由常数列和载荷列线性表示，则\WJRef{thm:wj-fourteen-3}{定理~} 中可取 $A=0$，并可由\WJRef{thm:wj-fourteen-4}{定理~} 得到精确定价。否则，从无限资产序列的常数列和载荷列中选一组固定的基列，保留期望收益列。删去的列由基列线性生成，所以零成本和零因子载荷的约束保持等价。从某个 $n_0$ 起，保留的列在前 $n$ 行已线性无关，以下仍以 $X_n$ 记这个满列秩的矩阵。此时可求解
+\begin{align}
+ \min_z\quad &z^{\mathsf T}\Sigma_\varepsilon^{(n)}z,
+ \tag{A.1a}\label{eq:wj-14-appendix-objective}\\
+ \text{s.t.}\quad &X_n^{\mathsf T}z=
+ \underbrace{e_1}_{\text{期望为 1，成本与载荷均为零}}.
+ \tag{A.1b}\label{eq:wj-14-appendix-constraint}
+\end{align}
+无极限套利给\WJEqRef{eq:wj-14-appendix-objective}{实际剩余方差~}一个正下界。在\WJEqRef{eq:wj-14-appendix-constraint}{同一组约束~}下，用正定矩阵 $S_n=\Sigma_\varepsilon^{(n)}+I$ 求辅助目标 $z^{\mathsf T}S_nz$ 的最小值，再把方差下界换成定价误差的上界。
+
+\begin{solution}[label-content={证明},blank-type=none]
+加入 $I$ 使 $S_n$ 正定，即使某些剩余方差为零也有逆矩阵。若这些约束下的实际方差没有统一的正下界，可在递增的市场规模 $n_j$ 中选取方差趋于零的组合。对 $n_j\le n<n_{j+1}$，沿用前 $n_j$ 只资产的头寸，只将新增资产的头寸设为零。从 $n_1$ 起，这些组合的成本和因子载荷都为零，期望支付恒为 $1$，方差趋于零。此前有限个市场可取零头寸，由此得到极限套利序列。因此实际方差有统一的正下界，加入 $I$ 后的最小值也有同一正下界。
+
+拉格朗日函数为 $z^{\mathsf T}S_nz+2\gamma^{\mathsf T}(e_1-X_n^{\mathsf T}z)$，一阶条件给出 $S_nz=X_n\gamma$。目标函数严格凸，且 $X_n$ 满列秩使 $X_n^{\mathsf T}S_n^{-1}X_n$ 正定可逆。代回约束和目标函数得到唯一最小点及其目标值，
+\begin{align*}
+ X_n^{\mathsf T}S_n^{-1}X_n\gamma&=e_1,
+ &\gamma&=(X_n^{\mathsf T}S_n^{-1}X_n)^{-1}e_1,\\
+ z^{\mathsf T}S_nz&=z^{\mathsf T}X_n\gamma
+ =e_1^{\mathsf T}(X_n^{\mathsf T}S_n^{-1}X_n)^{-1}e_1 .
+\end{align*}
+
+下面展开教材引理 A.2 在这里的用法。记 $G_n=X_n^{\mathsf T}S_n^{-1}X_n$、$q_n=e_1^{\mathsf T}G_n^{-1}e_1$。对任意满足 $e_1^{\mathsf T}a=1$ 的系数向量 $a$，在 $G_n^{1/2}a$ 与 $G_n^{-1/2}e_1$ 上应用 Cauchy--Schwarz 不等式，得
+\[
+ 1=(e_1^{\mathsf T}a)^2\le (a^{\mathsf T}G_na)q_n.
+\]
+
+取 $a_n=G_n^{-1}e_1/q_n$，等号成立，且 $a_n^{\mathsf T}G_na_n=1/q_n$。由于 $q_n$ 有统一正下界，且 $S_n^{-1}$ 的每个对角元都至少为 $1/(1+\bar\sigma^2)$，可得
+\[
+ \|X_na_n\|^2\le(1+\bar\sigma^2)a_n^{\mathsf T}G_na_n
+ =\frac{1+\bar\sigma^2}{q_n},
+\]
+
+故误差范数有统一上界。$X_{n_0}$ 是 $X_n$ 的前 $n_0$ 行，因而 $\|X_{n_0}a_n\|$ 也有界。由 $X_{n_0}$ 满列秩，可用其固定左逆恢复 $a_n$，所以 $a_n$ 有界。取一个收敛子列，其极限 $a$ 仍满足 $e_1^{\mathsf T}a=1$。固定任意 $m$，对足够大的子列项，$\|X_m a_n\|\le\|X_n a_n\|$。取极限后，$\|X_m a\|$ 仍受同一上界约束。把 $a$ 的第一项写成 $1$、其余项写成定价系数的负值，$X_m a$ 就是前 $m$ 项定价误差。还原删去的列时，把相应系数取为零即可。
+\end{solution}
+
 \fi
 \WJChapterExercises
 \input{tex/金融经济学_王江/14_APT_习题.tex}
