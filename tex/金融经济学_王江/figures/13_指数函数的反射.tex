@@ -1,0 +1,24 @@
+% !TeX root = ../../../金融经济学_王江_讲义及习题.tex
+\begin{tikzpicture}[>=Stealth,font=\small,x=1.02cm,y=.28cm,
+    curve/.style={blue!70!black,very thick}]
+ \foreach \offset/\xsign/\plotsign/\formula/\labelpos in {
+   0/1/1/{e^x}/{above left},
+   4/-1/1/{e^{-x}}/{above right},
+   8/-1/-1/{-e^{-x}}/{below right}
+ } {
+   \begin{scope}[xshift=\offset cm]
+     \draw[->] (-1.45,0)--(1.55,0) node[right] {$x$};
+     \draw[->] (0,-4)--(0,4.2) node[above] {$y$};
+     \draw[curve,domain=-1.30:1.30,samples=45]
+       plot (\x,{\plotsign*exp(\xsign*\x)});
+     \fill[blue!70!black] (0,\plotsign) circle(1.25pt);
+     \node[inner sep=2pt,style/.expanded=\labelpos] at (0,\plotsign) {$\plotsign$};
+     \ifnum\plotsign>0
+       \node[below left,inner sep=2pt] at (0,0) {$0$};
+     \else
+       \node[above left,inner sep=2pt] at (0,0) {$0$};
+     \fi
+     \node at (0,-5.15) {$y=\formula$};
+   \end{scope}
+ }
+\end{tikzpicture}
