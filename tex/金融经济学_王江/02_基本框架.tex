@@ -43,7 +43,7 @@
 \end{tcolorbox}
 
 \begin{enumerate}
-\item 假设经济中只有一种不可储存的商品，且本模型没有参与者可选择的生产技术。因此不能直接把今天的商品储存到明天；证券交易转移的是对各日期、各状态资源的要求权，不改变给定状态下的总资源。
+\item 假设经济中只有一种\textbf{不可储存}的商品，且本模型没有参与者可选择的生产技术。因此不能直接把今天的商品储存到明天；证券交易转移的是对各日期、各状态资源的要求权，不改变给定状态下的总资源。
 \item 用事件树表示未来状态及其概率：
 \begin{center}
 \WJEventTree[left={第 $0$ 期},stem]{
@@ -151,7 +151,9 @@ c_k \equiv \begin{bmatrix}c_{k,0} \\ c_{k,1}\end{bmatrix}=
 若 $a,b\ge0$、$\alpha\in[0,1]$，则每个分量 $\alpha a_i+(1-\alpha)b_i\ge0$，故 $C$ 凸。若 $c^{(n)}\in C$ 且 $c^{(n)}\to c$，则 $c_i=\lim_{n\to\infty}c_i^{(n)}\ge0$，故 $c\in C$，所以 $C$ 闭。
 \end{solution}
 
-闭性保证集合内收敛序列的极限仍属于该集合。
+\WJRef{fig:wj-closed-convex-consumption}{图~}画出第 1 期只有一个状态时的消费集。连接任意两个消费计划的线段仍在非负区域内，某一时期消费为零的边界点也属于消费集。
+
+\WJInputFigure{02_闭凸消费集}
 
 \subsubsection{偏好及其一致性}
 偏好是\textbf{参与者对所有可能消费计划的排序}，这种排序描述了其经济需求。
@@ -183,9 +185,13 @@ c_k \equiv \begin{bmatrix}c_{k,0} \\ c_{k,1}\end{bmatrix}=
 
 完备性是说，任意两个选项都可以做出比较。传递性是说，对比的结果前后连贯，不会绕成循环而无法排序。自反性是说，一个选项和自己比较，至少一样好（不比自己差）。
 
-% 教材例 2.2，印刷页 13–14；保留循环偏好的经济解释。
+% 教材例 2.2，印刷页 13–14；按原文的交易顺序改写。
 \begin{tcolorbox}[example]
-\WJTwoExample{ex:wj-two-2}\textbf{（循环偏好）。}若 $a\succ b$、$b\succ c$，却有 $c\succ a$，参与者的选择便形成循环，违反传递性。教材用连续交换说明其后果：从 $a$ 出发，先以 $c$ 换取 $a$ 并收取一笔费用，再以 $b$ 换取 $c$ 并收费，最后以 $a$ 换取 $b$ 并收费。在参与者愿意为这些交换支付正费用的设定下，他回到了最初的计划，却损失了费用。这说明传递性要求排序前后一致，而不只是每次交换看起来更合意。
+\WJTwoExample{ex:wj-two-2}\textbf{（循环偏好）。}假设一位参与者对三个消费计划的排序是 $a\succ b$、$b\succ c$、$c\succ a$。这一排序形成循环，违反传递性。再假设他愿意为每次换到更喜欢的计划支付一笔正费用。
+
+首先，参与者以他愿意支付的价格 $p$ 买入计划 $c$。随后，因为 $b\succ c$，他交回 $c$ 并支付 $q_1>0$，换得 $b$。接着，因为 $a\succ b$，他交回 $b$ 并支付 $q_2>0$，换得 $a$。再因为 $c\succ a$，他交回 $a$ 并支付 $q_3>0$，换回 $c$。最后，交易对手以原价 $p$ 买回 $c$。
+
+一轮交易结束后，参与者持有的消费计划回到交易前的状态。买入与卖出 $c$ 的两笔价款相抵，他的净支出为 $p+q_1+q_2+q_3-p=q_1+q_2+q_3>0$。如果他始终愿意按同样的条件交易，这一循环就可以反复进行，持续消耗其财富。因此，偏好的一致性是理性行为的基本要求之一。
 \end{tcolorbox}
 
 \subsubsection{偏好的基本假设}
@@ -199,16 +205,15 @@ c_k \equiv \begin{bmatrix}c_{k,0} \\ c_{k,1}\end{bmatrix}=
         \WJTwoAxiom{axiom:wj-two-3}\textbf{ 凸性：} $\forall a,b \in C$ 以及 $\alpha \in [0,1]$，如果 $a \succeq b$ ，那么有 $\alpha a+(1-\alpha)b\succeq b$ 。
 \end{tcolorbox}
 
+\Needspace{4\baselineskip}
 \textbf{经济含义：}
 \begin{enumerate}
-    \item 不满足性：喜多厌少。 比较两个消费计划，如果一个计划在所有日期、所有状态下的消费都不少于另一个，且至少有一处更多，那么参与者严格更喜欢这个计划。
+    \item 不满足性：喜多厌少。 比较两个消费计划，如果一个计划在所有日期、所有状态下的消费都不少于另一个，且至少有一处更多，那么参与者严格更喜欢这个计划，如\WJRef{fig:wj-consumption-preferences}{图~}[（a）]所示。
 
     \item 连续性：偏好比较不会因消费的微小变化而突然跳转。 如果你严格更喜欢计划 $a$ 而不是计划 $b$，那么把两个计划的消费量稍作调整，只要调整足够小，你仍然更喜欢调整后的 $a$。
 
-    \item 凸性：愿意接受消费计划的适当搭配。 如果计划 $a$ 至少和计划 $b$ 一样好，那么把两者按任意比例混合，得到的计划至少不会比 $b$ 差。特别地，如果两者一样好，你会认为它们的混合至少也一样好\footnote{这里的“混合”，是把两个计划在同一日期、同一状态下的消费量分别加权平均，不是随机抽取一个计划执行。}。
+    \item 凸性：愿意接受消费计划的适当搭配。 如果计划 $a$ 至少和计划 $b$ 一样好，那么把两者按任意比例混合，得到的计划至少不会比 $b$ 差。特别地，如果两者一样好，你会认为它们的混合至少也一样好\footnote{这里的“混合”，是把两个计划在同一日期、同一状态下的消费量分别加权平均，不是随机抽取一个计划执行。}。\WJRef{fig:wj-consumption-preferences}{图~}[（b）]中的线段表示同一无差异曲线上两个计划的所有混合，整条线段都在上等值集内。
 \end{enumerate}
-
-消费集的闭凸性、增加消费对偏好的影响及上等值集的凸性，分别见\WJRef{fig:wj-consumption-preferences}{图~}[（a）—（c）]。
 
 \WJInputFigure{02_集合与偏好}
 
@@ -391,6 +396,7 @@ $f''(x)\le 0$ &
 
 \WJInputFigure{02_凸偏好与效用曲率}
 
+\hypertarget{wj-two-common-utility-functions}{}
 \begin{tcolorbox}[knowledge,title=补充知识：常用效用函数]
 本章习题里反复出现的是下面几种效用函数 $u(x)$ 的形式。两状态等概率时，跨期效用写成
 \[
@@ -626,11 +632,13 @@ e_{k,1}=X\bar{\theta}_k
 \end{enumerate}
 
 \subsection{参与者各自优化}
-记 $\theta=\begin{bmatrix}\theta_1 \\ \vdots \\ \theta_N\end{bmatrix}$ 为\textbf{净购买}的证券组合（相对初始持有量的交易量），$\theta_n>0$ 表示\textbf{净买入}，$\theta_n<0$ 表示\textbf{净卖出}；最终总持仓 $h_{k,n}$ 的正负才分别表示多头和空头。该组合在 0 期的市场价值（成本）为 $S^{\mathsf T}\theta$。对禀赋为 $e_k$ 的参与者，净购买 $\theta_k$ 后消费计划 $c_k=\begin{bmatrix}c_{k,0} \\ c_{k,1}\end{bmatrix}$ 为
+记 $\theta=\begin{bmatrix}\theta_1 \\ \vdots \\ \theta_N\end{bmatrix}$ 为\textbf{净购买}的证券组合（相对初始持有量的交易量），$\theta_n>0$ 表示\textbf{净买入}，$\theta_n<0$ 表示\textbf{净卖出}；最终总持仓 $h_{k,n}$ 的正负才分别表示多头和空头。该组合在 0 期的市场价值（成本）为 $S^{\mathsf T}\theta$。
+
+参与者 $k$ 的禀赋 $e_k$ 给出他保持初始持仓、不进行新交易时各期、各状态下可供消费的资源，其中第 1 期禀赋已经包含初始证券组合的支付。净购买 $\theta_k$ 后，消费计划 $c_k=\begin{bmatrix}c_{k,0} \\ c_{k,1}\end{bmatrix}$ 为
     \[
     \begin{aligned}
-        c_{k,0}&=\underbrace{e_{k,0}-S^{\mathsf T}\theta_k}_{\text{第零期禀赋减去购买证券的支出}},\\[1ex]
-        c_{k,1}&=\underbrace{e_{k,1}+X\theta_k}_{\text{第 1 期禀赋加上证券在第一期的支付}}.
+        c_{k,0}&=e_{k,0}-\underbrace{S^{\mathsf T}\theta_k}_{\text{第 0 期净交易支出}},\\[1ex]
+        c_{k,1}&=e_{k,1}+\underbrace{X\theta_k}_{\text{第 1 期净交易支付}}.
     \end{aligned}
     \]
 
@@ -801,38 +809,58 @@ $w$ 是以 0 期商品计价的禀赋现值。反过来，给定满足该等式�
 \end{tcolorbox}
 
 \subsection{市场出清}
-记 $h_k=\bar\theta_k+\theta_k$ 为参与者 $k$ 的总持仓（交易后实际持有的各只证券的数量）。令 $\varepsilon_{k,1}$ 为其第 1 期各状态下的直接禀赋向量，则第 1 期的消费向量为
-    \[
-      c_{k,1}=\varepsilon_{k,1}+Xh_k
-      =\underbrace{(\varepsilon_{k,1}+X\bar\theta_k)}_{e_{k,1}}+X\theta_k.
-    \]
+% 教材印刷第 25--26 页，式（2.8）--（2.9）；夏晖课件第 35--38 页及教材页边批注。
+给定价格向量 $S$，上一节的个人优化问题给出投资者 $k$ 的证券需求 $\theta_k(e_k,S)$。市场出清要求每只证券的总需求等于总供给。
 
-本章采用右边的记账方式，将初始持仓的支付 $X\bar\theta_k$ 并入第 1 期禀赋向量 $e_{k,1}$，交易时只记录相对初始持仓的变动 $\theta_k$。证券出清要求交易后总持仓之和等于初始持仓之和，即 $\sum_k h_k=\sum_k\bar\theta_k=\theta_M$。两边减去初始持仓之和，就得到下文的净交易出清条件。
-
-% 教材印刷第 25 页，式（2.8）--（2.9）；教师 PPT 第 35--36 页。
-给定价格 $S$，$\theta_k(e_k,S)$ 是参与者 $k$ 的最优证券净购买向量。\textbf{证券市场出清}要求对每只证券，所有参与者的净买入与净卖出恰好相抵：
-    \[
-        \underbrace{\sum_{k=1}^{K}\theta_k(e_k,S)=0}_{\text{证券市场出清条件}}.
-    \]
-
-例如，一人净买入某股票 $100$ 股，其他人合计须净卖出 $100$ 股。使每只证券都满足这一条件的价格向量 $S$ 即为\textbf{均衡价格}。
-
-将 $c_{k,0}=e_{k,0}-S^{\mathsf T}\theta_k(e_k,S)$ 对所有参与者求和，再代入证券市场出清条件，得到
-    \[
-\underbrace{\underbrace{\sum_{k=1}^{K}c_{k,0}}_{\text{0 期商品总需求}}
-        =\sum_{k=1}^{K}e_{k,0}-S^{\mathsf T}        \underbrace{\Bigl(\sum_{k=1}^{K}\theta_k(e_k,S)\Bigr)}_{\text{证券市场出清时为零}}
-        =\underbrace{\sum_{k=1}^{K}e_{k,0}}_{\text{0 期总供给}}}_{\text{第0期商品市场的出清}}
-    \]
-
-因此，第 0 期的商品总需求等于总禀赋。第 1 期同理，将 $c_{k,1}=e_{k,1}+X\theta_k(e_k,S)$ 对所有参与者求和，得到
+暂略去投资者下标。设一位投资者的实物禀赋为 $e=(e_0,e_1)$，其中 $e_0$ 是第 0 期的实物禀赋，$e_1$ 是第 1 期各状态下的实物禀赋向量。他初始持有的证券组合 $\bar\theta$ 会在第 1 期带来支付 $X\bar\theta$，可以把这部分支付并入未来禀赋，得到\textbf{实际禀赋（参与者 k 的总禀赋）}
 \[
- \underbrace{\underbrace{\sum_{k=1}^{K}c_{k,1}}_{\text{1 期商品总需求}}
- =\sum_{k=1}^{K}e_{k,1}+X
- \underbrace{\Bigl(\sum_{k=1}^{K}\theta_k(e_k,S)\Bigr)}_{\text{证券市场出清时为零}}
- =\underbrace{\sum_{k=1}^{K}e_{k,1}}_{\text{1 期总供给}}}_{\text{第1期商品市场的出清}}.
+ e_{\mathrm{Total}}\xlongequal{\text{对于参与者 }k}e_k
+ =\begin{bmatrix}e_{k,0}\\ e_{k,1}\end{bmatrix}
+ =\begin{bmatrix}
+   e_0\\[2pt]
+   \underbrace{e_1}_{\text{第 1 期实物禀赋}}
+   +\underbrace{X\bar\theta}_{\text{初始组合的支付}}
+ \end{bmatrix}.
 \]
 
-取上述向量等式在状态 $\omega$ 下的分量，得到
+为便于计算和推导，我们以\textbf{净交易量} $\theta_k$ 为研究对象，即投资者 $k$ 在初始持仓基础上进一步买入或卖出的数量。假如投资者 $k$ 想多买一份证券 $a$，那么 $\theta_k$ 的第 $a$ 个分量为 $(\theta_k)_a=1$，市场上必须有交易者愿意给他卖出一份 a 证券，例如由另一位投资者 $j$ 卖出手中的一份证券 $a$ 来满足这笔需求，那么 $(\theta_j)_a=-1$。这就像重新分配一块蛋糕：这份证券从卖方转到买方，市场上的证券总量保持不变。
+
+因此，市场出清时，对每只证券，所有投资者的净交易量加总必为零。将各只证券的条件合写为向量等式，得到\textbf{证券市场出清条件}
+\begin{equation}
+ \underbrace{\sum_{k=1}^{K}\theta_k(e_k,S)}_{\text{各只证券的总净需求}}=0.
+ \tag{2.8}\label{eq:wj-2-8}
+\end{equation}
+
+使式（2.8）对每只证券都成立的价格向量 $S$，就是证券的\textbf{均衡价格}。
+
+\textbf{从证券市场出清到商品市场出清：}
+
+\textbf{第 0 期}，将个人预算关系 $c_{k,0}=e_{k,0}-S^{\mathsf T}\theta_k(e_k,S)$ 对所有参与者求和，并代入\WJEqRef{eq:wj-2-8}{证券市场出清条件~}，得到
+\[
+ \underbrace{\sum_{k=1}^{K}c_{k,0}}_{\text{第 0 期商品总需求}}
+ =\sum_{k=1}^{K}e_{k,0}-S^{\mathsf T}
+ \underbrace{\Bigl(\sum_{k=1}^{K}\theta_k(e_k,S)\Bigr)}_{\text{证券出清时为零}}
+ =\underbrace{\sum_{k=1}^{K}e_{k,0}}_{\text{第 0 期商品总供给}}.
+\]
+
+证券交易的净支出在所有参与者之间加总为零，因此第 0 期的商品市场出清。
+
+\textbf{第 1 期}，参与者 $k$ 的实际禀赋 $e_{k,1}$ 已包含初始证券组合的支付。再加上净交易带来的支付变动，得到他的消费向量：
+\[
+ c_{k,1}
+ =\underbrace{e_{k,1}}_{\text{第 1 期实际禀赋}}
+ +\underbrace{X\theta_k(e_k,S)}_{\text{净交易带来的支付变动}}.
+\]
+
+将上式对所有参与者求和，再代入\WJEqRef{eq:wj-2-8}{式~}，得到
+\[
+ \underbrace{\sum_{k=1}^{K}c_{k,1}}_{\text{第 1 期商品总需求}}
+ =\sum_{k=1}^{K}e_{k,1}+X
+ \underbrace{\Bigl(\sum_{k=1}^{K}\theta_k(e_k,S)\Bigr)}_{\text{证券出清时为零}}
+ =\underbrace{\sum_{k=1}^{K}e_{k,1}}_{\text{第 1 期商品总供给}}.
+\]
+
+这里两边都是按状态排列的向量。取状态 $\omega$ 对应的分量，得到
 \[
  \sum_{k=1}^{K}c_{k,1\omega}
  =\sum_{k=1}^{K}e_{k,1\omega},
@@ -842,14 +870,15 @@ $w$ 是以 0 期商品计价的禀赋现值。反过来，给定满足该等式�
 因此，第 1 期的商品市场在每个状态下分别出清。
 
 \begin{tcolorbox}[knowledge,title=瓦尔拉斯法则：证券出清与商品出清]
-本章的推导说明：\textbf{个人预算关系成立时，证券市场出清也使当期及未来各状态的商品市场出清。}将各日期、各状态的消费合并为向量，得到
-\[
+在本章的模型中，个人预算关系成立时，证券市场出清也使第 0 期和第 1 期各状态的商品市场分别出清。将这些出清等式合写为
+\begin{equation}
  \sum_{k=1}^{K}c_k=\sum_{k=1}^{K}e_k.
-\]
+ \tag{2.9}\label{eq:wj-2-9}
+\end{equation}
 
-这一向量等式表示\textbf{逐日期、逐状态的资源可行性}：部分参与者通过交易增加的消费，恰好由其余参与者在同一日期、同一状态下减少的消费补足。
+证券交易重新分配了实物资源。在同一日期、同一状态下，一些参与者通过交易增加的消费，恰好等于其他参与者通过交易减少的消费，因此经济的商品总量保持不变。
 
-瓦尔拉斯法则的一般形式是：当各人用尽预算时，所有商品市场\textbf{超额需求的价格加权总和为零}；本章强调的是上述证券出清与商品出清的联系。一般价值形式及其应用见\WJRef{sec:wj-three-equilibrium}{第~}[~节（均衡的定义与市场出清）]。
+在一般的商品市场模型中，当各人用尽预算时，各商品市场的超额需求按价格加权之和为零。这个价值形式及其应用见\WJRef{sec:wj-three-equilibrium}{第~}[~节（均衡的定义与市场出清）]。
 \end{tcolorbox}
 
 \begin{tcolorbox}[knowledge]
@@ -860,15 +889,17 @@ $w$ 是以 0 期商品计价的禀赋现值。反过来，给定满足该等式�
  \sum_{k=1}^{K}\theta_k^*=0.
 \]
 
-其中，$c_k^*$ 是参与者 $k$ 在价格 $S$ 下从预算集中选出的最优消费计划，包含第 0 期和第 1 期各状态的消费。
+其中，$\theta_k^*$ 是在价格 $S$ 下实现最优消费计划 $c_k^*$ 的净交易向量。
 \end{tcolorbox}
 
-求均衡时，\textbf{首先}对任意价格 $S$ 解出各参与者的最优证券组合 $\theta_k(e_k,S)$，\textbf{第二}用市场出清条件解出均衡价格 $S$。形式上，
-    \[
-        S=S\bigl(P;\,\{U_k,\,e_k,\,k=1,\dots,K\};\,X\bigr),
-    \]
+\textbf{求解均衡。}首先，对任意给定的价格向量 $S$，求各参与者的最优证券需求 $\theta_k(e_k,S)$。第二，将这些需求代入\WJEqRef{eq:wj-2-8}{式~}，求使证券市场出清的价格，再由该价格下的出清组合和个人预算关系得到均衡消费配置。如果个人最优组合不唯一，就从各自的最优组合中选取能够共同出清的一组。
 
-均衡价格由经济的\textbf{基本面}（fundamentals）或\textbf{本源}（primitives）共同决定，包括经济面临的风险 $P$、参与者的偏好 $U_k$ 与禀赋 $e_k$，以及市场结构 $X$。例如，给定证券支付，参与者的禀赋变化仍可能改变其净需求，进而改变使市场出清的价格。比较静态分析考察的就是某一基本要素变化时，均衡价格与配置如何随之变化。具体模型还需讨论均衡的存在性与唯一性。
+价格影响每个人愿意买卖的数量，所有人的最优交易需求又共同决定什么价格能够使市场出清。均衡价格对经济基本要素的依赖可形式化地写为
+\[
+ S=S\bigl(P;\,\{U_k,e_k\}_{k=1}^{K};\,X\bigr).
+\]
+
+其中，$P$ 给出未来状态的概率分布，描述经济面临的\textbf{风险}；$U_k$ 和 $e_k$ 分别表示参与者的\textbf{偏好}和\textbf{实际禀赋}；$X$ 给出各证券在不同状态下的支付，刻画证券市场的\textbf{结构}。这些要素是经济的\textbf{基本面}（fundamentals），也称为\textbf{本源}（primitives）。例如，证券支付给定时，禀赋变化仍可能改变参与者的净需求，进而影响均衡价格与配置。比较静态分析考察的就是这类变化。具体模型还需检验均衡是否存在、是否唯一。
 
 
 \section{最优性}
@@ -878,31 +909,45 @@ $w$ 是以 0 期商品计价的禀赋现值。反过来，给定满足该等式�
 % 教材印刷第 26 页；教师 PPT 第 39 页提出个人最优与配置最优的区别。
 例如，年轻人当期收入少、未来收入多，中年人的收入时间分布相反。若没有跨期交易，两人只能各自消费当期和未来的禀赋。若中年人愿意用一部分当期收入换取年轻人的未来支付，就可能找到让两人都更满意的安排。
 
+把给所有参与者安排的消费计划 $\{c_k\}_{k=1}^{K}$ 称为一个\textbf{配置}。其中，每个 $c_k$ 都包含该参与者在第 0 期和第 1 期各状态下的消费。比较两个配置时，对每个人分别比较他在两种配置下整段消费计划的效用 $U_k(c_k)$ 和 $U_k(c_k')$。
+
+% 教材印刷第 26 页定义 2.7。式（2.10）的方向按 2021 年教材勘误与夏晖课件第 39 页校正。
 \begin{tcolorbox}[knowledge]
-\WJTwoDefinition{def:wj-two-7}\textbf{（帕累托占优）}\quad 配置 $\{c_k,\,\forall k\}$ \textbf{Pareto 占优于}配置 $\{c_k',\,\forall k\}$，如果
+\WJTwoDefinition{def:wj-two-7}\textbf{（帕累托占优）}\quad 如果配置 $\{c_k\}_{k=1}^{K}$ 使每位参与者获得的效用至少与配置 $\{c_k'\}_{k=1}^{K}$ 一样高，即
+\begin{equation}
+    U_k(c_k)\ge U_k(c_k'),\qquad k=1,\ldots,K,
+    \tag{2.10}\label{eq:wj-2-10}
+\end{equation}
+
+并且至少有一位参与者的效用严格提高，即存在某个 $j$ 使 $U_j(c_j)>U_j(c_j')$，那么配置 $\{c_k\}_{k=1}^{K}$ \textbf{Pareto 占优于}配置 $\{c_k'\}_{k=1}^{K}$。
+\end{tcolorbox}
+
+帕累托占优只比较参与者的效用，因此一个配置也可能仅仅因为使用了更多资源而占优。要判断\textbf{给定资源能否分配得更好}，需要先确定哪些配置能用同一组资源实现。记 $\{e_k\}_{k=1}^{K}$ 为各参与者的实际禀赋，$\sum_{k=1}^{K}e_k$ 就是按时期和状态排列的总资源向量。
+
+% 教材印刷第 26--27 页定义 2.8--2.9，式（2.11）；夏晖课件第 40 页。
+\begin{tcolorbox}[knowledge]
+\WJTwoDefinition{def:wj-two-8}\textbf{（可行配置）}\quad 给定各参与者的禀赋 $\{e_k\}_{k=1}^{K}$，由各参与者消费计划 $c_k\in C$ 构成的配置 $\{c_k\}_{k=1}^{K}$ 是\textbf{可行的}（feasible），当且仅当
+\begin{equation}
+    \sum_{k=1}^{K}c_k=\sum_{k=1}^{K}e_k.
+    \tag{2.11}\label{eq:wj-2-11}
+\end{equation}
+
+也就是说，配置所用的资源恰好等于经济的总资源。这一向量等式在第 0 期和第 1 期的每个状态下分别成立：
 \[
-    \forall k,\quad U_k(c_k)\ge U_k(c_k'),
-\]
-
-且至少对一个参与者严格不等式成立。
-\end{tcolorbox}
-
-多给每个人一些商品也可能让所有人受益。要判断现有资源能否分配得更好，应比较满足同一总禀赋约束的配置。
-
-\begin{tcolorbox}[knowledge]
-\WJTwoDefinition{def:wj-two-8}\textbf{（可行配置）}\quad 给定经济的总供给 $\{e_k,\,\forall k\}$，配置 $\{c_k,\,\forall k\}$ 是\textbf{可行的}（feasible），如果
-\[
-    \underbrace{\sum_{k=1}^{K}c_k=\sum_{k=1}^{K}e_k}_{\text{说明所有状态下所有人的消费之和等于总禀赋之和，没有闲置}}.
+    \sum_{k=1}^{K}c_{k,0}=\sum_{k=1}^{K}e_{k,0},
+    \qquad
+    \sum_{k=1}^{K}c_{k,1\omega}=\sum_{k=1}^{K}e_{k,1\omega}
+    \quad(\omega=1,\ldots,\Omega).
 \]
 \end{tcolorbox}
 
+上一节的\WJEqRef{eq:wj-2-9}{式~}说明，证券市场出清时，交易形成的消费配置满足这个资源约束。接下来要问的是，在同一总资源约束下，还有没有使至少一人更好、其他人至少一样好的配置。
+
 \begin{tcolorbox}[knowledge]
-\WJTwoDefinition{def:wj-two-9}\textbf{（帕累托最优）}\quad 若配置 $\{c_k,\,\forall k\}$ 可行，且不存在其他可行配置 Pareto 占优于它，则该配置是\textbf{Pareto 最优的}（Pareto optimal）。
+\WJTwoDefinition{def:wj-two-9}\textbf{（帕累托最优）}\quad 一个配置 $\{c_k\}_{k=1}^{K}$ 是\textbf{Pareto 最优的}（Pareto optimal），当且仅当它本身满足\WJEqRef{eq:wj-2-11}{资源约束~}，而且在同一资源约束下，找不到另一个可行配置 $\{c_k'\}_{k=1}^{K}$，能使所有人的效用至少保持原水平，并使至少一人的效用严格提高。
 \end{tcolorbox}
 
-Pareto 最优即在不牺牲其他参与者福利、也不使用更多资源的前提下，无法改进任一参与者的福利（某人福利的提高，必定以损害他人的利益为前提）。给定偏好后，通常只有可行配置的一个子集是最优的。
-
-配置是给所有参与者各安排一个完整消费计划，即 $\{c_k\}_{k=1}^{K}$；个人最优则是在给定价格和个人预算内选择一个计划。帕累托比较以每个人的\textbf{整段消费计划的效用}为准，允许不同日期、不同状态之间重新配置消费。
+从一个 Pareto 最优配置出发，如果在给定总资源下重新分配商品能使某人的效用提高，那么至少还有一位参与者的效用会下降。给定参与者的偏好后，通常只有可行配置的一个子集是 Pareto 最优的。个人最优是在给定价格下从个人预算集中选消费计划，Pareto 最优则是在全体参与者的可行配置之间比较。
 
 Pareto 最优配置也叫做\textbf{有效}（efficient）配置。若证券市场使参与者达到 Pareto 最优配置，则称该市场在\textbf{资源配置意义上有效}。这里的效率关注资源配置；有效市场假说关注价格反映信息的程度，公平则涉及分配标准，三者各有不同的评价对象。
 

@@ -1,0 +1,22 @@
+% !TeX root = ../../../金融经济学_王江_讲义及习题.tex
+% 来源：教材图2.3。用第 1 期只有一个状态的情形呈现消费集的几何性质。
+\begin{center}
+\begin{minipage}{\linewidth}
+\WJFigureStart{fig:wj-closed-convex-consumption}%
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small,x=.92cm,y=.92cm]
+ \fill[blue!7] (0,0) rectangle (3,2.8);
+ \node[anchor=north east,font=\footnotesize] at (2.9,2.7) {$C=\mathrm R_+^2$};
+ \draw[->] (0,0)--(3.3,0) node[right] {$c_0$};
+ \draw[->] (0,0)--(0,3) node[above] {$c_1$};
+ \draw[blue!70!black,thick] (.45,2.3)--(2.5,.6);
+ \fill[blue!70!black] (.45,2.3) circle(1.7pt) node[above right] {$a$}
+   (2.5,.6) circle(1.7pt) node[above right] {$b$}
+   (1.475,1.45) circle(1.7pt);
+ \node[above right] at (1.475,1.45) {$m$};
+\end{tikzpicture}
+\par\smallskip\small
+线段上的点 $m=\alpha a+(1-\alpha)b$，其中 $\alpha\in[0,1]$。
+\WJFigureCaption{闭凸消费集}
+\end{minipage}
+\end{center}
