@@ -1,0 +1,22 @@
+% !TeX root = ../../../金融经济学_王江_讲义及习题.tex
+% 沿 c(t)=(1-t)P+tQ，U(c(t))=2ln(1+2t)，弦高为 2t ln(3)。
+\begin{tikzpicture}[>=Stealth,font=\footnotesize,x=4.5cm,y=1.28cm]
+ \draw[->] (0,-.30)--(1.12,-.30) node[right] {$t$};
+ \draw[->] (0,-.30)--(0,2.49) node[above] {$U(c(t))$};
+ \draw[gray,densely dotted] (.5,-.30)--(.5,{2*ln(2)}) (1,-.30)--(1,{2*ln(3)});
+ \draw[gray,densely dashed] (0,0)--(1,0);
+ \draw[red!70!black,thick] (0,0)--(1,{2*ln(3)});
+ \draw[blue!70!black,thick,domain=0:1,samples=61]
+   plot (\x,{2*ln(1+2*\x)});
+ \fill[blue!70!black] (0,0) circle(2pt)
+   (.5,{2*ln(2)}) circle(2pt) (1,{2*ln(3)}) circle(2pt);
+ \fill[red!70!black] (.5,{ln(3)}) circle(2pt);
+ \node[below right,text=gray!70!black] at (.19,0) {较低端点效用 $0$};
+ \node[above left,text=blue!70!black] at (.5,{2*ln(2)}) {中点效用 $2\log 2$};
+ \node[below right,text=red!70!black] at (.5,{ln(3)}) {弦高 $\log 3$};
+ \node[above right] at (1,{2*ln(3)}) {$2\log 3$};
+ \node[below] at (0,-.30) {$P$};
+ \node[below] at (.5,-.30) {$M$};
+ \node[below] at (1,-.30) {$Q$};
+ \node[below,font=\footnotesize] at (.5,-.64) {沿消费线段 $c(t)=(1-t)P+tQ$};
+\end{tikzpicture}

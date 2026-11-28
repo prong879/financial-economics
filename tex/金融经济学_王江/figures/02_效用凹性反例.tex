@@ -1,0 +1,25 @@
+% !TeX root = ../../../金融经济学_王江_讲义及习题.tex
+% 沿 c(t)=(1-t)P+tQ，V(c(t))=(1+2t)^2，弦高为 1+8t。
+\begin{tikzpicture}[>=Stealth,font=\footnotesize,x=4.5cm,y=.355cm]
+ \draw[->] (0,0)--(1.12,0) node[right] {$t$};
+ \draw[->] (0,0)--(0,10) node[above] {$V(c(t))$};
+ \draw[gray,densely dotted] (.5,0)--(.5,5) (1,0)--(1,9);
+ \draw[gray,densely dashed] (0,1)--(1,1);
+ \draw[blue!70!black,densely dotted] (0,4)--(.5,4);
+ \draw[red!70!black,densely dashed] (0,5)--(.5,5);
+ \node[left] at (0,1) {$1$};
+ \node[left,text=blue!70!black] at (0,4) {$4$};
+ \node[left,text=red!70!black] at (0,5) {$5$};
+ \node[left] at (0,9) {$9$};
+ \draw[red!70!black,thick] (0,1)--(1,9);
+ \draw[blue!70!black,thick,domain=0:1,samples=61]
+   plot (\x,{(1+2*\x)^2});
+ \fill[blue!70!black] (0,1) circle(2pt) (.5,4) circle(2pt) (1,9) circle(2pt);
+ \fill[red!70!black] (.5,5) circle(2pt);
+ \node[above left,text=red!70!black] at (.5,5) {弦高 $5$};
+ \node[below right,text=blue!70!black] at (.5,4) {中点效用 $4$};
+ \node[below] at (0,0) {$P$};
+ \node[below] at (.5,0) {$M$};
+ \node[below] at (1,0) {$Q$};
+ \node[below] at (.5,-1.23) {沿消费线段 $c(t)=(1-t)P+tQ$};
+\end{tikzpicture}

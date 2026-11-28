@@ -3,7 +3,6 @@
 % （b）u(x)=1+x+sin(pi*x)/4，0<=x<=4；导数>=1-pi/4>0。
 % 严格递增兼顾本章不满足性；全区间拟凹，但部分曲线低于弦，故不凹。
 % 三幅图统一物理画布、横轴基线及子图标题位置；缩放仅作用于绘图区。
-\Needspace{14\baselineskip}
 \begin{center}
 \begin{minipage}{\linewidth}
 \WJFigureStart{fig:wj-convex-preference-curvature}%
@@ -11,7 +10,7 @@
 \begin{minipage}[t]{.32\linewidth}
 \centering
 \begin{tikzpicture}[>=Stealth,font=\footnotesize]
- \path[use as bounding box] (-.55,-1.35) rectangle (3.8,3.65);
+ \path[use as bounding box] (-.55,-.95) rectangle (3.8,3.65);
  \begin{scope}[x=.30cm,y=.30cm]
  \fill[blue!7] (1,9) plot[domain=1:9,samples=70] (\x,{9/\x}) --(9,10)--(1,10)--cycle;
  \draw[->] (0,0)--(10.1,0) node[right] {$c_0$};
@@ -23,13 +22,13 @@
  \fill[red!70!black] (5,5) circle(1.9pt) node[above right] {$M$};
  \node[blue!70!black,align=center] at (6.3,8.5) {至少和 $A$\\一样好};
 \end{scope}
- \node[align=center] at (1.55,-.88) {（a）凸偏好与拟凹性\\$A\sim B,\quad M\succ A$};
+ \node at (1.55,-.70) {（a）凸偏好};
 \end{tikzpicture}
 \end{minipage}\hfill
 \begin{minipage}[t]{.32\linewidth}
 \centering
 \begin{tikzpicture}[>=Stealth,font=\footnotesize]
- \path[use as bounding box] (-.55,-1.35) rectangle (3.8,3.65);
+ \path[use as bounding box] (-.55,-.95) rectangle (3.8,3.65);
  \begin{scope}[x=.70cm,y=.54cm]
  \draw[->] (0,0)--(4.55,0) node[right] {$x$};
  \draw[->] (0,0)--(0,5.65) node[above] {$u(x)$};
@@ -43,13 +42,13 @@
  \node[below] at (0,0) {$0$};
  \node[below] at (4,0) {$4$};
 \end{scope}
- \node[align=center] at (1.55,-.88) {（b）拟凹，但不凹\\部分曲线低于所画的弦};
+ \node at (1.55,-.70) {（b）拟凹但不凹};
 \end{tikzpicture}
 \end{minipage}\hfill
 \begin{minipage}[t]{.32\linewidth}
 \centering
 \begin{tikzpicture}[>=Stealth,font=\footnotesize]
- \path[use as bounding box] (-.55,-1.35) rectangle (3.8,3.65);
+ \path[use as bounding box] (-.55,-.95) rectangle (3.8,3.65);
  \begin{scope}[x=.32cm,y=.925cm]
  \node at (5,3.7) {$u(x)=\sqrt{x}$};
  \draw[->] (0,0)--(10,0) node[right] {$x$};
@@ -65,12 +64,10 @@
  \node[below] at (5,0) {$5$};
  \node[below] at (9,0) {$9$};
 \end{scope}
- \node[align=center] at (1.55,-.88) {（c）凹性：曲线不低于弦\\$\sqrt5>\tfrac12(1+3)=2$};
+ \node at (1.55,-.70) {（c）严格凹};
 \end{tikzpicture}
 \end{minipage}
-\par\smallskip\small
-（a）横、纵轴均为消费量，$M=(A+B)/2$，浅蓝区域为上等值集在图示范围内的部分。
-（b）（c）横轴为消费量 $x$，纵轴为效用 $u(x)$；蓝线为效用曲线，红线连接曲线上两个选定点。（b）的灰虚线标出图示左端点效用。
+\par\small
 \WJFigureCaption{凸偏好、拟凹性与凹性}
 \end{minipage}
 \end{center}

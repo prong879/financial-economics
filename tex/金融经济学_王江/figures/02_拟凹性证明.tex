@@ -1,0 +1,22 @@
+% !TeX root = ../../../金融经济学_王江_讲义及习题.tex
+% 沿 c(t)=(1-t)a+tb 画反设下的一种效用曲线；t=0,.2,.5,1 分别对应 a,d,m,b。
+\begin{tikzpicture}[>=Stealth,font=\small,x=7cm,y=1.24cm]
+ \draw[->] (0,0)--(1.13,0) node[right] {$t$};
+ \draw[->] (0,0)--(0,2.43) node[above] {$U(c(t))$};
+ \draw[gray,densely dashed] (0,2.05)--(1,2.05);
+ \draw[blue!60!black,densely dashed] (0,1.09)--(1,1.09);
+ \draw[red!70!black,densely dashed] (0,.55)--(.5,.55);
+ \node[left] at (0,2.05) {$U(a)=U(b)$};
+ \node[left,text=blue!60!black] at (0,1.09) {$U(d)$};
+ \node[left,text=red!70!black] at (0,.55) {$U(m)$};
+ \foreach \pos/\height/\point in {0/2.05/a,.2/1.09/d,.5/.55/m,1/2.05/b} {
+   \draw[gray,densely dotted] (\pos,0)--(\pos,\height);
+   \node[below] at (\pos,0) {$\point$};
+ }
+ \draw[blue!70!black,thick,domain=0:1,samples=61]
+   plot (\x,{.55+6*(\x-.5)^2});
+ \fill[blue!70!black] (0,2.05) circle(2pt)
+   (.2,1.09) circle(2pt) (1,2.05) circle(2pt);
+ \fill[red!70!black] (.5,.55) circle(2pt);
+ \node[below,font=\footnotesize] at (.6,-.36) {沿消费线段 $c(t)=(1-t)a+tb$};
+\end{tikzpicture}

@@ -23,10 +23,12 @@
 \newcounter{wjTwoTheorem}
 \newcounter{wjTwoAxiom}
 \newcounter{wjTwoExample}
+\newcounter{wjTwoSupplementFigure}
 \renewcommand{\thewjTwoDefinition}{\thechapter.\arabic{wjTwoDefinition}}
 \renewcommand{\thewjTwoTheorem}{\thechapter.\arabic{wjTwoTheorem}}
 \renewcommand{\thewjTwoAxiom}{\arabic{wjTwoAxiom}}
 \renewcommand{\thewjTwoExample}{\thechapter.\arabic{wjTwoExample}}
+\renewcommand{\thewjTwoSupplementFigure}{\thechapter.S\arabic{wjTwoSupplementFigure}}
 \newcommand{\WJTwoDefinition}[1]{\refstepcounter{wjTwoDefinition}\label{#1}\textbf{定义 \thewjTwoDefinition}}
 \newcommand{\WJTwoTheorem}[1]{\refstepcounter{wjTwoTheorem}\label{#1}\textbf{定理 \thewjTwoTheorem}}
 \newcommand{\WJTwoAxiom}[1]{\refstepcounter{wjTwoAxiom}\label{#1}\textbf{公理 \thewjTwoAxiom}}
@@ -107,7 +109,7 @@
 
 \subsection{参与者的经济需求}
 \subsubsection{消费计划与消费集}
-参与者的经济需求基于其在不同时期和未来不同状态下的消费。对于参与者 $k$，记其在 0 期的消费为 $c_{k,0}$，在 1 期状态 $\omega$ 下的消费为 $c_{k,1\omega}$，其中 $\omega\in\Omega$。消费的完整表述是：
+禀赋 $e_k$ 给出参与者的初始资源。要描述他的经济需求，先把他在不同时期和状态下可以安排的消费写成一个计划。记第 0 期消费为 $c_{k,0}$，第 1 期状态 $\omega$ 下的消费为 $c_{k,1\omega}$，其中 $\omega\in\Omega$。完整的消费计划为
 \[
 c_k \equiv \begin{bmatrix}c_{k,0} \\ c_{k,1}\end{bmatrix}=
 \begin{bmatrix}c_{k,0} \\ \begin{bmatrix}c_{k,11} \\ \vdots \\ c_{k,1\omega} \\ \vdots \\ c_{k,1\Omega}\end{bmatrix}
@@ -126,9 +128,9 @@ c_k \equiv \begin{bmatrix}c_{k,0} \\ c_{k,1}\end{bmatrix}=
 \end{tcolorbox}
 
 \begin{tcolorbox}[knowledge,title=消费集]
-消费集：消费者可能的消费选择叫做消费计划 $c=\begin{bmatrix}
-    c_0 \\ c_1
-\end{bmatrix}$。所有消费计划的集合叫做消费集 $C$。和禀赋一样，消费计划属于 $\mathrm{R}^{1+\Omega}$ 中的一个元素，且假设消费计划非负，那么消费计划 $c \in \mathrm{R}^{1+\Omega}_{+}$，消费集就是 $C=\mathrm{R}^{1+\Omega}_{+}$。
+所有可能的消费计划的集合叫做消费集，记作 $C$。假设消费非负时，取 $C=\mathrm{R}^{1+\Omega}_{+}$。
+\tcbline
+\textbf{说明。} 给定禀赋、证券支付和价格后，能够通过交易实现的计划还要满足预算约束。
 \end{tcolorbox}
 
 两状态下，禀赋向量与消费向量的分期、分状态结构见\WJRef{fig:wj-endowment-consumption}{图~}。
@@ -136,54 +138,55 @@ c_k \equiv \begin{bmatrix}c_{k,0} \\ c_{k,1}\end{bmatrix}=
 \WJInputFigure{02_禀赋与消费}
 
 \begin{tcolorbox}[knowledge]
-\WJTwoDefinition{def:wj-two-1}\textbf{（凸集）}\quad 设 $A\subseteq\mathrm R^n$。若对任意 $a,b\in A$ 和 $\alpha\in[0,1]$，都有 $\alpha a+(1-\alpha)b\in A$，则称集合 $A$ 是凸的（convex）。
+\WJTwoDefinition{def:wj-two-1}\textbf{（凸集）} 设 $A$ 为 $\mathrm R^n$ 中的一个集合。对于任意的 $a,b\in A$ 和 $\alpha\in[0,1]$，若 $\alpha a+(1-\alpha)b$ 也在 $A$ 中，则称集合 $A$ 为凸的。
+\tcbline
+\textbf{说明。} 让 $\alpha$ 从 $0$ 变到 $1$，混合点就从 $b$ 沿线段移到 $a$。凸性要求整条线段都留在集合内。
 \end{tcolorbox}
 
+\Needspace{7\baselineskip}
 \begin{tcolorbox}[knowledge]
-\WJTwoDefinition{def:wj-two-2}\textbf{（闭集）} 对于 $\mathrm R^n$ 的集合 $A$，如果其中任意\textbf{收敛}序列 $a_i\to a$ 的极限也在 $A$ 中，则称集合 A 是闭的（closed）。
+% 教材印刷第 12 页、课件第 2-13 页。“有极限”是对所取序列的条件。
+\WJTwoDefinition{def:wj-two-2}\textbf{（闭集）} 对于 $\mathrm R^n$ 中的集合 $A$，如果其中任意序列 $a_i$ 只要有极限 $a$，$a$ 就也在 $A$ 中，则称集合 $A$ 是闭的。
+\tcbline
+\textbf{说明。} 检查有极限的序列即可。若集合内的一串点收敛到边界上的一点，这个极限点也必须属于闭集。
 \end{tcolorbox}
 
 \begin{tcolorbox}[knowledge]
 \textbf{假设 1} 消费集 $C=\mathrm{R}^{1+\Omega}_{+}$ 是 $\mathrm{R}^{1+\Omega}$ 中的一个闭凸子集。
 \end{tcolorbox}
 
-\begin{solution}[label-content={证明},blank-type=none]
-若 $a,b\ge0$、$\alpha\in[0,1]$，则每个分量 $\alpha a_i+(1-\alpha)b_i\ge0$，故 $C$ 凸。若 $c^{(n)}\in C$ 且 $c^{(n)}\to c$，则 $c_i=\lim_{n\to\infty}c_i^{(n)}\ge0$，故 $c\in C$，所以 $C$ 闭。
-\end{solution}
-
-\WJRef{fig:wj-closed-convex-consumption}{图~}画出第 1 期只有一个状态时的消费集。连接任意两个消费计划的线段仍在非负区域内，某一时期消费为零的边界点也属于消费集。
+\WJRef{fig:wj-closed-convex-consumption}{图~}画出第 1 期只有一个状态时的消费集。\textbf{混合消费计划}是把两个计划在同一时期、同一状态的消费量逐项加权平均。图（a）看两个计划之间的线段，图（b）看一串计划逐渐逼近的边界点。
 
 \WJInputFigure{02_闭凸消费集}
 
+\begin{solution}[label-content={证明},blank-type=none]
+\textbf{凸性。} 任取 $a,b\in C$ 和 $\alpha\in[0,1]$。混合计划的每个分量 $m_i=\alpha a_i+(1-\alpha)b_i$ 都非负，因此 $m\in C$。
+
+\textbf{闭性。} 任取一串收敛的消费计划 $c^{(n)}\in C$，记其极限为 $c$。和图（b）一样，可逐项看极限：第 $n$ 个计划的第 $i$ 项消费 $c_i^{(n)}$ 收敛到极限计划的第 $i$ 项消费 $c_i$。非负数的极限仍非负，所以 $c_i=\lim_{n\to\infty}c_i^{(n)}\ge0$ 对每个 $i$ 都成立，故 $c\in C$。
+\end{solution}
+
 \subsubsection{偏好及其一致性}
-偏好是\textbf{参与者对所有可能消费计划的排序}，这种排序描述了其经济需求。
+有了消费集，接下来要问参与者怎样比较其中的计划。偏好就是\textbf{参与者对消费计划的排序}。
 
 \begin{tcolorbox}[knowledge]
-\WJTwoDefinition{def:wj-two-3}\textbf{（偏好关系）} 偏好是 $C$ 上的一个二元关系，表示为 $\succeq$，且满足以下三个条件：
+% 教材印刷第 13 页列完备性、传递性；课件第 2-14 页另列自反性。
+\WJTwoDefinition{def:wj-two-3}\textbf{（偏好关系）} 偏好是 $C$ 上的一个二元关系，表示为 $\succeq$，它满足如下条件：
 \begin{itemize}
-    \item 完备性：对于 $\forall a,b \in C$，有 $a\succeq b$ 或 $b\succeq a$。
-    \item 传递性：对于 $\forall a,b,c \in C$，如果 $a\succeq b$ 且 $b\succeq c$，则 $a\succeq c$。
-    \item 自反性：对于 $\forall a \in C$，有 $a\succeq a$。
+    \item \textbf{完备性。} 对任意 $a,b\in C$，有 $a\succeq b$ 或 $b\succeq a$，或两者都成立。
+    \item \textbf{传递性。} 若 $a\succeq b$ 且 $b\succeq c$，则 $a\succeq c$。
 \end{itemize}
+\tcbline
+\textbf{课件补充。} 自反性要求对任意 $a\in C$，有 $a\succeq a$。
+
+\textbf{说明。} 完备性保证任意两个计划可以比较，传递性保证比较前后一致。在完备性中取 $b=a$，即可得到自反性。
 \end{tcolorbox}
 
 
-自反性也可由完备性取 $a=b$ 得到。
+\begin{tcolorbox}[knowledge,title=偏好符号的读法]
+$a\succeq b$ 读作“$a$ 至少和 $b$ 一样好”（弱偏好）。若 $a\succeq b$ 成立而 $b\succeq a$ 不成立，记作 $a\succ b$，读作“更喜欢 $a$”（严格偏好）。若两个方向的弱偏好都成立，记作 $a\sim b$，读作“$a$ 和 $b$ 一样好”（无差异）。
 
-\begin{tcolorbox}[knowledge,title=严格偏好与无差异的记号]
-记 $a\succ b$ 表示 $a\succeq b$ 且不是 $b\succeq a$（严格偏好）；$a\sim b$ 表示二者相互弱偏好（无差异）。其中 $a\succ b$ 比较整段消费计划的偏好次序，$a>b$ 则比较向量各分量的数量。
+$a>b$ 比较的是各项消费量，意思是每一项都不少于 $b$，且至少有一项更多。$a\succ b$ 比较的是参与者对整个计划的评价。
 \end{tcolorbox}
-
-
-此处的偏好 $a\succeq b$ 就是指：在决策者看来，$a$ 不差于 $b$，它包含两种情况：
-\begin{enumerate}
-    \item 严格更喜欢 $a$：记作 $a\succ b$。
-    \item 觉得两者一样好（无差异）：记作 $a\sim b$。
-\end{enumerate}
-
-
-
-完备性是说，任意两个选项都可以做出比较。传递性是说，对比的结果前后连贯，不会绕成循环而无法排序。自反性是说，一个选项和自己比较，至少一样好（不比自己差）。
 
 % 教材例 2.2，印刷页 13–14；按原文的交易顺序改写。
 \begin{tcolorbox}[example]
@@ -195,169 +198,40 @@ c_k \equiv \begin{bmatrix}c_{k,0} \\ c_{k,1}\end{bmatrix}=
 \end{tcolorbox}
 
 \subsubsection{偏好的基本假设}
-喜多厌少、连续性和凸性是在基本偏好关系上进一步加入的条件。
+接下来用三条公理描述参与者怎样看待消费增加、消费的小幅变化以及两个计划的搭配。
 
-        \begin{tcolorbox}[knowledge]
-\WJTwoAxiom{axiom:wj-two-1}\textbf{ 不满足性：} 如果 $a>b$，那么 $a\succ b$（严格偏好）。
-
-        \WJTwoAxiom{axiom:wj-two-2}\textbf{ 连续性：} $\forall c \in C$，集合 $\{a\in C: a\succeq c\}$ 和 $\{b\in C: b\preceq c\}$ 都是闭集。
-
-        \WJTwoAxiom{axiom:wj-two-3}\textbf{ 凸性：} $\forall a,b \in C$ 以及 $\alpha \in [0,1]$，如果 $a \succeq b$ ，那么有 $\alpha a+(1-\alpha)b\succeq b$ 。
+\begin{tcolorbox}[knowledge]
+\WJTwoAxiom{axiom:wj-two-1}\textbf{（不满足性）} 如果 $a>b$，那么 $a\succ b$。
+\tcbline
+\textbf{说明。} 这就是“喜多厌少”。\WJRef{fig:wj-consumption-preferences}{图~}[（a）]中，$a'$ 只比 $b$ 多一项消费，因此 $a'\succ b$；$a$ 也只比 $a'$ 多一项消费，因此 $a\succ a'$。若以 $a'$ 为基准，$a$ 就是其上等值集中的一个点。
 \end{tcolorbox}
 
-\Needspace{4\baselineskip}
-\textbf{经济含义：}
-\begin{enumerate}
-    \item 不满足性：喜多厌少。 比较两个消费计划，如果一个计划在所有日期、所有状态下的消费都不少于另一个，且至少有一处更多，那么参与者严格更喜欢这个计划，如\WJRef{fig:wj-consumption-preferences}{图~}[（a）]所示。
+\begin{tcolorbox}[knowledge]
+\WJTwoAxiom{axiom:wj-two-2}\textbf{（连续性）} 对任意 $c\in C$，集合 $\{a\in C:a\succeq c\}$ 和 $\{b\in C:b\preceq c\}$ 是闭的。
+\tcbline
+\textbf{说明。} 对基准计划 $b$，\textbf{上等值集} $A_b=\{c\in C:c\succeq b\}$ 收集所有至少与 $b$ 一样好的计划，\textbf{下等值集} $B_b=\{c\in C:c\preceq b\}$ 收集所有至多与 $b$ 一样好的计划。两者的交集是与 $b$ 无差异的计划。若 $A_b$ 中的一串计划收敛到 $c$，则 $c$ 也至少与 $b$ 一样好；对 $B_b$ 同样检查极限。
+\end{tcolorbox}
 
-    \item 连续性：偏好比较不会因消费的微小变化而突然跳转。 如果你严格更喜欢计划 $a$ 而不是计划 $b$，那么把两个计划的消费量稍作调整，只要调整足够小，你仍然更喜欢调整后的 $a$。
+% 教材印刷第 15 页、课件第 2-15 页的公理使用严格比较。
+\begin{tcolorbox}[knowledge]
+\WJTwoAxiom{axiom:wj-two-3}\textbf{（凸性）} 对任意 $a,b\in C$ 及 $\alpha\in(0,1)$，如果 $a\succ b$，那么 $\alpha a+(1-\alpha)b\succ b$。
+\tcbline
+\phantomsection\label{sec:wj-two-weak-convexity}%
+\textbf{说明。} \textbf{弱凸性}要求每个 $A_b$ 都是凸集。等价地，若 $a\succeq b$，则任意 $\alpha\in[0,1]$ 都有 $\alpha a+(1-\alpha)b\succeq b$。消费集的凸性保证混合计划仍在 $C$ 中；上等值集的凸性还要求混合计划仍在 $A_b$ 中。
+\end{tcolorbox}
 
-    \item 凸性：愿意接受消费计划的适当搭配。 如果计划 $a$ 至少和计划 $b$ 一样好，那么把两者按任意比例混合，得到的计划至少不会比 $b$ 差。特别地，如果两者一样好，你会认为它们的混合至少也一样好\footnote{这里的“混合”，是把两个计划在同一日期、同一状态下的消费量分别加权平均，不是随机抽取一个计划执行。}。\WJRef{fig:wj-consumption-preferences}{图~}[（b）]中的线段表示同一无差异曲线上两个计划的所有混合，整条线段都在上等值集内。
-\end{enumerate}
+\WJRef{fig:wj-consumption-preferences}{图~}[（b）]取同一条无差异曲线上的 $a$ 和 $b$ 为例，连接它们的整条线段都在上等值集内。
 
 \WJInputFigure{02_集合与偏好}
 
-\subsubsection{效用函数及其序数性}
-前面用偏好关系比较不同的消费计划，例如 $a\succeq b$ 表示参与者认为计划 $a$ 不差于计划 $b$。这种表示直观地说明了参与者如何选择；为了便于分析和计算，我们希望用一个函数来表示这种排序。
-
-\textbf{效用函数}的作用，就是给每一个消费计划赋予一个实数：越喜欢的计划，对应的数值越大；觉得一样好的计划，对应的数值相同。这样，就可以通过比较效用值的大小，判断参与者对消费计划的偏好。
-
-\begin{tcolorbox}[knowledge]
-        \WJTwoDefinition{def:wj-two-4}\textbf{（效用函数）} 对应于偏好关系的效用函数 $U$ 是从 $C$ 到 $\mathrm R$ 的函数，使得 $\forall a,b \in C$，当且仅当 $a\succeq b$ 时，有 $U(a) \ge U(b)$。
-\end{tcolorbox}
-
-这里，$U:C\to\mathrm R$ 表示：输入一个完整的消费计划 $c$，输出一个实数 $U(c)$。例如，在两期、未来有好坏两种状态的经济中，
-\[
-    c=\begin{bmatrix}c_0\\c_{1a}\\c_{1b}\end{bmatrix}
-    \quad\xrightarrow{\ U\ }\quad U(c)\in\mathrm R.
-\]
-
-这个列向量列出了现在、未来好状态和未来坏状态下的消费量，而 $U(c)$ 表示参与者对\textbf{这一整套消费安排}的评价。定义中的“当且仅当”要求效用函数忠实地反映原来的偏好排序，相应地有
-\[
-    \begin{aligned}
-        a\succ b&\iff U(a)>U(b),\\
-        a\sim b&\iff U(a)=U(b).
-    \end{aligned}
-\]
-
-也就是说，严格更喜欢的计划具有更高的效用，无差异的计划具有相同的效用。效用值首先用于表示偏好次序，其数值差额和倍数的含义将在下面讨论。
-
-上面的定义说明什么样的函数能够表示偏好。接下来的问题是：给定一个偏好关系，是否能找到这样的函数？
-
-        \begin{tcolorbox}[knowledge]
-\WJTwoTheorem{thm:wj-two-utility-existence} 对于闭凸消费集 $C$ 上\WJRef{def:wj-two-3}{定义~}[（偏好关系）]所述的偏好（满足完备性、传递性和自反性），若其满足\WJRef{axiom:wj-two-2}{公理~}[（连续性）]，则存在一个连续的效用函数 $U$ 使得 $\forall a,b \in C, a\succeq b$，当且仅当 $U(a) \ge U(b)$。
-\end{tcolorbox}
-
-这一定理说明，在上述条件下，可以选取一个连续的效用函数来表示偏好。因此，研究参与者如何选择消费计划，可以转化为研究他如何在可行的计划中选择效用值最大的一个。下面的例子说明如何利用效用函数比较消费计划。
-
-        % 为例 2.3 的完整题干、效用公式与三棵状态树预留空间。
-\Needspace{13\baselineskip}
-\begin{tcolorbox}[example]
-\begin{question}
-            \WJTwoExample{ex:wj-two-3}\quad 在\WJRef{ex:wj-two-1}{例~} 中描述的 Lucas 树经济中，消费空间是 $\mathrm{R}^{3}_{+}$，表示在今年和明年的两个可能状态下的消费；状态 $a$ 对应于好天气，而状态 $b$ 则对应于坏天气。假设经济中的某个参与者有如下的效用函数：
-            \[
-                U(c_0,c_{1a},c_{1b})=\log c_0+\tfrac12(\log c_{1a}+\log c_{1b})
-            \]
-
-            在如下三个消费计划中，他将会选择哪一个？
-            \begin{center}
-            \begin{tabular}{@{}c@{\quad}c@{\quad}c@{}}
-                \textbf{计划 A} & \textbf{计划 B} & \textbf{计划 C} \\[0.35em]
-                \WJEventTree[left={$1$},stem]{1,1} &
-                \WJEventTree[left={$\tfrac12$},stem]{\tfrac32,\tfrac32} &
-                \WJEventTree[left={$1$},stem]{\tfrac32,\tfrac12}
-            \end{tabular}
-            \end{center}
-        \end{question}
-
-        \begin{solution}
-            对于 A、B 和 C，效用函数给出的相应的效用值分别为 $U_A=0$、$U_B=\log(3/4)\approx-0.288$、$U_C=\tfrac12\log(3/4)\approx-0.144$。显然，参与者对三个消费计划的排序是 $A>C>B$，因此他会选择 A。
-        \end{solution}
-\end{tcolorbox}
-
-        \begin{tcolorbox}[example]
-\begin{question}
-            \WJTwoExample{ex:wj-two-4}\quad 让我们考虑同一经济中的另外一个参与者，他的效用函数是
-            \[
-                V(c_0,c_{1a},c_{1b})=c_0\sqrt{c_{1a}c_{1b}}
-            \]
-
-            他对上面三个消费计划的排序是什么？
-        \end{question}
-        \begin{solution}
-            \[
-                \begin{aligned}
-                    V_A &= 1\cdot\sqrt{1\cdot 1}=1,\\
-                    V_B &= \tfrac12\cdot\sqrt{\tfrac32\cdot\tfrac32}=\tfrac34,\\
-                    V_C &= 1\cdot\sqrt{\tfrac32\cdot\tfrac12}=\tfrac{\sqrt3}{2}.
-                \end{aligned}
-            \]
-
-            因此 $V_A>V_C>V_B$，参与者对三个消费计划的排序仍是 $A>C>B$。
-        \end{solution}
-\end{tcolorbox}
-
-\begin{tcolorbox}[knowledge,title=效用函数的序数性]
-\WJRef{thm:wj-two-utility-existence}{定理~}[（连续效用表示的存在性）]给出的效用表示是\textbf{序数的}：效用值用于表示个人的偏好次序，其差额与倍数不度量福利的增减数量，人际福利比较还需要额外的判断标准。
-
-对效用函数作\textbf{严格递增}变换，偏好排序保持不变：若 $V=f(U)$、$f$ 严格递增，则 $V(a)\ge V(b)\iff U(a)\ge U(b)$。
-\tcbline
-本例在正消费域内有
-\[
- e^{U(c)}=e^{\log c_0+\frac12\log c_{1a}+\frac12\log c_{1b}}
- =c_0\sqrt{c_{1a}c_{1b}}=V(c).
-\]
-
-\WJRef{fig:wj-ordinal-transform}{图~} 中，$U_A>U_C>U_B$ 与 $V_A>V_C>V_B$ 对应同一偏好排序 $A\succ C\succ B$；指数变换改变了效用值的尺度。
-\end{tcolorbox}
-
-\WJInputFigure{02_序数变换}
-
-% 教材印刷页 15--17、教师 PPT 第 15、17 页：沿用前文弱凸偏好公理，
-% 将其效用表示明确称为拟凹性；下列函数、图示与数值反例为教学补充。
-\begin{tcolorbox}[knowledge,title=偏好假设的效用函数表示]
-选取连续的效用函数来表示偏好后，前面的三个基本假设（\WJRef{axiom:wj-two-1}{公理~}[：不满足性]、\WJRef{axiom:wj-two-2}{公理~}[：连续性]、\WJRef{axiom:wj-two-3}{公理~}[：凸性]）可表述为：
-\begin{enumerate}
-    \item \textbf{不满足性：}如果 $a>b$，那么 $U(a)>U(b)$；相应有 $a\ge b\Rightarrow U(a)\ge U(b)$。
-    \item \textbf{连续性：}$\lim_{a_n \to a}U(a_n)=U(a)$。
-    \item \textbf{偏好的凸性（效用函数的拟凹性）：}对任意 $a,b\in C$ 和 $\alpha\in[0,1]$，
-    \[
-      U(\alpha a+(1-\alpha)b)\ge\min\{U(a),U(b)\}.
-    \]
-\end{enumerate}
-\tcbline
-\textbf{偏好的凸性：混合消费计划至少不差于其中较差的一个。}
-记 $m=\alpha a+(1-\alpha)b$，即把两计划在同一日期、同一状态下的消费量分别加权平均。对任意 $a,b\in C$ 和 $\alpha\in[0,1]$，凸偏好要求
-\[
- a\succeq b\quad\Longrightarrow\quad
- \alpha a+(1-\alpha)b\succeq b.
-\]
-
-特别地，若 $a\sim b$，则 $m$ 至少和两者一样好，允许严格更好。这里的“凸”指\textbf{上等值集是凸集}：所有至少和某个给定计划一样好的计划，任意混合后仍属于这个集合。\WJRef{fig:wj-convex-preference-curvature}{图~}[（a）]在消费平面中画出了这样的集合及其中的混合计划。
-
-\textbf{效用函数的拟凹性：用效用数值表达同一个偏好要求。}
-由于 $a\succeq b\iff U(a)\ge U(b)$，混合计划至少不差于较差计划，可以写为
-\[
- U(\alpha a+(1-\alpha)b)\ge\min\{U(a),U(b)\},
- \qquad a,b\in C,\quad\alpha\in[0,1].
-\]
-
-这就是效用函数的拟凹性，也就是上面第三项的条件。因此，\textbf{偏好凸，当且仅当表示它的效用函数拟凹}。图（a）中的 $A\sim B$、$M\succ A$，用效用表示就是 $U(A)=U(B)$、$U(M)>U(A)$。拟凹性只比较混合计划的效用与\textbf{较低端点效用}，不要求效用曲线具有某种固定的弯曲形状。图（b）为兼顾本章的不满足性假设，选取严格递增的曲线。任意两点之间的效用都不低于左端点，因此拟凹；部分曲线低于所画红弦，说明它不凹。拟凹性本身不要求递增，也允许递减或先升后降；其条件必须对任意两端点成立，而不只是图中最外侧的两个端点。
-
-\textbf{效用函数的凹性：混合计划的效用不低于端点效用的加权平均。}
-在凸消费集上，若对任意 $a,b$ 和 $\alpha\in[0,1]$ 都有
-\[
- U(\alpha a+(1-\alpha)b)\ge\underbrace{\alpha U(a)+(1-\alpha)U(b)}_{\text{端点效用的加权平均}},
-\]
-
-则称 $U$ 为凹函数。\WJRef{fig:wj-convex-preference-curvature}{图~}[（c）]画出一元函数的情形，曲线不低于连接任意两端点的弦。多元函数要求沿任意消费线段都满足相同的不等式。加权平均总不低于较小值，故\textbf{凹性蕴含拟凹性}。例如两端效用为 $1$ 和 $9$，各取一半时，拟凹性只要求混合计划的效用至少为 $1$，凹性则要求至少为 $5$。
-\end{tcolorbox}
+在消费平面上判断集合是否凸，要看连接两个计划的线段是否留在集合内。在函数图像上，纵轴表示函数值，判断函数的凹凸性要比较曲线和弦的高度。
 
 % 板书截图的三种判别法。术语对照参见中国矿业大学《高等数学 A（1）》
 % 教案“曲线的凹凸性及拐点”及 Boyd & Vandenberghe, Convex Optimization, §3.1。
 \begin{tcolorbox}[knowledge,title=凹凸函数的判别]
-部分高数教材用“凹弧”和“凸弧”来描述曲线的弯曲方向。同一条曲线在本讲义中的函数术语见下表。
-设 $f$ 定义在一个区间上，任取不同的两点 $x_1,x_2$，令 $m=\lambda x_1+(1-\lambda)x_2$，其中 $0<\lambda<1$。法 2 比较弦和曲线在 $m$ 处的高度，法 3 比较在 $x_0$ 处所作的切线和曲线在任意 $x$ 处的高度。
+在横轴取两个输入 $x_1,x_2$，其混合点为 $m=\lambda x_1+(1-\lambda)x_2$，其中 $0<\lambda<1$。连接曲线上对应的两点，弦在 $m$ 处的高度就是 $\lambda f(x_1)+(1-\lambda)f(x_2)$。对每一条弦，若曲线都不高于弦，则 $f$ 凸；若曲线都不低于弦，则 $f$ 凹。
+
+还可以用切线或二阶导数判别。部分高数教材用“凹弧”和“凸弧”描述图像的弯曲方向，与本讲义的函数术语对照见下表。
 
 {\small
 \setlength{\tabcolsep}{3pt}
@@ -382,28 +256,244 @@ $f''(x)\le 0$ &
 \bottomrule
 \end{tabular*}\par}
 
-若区间含端点，使用导数判别时假设 $f$ 在端点连续。法 1 的符号条件须对所有内点成立，处处为正或为负分别是严格凸或严格凹的充分条件。法 3 可任选内点 $x_0$ 作切点。\WJRef{fig:wj-convexity-tests}{图~} 取 $x_0=m$，在两种曲线上分别画出弦和切线。
-
-\WJInputFigure{02_凹凸函数的判别}
+若区间含端点，使用导数判别时假设 $f$ 在端点连续。法 1 的符号条件须对所有内点成立，处处为正或为负分别是严格凸或严格凹的充分条件。法 3 可任选内点 $x_0$ 作切点。\WJRef{fig:wj-convexity-tests}{图~}取 $x_0=m$，在两种曲线上分别画出弦和切线。
 \end{tcolorbox}
 
-正消费域上的 $V(c_0,c_1)=c_0c_1$ 是一个拟凹而不凹的例子。设 $W(c_0,c_1)=\log c_0+\log c_1$，则 $W$ 是凹函数，且 $V=e^W$。指数变换严格递增，所以两者表示同一套凸偏好，$V$ 也拟凹。取 $P=(1,1)$、$Q=(3,3)$，其中点为 $N=(2,2)$，有
+\WJInputFigure{02_凹凸函数的判别}
+
+\subsubsection{效用函数及其序数性}
+给每个消费计划赋一个数，能否只比较这两个数，就知道参与者怎样排序？效用函数把计划之间的偏好关系写成这样的数值比较。
+
+\begin{tcolorbox}[knowledge]
+\WJTwoDefinition{def:wj-two-4}\textbf{（效用函数）} 对应于偏好关系的效用函数 $U$ 是从 $C$ 到 $\mathrm R$ 的函数，$U:C\to\mathrm R$，使得对任意 $a,b\in C$，当且仅当 $a\succeq b$ 时，$U(a)\ge U(b)$。
+\tcbline
+\textbf{说明。} 效用函数输入一个完整的消费计划，输出一个实数。例如，未来有好坏两种状态时，
 \[
- V(P)=1,\qquad V(Q)=9,\qquad V(N)=4<\frac{1+9}{2}=5.
+    c=\begin{bmatrix}c_0\\c_{1a}\\c_{1b}\end{bmatrix}
+    \quad\xrightarrow{\ U\ }\quad U(c)\in\mathrm R.
 \]
 
-中点效用虽不低于较低端点 $1$，却低于端点效用的平均数 $5$，所以 $V$ 不凹。\textbf{拟凹性取决于偏好排序；凹性还取决于效用数值的尺度。}一个反例即可否定凹性；拟凹性或凹性的成立则要求相应条件对任意两计划及任意混合比例都成立。
+定义中的“当且仅当”要求数值比较忠实地反映偏好，相应地有
+\[
+    \begin{aligned}
+        a\succ b&\iff U(a)>U(b),\\
+        a\sim b&\iff U(a)=U(b).
+    \end{aligned}
+\]
+\end{tcolorbox}
 
-\WJInputFigure{02_凸偏好与效用曲率}
+给定一个偏好关系，什么时候能找到连续的效用函数来表示它？
 
-\hypertarget{wj-two-common-utility-functions}{}
+\begin{tcolorbox}[knowledge]
+\WJTwoTheorem{thm:wj-two-utility-existence}\textbf{（Debreu）} 对于一个在闭的、凸的消费集 $C$ 上由\WJRef{def:wj-two-3}{定义~}所定义的、满足\WJRef{axiom:wj-two-2}{公理~}的偏好，存在一个定义于 $C$ 上的连续效用函数 $U$，使得对任意 $a,b\in C$，$a\succeq b$ 当且仅当 $U(a)\ge U(b)$。
+\tcbline
+\textbf{说明。} 闭凸性在这里是对消费集 $C$ 的要求，连续性是对偏好关系的要求。有了连续效用表示，就可以在可行计划中寻找效用最大的一个。
+\end{tcolorbox}
+
+下面的两个例子说明如何利用效用函数比较消费计划。
+
+        % 为例 2.3 的完整题干、效用公式与三棵状态树预留空间。
+\Needspace{13\baselineskip}
+\begin{tcolorbox}[example]
+\begin{question}
+            \WJTwoExample{ex:wj-two-3}\quad 在\WJRef{ex:wj-two-1}{例~} 中描述的 Lucas 树经济中，消费空间是 $\mathrm{R}^{3}_{+}$，表示在今年和明年的两个可能状态下的消费；状态 $a$ 对应于好天气，而状态 $b$ 则对应于坏天气。在各项消费为正的计划上，某个参与者的效用函数为
+            \[
+                U(c_0,c_{1a},c_{1b})=\log c_0+\tfrac12(\log c_{1a}+\log c_{1b})
+            \]
+
+            在如下三个消费计划中，他将会选择哪一个？
+            \begin{center}
+            \begin{tabular}{@{}c@{\quad}c@{\quad}c@{}}
+                \textbf{计划 A} & \textbf{计划 B} & \textbf{计划 C} \\[0.35em]
+                \WJEventTree[left={$1$},stem]{1,1} &
+                \WJEventTree[left={$\tfrac12$},stem]{\tfrac32,\tfrac32} &
+                \WJEventTree[left={$1$},stem]{\tfrac32,\tfrac12}
+            \end{tabular}
+            \end{center}
+        \end{question}
+
+        \begin{solution}
+            对于 A、B 和 C，效用函数给出的相应的效用值分别为 $U_A=0$、$U_B=\log(3/4)\approx-0.288$、$U_C=\tfrac12\log(3/4)\approx-0.144$。因此 $A\succ C\succ B$，参与者选择 A。
+        \end{solution}
+\end{tcolorbox}
+
+        \begin{tcolorbox}[example]
+\begin{question}
+            \WJTwoExample{ex:wj-two-4}\quad 让我们考虑同一经济中的另外一个参与者，他的效用函数是
+            \[
+                V(c_0,c_{1a},c_{1b})=c_0\sqrt{c_{1a}c_{1b}}
+            \]
+
+            他对上面三个消费计划的排序是什么？
+        \end{question}
+        \begin{solution}
+            \[
+                \begin{aligned}
+                    V_A &= 1\cdot\sqrt{1\cdot 1}=1,\\
+                    V_B &= \tfrac12\cdot\sqrt{\tfrac32\cdot\tfrac32}=\tfrac34,\\
+                    V_C &= 1\cdot\sqrt{\tfrac32\cdot\tfrac12}=\tfrac{\sqrt3}{2}.
+                \end{aligned}
+            \]
+
+            因此 $V_A>V_C>V_B$，参与者对三个消费计划的排序仍是 $A\succ C\succ B$。
+        \end{solution}
+\end{tcolorbox}
+
+\begin{tcolorbox}[knowledge,title=效用函数的序数性]
+\WJRef{thm:wj-two-utility-existence}{定理~}[（连续效用表示的存在性）]给出的效用表示是\textbf{序数的}：效用值用于表示个人的偏好次序，其差额与倍数不度量福利的增减数量，人际福利比较还需要额外的判断标准。
+
+对效用函数作\textbf{严格递增}变换，偏好排序保持不变：若 $V=f(U)$、$f$ 严格递增，则 $V(a)\ge V(b)\iff U(a)\ge U(b)$。
+\tcbline
+本例在正消费域内有
+\[
+ e^{U(c)}=e^{\log c_0+\frac12\log c_{1a}+\frac12\log c_{1b}}
+ =c_0\sqrt{c_{1a}c_{1b}}=V(c).
+\]
+
+\WJRef{fig:wj-ordinal-transform}{图~} 中，$U_A>U_C>U_B$ 与 $V_A>V_C>V_B$ 对应同一偏好排序 $A\succ C\succ B$；指数变换改变了效用值的尺度。
+\end{tcolorbox}
+
+\WJInputFigure{02_序数变换}
+
+% 正式表述见教材印刷第 17 页和课件第 2-17 页；普通拟凹性的术语与比较参见第七讲课件第 7-3 至 7-4 页。
+\begin{tcolorbox}[knowledge,title=偏好假设的效用函数表示]
+\begin{enumerate}
+    \item \textbf{不满足性。} 如果 $a\ge b$，那么 $U(a)\ge U(b)$。
+    \item \textbf{连续性。} $\displaystyle\lim_{a_n\to a}U(a_n)=U(a)$。
+    \item \textbf{凸性。} 如果 $U(a)>U(b)$ 且 $\alpha\in(0,1)$，那么 $U(\alpha a+(1-\alpha)b)>U(b)=\min\{U(a),U(b)\}$。
+\end{enumerate}
+\tcbline
+\textbf{说明。} 公理 1 还给出 $a>b$ 时的严格比较 $U(a)>U(b)$。连续效用函数在取极限时保留相对于 $U(b)$ 的弱不等号，因此上、下等值集都是闭的。
+\end{tcolorbox}
+
+% 教材第 15 页的公理 3、第 17 页的效用表述与第 99 页定理 7.1 的证明。
+\begin{tcolorbox}[knowledge,title=讲义补充：从偏好凸性到拟凹性]
+\textbf{结论：} \textbf{在凸消费集上，若偏好满足公理 3，其连续效用表示 $U$ 必为拟凹函数}。严格来说，单凭公理 3，推不出 $U$ 凹或严格凹。
+\tcbline
+\textbf{拟凹性看较低端点，凹性看弦高。} 任取 $a,b\in C$ 和 $\alpha\in[0,1]$，记混合计划 $m=\alpha a+(1-\alpha)b$。在消费平面上，检查 $m$ 是否留在上等值集内。在效用图上，沿同一条消费线段比较 $U(m)$ 与两种高度。
+\[
+\begin{aligned}
+\text{拟凹性}\qquad & U(m)\ge \min\{U(a),U(b)\},\\
+\text{凹性}\qquad & U(m)\ge \alpha U(a)+(1-\alpha)U(b),\\
+\text{严格凹性}\qquad & U(m)> \alpha U(a)+(1-\alpha)U(b)
+  \quad (a\ne b,\; 0<\alpha<1).
+\end{aligned}
+\]
+
+弦高至少等于较低端点的效用，所以凹性蕴含拟凹性。两端效用相等时，这两个高度重合；两端效用不同时，内部混合的弦高严格高于较低端点。
+
+\WJRef{fig:wj-convex-preference-curvature}{图~}[（a）]中，$A\sim B$，中点 $M$ 在浅蓝色的上等值集内，且 $M\succ A$。图（b）（c）用蓝线画效用曲线、红线画弦。图（b）的曲线始终不低于灰虚线标出的较低端点效用，却有一段落在弦下。图（c）在中点处的效用 $\sqrt5$ 高于弦高 $2$。
+
+% 跨页彩框内直接排图，避免缓存提取时丢失图形的路径颜色。
+\input{tex/金融经济学_王江/figures/02_凸偏好与效用曲率.tex}
+
+\tcbline
+\begin{solution}[label-content={证明},blank-type=none]
+设 $U$ 是凸消费集 $C$ 上满足公理 3 的偏好的连续效用表示。任取 $a,b\in C$ 和 $\alpha\in[0,1]$，记 $m=\alpha a+(1-\alpha)b$。要证的是每个混合计划 $m$ 的效用都至少达到两个端点的较小值。交换端点及其权重后，可设 $U(a)\ge U(b)$，只需证明 $U(m)\ge U(b)$。$\alpha=0$ 时 $m=b$，$\alpha=1$ 时 $m=a$，结论均成立。以下取 $0<\alpha<1$，此时两端都占正权重。
+
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{若 $U(a)>U(b)$。} 由公理 3 直接得到 $U(m)>U(b)$。
+
+\item \textbf{若 $U(a)=U(b)$。} 此时要证明线段上每个内部混合的效用都至少达到两端共同的效用。用\textbf{反证法}，假设开头任取的混合计划 $m$ 满足 $U(m)<U(a)=U(b)$。
+
+\textbf{\WJRef{axiom:wj-two-3}{公理~}说，若一个端点严格优于另一个，两者的任意内部混合也严格优于较差的端点}。为用这条公理约束 $U(m)$，保留 $b$，在 $a$ 与 $m$ 之间找一个严格劣于 $b$ 的计划 $d$。这样 $m$ 仍夹在 $d,b$ 之间。
+
+用 $b$ 的权重 $t$ 标记线段上的位置，令 $c(t)=(1-t)a+tb$，$t\in[0,1]$。当 $t$ 从 $0$ 变到 $1$ 时，$c(t)$ 从 $a$ 沿线段走到 $b$。原计划 $m$ 中 $b$ 的权重为 $1-\alpha$，所以 $m=c(1-\alpha)$，其中 $0<1-\alpha<1$。
+
+沿 $a$ 到 $m$，$U(c(t))$ 从 $U(a)=U(b)$ 连续变化到更低的 $U(m)$。由介值定理，可取 $t_d\in(0,1-\alpha)$，使 $d=c(t_d)$ 满足
+\[
+ U(m)<U(d)<U(b).
+\]
+
+\WJRef{fig:wj-quasiconcavity-proof}{图~}画出反设下的效用高度和 $a,d,m,b$ 的排列顺序。
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\refstepcounter{wjTwoSupplementFigure}\label{fig:wj-quasiconcavity-proof}%
+\centering
+\input{tex/金融经济学_王江/figures/02_拟凹性证明.tex}
+\par\smallskip\small
+图\thewjTwoSupplementFigure\quad 拟凹性证明中的反设与选点（$m$ 的位置为示意）
+\end{minipage}
+\end{center}
+
+要对 $d,b$ 应用公理 3，先验证 $m$ 是两者的内部混合。由 $d=(1-t_d)a+t_db$ 解出 $a$，代入原来的混合式，得到
+\[
+ m=\alpha a+(1-\alpha)b
+   =\frac{\alpha}{1-t_d}\,d+
+    \left(1-\frac{\alpha}{1-t_d}\right)b.
+\]
+
+由 $0<t_d<1-\alpha$ 得 $0<\alpha/(1-t_d)<1$，所以同一个 $m$ 是 $d,b$ 的内部混合。因为 $U(b)>U(d)$，公理 3 要求 $U(m)>U(d)$，即图中红点应在 $U(d)$ 的蓝虚线上方。这与反设下的 $U(m)<U(d)$ 矛盾。因此 $U(m)\ge U(b)$。
+\end{enumerate}
+
+综上，$U(m)\ge\min\{U(a),U(b)\}$ 对任意端点和混合比例成立，故 $U$ 拟凹。
+\end{solution}
+
+\tcbline
+\begin{solution}[label-content={反例},blank-type=none]
+要说明公理 3 推不出凹性，需给出一个连续效用函数 $V$，使它表示的偏好满足公理 3，却在某条消费线段上违反凹性不等式。沿用例 2.3、2.4，在正消费域内取
+\[
+ U(c)=\log c_0+\tfrac12\bigl(\log c_{1a}+\log c_{1b}\bigr),
+ \qquad V(c)=e^{U(c)}=c_0\sqrt{c_{1a}c_{1b}}.
+\]
+
+两图都取 $P=(1,1,1)$、$Q=(3,3,3)$ 及其中点 $M=(2,2,2)$，横轴都是沿消费线段 $c(t)=(1-t)P+tQ$ 的位置 $t$。
+
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{验证公理 3。} $V=e^U$ 连续。任取 $V(a)>V(b)$ 的两个计划和 $0<\alpha<1$，记 $m=\alpha a+(1-\alpha)b$。指数函数严格递增，因此 $U(a)>U(b)$。$U$ 是各项对数效用的正权重和，所以是凹函数，从而
+\[
+ U(m)\ge \alpha U(a)+(1-\alpha)U(b)>U(b).
+\]
+
+两边取指数得到 $V(m)>V(b)$。这对任意严格排序的端点和内部混合都成立，所以 $V$ 表示的偏好满足公理 3。
+
+\WJRef{fig:wj-quasiconcave-axiom-example}{图~}以 $P,Q$ 为例。$U$ 的蓝色曲线在弦的上方；弦又高于较低端点 $P$ 的效用水平线。因此内部混合严格优于 $P$，取指数后仍保持这一排序。
+
+\item \textbf{检验凹性。} 在同一条消费线段上，改用 $V$ 评价计划。凹性要求中点效用至少达到按 $V$ 的端点效用画出的弦高。代入 $V$ 得
+\[
+\underbrace{\min\{V(P),V(Q)\}}_{1}
+\;<\; \underbrace{V(M)}_{4}
+\;<\; \underbrace{\tfrac12[V(P)+V(Q)]}_{5}.
+\]
+
+\WJRef{fig:wj-quasiconcave-nonconcave-example}{图~}中，沿 $P$ 到 $Q$ 的线段走到 $M$，蓝点的效用 $4$ 高于较低端点的效用 $1$，却低于同一位置红弦的高度 $5$。因此这对端点违反了凹性不等式。
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{minipage}[b]{6.4cm}
+\refstepcounter{wjTwoSupplementFigure}\label{fig:wj-quasiconcave-axiom-example}%
+\centering
+\input{tex/金融经济学_王江/figures/02_公理3与凹效用.tex}
+\par\smallskip\small
+图\thewjTwoSupplementFigure\quad 原效用 $U$ 与较低端点
+\end{minipage}\qquad
+\begin{minipage}[b]{6.4cm}
+\refstepcounter{wjTwoSupplementFigure}\label{fig:wj-quasiconcave-nonconcave-example}%
+\centering
+\input{tex/金融经济学_王江/figures/02_效用凹性反例.tex}
+\par\smallskip\small
+图\thewjTwoSupplementFigure\quad 变换后 $V$ 的中点效用与弦高
+\end{minipage}
+\end{minipage}
+\end{center}
+\end{enumerate}
+
+因此，$V$ 表示的偏好满足公理 3，但 $V$ 本身不凹。
+\end{solution}
+
+\textbf{说明。} 教材第七章定理 7.1 的原证明从严格高于较低端点直接跳到严格高于弦高，这一步缺少依据。单期效用的普通凹性可在期望效用的附加条件下另证，见第七讲\WJRef{thm:wj-seven-1}{定理~}。
+\end{tcolorbox}
+
 \begin{tcolorbox}[knowledge,title=补充知识：常用效用函数]
-本章习题里反复出现的是下面几种效用函数 $u(x)$ 的形式。两状态等概率时，跨期效用写成
+\hypertarget{wj-two-common-utility-functions}{}%
+单项效用 $u(x)$ 评价一项消费量，$U(c)$ 评价整个消费计划。例如，本章有些例题和习题在两个未来状态等概率时采用
 \[
     U(c)=u(c_0)+\tfrac12\bigl(u(c_{1a})+u(c_{1b})\bigr).
 \]
 
-本章部分例题和习题采用这一可加形式。下面比较常用函数的形状及其单调性、凹性，帮助理解不满足性和偏好凸性。期望效用与时间可加结构见\WJRef{chap:wj-six}{第}[讲（期望效用函数）]，风险厌恶及 CARA、CRRA 的比较见\WJRef{chap:wj-seven}{第}[讲（风险厌恶）]。
+在这一可加形式中，若 $u$ 严格递增，则多一项消费、其余不变会提高 $U$；若 $u$ 凹，则正权重加总得到的 $U$ 也凹，因而表示凸偏好。期望效用与时间可加结构见\WJRef{chap:wj-six}{第}[讲（期望效用函数）]，风险厌恶及 CARA、CRRA 的比较见\WJRef{chap:wj-seven}{第}[讲（风险厌恶）]。
 
 {\small
 \renewcommand{\arraystretch}{1.25}
@@ -413,8 +503,8 @@ $f''(x)\le 0$ &
 \midrule
 对数 & $\log x$ & $x>0$。严格递增、严格凹。幂效用去掉与消费无关的常数后，在 $\gamma\to1$ 时趋于对数。 \\
 幂 & $\dfrac{x^{1-\gamma}}{1-\gamma}$ & $\gamma>0$、$\gamma\neq 1$，$x>0$。严格递增、严格凹。平方根效用即 $\gamma=\tfrac12$。常相对风险厌恶（CRRA）。 \\
-负指数 & $-e^{-ax}$ & $a>0$。严格递增、严格凹。常绝对风险厌恶（CARA）。 \\
-二次 & $x-\tfrac12 a x^{2}$ & $a=0$ 时线性，处处递增；$a>0$ 时，在 $[0,1/a]$ 上严格递增，在 $[0,1/a)$ 上边际效用为正。 \\
+负指数 & $-e^{-ax}$ & $a>0$，$x\in\mathrm R$。严格递增、严格凹。常绝对风险厌恶（CARA）。 \\
+二次 & $x-\tfrac12 a x^{2}$ & $a\ge 0$，取 $x\ge0$。$a=0$ 时线性递增；$a>0$ 时严格凹，在 $[0,1/a]$ 上严格递增，超过 $1/a$ 后严格递减。 \\
 \bottomrule
 \end{tabularx}}
 
@@ -428,7 +518,7 @@ $f''(x)\le 0$ &
 
 \section{证券市场}
 
-资源的配置是通过金融市场中的交易来完成的，市场允许参与者在不同时期和状态上配置资源。
+偏好说明参与者怎样比较消费计划。接下来要问，从初始禀赋出发，哪些计划可以通过交易实现？证券市场让参与者在不同时期和状态之间重新配置资源。
 
 % 教材印刷第 17 页，沿用例 2.1 的 Lucas 树经济。
 例如，Lucas 树经济中有一位参与者今年有 $20$ 个桃子，明年在两种天气下的禀赋都是零。若一份合约今天售价为 $8$ 个桃子，明年无论天气如何都支付 $10$ 个桃子，买入一份就能把消费计划从 $(20,0,0)$ 改为 $(12,10,10)$。今天的桃子用于支付合约价款，明年的消费来自合约约定的支付。
@@ -594,7 +684,7 @@ $f''(x)\le 0$ &
     \begin{enumerate}[label=(\alph*)]
         \item 每一参与者对未来状态发生的可能性都有\textbf{相同的信息}，由 $P$ 描述；
         \item 每一参与者具有\textbf{禀赋} $e_k\in\mathrm{R}^{1+\Omega}_{+}$；
-        \item 每一参与者有定义于 $C=\mathrm{R}^{1+\Omega}_{+}$ 上、且满足\WJRef{axiom:wj-two-1}{公理~}[（不满足性）]、\WJRef{axiom:wj-two-2}{公理~}[（连续性）]和\WJRef{axiom:wj-two-3}{公理~}[（凸性）]的偏好。
+        \item 每一参与者有定义于 $C=\mathrm{R}^{1+\Omega}_{+}$ 上、且满足\WJRef{axiom:wj-two-1}{公理~}[（不满足性）]、\WJRef{axiom:wj-two-2}{公理~}[（连续性）]和\WJLink{sec:wj-two-weak-convexity}{弱凸性}的偏好。
     \end{enumerate}
     \item 有一个市场结构为 $X$ 的\textbf{无摩擦证券市场}。
 \end{enumerate}
@@ -608,7 +698,18 @@ e_{k,1}=X\bar{\theta}_k
 则我们称之为\textbf{证券市场经济}（security-market economy）。其中 $\bar{\theta}_k$ 是投资者 k 的初始证券持仓向量。
 \end{tcolorbox}
 
-证券市场经济考察\textbf{每个人的实际禀赋是否可\WJLink{sec:wj-two-marketed}{市场化}}（即能否用现有证券组合复制其第 1 期各状态下的禀赋）；“\WJLink{def:wj-three-complete}{完全市场}”则考察\textbf{所有状态支付是否都可市场化}。例如，两状态下只有支付 $[1,1]^{\mathsf T}$ 的债券，若人人的 1 期禀赋都是该向量的倍数，就满足证券市场经济的定义；其可交易支付仍局限于两状态数量相同的向量，因而市场不完全。
+证券市场经济考察\textbf{每个人的实际禀赋是否可\WJLink{sec:wj-two-marketed}{市场化}}（要求每个人实际拥有的未来禀赋都能由现有证券组合复制，意味着你可以根据自己的需要，把自己的未来禀赋与人用证券进行交易）；“\WJLink{def:wj-three-complete}{完全市场}”则考察\textbf{所有状态支付是否都可市场化，意味着任意一种未来状态支付都能由现有证券组合复制}。例如，两状态下只有支付 $[1,1]^{\mathsf T}$ 的债券，若人人的 1 期禀赋都是该向量的倍数，就满足证券市场经济的定义；其可交易支付仍局限于两状态数量相同的向量，因而市场不完全。
+
+\begin{tcolorbox}[knowledge,title=补充：从线性方程组看证券市场经济与完全市场]
+支付矩阵 $X\in\mathrm R^{\Omega\times N}$ 的每一行对应一个未来状态，每一列对应一只证券。给定目标支付 $y$，方程组 $X\theta=y$ 要求用同一组持仓 $\theta$ 满足每个状态的支付条件。
+
+\begin{itemize}
+    \item \textbf{证券市场经济。} 对每个参与者 $k$，以他的实际未来禀赋 $e_{k,1}$ 为右端项，方程 $X\bar\theta_k=e_{k,1}$ 有解。也就是说，各人的未来禀赋都在 $X$ 的列空间 $M$ 中。
+    \item \textbf{完全市场。} 对任意 $y\in\mathrm R^\Omega$，$X\theta=y$ 都有解，即 $M=\mathrm R^\Omega$，等价于 $X$ 行满秩（$\operatorname{rank}(X)=\Omega$）。只需检验能否复制每个单位状态支付，因为它们构成 $\mathrm R^\Omega$ 的一组基。
+\end{itemize}
+
+沿用上面的债券例子。复制 $[3,3]^{\mathsf T}$ 时，两式都要求 $\theta=3$，所以有解。复制只在第二种状态支付的 $[0,1]^{\mathsf T}$ 时，两式分别要求 $\theta=0$ 和 $\theta=1$，所以无解。
+\end{tcolorbox}
 
 % 摘录整理自教师 PPT 第 30—31 页；将收入来源与可交易要求权的区别具体化。
 \begin{tcolorbox}[example,title=课堂例题：土地收成与劳动收入]
@@ -1070,7 +1171,7 @@ Pareto 最优配置也叫做\textbf{有效}（efficient）配置。若证券市�
         \item 每个参与者 $k$ 具有禀赋 $e_k\in\mathrm{R}^{1+\Omega}_{+}$；
         \item 每个参与者对未来状态发生的可能性拥有相同的信息，完全由概率测度 $P$ 描述；
         \item 尽管参与者给定其禀赋和信息后可能拥有生产技术，这里先假设他们不拥有任何生产技术；
-        \item 每个参与者在 $C=\mathrm{R}^{1+\Omega}_{+}$ 上具有偏好，且满足不满足性、连续性和凸性公理；
+        \item 每个参与者在 $C=\mathrm{R}^{1+\Omega}_{+}$ 上具有偏好，且满足不满足性、连续性和弱凸性；
         \item 给定这些偏好关系，可用效用函数来描述。
     \end{enumerate}
 

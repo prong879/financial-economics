@@ -1,10 +1,11 @@
 % !TeX root = ../../../金融经济学_王江_讲义及习题.tex
-% 来源：教材图2.3。用第 1 期只有一个状态的情形呈现消费集的几何性质。
+% 左图源自教材图2.3；右图补充消费计划序列在边界上的收敛示意。
 \begin{center}
 \begin{minipage}{\linewidth}
 \WJFigureStart{fig:wj-closed-convex-consumption}%
 \centering
-\begin{tikzpicture}[>=Stealth,font=\small,x=.92cm,y=.92cm]
+\begin{tikzpicture}[>=Stealth,font=\small]
+\begin{scope}[x=.92cm,y=.92cm]
  \fill[blue!7] (0,0) rectangle (3,2.8);
  \node[anchor=north east,font=\footnotesize] at (2.9,2.7) {$C=\mathrm R_+^2$};
  \draw[->] (0,0)--(3.3,0) node[right] {$c_0$};
@@ -14,9 +15,30 @@
    (2.5,.6) circle(1.7pt) node[above right] {$b$}
    (1.475,1.45) circle(1.7pt);
  \node[above right] at (1.475,1.45) {$m$};
+ \node at (1.5,-.80) {（a）凸性};
+\end{scope}
+
+\begin{scope}[xshift=5.1cm,x=4.05cm,y=1.28cm]
+ \fill[blue!7] (0,0) rectangle (1.22,2.02);
+ \draw[->] (0,0)--(1.33,0) node[right] {$c_0$};
+ \draw[->] (0,0)--(0,2.16) node[above] {$c_1$};
+ \node[left] at (0,1) {$1$};
+ \draw[blue!55!black,->,thick] (1.05,1)--(.045,1)
+   node[pos=.40,above=3pt] {$n$ 增大};
+ \foreach \x/\tickLabel in {.125/{\tfrac18},.25/{\tfrac14},.5/{\tfrac12},1/{1}} {
+   \draw[gray,densely dotted] (\x,0)--(\x,1);
+   \fill[blue!70!black] (\x,1) circle(1.7pt);
+   \node[below,font=\footnotesize,inner sep=1pt] at (\x,0) {$\tickLabel$};
+ }
+ \fill[red!70!black] (0,1) circle(2pt);
+ \draw[red!70!black,thin] (.025,1.06)--(.14,1.46);
+ \node[anchor=west,text=red!70!black] at (.14,1.57) {极限计划 $c=(0,1)$};
+ \node at (.61,-.575) {（b）闭性};
+\end{scope}
 \end{tikzpicture}
 \par\smallskip\small
-线段上的点 $m=\alpha a+(1-\alpha)b$，其中 $\alpha\in[0,1]$。
+（a）线段上的点 $m=\alpha a+(1-\alpha)b$ 都在消费集内，其中 $\alpha\in[0,1]$。
+（b）$c^{(n)}=(1/n,1)$ 表示第 $n$ 个消费计划，图中标出 $n=1,2,4,8$ 时的计划。随着 $n$ 增大，第 0 期消费 $1/n$ 趋近于零，第 1 期消费始终是 $1$，因此 $c^{(n)}\to c=(0,1)$。实心点表示这个极限计划也属于消费集。
 \WJFigureCaption{闭凸消费集}
 \end{minipage}
 \end{center}
