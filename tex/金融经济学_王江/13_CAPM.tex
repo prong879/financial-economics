@@ -841,9 +841,10 @@ $w_k$ 是参与者 $k$ 在第 $0$ 期投入整个证券组合的净金额。
  =\frac{1/a_k}{\sum_{j=1}^K 1/a_j}\,\theta_M.
 \]
 
-各人的风险证券持仓都与市场组合持仓成比例，因此可用市场组合作为共同风险基金。各人持有的市场组合份额等于自己的风险容忍度占总风险容忍度的比例。
+\textbf{各人的风险证券持仓都与市场组合持仓成比例，因此可用市场组合作为共同风险基金。各人持有的市场组合份额等于自己的风险容忍度占总风险容忍度的比例。}
 
-\Needspace{7\baselineskip}
+
+
 为从均衡定价关系推出 CAPM，下面依次求证券 $n$ 的市场贝塔 $\beta_{n,M}$、市场组合的期望超额收益率 $\bar r_M-r_F$ 和证券 $n$ 的期望超额收益率 $\bar r_n-r_F$。最后检验前两者的乘积是否等于第三个量。
 
 先用价格向量 $S$ 计算市场组合的期初市值 $v_M=\theta_M^{\mathsf T}S$。市场组合的到期支付为
@@ -863,12 +864,39 @@ $w_k$ 是参与者 $k$ 在第 $0$ 期投入整个证券组合的净金额。
 \]
 
 
+先求证券 $n$ 的市场贝塔。按定义，
+\[
+ \beta_{n,M}
+ =\frac{\operatorname{Cov}(\widetilde r_n,\widetilde r_M)}{\sigma_M^2}.
+\]
 
-\Needspace{11\baselineskip}
-先求市场贝塔。为此，把\WJEqRef{eq:wj-13-normal-price}{式~}右侧的矩阵乘积分量 $(\Sigma\theta_M)_n$ 写成支付协方差。记 $\Sigma_{i,\cdot}$ 为 $\Sigma$ 的第 $i$ 行，乘积的第 $i$ 个分量就是该行与市场持仓列向量 $\theta_M$ 的点积。其中 $\Sigma_{nj}=\operatorname{Cov}(\widetilde v_n,\widetilde v_j)$。协方差对第二个变量具有线性性，因此可先把各持有量 $(\theta_M)_j$ 移入协方差，再把各项合并。
+先求分母，即市场收益率的方差。代入 $\widetilde r_M=\widetilde X_M/v_M-1$，常数 $-1$ 不影响方差，期初市值 $v_M$ 以平方提出。
+\[
+ \sigma_M^2=\operatorname{Var}(\widetilde r_M)
+ =\operatorname{Var}\!\left(\frac{\widetilde X_M}{v_M}-1\right)
+ =\frac{\operatorname{Var}(\widetilde X_M)}{v_M^2}
+ =\frac{\theta_M^{\mathsf T}\Sigma\theta_M}{v_M^2}.
+\]
+最后一步沿用前面计算风险证券持仓支付方差的方法，对市场持仓有
+$\operatorname{Var}(\widetilde X_M)=\operatorname{Var}(\theta_M^{\mathsf T}\widetilde v)=\theta_M^{\mathsf T}\Sigma\theta_M$。
+由于 $\Sigma$ 正定且 $\theta_M\ne0$，故 $\sigma_M^2>0$。
+
+
+
+再求分子，即证券收益率与市场收益率的协方差。代入两项净收益率，常数 $-1$ 在中心化时抵消，期初给定的 $S_n$ 和 $v_M$ 可提出协方差。
+\[
+ \operatorname{Cov}(\widetilde r_n,\widetilde r_M)
+ =\operatorname{Cov}\!\left(\frac{\widetilde v_n}{S_n}-1,\frac{\widetilde X_M}{v_M}-1\right)
+ =\frac{\operatorname{Cov}(\widetilde v_n,\widetilde X_M)}{S_n v_M}
+ =\frac{(\Sigma\theta_M)_n}{S_n v_M}.
+\]
+
+
+
+最后一个等号来自支付协方差的展开。记 $\Sigma_{i,\cdot}$ 为 $\Sigma$ 的第 $i$ 行，矩阵乘积 $(\Sigma\theta_M)_n$ 就是第 $n$ 行与市场持仓列向量 $\theta_M$ 的点积。其中 $\Sigma_{nj}=\operatorname{Cov}(\widetilde v_n,\widetilde v_j)$。利用协方差对第二个变量的线性性，可先把各持有量 $(\theta_M)_j$ 移入协方差，再把各项合并。
 \[
  \begin{aligned}
- (\Sigma\cdot\theta_M)_n
+ (\Sigma\theta_M)_n
  &=\left(
   \begin{bmatrix}
    \Sigma_{11} & \cdots & \Sigma_{1N}\\
@@ -926,26 +954,7 @@ $w_k$ 是参与者 $k$ 在第 $0$ 期投入整个证券组合的净金额。
  \end{aligned}
 \]
 
-
-
-市场组合总支付的方差为
-\[
-\operatorname{Var}(\widetilde X_M)=\operatorname{Var}(\theta_M^{\mathsf T}\widetilde v)=\theta_M^{\mathsf T}\Sigma\theta_M
-\]
-
-将前面定义的净收益率代入协方差和方差。减去各自的均值后，常数 $-1$ 抵消，期初给定的 $S_n$ 和 $v_M$ 可移到期望之外。
-\begin{gather*}
- \operatorname{Cov}(\widetilde r_n,\widetilde r_M)
- =\operatorname{Cov}\!\left(\frac{\widetilde v_n}{S_n}-1,\frac{\widetilde X_M}{v_M}-1\right)
- =\frac{\operatorname{Cov}(\widetilde v_n,\widetilde X_M)}{S_n v_M}
- =\frac{(\Sigma\cdot\theta_M)_n}{S_n v_M},\\
- \sigma_M^2=\operatorname{Var}(\widetilde r_M)
- =\operatorname{Var}\!\left(\frac{\widetilde X_M}{v_M}-1\right)
- =\frac{\operatorname{Var}(\widetilde X_M)}{v_M^2}
- =\frac{\theta_M^{\mathsf T}\Sigma\theta_M}{v_M^2}.
-\end{gather*}
-
-由于 $\Sigma$ 正定且 $\theta_M\ne0$，市场收益率方差为正。将上述协方差除以方差，得到市场贝塔
+将求得的协方差和方差代回定义，得到市场贝塔
 \begin{align}
  \beta_{n,M}
  &=\frac{\operatorname{Cov}(\widetilde r_n,\widetilde r_M)}{\sigma_M^2}

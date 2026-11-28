@@ -404,6 +404,8 @@ def slide(title, lines, chapter_number=None, centered=False):
             or (title == "含无风险证券的权重空间前沿" and line.startswith("蓝色直线以"))
         ):
             yield r"\framebreak"
+        if title == "正态分布的支付" and line.startswith("接着求市场风险溢价"):
+            yield r"\framebreak"
         if title == "练习 13.5 解答" and line.startswith(("记 $\\widetilde q$", "由两只基金的定义")):
             yield r"\framebreak"
         for target in OUTSIDE_HYPERLINKS:
