@@ -230,6 +230,65 @@
 结合残差的均值为零，第二个条件给出 $\operatorname{Cov}(\widetilde\varepsilon_n,\widetilde r_M)=0$。
 \end{tcolorbox}
 
+% 数学参考：MIT 18.06SC，Projection Matrices and Least Squares。
+% https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/least-squares-determinants-and-eigenvalues/projection-matrices-and-least-squares/
+\begin{tcolorbox}[knowledge,title={从一元最小二乘法推导 CAPM 的市场贝塔}]
+设 $X_t=r_{M,t}-r_F$ 为第 $t$ 期的市场超额收益，$Y_t=r_{n,t}-r_F$ 为证券 $n$ 同期的超额收益，其中 $r_F$ 为常数。含截距的一元样本回归方程为
+\[
+ Y_t=\hat{\beta}_0+\hat{\beta}_1X_t+e_t,\qquad t=1,\ldots,T.
+\]
+
+\textbf{（1）写出最小化目标。} 普通最小二乘法选择截距和斜率，使残差平方和最小：
+\[
+ \min_{\beta_0,\beta_1}Q(\beta_0,\beta_1),\qquad
+ Q(\beta_0,\beta_1)=\sum_{t=1}^{T}(Y_t-\beta_0-\beta_1X_t)^2.
+\]
+
+\textbf{（2）先对截距求导。} 给定斜率 $\beta_1$，对 $\beta_0$ 的一阶条件为
+\[
+ \frac{\partial Q}{\partial\beta_0}
+ =-2\sum_{t=1}^{T}(Y_t-\beta_0-\beta_1X_t)=0
+ \quad\Longrightarrow\quad
+ \beta_0=\bar Y-\beta_1\bar X.
+\]
+因此，最优截距满足 $\hat{\beta}_0=\bar Y-\hat{\beta}_1\bar X$，即样本回归线经过均值点 $(\bar X,\bar Y)$。
+
+\textbf{（3）代回目标函数，再对斜率求导。} 令 $x_t=X_t-\bar X$、$y_t=Y_t-\bar Y$。将 $\beta_0=\bar Y-\beta_1\bar X$ 代回，原问题化为
+\[
+ \min_{\beta_1}\sum_{t=1}^{T}
+ \big[(Y_t-\bar Y)-\beta_1(X_t-\bar X)\big]^2
+ =
+ \min_{\beta_1}\sum_{t=1}^{T}(y_t-\beta_1x_t)^2.
+\]
+对 $\beta_1$ 求导并令导数为零，有
+\[
+ -2\sum_{t=1}^{T}x_t(y_t-\hat{\beta}_1x_t)=0
+ \quad\Longrightarrow\quad
+ \sum_{t=1}^{T}x_ty_t=\hat{\beta}_1\sum_{t=1}^{T}x_t^2.
+\]
+当市场超额收益的样本方差为正时，分子和分母同除以 $T$，得到市场贝塔的样本估计：
+\[
+ \hat{\beta}_{n,M}=\hat{\beta}_1
+ =\frac{\sum_{t=1}^{T}x_ty_t}{\sum_{t=1}^{T}x_t^2}
+ =\frac{\operatorname{Cov}_{\text{样本}}(X,Y)}{\sigma_{X,\text{样本}}^2}.
+\]
+
+\textbf{（4）写出对应的总体斜率。} 令 $X=\widetilde r_M-r_F$、$Y=\widetilde r_n-r_F$，假定二阶矩有限且 $\sigma_X^2>0$。总体最小二乘的目标为 $\mathrm E[(Y-\beta_0-\beta_1X)^2]$。对截距求导得到 $\beta_0=\mathrm E[Y]-\beta_1\mathrm E[X]$。令 $x=X-\mathrm E[X]$、$y=Y-\mathrm E[Y]$，代回后的目标函数为 $\mathrm E[(y-\beta_1x)^2]$。对斜率求导得
+\[
+ -2\mathrm E[x(y-\beta_1x)]=0
+ \quad\Longrightarrow\quad
+ \mathrm E[xy]=\beta_1\mathrm E[x^2].
+\]
+因此，总体回归斜率为
+\[
+ \beta_1
+ =\frac{\operatorname{Cov}(X,Y)}{\sigma_X^2}
+ =\frac{\operatorname{Cov}(\widetilde r_M,\widetilde r_n)}{\sigma_M^2}
+ =\beta_{n,M}.
+\]
+第二个等号利用了 $r_F$ 是常数，减去它不改变协方差和方差。CAPM 的市场贝塔是证券超额收益对市场超额收益的总体回归斜率，样本 OLS 斜率是它的估计值。CAPM 的均衡定价关系进一步给出这条总体回归的截距 $\beta_0=0$。
+\end{tcolorbox}
+
 对\WJEqRef{eq:wj-13-4}{市场回归式~}取期望，利用残差均值为零，得到
 \[
  \alpha_n=\bar r_n-r_F-\beta_{n,M}(\bar r_M-r_F).
@@ -341,20 +400,6 @@ $C$ 的贝塔为负，市场表现较好时，它的市场拟合成分较低，�
 \]
 
 这个期望年收益率比无风险利率低 $12$ 个百分点，体现了投资者为获得市场风险对冲而愿意放弃的期望收益。
-
-% 数学参考：MIT 18.06SC，Projection Matrices and Least Squares。
-% https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/pages/least-squares-determinants-and-eigenvalues/projection-matrices-and-least-squares/
-\Needspace{5\baselineskip}
-为什么\WJEqRef{eq:wj-13-4}{市场回归式~}的斜率恰好是市场贝塔？从总体最小二乘的一阶条件出发，可以先得到残差与市场收益不相关，再求出回归斜率。
-
-\begin{solution}[label-content={推导（市场回归）},blank-type=none]
-令 $X=\widetilde r_M-r_F$、$Y=\widetilde r_n-r_F$，总体最小二乘选择 $\alpha,\beta$ 使 $\mathrm E[(Y-\alpha-\beta X)^2]$ 最小。对截距和斜率求导，得到一阶条件 $\mathrm E[\widetilde\varepsilon_n]=0$ 和 $\mathrm E[X\widetilde\varepsilon_n]=0$，其中 $\widetilde\varepsilon_n=Y-\alpha-\beta X$。市场收益方差为正，最小二乘目标严格凸，故这两个条件确定唯一解。由此
-\[
- \operatorname{Cov}(X,\widetilde\varepsilon_n)
- =\mathrm E[X\widetilde\varepsilon_n]-\mathrm E[X]\mathrm E[\widetilde\varepsilon_n]=0.
-\]
-在 $Y=\alpha+\beta X+\widetilde\varepsilon_n$ 两边与 $X$ 取协方差，得到 $\beta=\operatorname{Cov}(X,Y)/\operatorname{Var}(X)=\beta_{n,M}$。
-\end{solution}
 
 持有多只证券时，组合的市场贝塔和剩余风险怎样从各证券的回归结果得到？先按投资权重加总各证券的回归式，就能读出组合的贝塔和残差。
 
