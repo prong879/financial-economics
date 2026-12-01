@@ -41,8 +41,8 @@
 \end{minipage}\par
 \begin{solution}[blank-type=manual,blank-vsep=9\baselineskip]
 \begin{enumerate}[label=(\alph*)]
-    \item Arrow-Debreu 证券的支付向量是 $X_{a}=\begin{bmatrix}1 \\ 0\end{bmatrix}$、$X_{b}=\begin{bmatrix}0 \\ 1\end{bmatrix}$，对应的价格向量为 $\phi=[\phi_a,\phi_b]^{\mathsf T}$。
-    \item $2X_{a}+X_{b}$；
+    \item Arrow-Debreu 证券的支付向量是 $X^{AD}_{\cdot,a}=\begin{bmatrix}1 \\ 0\end{bmatrix}$、$X^{AD}_{\cdot,b}=\begin{bmatrix}0 \\ 1\end{bmatrix}$，对应的价格向量为 $\phi=[\phi_a,\phi_b]^{\mathsf T}$。
+    \item 复制未来禀赋所需的持仓为 $\bar\theta=[2,1]^{\mathsf T}$，即持有两份状态 $a$ 的证券和一份状态 $b$ 的证券。这组持仓产生的支付是 $X^{AD}\bar\theta=2X^{AD}_{\cdot,a}+X^{AD}_{\cdot,b}=[2,1]^{\mathsf T}$。
     \item 0 期禀赋为 $0$，1 期禀赋是 $2$ 单位状态 $a$ 或有要求与 $1$ 单位状态 $b$ 或有要求，金融财富为 $w=2\phi_{a}+\phi_{b}$。在消费集 $\mathrm{R}_{+}^{3}$ 上，预算集是
     \[
         \bigl\{c\in\mathrm{R}_{+}^{3}:c_{0}+\phi_{a}c_{1a}+\phi_{b}c_{1b}\le w\bigr\}.
@@ -78,9 +78,9 @@
     \[
         -\log\lambda-\phi_{a}\log(2\lambda\phi_{a})-\phi_{b}\log(2\lambda\phi_{b})=w
     \]
-    即 $-(1+\phi_{a}+\phi_{b})\log\lambda-\phi_{a}\log(2\phi_{a})-\phi_{b}\log(2\phi_{b})=w$。记 $S=1+\phi_{a}+\phi_{b}$，则
+    将含 $\log\lambda$ 的项合并，得到
     \[
-        \log\lambda=-\frac{w+\phi_{a}\log(2\phi_{a})+\phi_{b}\log(2\phi_{b})}{S}
+        \log\lambda=-\frac{w+\phi_{a}\log(2\phi_{a})+\phi_{b}\log(2\phi_{b})}{1+\phi_a+\phi_b}
     \]
 
     从而 $c_{0}^{*}=-\log\lambda$，且 $c_{1a}^{*}=-\log\lambda-\log(2\phi_{a})$、$c_{1b}^{*}=-\log\lambda-\log(2\phi_{b})$。代入 $w=2\phi_{a}+\phi_{b}$ 得到
@@ -102,16 +102,16 @@
         =\frac{\partial c_0^{*}}{\partial\phi_j}-\frac{1}{\phi_j}.
     \]
 
-    对预算等式 $c_0^*+\phi_a c_{1a}^*+\phi_b c_{1b}^*=2\phi_a+\phi_b$ 关于 $\phi_j$ 求导，再用上面两式将未来消费的导数写成当期消费的导数。沿用 (d) 的 $S=1+\phi_a+\phi_b$，得到
+    对预算等式 $c_0^*+\phi_a c_{1a}^*+\phi_b c_{1b}^*=2\phi_a+\phi_b$ 关于 $\phi_j$ 求导，再用上面两式将未来消费的导数写成当期消费的导数，得到
     \[
-        S\frac{\partial c_0^*}{\partial\phi_j}
+        (1+\phi_a+\phi_b)\frac{\partial c_0^*}{\partial\phi_j}
         +\underbrace{c_{1j}^*}_{\text{原消费的支出增量}}
         -\underbrace{1}_{\text{相对消费减少所节省的支出}}
         =\underbrace{e_{1j}}_{\text{禀赋增值}},
         \qquad e_{1a}=2,\quad e_{1b}=1.
     \]
 
-    当期消费与价格未变的状态消费同向变化。$\phi_a$ 上升时，$c_0^*$ 与 $c_{1b}^*$ 的变化方向由 $(3-c_{1a}^*)/S$ 的符号决定。$\phi_b$ 上升时，$c_0^*$ 与 $c_{1a}^*$ 的变化方向由 $(2-c_{1b}^*)/S$ 的符号决定。价格上升的状态还要从当期消费的导数中扣去 $1/\phi_j$，差值为正时，该状态的消费才会上升。
+    当期消费与价格未变的状态消费同向变化。由于 $1+\phi_a+\phi_b>0$，$\phi_a$ 上升时，$c_0^*$ 与 $c_{1b}^*$ 的变化方向由 $3-c_{1a}^*$ 的符号决定。$\phi_b$ 上升时，$c_0^*$ 与 $c_{1a}^*$ 的变化方向由 $2-c_{1b}^*$ 的符号决定。价格上升的状态还要从当期消费的导数中扣去 $1/\phi_j$，差值为正时，该状态的消费才会上升。
 
     例如，固定 $\phi_b$，小幅提高 $\phi_a$。在下表的两组价格处，偏导数的正负分别表示对应的消费量上升或下降。
     \begin{center}
@@ -125,7 +125,7 @@
             $(0.01,1)$  & $-0.87$ & $-100.87$ & $-0.87$
         \end{tabular}
     \end{center}
-    \item \textbf{证明。}当 $\phi_{a}=\phi_{b}=0.1$ 时，$w=0.3$，$S=1.2$，
+    \item \textbf{证明。}当 $\phi_{a}=\phi_{b}=0.1$ 时，$w=0.3$，$1+\phi_a+\phi_b=1.2$，
     \[
         c_{0}^{*}=\frac{0.3+0.2\log(0.2)}{1.2}\approx -0.0182<0.
     \]
@@ -416,7 +416,7 @@
 
     这些消费均严格为正且满足预算，目标函数严格凹，所以这是一阶条件给出的唯一最优解。每份阿罗证券在对应状态支付一单位商品，因此参与者在状态 $\omega$ 的最优净买入量为 $\theta_{k,\omega}^*=c_{k,1\omega}^*-e_{k,1\omega}$\ifdefined\WJHandoutKnowledge（见正文\WJRef{sec:wj-three-budget}{第~}[~节（禀赋财富与预算约束）]的净交易关系）\fi。参与者 1 在三个状态都没有未来禀赋，所需的未来消费都由证券买入取得。参与者 2 则分别从三个状态的最优消费中扣除禀赋 $200,100,50$，得到净买入量。
 
-    \item 记题中的 1 期总禀赋为 $E_{1\omega}=\sum_k e_{k,1\omega}$。当期出清要求 $\sum_k c_{k,0}^*=100$。由 (a) 的最优消费关系，在均衡状态价格 $\phi_\omega^*$ 下，
+    \item 用 $E_{1\omega}=\sum_k e_{k,1\omega}$ 表示题面所记的 $e_{1\omega}$，即状态 $\omega$ 的第 1 期经济总禀赋。当期出清要求 $\sum_k c_{k,0}^*=100$。由 (a) 的最优消费关系，在均衡状态价格 $\phi_\omega^*$ 下，
     \[
         \sum_k c_{k,1\omega}^*
         =\frac{\sum_k c_{k,0}^*}{\sqrt{3\phi_\omega^*}}

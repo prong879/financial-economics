@@ -100,17 +100,15 @@
 因此，\WJEqRef{eq:wj-2-5}{第二讲的证券预算集~}（$c_0=e_0-S^{\mathsf T}\theta$、$c_1=e_1+X\theta$，且 $c_0,c_1\ge0$）可写为
 \[
  B(e,\{X,S\})=
- \left\{c\ge0:\ c=e+
- \begin{bmatrix}-\phi^{\mathsf T}X\theta\\X\theta\end{bmatrix},
- \ \theta\in\mathbb R^N\right\}.
+ \left\{c\ge0:\ \exists\,\theta\in\mathbb R^N\ \text{使得}\
+ c=e+\begin{bmatrix}-\phi^{\mathsf T}X\theta\\X\theta\end{bmatrix}\right\}.
 \]
 
 为给实际消费计划找一个共同的上界，先考虑可以按 $\phi$ 直接买卖各状态消费的预算集。记 $d$ 为未来消费相对禀赋的增量。每单位状态 $\omega$ 的增量今天花费 $\phi_\omega$，所以相应的预算集为
 \[
  \widehat B(e,\phi)=
- \left\{c\ge0:\ c=e+
- \begin{bmatrix}-\phi^{\mathsf T}d\\d\end{bmatrix},
- \ d\in\mathbb R^\Omega\right\}.
+ \left\{c\ge0:\ \exists\,d\in\mathbb R^\Omega\ \text{使得}\
+ c=e+\begin{bmatrix}-\phi^{\mathsf T}d\\d\end{bmatrix}\right\}.
 \]
 
 实际市场中，可实现的 $d$ 必须属于 $X$ 的列空间。因此
@@ -136,7 +134,7 @@ $\widehat B$ 中每个计划的消费现值都是 $W$。消费非负且每个状
 
 回到式（8.1）。若 $u_0$、$u_1$ 连续且严格递增，各状态概率 $p_\omega>0$，则时间可加的期望效用也连续，并且对每一项消费严格递增。因此，在相同的市场与可行性条件下，\WJRef{thm:wj-eight-1}{本讲的定理~}[（最优解存在与无套利）]也适用于式（8.1）。只要市场无套利，式（8.1）就有最优解。
 
-在章首的满列秩假设下，完全市场满足 $N=\Omega$。此时 $X$ 的列向量张成整个状态支付空间，每个 $d$ 都能由证券交易实现，因此 $B=\widehat B$，其现值边界就是\WJEqRef{eq:wj-three-budget}{第三讲的状态商品预算约束~}（$c_0+\phi^{\mathsf T}c_1\le e_0+\phi^{\mathsf T}e_1$）取等号的部分。
+在章首的满列秩假设下，完全市场满足 $N=\Omega$。此时 $X$ 的列向量张成整个状态支付空间，每个 $d$ 都能由证券交易实现，因此 $B=\widehat B$，两者都由\WJEqRef{eq:wj-three-budget}{第三讲的状态商品预算约束~}（$c_0+\phi^{\mathsf T}c_1\le e_0+\phi^{\mathsf T}e_1$）中预算恰好用尽的非负消费计划构成。
 
 % 教师课件第 4—5 页：用可行消费集解释最优解存在的原因。
 有界是说固定禀赋的现值只能支持有限的消费。闭是说，一列可行消费计划若收敛，其极限仍可行，包括某一项消费恰好为零的边界计划。两者合在一起，使连续效用能在预算集中取到最大值。反过来，如果存在套利，每多买入一份套利组合，就能在不减少任何一项消费的前提下增加至少一项消费。即使效用函数有上界，每个可行计划仍能被严格改进，因而没有最优解。
@@ -346,16 +344,12 @@ $w$ 是扣除当期消费后投入证券组合的金融财富。在净交易口�
 $v_1(w)$ 是储蓄 $w$ 的\textbf{间接效用函数}，即这笔储蓄经过最优配置后所能带来的最高未来期望效用。
 \end{tcolorbox}
 
-记 $\Theta(w)=\{\theta:S^{\mathsf T}\theta=w,\ e_1+X\theta\ge0\}$，并以 $\mathcal W$ 表示使 $\Theta(w)$ 非空且 $w\le e_0$ 的储蓄水平。后一个条件保证当期消费非负。于是\WJEqRef{eq:wj-8-1}{本讲的消费与投资联合选择问题~}等价于
+外层只比较满足 $w\le e_0$、且\WJEqRef{eq:wj-8-6}{式~}有可行持仓的储蓄水平。前一个条件保证当期消费非负，后一个条件保证这笔储蓄可以配置成各状态消费均非负的组合。将给定 $w$ 时的最优未来期望效用 $v_1(w)$ 代回，\WJEqRef{eq:wj-8-1}{本讲的消费与投资联合选择问题~}等价于
 \begin{equation}
- \begin{aligned}
- &\max_{w\in\mathcal W}\left\{u_0(e_0-w)+
- \underbrace{\max_{\theta\in\Theta(w)}\mathrm E[u_1(\tilde e_1+\widetilde X\theta)]}_{v_1(w)}\right\}\\
- &\qquad=\max_{w\in\mathcal W}\bigl\{u_0(e_0-w)+v_1(w)\bigr\}.
- \end{aligned}\label{eq:wj-8-7}
+ \max_{\text{可行的 }w}\bigl\{u_0(e_0-w)+v_1(w)\bigr\}.\label{eq:wj-8-7}
 \end{equation}
 
-这个分解保留了原问题的可行选择。任一可行组合 $\theta$ 都对应 $w=S^{\mathsf T}\theta\in\mathcal W$，在这个 $w$ 下换成内层最优组合，当期消费相同，未来期望效用可达到 $v_1(w)$。反过来，求得外层的最优储蓄 $w^*$ 后，选取实现 $v_1(w^*)$ 的组合，就得到原问题的最优消费与投资。
+原问题的任一可行组合 $\theta$ 都给出一个可行的储蓄水平 $w=S^{\mathsf T}\theta$。在这个 $w$ 下换成内层最优组合，当期消费相同，未来期望效用可达到 $v_1(w)$。反过来，求得外层的最优储蓄 $w^*$ 后，选取实现 $v_1(w^*)$ 的组合，就得到原问题的最优消费与投资。
 
 给定 $v_1$，外层只需选择一个标量 $w$。若 $v_1$ 可微且最优储蓄在可行区间内部，一阶条件为 $u_0'(e_0-w)=v_1'(w)$，即今天少消费一元损失的边际效用，等于把这一元交给最优组合获得的边际效用。\footnote{若内层的最优持仓 $\theta^*(w)$ 可微且未来各状态消费为正，令 $\lambda$ 为预算项 $\lambda(w-S^{\mathsf T}\theta)$ 的乘子。由内层一阶条件，未来期望效用对 $\theta$ 的梯度为 $\lambda S$。再对 $S^{\mathsf T}\theta^*(w)=w$ 求导，得到 $v_1'(w)=\lambda S^{\mathsf T}d\theta^*/dw=\lambda$。因此 $\lambda$ 衡量多一元可投资资金带来的边际效用。} 接下来，本章详细考察内层的组合选择问题。
 

@@ -18,18 +18,24 @@
 \newcounter{wjThreeDefinition}
 \newcounter{wjThreeTheorem}
 \newcounter{wjThreeExample}
+\newcounter{wjThreeSupplementFigure}
 \renewcommand{\thewjThreeDefinition}{\thechapter.\arabic{wjThreeDefinition}}
 \renewcommand{\thewjThreeTheorem}{\thechapter.\arabic{wjThreeTheorem}}
 \renewcommand{\thewjThreeExample}{\thechapter.\arabic{wjThreeExample}}
+\renewcommand{\thewjThreeSupplementFigure}{\thechapter.S\arabic{wjThreeSupplementFigure}}
 \newcommand{\WJThreeDefinition}[1]{\refstepcounter{wjThreeDefinition}\label{#1}\textbf{定义 \thewjThreeDefinition}\quad}
 \newcommand{\WJThreeTheorem}[1]{\refstepcounter{wjThreeTheorem}\label{#1}\textbf{定理 \thewjThreeTheorem}\quad}
 \newcommand{\WJThreeExample}[1]{\refstepcounter{wjThreeExample}\label{#1}\textbf{例 \thewjThreeExample}\quad}
+\newcommand{\WJThreeFigureStart}[1]{\refstepcounter{wjThreeSupplementFigure}\label{#1}}
+\newcommand{\WJThreeFigureCaption}[1]{\par\smallskip 图\thewjThreeSupplementFigure\quad #1\par}
 
 \ifdefined\WJHandoutKnowledge
-本章考察由全部状态或有证券构成的市场。先说明状态价格与市场完全性，再从个人最优消费推导市场均衡，最后分析均衡配置的效率。支付矩阵仍以状态为行、证券为列；$\theta_k$ 表示证券净交易量，$h_k$ 表示交易后总持仓。
+第二章用一般的支付矩阵 $X$ 描述证券市场。本章选取一种简单的市场结构：每只证券只在一个未来状态支付一单位消费品，而且每个状态都有相应的证券。这样安排证券后，可以逐状态计算取得未来消费的成本，进而分析给定价格时个人怎样选择消费与持仓，以及市场怎样形成使各人的选择能够同时实现的价格。这个市场也为后面分析一般证券市场的定价与资源配置提供了参照。
 
 \section{Arrow-Debreu 证券市场}
 \label{sec:wj-three-securities}
+证券在第 1 期的支付是已实现状态的函数。下面先定义只在指定状态支付的证券。
+
 \begin{tcolorbox}[knowledge]
 \WJThreeDefinition{def:wj-three-claim}状态 $\omega$ \textbf{或有要求权}（state-$\omega$ contingent claim）是在 1 期状态为 $\omega$ 时支付 $1$ 单位消费品、其他状态下支付 $0$ 的证券，也称状态 $\omega$ 的 Arrow-Debreu 证券。
 \end{tcolorbox}
@@ -39,29 +45,28 @@
  \begin{cases}1,&\omega'=\omega,\\0,&\omega'\ne\omega.\end{cases}
 \]
 \begin{tcolorbox}[example]
-\WJThreeExample{ex:wj-three-1}Lucas 树经济在 1 期有两个可能状态 $a,b$，两只状态或有证券的支付向量分别为
+\WJThreeExample{ex:wj-three-1}第二章\WJRef{ex:wj-two-1}{例~}的 Lucas 树经济在 1 期有两个可能状态 $a,b$，两只状态或有证券的支付向量分别为
 \[
- x_a=\begin{bmatrix}1\\0\end{bmatrix},\qquad
- x_b=\begin{bmatrix}0\\1\end{bmatrix}.
+ X^{AD}_{\cdot,a}=\begin{bmatrix}1\\0\end{bmatrix},\qquad
+ X^{AD}_{\cdot,b}=\begin{bmatrix}0\\1\end{bmatrix}.
 \]
 \end{tcolorbox}
 \begin{tcolorbox}[knowledge,title=Arrow-Debreu 市场与单位支付矩阵]
-每个可能状态对应一只状态证券，共有 $\Omega$ 只。由它们的完全集合构成的市场称为 \textbf{Arrow-Debreu 证券市场}。例如，把上面两只证券的支付向量按列并排，得到
+每个可能状态对应一只状态证券，所以证券数与状态数相同，即 $N=\Omega$。由它们的完全集合构成的市场称为 \textbf{Arrow-Debreu 证券市场}。例如，把上面两只证券的支付向量按列并排，得到
 \[
- \begin{bmatrix}x_a & x_b\end{bmatrix}
+ \begin{bmatrix}X^{AD}_{\cdot,a} & X^{AD}_{\cdot,b}\end{bmatrix}
  =\begin{bmatrix}1&0\\0&1\end{bmatrix}=I_2.
 \]
-一般地，行与列按相同的状态顺序排列，支付矩阵为
+一般地，状态 $\omega$ 的支付列是标准单位向量 $\mathbf 1_\omega$，只在第 $\omega$ 个分量取 $1$。行与列按相同的状态顺序排列，支付矩阵为
 \[
- X^{A\text{-}D}=I_\Omega,
+ X^{AD}=[\mathbf 1_1,\ldots,\mathbf 1_\Omega]=I_\Omega.
 \]
-其中第 $\omega$ 列只在第 $\omega$ 行取 $1$，直接对应状态 $\omega$ 的单位支付。
 \end{tcolorbox}
 
 \section{状态价格}
 \label{sec:wj-three-prices}
 \begin{tcolorbox}[knowledge,title=状态价格]
-状态 $\omega$ 的阿罗证券在 0 期的价格记为 $\phi_\omega$，以 0 期消费品计量，称为\textbf{状态价格}（state price）。状态价格向量为 $\phi=[\phi_1,\ldots,\phi_\Omega]^{\mathsf T}$。
+状态 $\omega$ 的阿罗证券在 0 期的价格记为 $\phi_\omega$，以 0 期消费品计量，称为\textbf{状态价格}（state price）。按支付矩阵的列序排列，阿罗证券的价格向量就是状态价格向量 $S^{AD}=\phi=[\phi_1,\ldots,\phi_\Omega]^{\mathsf T}$。
 \end{tcolorbox}
 
 % 来源：教师 PPT 第 3 页的台风状态证券情境。
@@ -78,16 +83,22 @@
 这表示每个状态的价格都严格为正，即 $\phi_\omega>0$ 对所有 $\omega$ 成立。
 \end{tcolorbox}
 
-若某个 $\phi_\omega\le0$，买入一份该证券的当期净支出非正，未来支付非负且以正概率为正，构成套利。状态价格同时反映时间价值与相应状态下资源的稀缺性，其总和一般不为 $1$。在一价定律下，支付向量 $x$ 的复制成本为 $\phi^{\mathsf T}x$；实际概率则描述各状态发生的可能性。
+若 $\phi_\omega=0$，买入一份该证券无须当期支出，未来在状态 $\omega$ 得到一单位消费品，在其他状态支付为零。若 $\phi_\omega<0$，同样的未来支付还伴随一笔当期收入。两种情形都构成套利，这就是证券市场中的“免费的午餐”。第四章\WJRef{sec:wj-four-arbitrage}{第~}[~节（套利）]将把这一判断推广到一般证券组合。
+
+各买一份阿罗证券，可以复制一份到期在每个状态都支付一单位消费品的零息债券。由一价定律，这笔无风险单位支付的当期价值为 $\sum_{\omega=1}^{\Omega}\phi_\omega$，也就是该到期日的无风险折现因子。单个 $\phi_\omega$ 则是只在状态 $\omega$ 交付一单位消费品的当期价格，既反映跨期交换，也反映相应状态下消费的稀缺性。实际概率衡量各状态发生的可能性，各状态价格之和则由这笔无风险单位支付的市场价值决定。
 
 \section{市场的完全性}
 \subsection{消费计划的复制与完全市场}
-在 Arrow-Debreu 市场中，给定有限的未来消费向量 $c_1=[c_{11},\ldots,c_{1\Omega}]^{\mathsf T}$，令 $h_\omega$ 为状态 $\omega$ 的阿罗证券的持有份数。该证券每份只在状态 $\omega$ 支付一单位，所以令 $h_\omega=c_{1\omega}$ 就能匹配该状态的目标消费。各状态采用同一排列顺序，因而可取总持仓列向量 $h=c_1$：
+沿用第二章\WJRef{sec:wj-two-marketed}{第~}[~节（市场化）]的复制方程 $X\theta=x$，把未来消费计划 $c_1=[c_{11},\ldots,c_{1\Omega}]^{\mathsf T}$ 作为目标支付 $x$。状态 $\omega$ 的证券每份只在该状态支付一单位，取复制持仓 $\theta_\omega=c_{1\omega}$ 即可逐状态匹配目标消费：
 \[
- \underbrace{X^{A\text{-}D}h}_{\text{组合支付}}=I_\Omega c_1
+ \underbrace{X^{AD}\theta}_{\text{组合支付}}=I_\Omega c_1
  =\underbrace{c_1}_{\text{目标消费}},\qquad
- \underbrace{\phi^{\mathsf T}h}_{\text{复制成本}}=\sum_{\omega=1}^{\Omega}\phi_\omega c_{1\omega}.
+ \underbrace{\phi^{\mathsf T}\theta}_{\text{复制成本}}
+ =\phi^{\mathsf T}c_1=\sum_{\omega=1}^{\Omega}\phi_\omega c_{1\omega}.
 \]
+
+各状态的支付可以分别调整。例如，若在原计划上多买 $\varepsilon$ 份状态 $a$ 的证券，同时少持有 $(\phi_a/\phi_b)\varepsilon$ 份状态 $b$ 的证券，两笔支出变化相抵。只要调整后各项消费仍然非负，参与者就能在两状态之间重新分配消费，同时保持当期总支出。
+
 \begin{tcolorbox}[knowledge]
 \WJThreeDefinition{def:wj-three-complete}如果任一有限消费计划都可以通过有限成本的可交易证券组合来融资，则称证券市场为\textbf{完全市场}（complete market），也称完备市场。
 \end{tcolorbox}
@@ -95,12 +106,12 @@
 
 \begin{tcolorbox}[example]
 \begin{question}
-\WJThreeExample{ex:wj-three-2}在两状态 Lucas 树经济中，市场上只有支付为 $[1,1]^{\mathsf T}$ 的无风险债券。能否复制消费 $[2,1]^{\mathsf T}$？市场是否完全？
+\WJThreeExample{ex:wj-three-2}再考虑第二章\WJRef{ex:wj-two-1}{例~}的两状态 Lucas 树经济。市场上只有支付为 $[1,1]^{\mathsf T}$ 的无风险债券。能否复制消费 $[2,1]^{\mathsf T}$？市场是否完全？
 \end{question}
 \begin{solution}
-债券持仓 $h$ 必须同时满足 $h=2$ 与 $h=1$，无解。因此市场不完全。若改为交易\WJRef{ex:wj-three-1}{例~} 的两只状态证券，则
+持有 $\theta$ 份债券只能得到 $[\theta,\theta]^{\mathsf T}$。要复制给定计划，必须同时满足 $\theta=2$ 与 $\theta=1$，无解，因此市场不完全。若某人的未来禀赋在两状态下恰好都是 $t$，仍可用 $t$ 份债券表示他的这笔禀赋。在\WJRef{ex:wj-three-1}{例~}的 AD 市场中，取复制持仓 $\theta=[2,1]^{\mathsf T}$，得到
 \[
- \underbrace{2x_a+x_b}_{\text{复制目标支付的组合}}
+ X^{AD}\theta=2X^{AD}_{\cdot,a}+X^{AD}_{\cdot,b}
  =\begin{bmatrix}2\\1\end{bmatrix}.
 \]
 \end{solution}
@@ -115,9 +126,9 @@
 \]
 \end{tcolorbox}
 
-\textbf{（完全市场 $\Rightarrow$ 行满秩）}每个单位状态支付 $\mathbf e_\omega$ 都可复制，所以这些构成 $\mathrm R^\Omega$ 基底的向量均在 $X$ 的列空间中，列空间就是 $\mathrm R^\Omega$，其维数为 $\Omega$。
+\textbf{（完全市场 $\Rightarrow$ 行满秩）}每个单位状态支付 $\mathbf 1_\omega$ 都可复制，所以这些构成 $\mathrm R^\Omega$ 基底的向量均在 $X$ 的列空间中，列空间就是 $\mathrm R^\Omega$，其维数为 $\Omega$。
 
-\textbf{（行满秩 $\Rightarrow$ 完全市场）}若列空间维数为 $\Omega$，则它等于 $\mathrm R^\Omega$，每个有限消费向量都能写成 $Xh$。证券价格与组合分量均有限时，其复制成本 $S^{\mathsf T}h$ 也有限，故市场完全。
+\textbf{（行满秩 $\Rightarrow$ 完全市场）}若列空间维数为 $\Omega$，则它等于 $\mathrm R^\Omega$。给定任意未来支付 $x$，方程 $X\theta=x$ 都有解。证券价格和复制持仓的各分量均有限时，复制成本 $S^{\mathsf T}\theta$ 也有限，故市场完全。
 
 这里的秩等于能从 $X$ 的列中选出的最多线性无关支付向量的个数。每多一个独立的支付方向，就多一种可以单独调节未来消费的方式。因为 $\operatorname{rank}(X)\le N$，所以至少要有 $\Omega$ 只证券。能否分别调节所有 $\Omega$ 个状态，还要看这些证券的支付是否提供了足够多的独立方向。
 
@@ -142,7 +153,7 @@
 \end{solution}
 \end{tcolorbox}
 
-在相同的状态空间中，完全市场都能生成全部状态支付。若偏好、禀赋及对应的支付定价相同，这些市场提供相同的消费机会；它们可以使用不同的证券作为支付空间的基底。
+在相同的状态空间中，完全市场都能生成全部状态支付。若各笔支付的复制价格和参与者的禀赋相同，这些市场给参与者提供相同的消费机会。实现同一笔支付所用的证券与持仓可以随市场而异。
 
 \subsection{市场不完全与金融创新}
 \label{sec:wj-three-insurance}
@@ -173,12 +184,16 @@
 \section{参与者的优化}
 \subsection{禀赋财富与预算约束}
 \label{sec:wj-three-budget}
-\begin{tcolorbox}[knowledge,title=初始持仓、总持仓与净交易]
-给定状态价格 $\phi\gg0$，参与者的禀赋为 $e=[e_0,e_1^{\mathsf T}]^{\mathsf T}$。在阿罗证券中，复制未来禀赋的初始持仓为 $\bar\theta=e_1$。记交易后总持仓为 $h$，净买入量为 $\theta=h-\bar\theta$，则
+给定状态价格 $\phi\gg0$，考虑一位参与者，其实际禀赋为 $e=[e_0,e_1^{\mathsf T}]^{\mathsf T}$。沿用第二章\WJRef{sec:wj-two-trading-process}{第~}[~节（交易过程）]的约定，$e_1$ 是他在第 1 期原本可得的全部资源，包含实物禀赋和原有证券的支付。由于 $X^{AD}=I_\Omega$，可以把这笔未来资源表示为一个阿罗证券组合 $\bar\theta$：
 \[
- c_1=e_1+\theta=h.
+ X^{AD}\bar\theta=e_1
+ =\begin{bmatrix}e_{11}\\\vdots\\e_{1\omega}\\\vdots\\e_{1\Omega}\end{bmatrix}
+ \quad\Longrightarrow\quad
+ \bar\theta=e_1,\qquad
+ (S^{AD})^{\mathsf T}\bar\theta=\phi^{\mathsf T}e_1.
 \]
-\end{tcolorbox}
+
+这里把 $\bar\theta$ 称为未来禀赋的\textbf{复制组合}（replicating portfolio）。这一组合在每个状态交付的数量都与 $e_1$ 相同。因而可以用复制组合的市场价格给未来禀赋计值。若市场不完全，这种估值方法适用于能够由交易证券复制的禀赋。
 
 \begin{tcolorbox}[knowledge,title=禀赋的市场财富]
 禀赋在当期的市场价值为
@@ -187,36 +202,63 @@
    +\underbrace{\phi^{\mathsf T}e_1}_{\text{未来禀赋市值}}.\label{eq:wj-three-wealth}
 \end{equation}
 
-这称为总财富或禀赋的市场财富。
+这称为\textbf{金融财富}（financial wealth），即全部禀赋的当期市场价值。
 \end{tcolorbox}
 
+可以把预算理解为两步。先将未来禀赋按复制组合的市值卖出，把所得与当期禀赋 $e_0$ 加在一起，得到购买力 $w$。再从这笔财富中支出 $c_0$ 购买当期消费，并支出 $\phi^{\mathsf T}c_1$ 购买恰好交付未来消费 $c_1$ 的组合。整个消费计划的当期成本至多为 $w$。
+
+也可以直接从第二章的\WJEqRef{eq:wj-2-6}{个人优化问题~}推导同样的支出关系。记 $\theta$ 为在初始禀赋组合 $\bar\theta$ 基础上的净交易量，交易后的总持仓为 $\bar\theta+\theta$。代入 $X=I_\Omega$ 和 $S=\phi$，得到
+\[
+ c_1=X^{AD}(\bar\theta+\theta)=e_1+\theta,
+ \qquad
+ c_0=e_0-\phi^{\mathsf T}\theta.
+\]
+
+因此，选定未来消费 $c_1$ 后，只需通过交易补足它与未来禀赋之间的差额，即 $\theta=c_1-e_1$。
+
 \begin{tcolorbox}[knowledge,title=价值预算约束]
-由 $\theta=c_1-e_1$，同一个预算约束可写成两种形式：
+若允许弃置未用完的当期资源，当期消费至多等于当期禀赋减去证券交易的净支出。将 $\theta=c_1-e_1$ 代入，展开括号，再移项，得到
 \begin{equation}
  \begin{aligned}
- c_0+\phi^{\mathsf T}\theta&\le e_0\\
- \Longleftrightarrow\quad c_0+\phi^{\mathsf T}c_1
- &\le e_0+\phi^{\mathsf T}e_1=w.
+ c_0 &\le e_0-\phi^{\mathsf T}\theta\\
+     &=e_0-\phi^{\mathsf T}(c_1-e_1)\\
+     &=(e_0+\phi^{\mathsf T}e_1)-\phi^{\mathsf T}c_1\\
+ \Longleftrightarrow\quad
+ c_0+\phi^{\mathsf T}c_1 &\le e_0+\phi^{\mathsf T}e_1=w.
  \end{aligned}\label{eq:wj-three-budget}
 \end{equation}
 
-第一行按当期收支计算：当期消费 $c_0$ 加上证券净买入支出 $\phi^{\mathsf T}\theta$，不得超过当期禀赋 $e_0$。第二行按市场价值计算：当期消费与未来消费的市值之和，不得超过禀赋的总市值 $w$。
+第一行从当期禀赋 $e_0$ 中扣除为调整未来消费而发生的净支出。最后一行把当期消费和全部未来消费都按当期价格计值，总成本至多为全部禀赋的市值 $w$。若原本没有未来禀赋，即 $e_1=0$，就要从市场上买齐未来消费，此时当期消费上限简化为 $c_0\le e_0-\phi^{\mathsf T}c_1$。
 \end{tcolorbox}
 
-在 Arrow-Debreu 市场中，选定未来消费 $c_1$ 后，所需的证券净交易就由 $\theta=c_1-e_1$ 确定。因此，参与者可以直接在\WJEqRef{eq:wj-three-budget}{预算约束~}所给出的范围内，选择使效用最大的消费计划。
+\WJEqRef{eq:wj-2-6}{原收支等式~}对应恰好用完预算的消费计划。若偏好满足不满足性，参与者总可以用预算余额增加当期消费，从而提高效用。所以用\WJEqRef{eq:wj-three-budget}{支出上限~}直接选择消费计划，所得最优消费也满足原来的收支等式。
 
 \begin{tcolorbox}[knowledge,title=扩展价格与消费优化]
-以当期消费品为计价单位，其价格为 $\phi_0=1$。把这个价格放在状态价格向量 $\phi$ 前面，得到扩展价格向量 $\hat\phi$。整个消费计划的当期价值为
+以当期消费品为计价单位，其价格为 $\phi_0=1$。把这个价格放在状态价格向量 $\phi$ 前面，得到扩展价格向量
 \[
- \hat\phi=\begin{bmatrix}1\\\phi\end{bmatrix},
- \qquad
+ \hat\phi=\begin{bmatrix}1\\\phi\end{bmatrix}
+ =\begin{bmatrix}
+  1\\[1pt]
+  \begin{bmatrix}\phi_1\\\vdots\\\phi_\omega\\\vdots\\\phi_\Omega\end{bmatrix}
+ \end{bmatrix}.
+\]
+
+整个消费计划的当期价值为
+\[
  \hat\phi^{\mathsf T}c
  =\begin{bmatrix}1&\phi^{\mathsf T}\end{bmatrix}
    \begin{bmatrix}c_0\\c_1\end{bmatrix}
  =c_0+\sum_{\omega=1}^{\Omega}\phi_\omega c_{1\omega}.
 \]
 
-同样，禀赋的当期价值为 $w=\hat\phi^{\mathsf T}e$，所以 $\hat\phi^{\mathsf T}(e-c)=w-\hat\phi^{\mathsf T}c$ 就是购入消费计划后的预算余额。参与者的问题为
+同样，禀赋的当期价值为 $w=\hat\phi^{\mathsf T}e$，而 $\hat\phi^{\mathsf T}(e-c)$ 是购入消费计划后的预算余额。因此预算约束也可写成
+\[
+ \hat\phi^{\mathsf T}c\le\hat\phi^{\mathsf T}e
+ \quad\Longleftrightarrow\quad
+ \hat\phi^{\mathsf T}(e-c)\ge0.
+\]
+
+在消费集 $\mathrm R_+^{1+\Omega}$ 上，参与者直接选择消费计划：
 \begin{equation}
  \begin{aligned}
  \max_{c\in\mathrm R_+^{1+\Omega}}\quad&U(c)\\
@@ -228,13 +270,9 @@
 \Needspace{18\baselineskip}
 \subsection{最优消费的存在性}
 \begin{tcolorbox}[knowledge]
-\WJThreeTheorem{thm:wj-three-existence}设 $\hat\phi\gg0$、$0\le w<\infty$，且 $U$ 在 $\mathrm R_+^{1+\Omega}$ 上连续，则\WJEqRef{eq:wj-three-optimization}{问题~}[（预算约束下的效用最大化）]有最优解。
-
-也就是说，在所有买得起的消费计划中，至少有一个计划能达到最高效用。
+\WJThreeTheorem{thm:wj-three-existence}设 $\hat\phi\gg0$、$0\le w<\infty$，且 $U$ 在 $\mathrm R_+^{1+\Omega}$ 上连续，则\WJEqRef{eq:wj-three-optimization}{问题~}[（预算约束下的效用最大化）]有最优解。也就是说，在所有买得起的消费计划中，至少有一个计划能达到最高效用。
 \end{tcolorbox}
-由\textbf{极值定理}可知，一元实函数 $y=f(x)$ 如果在闭区间 $[a,b]$ 上连续，就一定能在这个区间上取到最大值和最小值。对多元实函数也一样：只要它在一个非空、闭且有界的集合上连续，就能在这个集合上取到最大值和最小值。
-
-\WJRef{fig:wj-three-extreme-value}{图~} 分别用曲线和曲面说明全局最大值与最小值。右图的曲面有多个峰谷，虚线把最高点投影到预算边界上，表示达到该最大值的点仍在预算集内。
+由\textbf{极值定理}可知，一元实函数 $y=f(x)$ 如果在闭区间 $[a,b]$ 上连续，就一定能在这个区间上取到最大值和最小值。对多元实函数也一样：只要它在一个非空、闭且有界的集合上连续，就能在这个集合上取到最大值和最小值。\WJRef{fig:wj-three-extreme-value}{图~} 分别用曲线和曲面说明全局最大值与最小值。右图的曲面有多个峰谷，虚线把最高点投影到预算边界上，表示达到该最大值的点仍在预算集内。
 
 \WJInputFigure{03_极值定理}
 
@@ -256,18 +294,55 @@
 由极值定理，$U$ 在 $B$ 上能取到最大值，因此最优消费计划存在。
 \end{solution}
 
-对数效用的定义域为严格正消费集；\WJRef{ex:wj-three-3}{例~}[（Lucas 树经济中的最优消费）]将结合其边界行为构造唯一最优解。
+严格为正的价格使有限财富能给每一项消费设定上限，效用连续则保证最大值能在这个预算集上取到。下面进一步求给定价格和财富时哪个消费计划最优。对数效用的定义域为严格正消费集；\WJRef{ex:wj-three-3}{例~}[（Lucas 树经济中的最优消费）]将结合其边界行为构造唯一最优解。
 
 \subsection{最优消费的一阶条件}
+第二章的两期消费与储蓄算例讨论的是第 0 期和第 1 期之间的效用最大化。第 1 期只有一个状态，一只债券的净买入量就能确定两期消费，因此可以把消费代入效用函数，化成一元问题。也可以保留 $c_0,c_1$ 两个消费变量，用拉格朗日法求解。算例采用对数效用，在预算线允许两期消费都为正的情况下，任一期消费趋近于零都会使总效用趋于负无穷。因此可以先判断最优消费的两个分量都严格为正，列拉格朗日函数时只需给预算等式配一个乘子。
+
+本章把分析推广到第 1 期有多个可能状态的情形，参与者需要同时选择当期和未来各状态的消费。即使利用预算等式消去当期消费，通常仍有多个未来消费变量。对于本节考虑的一般效用函数，最优时也可能把预算集中花在部分消费项上，使其余项的消费为零。为了同时处理这些情形，下面先用边际效用表示效用随消费变化的方向，再把预算约束和消费非负约束一并纳入求解。
+
 \begin{tcolorbox}[knowledge,title=边际效用向量]
 设 $U$ 在消费集的邻域上连续可微，且各项边际效用严格为正：
 \begin{equation}
- DU(c)\gg0,\qquad
- DU(c)=[\partial_0U(c),\ldots,\partial_\Omega U(c)]^{\mathsf T}.\label{eq:wj-three-marginal-utility}
+ DU(c)=\begin{bmatrix}
+  \partial_0U(c)\vphantom{\dfrac{\partial U(c)}{\partial c_0}}\\
+  \vdots\\
+  \partial_\omega U(c)\vphantom{\dfrac{\partial U(c)}{\partial c_{1\omega}}}\\
+  \vdots\\
+  \partial_\Omega U(c)\vphantom{\dfrac{\partial U(c)}{\partial c_{1\Omega}}}
+ \end{bmatrix}
+ =\begin{bmatrix}
+  \dfrac{\partial U(c)}{\partial c_0}\\
+  \vdots\\
+  \dfrac{\partial U(c)}{\partial c_{1\omega}}\\
+  \vdots\\
+  \dfrac{\partial U(c)}{\partial c_{1\Omega}}
+ \end{bmatrix}\gg0.\label{eq:wj-three-marginal-utility}
 \end{equation}
-
 其中 $\partial_0U=\partial U/\partial c_0$ 是当期消费的边际效用，$\partial_\omega U=\partial U/\partial c_{1\omega}$ 是未来状态 $\omega$ 消费的边际效用。
 \end{tcolorbox}
+
+前面已将证券交易问题改写为给定财富 $w$ 时选择消费计划的问题。将\WJEqRef{eq:wj-three-optimization}{效用最大化问题~}中的两类约束分别写出，得到
+\[
+ \begin{aligned}
+  \max_c\quad &U(c)\\
+  \mathrm{s.t.}\quad &
+  \left\{\begin{aligned}
+   w-\hat\phi^{\mathsf T}c&\ge0
+   &&\text{（预算约束）},\\
+   c_i&\ge0,\qquad i=0,\ldots,\Omega
+   &&\text{（消费非负约束）}.
+  \end{aligned}\right.
+ \end{aligned}
+\]
+
+给预算约束配上乘子 $\lambda\ge0$，给第 $i$ 项消费的非负约束配上乘子 $\mu_i\ge0$。将各约束乘以相应的乘子并加到目标函数中，得到拉格朗日函数
+\[
+ \mathcal L(c,\lambda,\mu)
+ =U(c)+\lambda\bigl(w-\hat\phi^{\mathsf T}c\bigr)+\sum_{i=0}^{\Omega}\mu_i c_i.
+\]
+
+各项边际效用都为正时，最优消费会用尽预算，预算约束取等号。各项消费的非负约束是否取等号，则取决于最优消费的分量是否为零。下面的库恩--塔克条件把一阶条件与这两类约束联系起来。
 
 % 教材印刷第 38 页及 PPT 第 16 页的 (3.6a) 使用 +mu，按非负乘子约定改为 -mu。
 % 凹性是本处充分性证明的附加条件，区别于前章偏好凸性（效用拟凹）。
@@ -275,53 +350,105 @@
 \WJThreeTheorem{thm:wj-three-kkt}设 $w>0$、$\hat\phi\gg0$，效用函数 $U$ 在消费集的邻域上连续可微，并满足\WJEqRef{eq:wj-three-marginal-utility}{式~}[（各项边际效用严格为正）]。若 $c^*$ 是\WJEqRef{eq:wj-three-optimization}{问题~}[（预算约束下的效用最大化）]的最优解，则存在预算约束的乘子 $\lambda>0$ 和各项消费非负约束 $c_i\ge0$ 的乘子 $\mu_i\ge0$，使
 \begin{subequations}
 \begin{align}
- \partial_iU(c^*)&=\lambda\phi_i-\mu_i,\qquad i=0,\ldots,\Omega,\label{eq:wj-three-kkt-stationarity}\\
- \hat\phi^{\mathsf T}(e-c^*)&=0,\label{eq:wj-three-kkt-budget}\\
+ \partial_iU(c^*)&=\lambda\phi_i-\mu_i
+ \quad\Longleftrightarrow\quad
+ \partial_iU(c^*)\cdot\frac{1}{\phi_i}=\lambda-\frac{\mu_i}{\phi_i},
+ \qquad i=0,\ldots,\Omega,\label{eq:wj-three-kkt-stationarity}\\
+ \hat\phi^{\mathsf T}(e-c^*)&=0
+ \quad\Longleftrightarrow\quad
+ \hat\phi^{\mathsf T}c^*=\hat\phi^{\mathsf T}e=w,\label{eq:wj-three-kkt-budget}\\
  \mu_i c_i^*&=0,\qquad i=0,\ldots,\Omega.\label{eq:wj-three-kkt-complementarity}
 \end{align}
 \end{subequations}
 若进一步假设 $U$ 为凹函数，则可行消费 $c^*$ 为最优解，当且仅当它满足上述三个条件。
 
-\textbf{\WJEqRef{eq:wj-three-kkt-stationarity}{一阶条件~}。}每花一单位预算带来的边际效用，在各项正消费之间都等于 $\lambda$。某项消费为零时，它的单位支出边际效用至多为 $\lambda$，差额为 $\mu_i/\phi_i$。
+\textbf{\WJEqRef{eq:wj-three-kkt-stationarity}{一阶条件~}。}第 $i$ 项消费的单价为 $\phi_i$，一单位预算能买到的数量就是预算除以单价，即 $1/\phi_i$。因此，$\partial_i U(c^*)\cdot\frac{1}{\phi_i}$ 是第 $i$ 项消费每单位支出的边际效用。由互补松弛，$c_i^*>0$ 时 $\mu_i=0$，所以各正消费项的单位支出边际效用都等于 $\lambda$。在总预算不变时，把一点支出从一项正消费挪到另一项，少买的效用损失与多买的效用收益在一阶上恰好抵消。若 $c_i^*=0$，由 $\mu_i\ge0$ 可知这一项的单位支出边际效用至多为 $\lambda$。差额 $\mu_i/\phi_i$ 是从正消费项把少量预算挪到这一项时，每单位预算的边际效用净损失。
 
-\textbf{\WJEqRef{eq:wj-three-kkt-budget}{预算用尽~}。}各项边际效用都为正，只要预算有剩余，就可以增加消费来提高效用。因此最优时预算余额为零，即消费总支出 $\hat\phi^{\mathsf T}c^*$ 等于禀赋的市场价值 $\hat\phi^{\mathsf T}e=w$。
+\textbf{\WJEqRef{eq:wj-three-kkt-budget}{预算用尽~}。}由于各项边际效用都为正，只要预算有剩余，就可以增加消费来提高效用。因此最优时预算余额为零，即消费总支出 $\hat\phi^{\mathsf T}c^*$ 等于禀赋的市场价值 $\hat\phi^{\mathsf T}e=w$。
 
 \textbf{\WJEqRef{eq:wj-three-kkt-complementarity}{互补松弛~}。}若 $c_i^*>0$，则 $\mu_i=0$。若 $c_i^*=0$，则 $\mu_i$ 可以为正，也可以为零。
+
+\tcbline
+
+\textbf{预算约束的影子价格。}固定消费价格和偏好，从最优消费计划 $c^*$ 出发。若总预算增加一小笔 $\Delta w$，并把它花在任一已有正消费的项目 $i$ 上，这笔钱能多买 $\Delta w/\phi_i$ 单位消费。由该项每单位支出的边际效用等于 $\lambda$，得到
+\[
+ \underbrace{\Delta U}_{\text{效用增量}}
+ \approx
+ \underbrace{\partial_i U(c^*)}_{\text{每单位消费的边际效用}}
+ \cdot
+ \underbrace{\frac{\Delta w}{\phi_i}}_{\text{新增预算能买到的消费量}}
+ =\lambda\Delta w.
+\]
+
+因此，$\lambda$ 衡量的是放宽一点总预算所带来的边际效用。若 $V(w)$ 表示预算为 $w$ 时重新选择消费所能达到的最高效用，且 $V$ 在 $w$ 处可微，则 $\lambda=V'(w)$。这就是预算约束的\textbf{影子价格}，以每单位预算带来的效用增量计量。
+
 \end{tcolorbox}
 
 \begin{solution}[label-content={证明},blank-type=none]
-\textbf{（最优解 $\Rightarrow$ 三个条件）}若预算有剩余，就可以用剩余预算增加一点消费。由于各项边际效用都为正，这会提高效用。因此最优时必定用尽预算，即满足\WJEqRef{eq:wj-three-kkt-budget}{式~}。
+\textbf{（最优解 $\Rightarrow$ 三个条件）}设 $c^*$ 是最优消费计划。先用边际效用为正推出预算用尽，再在总支出不变的情况下调拨少量预算，比较各项消费每单位支出的边际效用，由此构造乘子并推出另外两个条件。
 
-因为总支出等于 $w>0$，至少有一项 $c_j^*>0$。固定这样一个 $j$，考虑从第 $j$ 项挪出 $t$ 单位支出给另一项 $i$。第 $i$ 项增加 $t/\phi_i$，第 $j$ 项减少 $t/\phi_j$，总支出不变。记 $\mathbf e_i\in\mathbb R^{1+\Omega}$ 为消费计划中第 $i$ 个坐标的单位向量，坐标 $0$ 对应当期消费，坐标 $1,\ldots,\Omega$ 对应未来各状态的消费。调整后的消费计划为 $c^*+td$，其中
+\textbf{第一步：证明预算用尽。}若预算有剩余，就可以多买一点消费。各项边际效用都为正，这样做会提高效用，与 $c^*$ 最优矛盾。因此 $\hat\phi^{\mathsf T}c^*=w$，得到\WJEqRef{eq:wj-three-kkt-budget}{预算用尽条件~}。
+
+\textbf{第二步：用预算调拨比较边际效用。}总支出等于 $w>0$，所以至少有一项消费 $c_j^*>0$。选这项作基准，因为它可以让出少量预算。对任意另一项 $i\ne j$，从第 $j$ 项挪出金额 $t$ 给第 $i$ 项，$t<0$ 表示反向调拨。
+
+金额以当期消费品为单位。若第 $i$ 项是未来状态 $i$ 的消费，挪入金额 $t$ 可多买 $t/\phi_i$ 份阿罗证券，每份在该状态支付一单位消费品。若第 $i$ 项是当期消费，则按 $\phi_0=1$ 直接多买 $t$ 单位。两项的调整可统一写成
 \[
- d=\frac{\mathbf e_i}{\phi_i}-\frac{\mathbf e_j}{\phi_j},
- \qquad
- \left.\frac{\mathrm d}{\mathrm dt}U(c^*+td)\right|_{t=0}
- =DU(c^*)^{\mathsf T}d
- =\frac{\partial_i U(c^*)}{\phi_i}-\frac{\partial_j U(c^*)}{\phi_j}.
+ c'_i=c_i^*+\frac{t}{\phi_i},\qquad
+ c'_j=c_j^*-\frac{t}{\phi_j}.
+\]
+两项支出分别变化 $t$ 和 $-t$，所以总支出仍等于 $w$。
+
+当 $t=0$ 时，$c'(0)=c^*$。记基准项每单位支出的边际效用为 $\lambda=\partial_j U(c^*)/\phi_j>0$。由链式法则，
+\[
+ \begin{aligned}
+ U'=\left.\frac{\mathrm d}{\mathrm dt}U(c'(t))\right|_{t=0}
+ =\partial_i U(c^*)\frac{1}{\phi_i}-\partial_j U(c^*)\frac{1}{\phi_j}=\underbrace{\frac{\partial_i U(c^*)}{\phi_i}}_{\text{多买第 $i$ 项的边际收益}}
+   -\underbrace{\frac{\partial_j U(c^*)}{\phi_j}}_{\text{少买第 $j$ 项的边际损失}}.
+ \end{aligned}
 \]
 
-若 $c_i^*>0$，两项消费都可以少买一点，所以 $t$ 取充分小的正值或负值都可行。$t=0$ 在这段区间内使效用最大，导数必须等于零。因此所有正消费项的单位支出边际效用相同，记这个值为 $\lambda=\partial_jU(c^*)/\phi_j>0$。
+由于 $c^*$ 最优，$t=0$ 在可行的调拨额中使效用最大。比较结果取决于第 $i$ 项是否还有消费可供削减。
 
-若 $c_i^*=0$，第 $i$ 项的消费不能再减少，所以只能取充分小的 $t\ge0$。若 $t=0$ 处的右导数为正，略微增加 $t$ 就能提高效用。因此右导数至多为零，即 $\partial_iU(c^*)/\phi_i\le\lambda$。
+\textbf{若 $c_i^*>0$，}两个方向都可以少量调拨。若两个比值不同，从比值低的一项往比值高的一项挪一点预算就会提高效用。因此 $U'=0$，即 $\partial_i U(c^*)/\phi_i=\lambda$。基准项 $j$ 也按 $\lambda$ 的定义满足这个等式。
 
-对每一项定义 $\mu_i=\lambda\phi_i-\partial_iU(c^*)$，即得到\WJEqRef{eq:wj-three-kkt-stationarity}{式~}。当 $c_i^*>0$ 时，单位支出边际效用等于 $\lambda$，所以 $\mu_i=0$。当 $c_i^*=0$ 时，单位支出边际效用至多为 $\lambda$，所以 $\mu_i\ge0$。两种情形下都满足\WJEqRef{eq:wj-three-kkt-complementarity}{互补松弛条件~}。
+\textbf{若 $c_i^*=0$，}只能从第 $j$ 项往第 $i$ 项调拨，即只能取 $t\ge0$。若右导数为正，稍微增加 $t$ 就能提高效用，故 $U'\le0$，即 $\partial_i U(c^*)/\phi_i\le\lambda$。
+
+\textbf{第三步：构造乘子，得到一阶条件和互补松弛。}用第二步得到的单位支出边际效用差额定义 $\mu_i$。展开括号并移项，得到\WJEqRef{eq:wj-three-kkt-stationarity}{一阶条件~}
+\[
+ \begin{aligned}
+ \mu_i
+ \xlongequal{\text{定义为}} \phi_i\left(\lambda-\frac{\partial_i U(c^*)}{\phi_i}\right)
+ =\lambda\phi_i-\partial_i U(c^*)\Longleftrightarrow\quad
+ \partial_i U(c^*)=\lambda\phi_i-\mu_i.
+ \end{aligned}
+\]
+
+第二步说明括号内的差额非负，而 $\phi_i>0$，所以 $\mu_i\ge0$。再按消费量是否为正分别计算乘积，得到\WJEqRef{eq:wj-three-kkt-complementarity}{互补松弛条件~}
+\[
+ \begin{aligned}
+ c_i^*>0
+ &\ \Longrightarrow\ \frac{\partial_i U(c^*)}{\phi_i}=\lambda
+ \ \Longrightarrow\ \mu_i=0
+ \ \Longrightarrow\ \mu_i c_i^*=0,\\
+ c_i^*=0
+ &\ \Longrightarrow\ \mu_i c_i^*=\mu_i\cdot0=0.
+ \end{aligned}
+\]
 
 \Needspace{6\baselineskip}
-\textbf{（三个条件 $+$ 效用凹性 $\Rightarrow$ 最优解）}任取一个可行消费计划 $a$。预算集是凸集，从 $c^*$ 到 $a$ 的整条线段都可行。沿这条线段，凹函数 $U$ 的图像位于起点切线的下方，因此在 $c^*$ 处用边际效用计算的增量，是实际效用增量的上界：
+\textbf{（三个条件 $+$ 效用凹性 $\Rightarrow$ 最优解）}设可行计划 $c^*$ 满足三个条件。要证明它全局最优，任取一个可行计划 $a$，证明 $U(a)-U(c^*)\le0$。连接 $c^*$ 和 $a$ 的线段都可行。沿这条线段，凹性保证在 $c^*$ 处用边际效用算出的一阶增量，是实际效用增量的上界。将\WJEqRef{eq:wj-three-kkt-stationarity}{一阶条件~}代入这个上界，再用 $c^*$ 的总支出等于 $w$，得到
 \[
- U(a)-U(c^*)\le DU(c^*)^{\mathsf T}(a-c^*).
+ \begin{aligned}
+ U(a)-U(c^*)
+ &\le \sum_{i=0}^{\Omega}\partial_i U(c^*)\,(a_i-c_i^*)=\sum_{i=0}^{\Omega}(\lambda\phi_i-\mu_i)(a_i-c_i^*)\\
+ &=\lambda\underbrace{(\hat\phi^{\mathsf T}a-w)}_{\le0\ \text{（$a$ 不超预算）}}
+   -\underbrace{\sum_{i=0}^{\Omega}\mu_i a_i}_{\ge0\ \text{（$\mu_i,a_i\ge0$）}}
+   +\underbrace{\sum_{i=0}^{\Omega}\mu_i c_i^*}_{=0\ \text{（互补松弛）}}
+ \le 0.
+ \end{aligned}
 \]
 
-把\WJEqRef{eq:wj-three-kkt-stationarity}{一阶条件~} 代入这个上界，得到
-\[
- DU(c^*)^{\mathsf T}(a-c^*)
- =\lambda\underbrace{\hat\phi^{\mathsf T}(a-c^*)}_{\le0}
- -\underbrace{\sum_{i=0}^{\Omega}\mu_i a_i}_{\ge0}
- +\underbrace{\sum_{i=0}^{\Omega}\mu_i c_i^*}_{=0}.
-\]
-
-第一项非正，因为 $a$ 的支出至多为 $w$，而 $c^*$ 恰好用尽预算。第二项非正，因为 $a_i$ 和 $\mu_i$ 都非负。第三项由互补松弛等于零。因此对任一可行计划 $a$，都有 $U(a)\le U(c^*)$，所以 $c^*$ 是全局最优解。
+由于 $a$ 是任取的，所有可行计划的效用都至多为 $U(c^*)$，所以 $c^*$ 是全局最优解。
 \end{solution}
 
 若 $U$ 严格凹，最优解唯一。
@@ -329,29 +456,16 @@
 否则，两个不同的最优计划的中点仍然可行，而严格凹性使中点的效用高于两端相同的最优效用，产生矛盾。
 \end{solution}
 
-也可以用拉格朗日函数写出一阶条件。将预算余额 $w-\hat\phi^{\mathsf T}c$ 乘以 $\lambda$，再把每个非负约束的余额 $c_i$ 乘以各自的 $\mu_i$，得到
-\[
- \mathcal L=U(c)+\lambda(w-\hat\phi^{\mathsf T}c)+\sum_{i=0}^{\Omega}\mu_i c_i.
-\]
-
-对 $c_i$ 求导，预算项贡献 $-\lambda\phi_i$，非负约束项贡献 $+\mu_i$，所以
-\[
- \frac{\partial\mathcal L}{\partial c_i}
- =\partial_iU(c)-\lambda\phi_i+\mu_i.
-\]
-在 $c^*$ 处令该导数为零，就得到\WJEqRef{eq:wj-three-kkt-stationarity}{式~}。$\lambda$ 是预算约束的影子价格，表示多一单位预算在最优消费处的边际价值。
-
 % 来源：教材印刷第 40 页；相对于非负消费集区分内点与边界。
 \begin{tcolorbox}[knowledge,title=内点解与角点解]
 若最优消费的所有分量都严格为正，称为\textbf{内点解}（interior solution）；若至少一个分量为零，则位于非负消费集的边界，通常称为\textbf{角点解}（corner solution）。
 \end{tcolorbox}
 
+
 % 讲义补例，源自提交 eeff1f0 中用于核对式 (3.6a) 乘子符号的角点算例。
 \begin{tcolorbox}[example,title=课堂例题：角点消费与互补松弛]
 \begin{question}
-设一位参与者选择当期消费 $c_0$ 和未来唯一状态下的消费 $c_1$。两项消费的当期价格均为 $1$，总财富为 $1$，效用函数为 $U(c_0,c_1)=2c_0+c_1$。
-
-写出参与者的效用最大化问题，求最优消费计划，并求出预算约束乘子 $\lambda$ 和两项消费的非负约束乘子 $\mu_0,\mu_1$。
+设一位参与者选择当期消费 $c_0$ 和未来唯一状态下的消费 $c_1$。两项消费的当期价格均为 $1$，总财富为 $1$，效用函数为 $U(c_0,c_1)=2c_0+c_1$。请写出参与者的效用最大化问题，求最优消费计划，并求出预算约束乘子 $\lambda$ 和两项消费的非负约束乘子 $\mu_0,\mu_1$。
 
 \WJRef{fig:wj-budget-tangency}{图~} 的右图对应本题。左图在相同预算下取 $U=\log(1+c_0)+\log(1+c_1)$，用来对照内点与角点。
 
@@ -390,22 +504,47 @@
 
 \subsection{内点解与跨期边际替代率}
 \begin{tcolorbox}[knowledge,title=内点最优与跨期边际替代率]
-由\WJRef{thm:wj-three-kkt}{定理~}[（库恩--塔克条件）]，最优消费满足\WJEqRef{eq:wj-three-kkt-complementarity}{互补松弛条件~}，即 $\mu_{ki}c_{ki}=0$。若最优消费 $c_k\gg0$，每一项消费都严格为正，因此对应的非负约束乘子 $\mu_{ki}$ 都为零。代入\WJEqRef{eq:wj-three-kkt-stationarity}{一阶条件~}，再用 $\phi_0=1$，得到
+由\WJRef{thm:wj-three-kkt}{定理~}[（库恩--塔克条件）]，最优消费满足\WJEqRef{eq:wj-three-kkt-complementarity}{互补松弛条件~}，即 $\mu_{ki}c_{ki}=0$。若最优消费 $c_k\gg0$，每一项消费都严格为正，因此对应的非负约束乘子 $\mu_{ki}$ 都为零。代入\WJEqRef{eq:wj-three-kkt-stationarity}{一阶条件~}，按当期和未来各状态的顺序排列。$DU_k(c_k)$ 是边际效用列向量的简记，每一项都是 $U_k$ 对相应消费量在 $c_k$ 处的偏导数。$\hat\phi$ 是\textbf{扩展状态价格向量}，第一项是当期消费价格 $\phi_0=1$，其余各项是未来各状态的价格。于是
 \begin{equation}
- DU_k(c_k)=\lambda_k\hat\phi,\qquad
- \partial_0U_k=\lambda_k,\quad\partial_\omega U_k=\lambda_k\phi_\omega.\label{eq:wj-three-interior}
+ DU_k(c_k)
+ =\begin{bmatrix}
+  \dfrac{\partial U_k(c_k)}{\partial c_{k,0}}\\[4pt]
+  \dfrac{\partial U_k(c_k)}{\partial c_{k,11}}\\
+  \vdots\\
+  \dfrac{\partial U_k(c_k)}{\partial c_{k,1\Omega}}
+ \end{bmatrix}
+ =\lambda_k\hat\phi
+ =\lambda_k\begin{bmatrix}1\\\phi_1\\\vdots\\\phi_\Omega\end{bmatrix},
+ \qquad \text{其中}
+ \left\{
+  \begin{aligned}
+  \partial_0 U_k(c_k)
+  &=\frac{\partial U_k(c_k)}{\partial c_{k,0}}=\lambda_k,\\[4pt]
+  \partial_\omega U_k(c_k)
+  &=\frac{\partial U_k(c_k)}{\partial c_{k,1\omega}}=\lambda_k\phi_\omega.
+  \end{aligned}
+ \right.\label{eq:wj-three-interior}
 \end{equation}
 
-因此，未来状态 $\omega$ 的消费相对于当期消费的\textbf{跨期边际替代率}（也称相对边际效用）满足
+因此，未来状态 $\omega$ 的消费相对于当期消费的\textbf{跨期边际替代率}（也称相对边际效用）满足下列等式。上行使用偏导数简记，下行逐一展开。
 \begin{equation}
- \frac{\partial_\omega U_k(c_k)}{\partial_0U_k(c_k)}=\phi_\omega
- \quad\Longleftrightarrow\quad
- \partial_0U_k(c_k)=\frac1{\phi_\omega}\partial_\omega U_k(c_k).\label{eq:wj-three-mrs}
+ \begin{array}{c@{\quad}c@{\quad}c}
+ \displaystyle\frac{\partial_\omega U_k(c_k)}{\partial_0 U_k(c_k)}=\phi_\omega
+ &\Longleftrightarrow&
+ \displaystyle\partial_0 U_k(c_k)=\frac{1}{\phi_\omega}\partial_\omega U_k(c_k)\\[8pt]
+ \displaystyle
+ \frac{\partial U_k(c_k)/\partial c_{k,1\omega}}
+      {\partial U_k(c_k)/\partial c_{k,0}}
+ =\phi_\omega
+ &\Longleftrightarrow&
+ \displaystyle\frac{\partial U_k(c_k)}{\partial c_{k,0}}
+ =\frac{1}{\phi_\omega}\frac{\partial U_k(c_k)}{\partial c_{k,1\omega}}.
+ \end{array}\label{eq:wj-three-mrs}
 \end{equation}
 
 左式的比值表示，在保持效用不变的情况下，参与者在边际上愿意用多少单位当期消费换取一单位未来状态 $\omega$ 的消费。内点最优时，这个比例等于市场价格 $\phi_\omega$。
 
-右式用单位支出来比较。把未来消费的边际效用除以其价格后，它与当期消费每花一单位预算带来的边际效用相等。
+右式用单位支出来比较。今天少消费一单位，可用省下的支出买入 $1/\phi_\omega$ 份状态证券，在状态 $\omega$ 得到 $1/\phi_\omega$ 单位未来消费。内点最优时，由此带来的边际效用恰好抵消减少当期消费的边际效用。
 \end{tcolorbox}
 
 \Needspace{6\baselineskip}
@@ -431,7 +570,7 @@
 % 来源：教材印刷第 39—40 页，PPT 第 17—18 页；末项分母统一为 phi_b。
 \begin{tcolorbox}[example]
 \begin{question}
-\WJThreeExample{ex:wj-three-3} 考虑“Lucas 树经济”，1 期有两个概率相等的状态 $a$ 和 $b$。假设 1 期的两个可能状态的状态价格分别为 $\phi_{a}$ 和 $\phi_{b}$。考虑一个参与者，他的禀赋为 $(e_{0};e_{1a};e_{1b})$。他具有如下对数形式的效用函数：
+\WJThreeExample{ex:wj-three-3} 考虑“Lucas 树经济”，1 期有两个概率相等的状态 $a$ 和 $b$。假设 1 期的两个可能状态的状态价格分别为 $\phi_{a}$ 和 $\phi_{b}$。考虑一个参与者，他的禀赋为 $[e_0,e_{1a},e_{1b}]^{\mathsf T}$。他具有如下对数形式的效用函数：
 \[
     U(c_{0},c_{1a},c_{1b})=\log c_{0}+\tfrac12(\log c_{1a}+\log c_{1b})
 \]
@@ -439,7 +578,7 @@
 他的最优消费/组合选择是什么？
 \end{question}
 \begin{solution}[blank-type=manual,blank-vsep=5\baselineskip]
-给定状态价格和他的禀赋，他的总财富是 $w=e_{0}+\phi_{a}e_{1a}+\phi_{b}e_{1b}$。他的最优化问题是
+给定正的状态价格 $\phi_a,\phi_b$，他的总财富是 $w=e_0+\phi_a e_{1a}+\phi_b e_{1b}$，设 $w>0$。用一部分财富购买每项消费，就有各分量严格为正的可行计划。预算集有界，所以任一消费分量趋近零时，其他分量的对数效用有上界，总效用趋于负无穷。因而最大化时可以排除靠近零消费的计划，最优解在消费集内部。效用随每项消费增加，最优时也会用尽预算。因此他的最优化问题是
 \[
     \begin{aligned}
         \max_{\{c_{0},c_{1a},c_{1b}\}}\ &\log c_{0}+\tfrac12(\log c_{1a}+\log c_{1b})\\
@@ -451,7 +590,7 @@
     \end{aligned}
 \]
 
-假设 $w>0$、$\phi_a,\phi_b>0$。对数效用的消费域为 $c_0,c_{1a},c_{1b}>0$；最优解在内部，可直接使用等式预算的拉格朗日函数
+与第二章的对数效用算例一样，本题可以先判断各项最优消费严格为正。由\WJEqRef{eq:wj-three-kkt-complementarity}{互补松弛条件~}，各项消费非负约束的乘子都为零。因此，只需给预算等式配上乘子 $\lambda$，拉格朗日函数为
 \[
     \mathcal{L}=\log c_{0}+\tfrac12(\log c_{1a}+\log c_{1b})+\lambda\bigl(w-c_0-\phi_a c_{1a}-\phi_b c_{1b}\bigr).
 \]
@@ -464,7 +603,7 @@
   c_0+\phi_a c_{1a}+\phi_b c_{1b}=w.
 \]
 
-当消费趋近 $0$ 时，对数效用趋于负无穷、边际效用趋于正无穷，因此最优消费在每一时期、每一状态都严格为正。由上述一阶条件得到最优消费：
+由前三个一阶条件得到
 \[
     c_{0}^{*}=\frac{1}{\lambda},\qquad
     c_{1a}^{*}=\frac{1}{\lambda}\frac{1}{2\phi_{a}},\qquad
@@ -494,9 +633,9 @@
  \underbrace{\phi_b c_{1b}^*}_{w/4}.
 \]
 
-状态证券的初始持仓为 $\bar\theta=e_1$，交易后总持仓为 $h^*=c_1^*$，故净买入量为
+交易后所持状态证券交付 $c_1^*$，初始禀赋组合交付 $e_1$，故净买入量为
 \[
- \theta^*=h^*-\bar\theta
+ \theta^*=c_1^*-e_1
  =\begin{bmatrix}w/(4\phi_a)-e_{1a}\\w/(4\phi_b)-e_{1b}\end{bmatrix}.
 \]
 
@@ -512,10 +651,10 @@
 \begin{enumerate}
  \item 每个参与者为价格接受者，在自己的预算集中选择最优消费：
  \[
- c_k\in\operatorname*{arg\,max}_{c\ge0,\ \hat\phi^{\mathsf T}c\le\hat\phi^{\mathsf T}e_k}U_k(c).
+ c_k(e_k,\phi)\in\operatorname*{arg\,max}_{c\ge0,\ \hat\phi^{\mathsf T}c\le\hat\phi^{\mathsf T}e_k}U_k(c).
  \]
 
- 其中 $\arg\max$ 表示给定价格和禀赋时，所有能使效用达到最大值的可行消费计划。$c$ 是待比较的计划，$c_k$ 是参与者 $k$ 选出的最优计划。
+ 其中 $\arg\max$ 是使效用达到最大值的可行消费计划集合。$c$ 是待比较的计划，$c_k(e_k,\phi)$ 是参与者 $k$ 在给定禀赋和价格下选出的最优计划。
  \item 当期及未来每个状态的商品市场分别出清：
  \[
  \underbrace{\sum_k c_{k,0}=\sum_k e_{k,0}}_{\text{当期商品出清}},\qquad
@@ -524,6 +663,14 @@
  \]
 \end{enumerate}
 \end{tcolorbox}
+
+在禀赋给定时，由价格 $\phi$ 算出各人的最优消费，再加总为经济的超额需求
+\[
+ z(\phi)=\sum_{k=1}^K\bigl[c_k(e_k,\phi)-e_k\bigr].
+\]
+
+求均衡就是找出一组价格 $\phi$ 和相应的最优消费，使 $z(\phi)=0$。在下文给定一组价格时，将最优消费简记为 $c_k$。
+
 这里的 $1+\Omega$ 种商品分别是当期消费品与未来各状态的或有消费品。上述定义正是\textbf{瓦尔拉斯均衡}（竞争均衡）在本模型中的形式。在 Arrow-Debreu 市场上，每净买入一份状态 $\omega$ 的证券，就增加该状态的一单位消费。因此
 \[
  \sum_k\theta_{k,\omega}
@@ -533,9 +680,9 @@
 右侧为零表示该状态的商品市场出清，左侧为零表示该状态证券的净买入与净卖出相抵。两种出清写法等价。
 
 \begin{tcolorbox}[knowledge,title=Walras 法则]
-在不满足性下，各参与者花光预算。令 $z=\sum_k(c_k-e_k)$，加总预算等式即得 \textbf{Walras 法则}：
+在不满足性下，各参与者花光预算。加总预算等式即得 \textbf{Walras 法则}：
 \[
- \hat\phi^{\mathsf T}z=\sum_k\hat\phi^{\mathsf T}(c_k-e_k)=0.
+ \hat\phi^{\mathsf T}z(\phi)=\sum_k\hat\phi^{\mathsf T}(c_k-e_k)=0.
 \]
 
 $z$ 的各分量是各期、各状态商品的总超额需求。按当期价格计值，全体参与者计划消费的总价值等于总禀赋的价值，各市场的超额需求与超额供给在价值上恰好相抵。
@@ -553,7 +700,7 @@ $z$ 的各分量是各期、各状态商品的总超额需求。按当期价格�
 \begin{tcolorbox}[knowledge]
 \WJThreeTheorem{thm:wj-three-equilibrium-existence}在两期、有限状态的 Arrow-Debreu 交换经济中，若每人的偏好连续、凸且严格单调（即\WJRef{axiom:wj-two-1}{公理~}[（不满足性）]），并且每人的禀赋向量均严格为正，则存在竞争均衡；均衡价格各分量严格为正，可将当期价格归一为 $1$。
 \end{tcolorbox}
-把当期消费与未来各状态的消费分别视为一种商品，状态证券预算就成为有限商品交换经济的价值预算。上面的偏好和禀赋假设给出均衡存在的一组充分条件\footnote{第二章的不满足性按各项消费比较。若一个可行计划在每个日期和状态的消费都不低于另一个，且至少一项严格更高，参与者就严格偏好它。这里的严格单调性沿用这一含义。}。
+本定理承接第二章\WJRef{def:wj-two-5}{定义~}[（经济）]。把当期消费与未来各状态的消费分别视为一种商品，状态证券预算就成为有限商品交换经济的价值预算。上述偏好和禀赋假设构成均衡存在的一组充分条件\footnote{第二章的不满足性按各项消费比较。若一个可行计划在每个日期和状态的消费都不低于另一个，且至少一项严格更高，参与者就严格偏好它。这里的严格单调性沿用这一含义。}。
 
 对于含零禀赋分量的具体经济，可直接检验最优消费与市场出清，\WJRef{ex:wj-three-4}{例~} 即采用这种方法。
 % 原书定理 3.3 未逐项给出生存性条件。此处保留严格正个人禀赋作为明确的充分条件。
@@ -575,6 +722,8 @@ $z$ 的各分量是各期、各状态商品的总超额需求。按当期价格�
 
 给定同一个状态 $\omega$，即使两人的偏好和消费计划不同，他们在各自的内点最优计划上，愿为边际增加一单位该状态的未来消费而放弃的当期消费量，都等于市场价格 $\phi_\omega$。换到另一个状态，状态价格可以不同，同一个人的跨期边际替代率也可以随之改变。
 \end{tcolorbox}
+
+如果两人在同一状态的边际估值不同，至少有一人的估值偏离共同的市场价格。按\WJEqRef{eq:wj-three-mrs}{内点最优条件~}，他就还可以沿预算线改变当期和该状态的消费来提高效用，因而这一配置尚未达到均衡。
 
 % 来源：教材印刷第 42 页、PPT 第 22 页；展开双方交易的可行性与效用变化。
 为了看出跨期边际替代率的差异怎样带来互利交易的机会，考虑两位参与者 $k$ 和 $k'$，从一组可行的内点消费计划出发。参与者 $k$ 对状态 $\omega$ 的跨期边际替代率记为
@@ -634,7 +783,7 @@ $z$ 的各分量是各期、各状态商品的总超额需求。按当期价格�
 \end{center}
 两个参与者都具有如下形式的对数效用函数：
 \[
-    U(c)=\log c_{0}+\tfrac12(\log c_{a}+\log c_{b})
+    U(c)=\log c_{0}+\tfrac12(\log c_{1a}+\log c_{1b})
 \]
 
 求均衡状态价格、消费配置和证券净交易量。
@@ -643,11 +792,11 @@ $z$ 的各分量是各期、各状态商品的总超额需求。按当期价格�
 两只状态证券分别在状态 $a$ 和 $b$ 支付一单位消费品。以 0 期消费品为计价单位，状态价格为 $\phi=[\phi_a,\phi_b]^{\mathsf T}$，禀赋 $e$ 的现值为 $w=\hat\phi^{\mathsf T}e$，其中 $\hat\phi=[1,\phi_a,\phi_b]^{\mathsf T}$。效用随消费增加，最优计划会用尽这笔财富。对数效用还要求三个消费量都严格为正。
 \[
     \begin{aligned}
-        \max_{c}\ &\log c_{0}+\tfrac12(\log c_{a}+\log c_{b})\\
+        \max_{c}\ &\log c_{0}+\tfrac12(\log c_{1a}+\log c_{1b})\\
         \mathrm{s.t.}\quad &
         \left\{\begin{aligned}
-            c_{0}+\phi_{a}c_{a}+\phi_{b}c_{b}&=w,\\
-            c_{0},c_{a},c_{b}&>0.
+            c_{0}+\phi_{a}c_{1a}+\phi_{b}c_{1b}&=w,\\
+            c_{0},c_{1a},c_{1b}&>0.
         \end{aligned}\right.
     \end{aligned}
 \]
@@ -655,11 +804,11 @@ $z$ 的各分量是各期、各状态商品的总超额需求。按当期价格�
 由\WJRef{ex:wj-three-3}{例~}，最优消费为
 \[
     c_{k,0}^{*}=\tfrac12 w_{k},\qquad
-    c_{k,a}^{*}=\tfrac14\frac{w_{k}}{\phi_{a}},\qquad
-    c_{k,b}^{*}=\tfrac14\frac{w_{k}}{\phi_{b}},\qquad k=1,2
+    c_{k,1a}^{*}=\tfrac14\frac{w_{k}}{\phi_{a}},\qquad
+    c_{k,1b}^{*}=\tfrac14\frac{w_{k}}{\phi_{b}},\qquad k=1,2
 \]
 
-在状态价格 $\phi_{a},\phi_{b}$ 下，参与者按禀赋市值计的财富为 $w_{k}=e_{k,0}+\phi_{a}e_{k,a}+\phi_{b}e_{k,b}$（0 期消费品价格为 $1$）。代入禀赋 $(100;0,0)$ 与 $(0;200,50)$：
+在状态价格 $\phi_{a},\phi_{b}$ 下，参与者按禀赋市值计的财富为 $w_{k}=e_{k,0}+\phi_{a}e_{k,1a}+\phi_{b}e_{k,1b}$（0 期消费品价格为 $1$）。代入禀赋 $[100,0,0]^{\mathsf T}$ 与 $[0,200,50]^{\mathsf T}$：
 \[
     w_{1}=100+0\cdot\phi_{a}+0\cdot\phi_{b}=100,\qquad
     w_{2}=0+200\phi_{a}+50\phi_{b}=200\phi_{a}+50\phi_{b}.
@@ -681,34 +830,44 @@ $z$ 的各分量是各期、各状态商品的总超额需求。按当期价格�
     4\phi_{a}+\phi_{b}=2.
 \]
 
-\textbf{第 1 期状态 $a$ 商品市场出清}（状态 $a$ 下总消费 $200$）。由 $c_{k,a}^{*}=\tfrac14 w_{k}/\phi_{a}$，
+\textbf{第 1 期状态 $a$ 商品市场出清}（状态 $a$ 下总消费 $200$）。由 $c_{k,1a}^{*}=\tfrac14 w_{k}/\phi_{a}$，
 \[
-    c_{1,a}^{*}+c_{2,a}^{*}=\tfrac{w_{1}}{4\phi_{a}}+\tfrac{w_{2}}{4\phi_{a}}
+    c_{1,1a}^{*}+c_{2,1a}^{*}=\tfrac{w_{1}}{4\phi_{a}}+\tfrac{w_{2}}{4\phi_{a}}
     =\frac{w_{1}+w_{2}}{4\phi_{a}}=200
     \quad\Longrightarrow\quad w_{1}+w_{2}=800\phi_{a}.
 \]
 
 与 $w_{1}+w_{2}=200$ 联立得 $\phi_{a}=\dfrac14$，从而 $\phi_{b}=1$。当期和状态 $a$ 已经出清，且 $\phi_b>0$，由 Walras 法则，状态 $b$ 也出清。将价格和总财富代回状态 $b$ 的消费式，可直接核验
 \[
- c_{1,b}^{*}+c_{2,b}^{*}
+ c_{1,1b}^{*}+c_{2,1b}^{*}
  =\frac{w_1+w_2}{4\phi_b}=\frac{200}{4\cdot 1}=50.
 \]
+
+也可联立两个未来状态的出清式。将两人的需求按状态加总，得到
+\[
+ \frac{w_1+w_2}{4\phi_a}=200,\qquad
+ \frac{w_1+w_2}{4\phi_b}=50.
+\]
+
+两式都能解出 $w_1+w_2$，所以 $800\phi_a=200\phi_b$，即 $\phi_b=4\phi_a$。把这层关系代入 $w_1+w_2=100+200\phi_a+50\phi_b$，得 $100+400\phi_a=800\phi_a$，仍有 $\phi_a=1/4$、$\phi_b=1$。未来两市场出清后，当期商品市场由 Walras 法则出清。
 
 此时 $w_{1}=w_{2}=100$，最优消费为
 \[
     \begin{aligned}
         c_{1,0}^{*}=c_{2,0}^{*}&=50\\
-        c_{1,a}^{*}=c_{2,a}^{*}&=100\\
-        c_{1,b}^{*}=c_{2,b}^{*}&=25
+        c_{1,1a}^{*}=c_{2,1a}^{*}&=100\\
+        c_{1,1b}^{*}=c_{2,1b}^{*}&=25
     \end{aligned}
 \]
 
-由\WJEqRef{eq:wj-three-mrs}{内点最优条件~}，每个人在最优消费计划上的跨期边际替代率应等于相应的状态价格。本例中，未来状态 $\omega$ 的边际效用为 $1/(2c_{k,\omega}^*)$，当期边际效用为 $1/c_{k,0}^*$，两者之比为 $m_{k,\omega}=c_{k,0}^*/(2c_{k,\omega}^*)$。对 $k=1,2$，分别代入两个状态的消费量，得到
+两人的禀赋构成不同，但在均衡价格下算出的财富相同。由于偏好相同、各自的最优解唯一，两人在同一个价值预算集上选出了相同的消费计划。
+
+由\WJEqRef{eq:wj-three-mrs}{内点最优条件~}，每个人在最优消费计划上的跨期边际替代率应等于相应的状态价格。本例中，未来状态 $\omega$ 的边际效用为 $1/(2c_{k,1\omega}^*)$，当期边际效用为 $1/c_{k,0}^*$，两者之比为 $m_{k,\omega}=c_{k,0}^*/(2c_{k,1\omega}^*)$。对 $k=1,2$，分别代入两个状态的消费量，得到
 \[
  \begin{aligned}
- m_{k,a}&=\frac{1/(2c_{k,a}^*)}{1/c_{k,0}^*}
+ m_{k,a}&=\frac{1/(2c_{k,1a}^*)}{1/c_{k,0}^*}
  =\frac{50}{2\times100}=\frac14=\phi_a,\\
- m_{k,b}&=\frac{1/(2c_{k,b}^*)}{1/c_{k,0}^*}
+ m_{k,b}&=\frac{1/(2c_{k,1b}^*)}{1/c_{k,0}^*}
  =\frac{50}{2\times25}=1=\phi_b.
  \end{aligned}
 \]
@@ -734,16 +893,16 @@ $z$ 的各分量是各期、各状态商品的总超额需求。按当期价格�
 % 来源：教材印刷第 44 页、PPT 第 22 页。逐证券推导、价差模型及数字例子为讲义补充。
 \WJEqRef{eq:wj-three-common-mrs}{式~} 中，参与者可以按同一个价格自由买卖每个状态的单位支付。证券缺失会限制哪些消费转移可以实现，买卖价差则会改变这种转移的成本。
 
-\textbf{证券缺失与可复制的支付。}设第 $n$ 只证券的当期价格为 $S_n$，未来各状态的支付向量为 $x_n$，所有证券的支付向量构成矩阵 $X$。净买入量每增加一份，当期消费减少 $S_n$，未来消费向量增加 $x_n$。沿用前面交易推导的链式法则，效用对该证券净买入量的变化率为
+\textbf{证券缺失与可复制的支付。}设第 $n$ 只证券的当期价格为 $S_n$，未来各状态的支付向量为 $X_{\cdot,n}$，所有证券的支付向量构成矩阵 $X$。净买入量每增加一份，当期消费减少 $S_n$，未来消费向量增加 $X_{\cdot,n}$。沿用前面交易推导的链式法则，效用对该证券净买入量的变化率为
 \[
- -S_n\partial_0U_k+\sum_{\omega=1}^{\Omega}x_{\omega n}\partial_\omega U_k
- =\partial_0U_k\bigl(x_n^{\mathsf T}m_k-S_n\bigr),
+ -S_n\partial_0U_k+\sum_{\omega=1}^{\Omega}x_{\omega,n}\partial_\omega U_k
+ =\partial_0U_k\bigl(X_{\cdot,n}^{\mathsf T}m_k-S_n\bigr),
  \qquad m_k=[m_{k,1},\ldots,m_{k,\Omega}]^{\mathsf T}.
 \]
 
-在无价差、消费为内点且持仓可自由调整时，净买入量可以略增或略减。最优时上述导数为零。由于 $\partial_0U_k>0$，每只证券都满足 $x_n^{\mathsf T}m_k=S_n$，合起来就是 $X^{\mathsf T}m_k=S$。因此，两位参与者的估值差满足 $X^{\mathsf T}(m_k-m_{k'})=0$，即他们对每只可交易证券及其组合的支付估值都相同。
+在无价差、消费为内点且持仓可自由调整时，净买入量可以略增或略减。最优时上述导数为零。由于 $\partial_0U_k>0$，每只证券都满足 $X_{\cdot,n}^{\mathsf T}m_k=S_n$，合起来就是 $X^{\mathsf T}m_k=S$。因此，两位参与者的估值差满足 $X^{\mathsf T}(m_k-m_{k'})=0$，即他们对每只可交易证券及其组合的支付估值都相同。
 
-由\WJRef{sec:wj-three-rank}{第~}[~节（完全性的判别）]的行满秩判据，若 $X$ 行满秩，每个状态的单位支付 $\mathbf e_\omega$ 都能由某个证券组合 $h$ 复制，即 $Xh=\mathbf e_\omega$。两人对该组合的估值相同，就意味着 $\mathbf e_\omega^{\mathsf T}(m_k-m_{k'})=0$，也就是对状态 $\omega$ 的消费估值相同。
+两人的估值差与 $X$ 的每一列都正交。按\WJRef{sec:wj-three-rank}{第~}[~节（完全性的判别）]，若 $X$ 行满秩，这些列张成整个状态支付空间，估值差只能为零。换言之，每个单位状态支付 $\mathbf 1_\omega$ 都可以复制，对可交易组合的估值相同就推出逐状态的估值相同。
 
 例如，若只有一只在两个状态都支付 $1$ 的债券，且价格为 $1$，两人的跨期边际替代率可以分别是 $[0.4,0.6]^{\mathsf T}$ 和 $[0.6,0.4]^{\mathsf T}$。两人对这只债券的估值都是 $1$，但对各状态单独消费的估值不同。交易这只债券只会同时改变两个状态的消费，因而这项交易工具无法消除逐状态的估值差异。
 
@@ -775,21 +934,21 @@ $z$ 的各分量是各期、各状态商品的总超额需求。按当期价格�
 
 % 来源：教师 PPT 第 28 页、教材第 42 页式 (3.9) 及第 56—57 页的一价定律与定价公式。
 \subsubsection{状态价格与证券定价}
-记 $S_n$ 为第 $n$ 只证券每份在第 0 期的价格，以当期消费品计量。它在未来各状态的支付组成向量 $x_n=[x_{1n},\ldots,x_{\Omega n}]^{\mathsf T}$。
+记 $S_n$ 为第 $n$ 只证券每份在第 0 期的价格，以当期消费品计量。它在未来各状态的支付组成列向量 $X_{\cdot,n}=[x_{1,n},\ldots,x_{\Omega,n}]^{\mathsf T}$。
 
-在完全的状态证券市场中，对每个状态 $\omega$ 持有 $x_{\omega n}$ 份相应的阿罗证券，就能复制该证券在所有状态的支付。这 $x_{\omega n}$ 份阿罗证券的当期成本为 $\phi_\omega x_{\omega n}$。在无摩擦市场中，由一价定律，相同的未来支付具有相同的当期价格，因此
+在完全的状态证券市场中，对每个状态 $\omega$ 持有 $x_{\omega,n}$ 份相应的阿罗证券，就能复制该证券在所有状态的支付。这 $x_{\omega,n}$ 份阿罗证券的当期成本为 $\phi_\omega x_{\omega,n}$。在无摩擦市场中，由一价定律，相同的未来支付具有相同的当期价格，因此
 \[
- S_n=\underbrace{\sum_{\omega=1}^{\Omega}\phi_\omega x_{\omega n}}_{\text{复制组合的成本}}
- =\phi^{\mathsf T}x_n.
+ S_n=\underbrace{\sum_{\omega=1}^{\Omega}\phi_\omega x_{\omega,n}}_{\text{按状态价格加权的支付现值}}
+ =\phi^{\mathsf T}X_{\cdot,n}.
 \]
 
 由\WJEqRef{eq:wj-three-common-mrs}{内点均衡条件~}，参与者 $k$ 的跨期边际替代率 $m_{k,\omega}$ 等于状态价格 $\phi_\omega$。将这一关系逐状态代入定价式，得到
 \[
- S_n=\sum_{\omega=1}^{\Omega}\phi_\omega x_{\omega n}
- =\underbrace{\sum_{\omega=1}^{\Omega}m_{k,\omega}x_{\omega n}}_{\text{按参与者 }k\text{ 的边际估值计价}}.
+ S_n=\sum_{\omega=1}^{\Omega}\phi_\omega x_{\omega,n}
+ =\underbrace{\sum_{\omega=1}^{\Omega}m_{k,\omega}x_{\omega,n}}_{\text{按参与者 }k\text{ 的边际估值计价}}.
 \]
 
-因此，按市场上的复制成本计价，和按任一参与者在均衡点对各状态支付的边际估值计价，得到的是同一个证券价格。状态价格综合反映偏好、状态概率与资源稀缺性。
+复制与一价定律给出证券价格。在内点均衡中，个人最优条件又使各人对单位状态支付的边际估值等于状态价格，因此按任一参与者的边际估值计价会得到同一结果。下面从个人最优与市场出清出发，证明这组价格支持的资源配置具有效率。证明直接比较可行配置的预算成本，也适用于角点消费。
 
 \subsection{均衡配置的效率}
 \label{sec:wj-three-welfare}
@@ -846,16 +1005,17 @@ Pareto 效率排除了使所有人不受损、至少一人受益的进一步调�
  \item 每个状态的阿罗证券提供该状态下的一单位支付，全部阿罗证券构成的支付矩阵为单位阵。
  \item 无套利时状态价格严格为正；它是或有消费的价格，实际概率则衡量状态发生的可能性。
  \item 完全市场能够复制全部状态支付。有限维、可自由组合时，完全性等价于支付矩阵行满秩。
- \item 给定价格与财富，个人先在预算集内优化；内点最优时，边际替代率等于状态价格。
+ \item 未来禀赋可用阿罗证券复制。将其市值与当期禀赋加总，得到参与者的财富。用相同价格计量消费支出，就得到价值预算约束。个人在该预算集内选择最优消费，内点最优时跨期边际替代率等于状态价格。
  \item 均衡同时满足个人最优与逐状态市场出清。在相应存在条件下，完全市场具有竞争均衡；在可微、内点条件下，各人的边际替代率一致。
  \item 第一福利定理说明均衡配置 Pareto 最优，将状态证券的交易与资源配置效率联系起来。
 \end{enumerate}
 \end{tcolorbox}
 
-% Arrow（1964），印刷页 91--96。
+% Arrow（1964），印刷页 91--96；Debreu（1959）《价值理论》第 7 章。
 \begin{tcolorbox}[knowledge,breakable=false,title={参考文献与本章贡献}]
 \begin{itemize}
  \item \textbf{Arrow（1964）}说明投资者可以先通过状态证券安排各状态下的购买力，待状态实现后再交易商品。在论文的条件下，这种安排可以实现最优风险分担。本章用只在指定状态支付的证券，把这一机制写成状态价格、预算约束和市场出清条件。
+ \item \textbf{Debreu（1959）}把交付日期与交付所依赖的事件纳入商品定义。本章的价值预算将当期消费品与各未来状态的消费品按各自价格计值，延续了\WJLink{chap:wj-two}{第二章}对状态商品的描述。
 \end{itemize}
 \end{tcolorbox}
 
