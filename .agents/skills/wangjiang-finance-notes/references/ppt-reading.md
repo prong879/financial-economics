@@ -2,7 +2,7 @@
 
 ## 共用核对版本：课件 PDF
 
-优先直接查看用户提供或项目已有的课件 PDF。第七讲为 `references/金融经济学/金融经济学_第7章 风险厌恶.pdf`，共 32 页；2026-11-06 抽查中文正文、图形和公式页可读。整章检查仍须逐页核对实际内容。用户提供的 PDF 是阅读入口，不要求每次打开 PPT 或重做导出；只有 PDF 缺页、显示异常、内容有疑点或需要动画与备注时才追查原稿。
+优先直接查看用户提供或项目已有的课件 PDF。第七讲为 `references/夏晖课件/第07章_风险厌恶.pdf`，共 32 页；2026-11-06 抽查中文正文、图形和公式页可读。整章检查仍须逐页核对实际内容。用户提供的 PDF 是阅读入口，不要求每次打开 PPT 或重做导出；只有 PDF 缺页、显示异常、内容有疑点或需要动画与备注时才追查原稿。
 
 没有可用课件 PDF 时，优先用原生 PowerPoint 本地导出为 PDF，检查合格后作为后续会话共用的页面核对版本。原 PPT 保留，用于核查动画顺序、备注、重叠对象或转换疑点。已知源 PPT 更新而 PDF 未更新时重新导出，不继续沿用旧缓存。
 
@@ -21,7 +21,7 @@
 
 ```sh
 python3 .agents/skills/wangjiang-finance-notes/scripts/render_ppt_readable.py \
-  'references/金融经济学/金融经济学_第7章 风险厌恶.pptx' \
+  'references/夏晖课件/第07章_风险厌恶.pptx' \
   --outdir tmp/pdfs/ppt-readable
 pdftoppm -f 12 -l 12 -scale-to 1600 -png \
   'tmp/pdfs/ppt-readable/金融经济学_第7章 风险厌恶.pdf' \

@@ -118,7 +118,7 @@ python3 tools/latex/export-wj-homework.py --prepare-only
 
 ## 本地参考资料
 
-教材、参考答案 PDF、勘误 Word、熊和平原图和历史参考题库归入本地 `references/`，不纳入 Git。生成 PDF、图片和缓存同样不纳入仓库。
+教材、课件、论文、熊和平原图、小组讲义、课程笔记和历史题库按用途存放在本地 `references/`。目录、文献对应章节和扫描来源见[参考资料索引](docs/参考资料索引.md)。`references/`、生成 PDF、图片和缓存均由 Git 忽略。
 正式文档编译不读取这些参考资料；需要核对题目时再使用本地原件。
 
 已从 dk431 补迁金融经济学及必要依赖的 31 个历史提交，保留作者、时间、提交说明和改名前路径。原初始化提交仍保留；详见 [历史补迁记录](docs/history-import.md) 和 [提交对应表](docs/history-commit-map.tsv)。迁移只验证文件完整性和编译可复现性，不代表重新核验每道题的内容。
