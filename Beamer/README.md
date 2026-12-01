@@ -42,7 +42,7 @@
 
 正文与补充阅读按讲义标题分帧，独立图块连同图注放在专页并限制整体高度。参考文献位于习题前。修改讲义后重新构建即可更新课件，不直接编辑 `frames/` 内的生成稿。
 
-用 `build-dual.sh --parallel` 可同时构建教师版和学生留白版。只构建学生留白版：
+用 `build-dual.sh --parallel` 或 Cursor 的 `latexmk (xelatex，Beamer 师生双版)` 配方可同时构建教师版和学生留白版。只构建学生留白版：
 
     tools/latex/build-dual.sh --student-blank Beamer/第12—14讲_均值方差偏好_CAPM与APT.tex output/Beamer build/Beamer/第12—14讲_均值方差偏好_CAPM与APT
 

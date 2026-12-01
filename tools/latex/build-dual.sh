@@ -19,8 +19,9 @@ if (( $# != 3 )); then
 fi
 
 doc_path=$1
-out_dir=$2
-aux_dir=$3
+# LaTeX Workshop 从带选项名的路径参数识别 PDF 和 SyncTeX 目录。
+out_dir=${2#-outdir=}
+aux_dir=${3#-auxdir=}
 doc_name=${doc_path:t:r}
 student_aux_dir="$aux_dir/student"
 latexmk_bin=/Library/TeX/texbin/latexmk
@@ -30,17 +31,17 @@ project_root=${0:A:h:h:h}
 # 王江讲义、单章预览和配套课件共用学生留白版。
 is_beamer=false
 [[ ${doc_path:A:h} != "$project_root/Beamer" ]] || is_beamer=true
-student_suffix=student_version
+student_blank=false
 case ${doc_path:A} in
     "$project_root/金融经济学_王江_讲义及习题.tex"|"$project_root/Beamer/第12—14讲_均值方差偏好_CAPM与APT.tex"|*/wj-ch[0-9][0-9]-preview.tex)
-        student_suffix=student
+        student_blank=true
         student_aux_dir="$aux_dir/student-blank"
         ;;
 esac
-if [[ $mode == student-blank && $student_suffix != student ]]; then
+if [[ $mode == student-blank && $student_blank == false ]]; then
     print -u2 "--student-blank 仅支持王江讲义、单章预览和第 12—14 讲 Beamer。"
     exit 2
-elif [[ $is_beamer == true && $student_suffix != student ]]; then
+elif [[ $is_beamer == true && $student_blank == false ]]; then
     mode=teacher
 fi
 
@@ -78,7 +79,7 @@ if [[ $mode == teacher ]]; then
 fi
 
 student_hook=''
-if [[ $student_suffix == student ]]; then
+if [[ $student_blank == true ]]; then
     student_hook='\def\WJStudentBlank{}'
 fi
 if [[ $is_beamer == false ]]; then
@@ -90,7 +91,7 @@ student_args=(
     "${common_args[@]}"
     "-pretex=$student_hook"
     -usepretex
-    "-jobname=${doc_name}_${student_suffix}"
+    "-jobname=${doc_name}_student"
     "-outdir=$out_dir"
     "-auxdir=$student_aux_dir"
     "$doc_path"
@@ -127,4 +128,4 @@ if (( teacher_status || student_status )); then
 fi
 
 print -r -- "教师版 $out_dir/$doc_name.pdf"
-print -r -- "学生版 $out_dir/${doc_name}_${student_suffix}.pdf"
+print -r -- "学生版 $out_dir/${doc_name}_student.pdf"

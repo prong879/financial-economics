@@ -37,22 +37,22 @@ python3 tools/latex/preview-wj-chapter.py 3
 python3 tools/latex/preview-wj-chapter.py 3 --dual
 ```
 
-默认输出教师版。需要看题面、答案隐藏或学生版留白时加 `--dual`。预览从正式主文件读取导言区，并加载该章及其引用的习题和图。生成的入口与缓存位于 `build/wj-preview/`，PDF 位于 `output/wj-preview/`，按章分目录。连续修改同一章时复用目录。多个会话同时预览同一章时，给各会话不同的 `--work-dir`，并在各自后续轮次复用。
+默认输出教师版。需要看题面、答案隐藏或学生版留白时加 `--dual`。预览从正式主文件读取导言区，并加载该章及其引用的习题和图。入口和缓存按章放在 `build/wj-preview/`，预览 PDF 统一放在 `output/preview/`，以文件名区分章节。连续修改同一章时复用目录。多个会话同时预览同一章时，给各会话不同的 `--work-dir`，并在各自后续轮次复用。
 
 预览从该章开始排页，省略全书前置页与其他章节。指向省略章节的引用可能显示 `??`，应确认目标确在其他章节。章内未定义或重复标签、缺字和排版错误仍需处理。若用户也要看单章，在 Cursor 另开该预览 PDF 标签页，后续构建写回同一路径。需要全书页码、目录、跨章编号或链接落点时，使用完整入口。
 
 ## Cursor 预览与完整验收
 
-全书阅读标签页对应 `output/金融经济学_王江_讲义及习题.pdf`。在 Cursor 保存源码时沿用 LaTeX Workshop 的 `onSave`。Codex 修改可见内容后，默认用第一条命令更新同路径 PDF，并核对本轮改动已出现在其中。Cursor 已在编同一份 PDF 时先等该构建完成，确认它使用的是本轮源码。需要正式双版验收时用第二条命令。
+全书阅读标签页对应 `output/handouts/金融经济学_王江_讲义及习题.pdf`。在 Cursor 保存源码时沿用 LaTeX Workshop 的 `onSave`。Codex 修改可见内容后，默认用第一条命令更新同路径 PDF，并核对本轮改动已出现在其中。Cursor 已在编同一份 PDF 时先等该构建完成，确认它使用的是本轮源码。需要正式双版验收时用第二条命令。
 
 ```sh
-tools/latex/build-dual.sh --teacher 金融经济学_王江_讲义及习题.tex output build/金融经济学_王江_讲义及习题
-tools/latex/build-dual.sh --parallel 金融经济学_王江_讲义及习题.tex output build/金融经济学_王江_讲义及习题
+tools/latex/build-dual.sh --teacher 金融经济学_王江_讲义及习题.tex output/handouts build/金融经济学_王江_讲义及习题
+tools/latex/build-dual.sh --parallel 金融经济学_王江_讲义及习题.tex output/handouts build/金融经济学_王江_讲义及习题
 ```
 
 以上两条命令共用教师版缓存，并按辅助目录互斥。前一轮完成后，后续构建才由 latexmk 判断是否需要重编。并行模式分别保留两版日志和辅助文件，两版都成功时才报告双版构建成功。默认串行调用仍可用。定稿验收前确认磁盘源码与交付范围一致。有并行编辑或只验证拟提交改动时，使用相应源码快照及独立的输出和辅助目录。涉及仅习题模式时，按项目 README 的命令另验。
 
-项目的 `.vscode/settings.json` 按入口相对于仓库根目录的位置设置 LaTeX Workshop 的输出和辅助目录。讲义仍使用 `output/` 和 `build/<主文档名>/`，Beamer 使用 `output/Beamer/` 和 `build/Beamer/<课件名>/`。XeLaTeX recipe 从仓库根目录运行构建脚本，与终端使用相同路径。讲义学生版使用独立缓存。
+项目的 `.vscode/settings.json` 让讲义和 Beamer 的配方各自显式传入输出目录。讲义使用 `output/handouts/` 和 `build/<主文档名>/`，Beamer 使用 `output/Beamer/` 和 `build/Beamer/<课件名>/`。LaTeX Workshop 按对应配方的构建参数定位 PDF。讲义学生版使用独立缓存。
 
 ## 图源与缓存
 
@@ -69,7 +69,7 @@ tools/latex/build-dual.sh --parallel 金融经济学_王江_讲义及习题.tex 
 ```sh
 mkdir -p tmp/pdfs/wj-review
 pdftoppm -f 6 -l 7 -scale-to 1500 -png \
-  output/wj-preview/wj-ch03-preview/wj-ch03-preview.pdf tmp/pdfs/wj-review/ch03
+  output/preview/wj-ch03-preview.pdf tmp/pdfs/wj-review/ch03
 ```
 
 检查公式、框、图、页边界与学生版留白。涉及目录、编号或跳转时，在对应完整 PDF 检查显示结果和链接落点。报告实际渲染页、构建模式、已知警告及正式成品的刷新状态。

@@ -15,8 +15,10 @@ my $existing_texinputs = $ENV{'TEXINPUTS'} // '';
 $ENV{'TEXINPUTS'} = "$project_texmf:$existing_texinputs";
 
 # 按入口设置默认输出位置。显式 -outdir / -auxdir 仍可覆盖。
-$out_dir = "$project_dir/output";
+$out_dir = "$project_dir/output/preview";
 $aux_dir = "$project_dir/build";
+my $wj_handout = encode_utf8('金融经济学_王江_讲义及习题.tex');
+my $xhp_handout = encode_utf8('金融经济学_熊和平_习题.tex');
 my $course_slides = encode_utf8('第12—14讲_均值方差偏好_CAPM与APT.tex');
 my @sources = grep { !/^-/ && /\.tex\z/ } @ARGV;
 if (@sources == 1) {
@@ -24,20 +26,22 @@ if (@sources == 1) {
     my $name = basename($source);
     $name =~ s/\.tex\z//;
     if (dirname($source) eq "$project_dir/Beamer") {
-        $out_dir .= "/Beamer";
+        $out_dir = "$project_dir/output/Beamer";
         $aux_dir .= "/Beamer/$name";
         if (basename($source) eq $course_slides) {
             system('python3', "$project_dir/tools/latex/sync-handout.py") == 0
                 or die "Beamer frame generation failed\n";
         }
     } else {
+        if ($source eq "$project_dir/$wj_handout" || $source eq "$project_dir/$xhp_handout") {
+            $out_dir = "$project_dir/output/handouts";
+        }
         $aux_dir .= "/$name";
     }
 }
 make_path($out_dir, $aux_dir);
 
 # 记录独立图的共用样式与字体。图面代码由 Memoize 自己校验。
-my $wj_handout = encode_utf8('金融经济学_王江_讲义及习题.tex');
 my $is_wj_build = sub {
     my ($source) = @_;
     my $name = basename($source);

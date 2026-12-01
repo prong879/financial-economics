@@ -4,7 +4,7 @@
 
 - 候选样式：`tex/_shared/wj-tree-styles.tex`。
 - 可编译示例：`tools/latex/examples/wj-tree-design.tex`。
-- 本地预览：`output/wj-tree-design.pdf`，共两页，已编译及渲染检查，无编译警告。
+- 本地预览：`output/preview/wj-tree-design.pdf`，共两页，已编译及渲染检查，无编译警告。
 - 本轮只新增样式、设计示例和此说明，未改正式讲义入口、章节或习题。正式接入由“检查并修正章节公式空行”会话负责。
 
 ## 单期状态树
@@ -37,5 +37,5 @@
 独立示例的构建命令（项目根目录）：
 
 ```sh
-latexmk -xelatex -interaction=nonstopmode -halt-on-error -outdir=output -auxdir=build/wj-tree-design tools/latex/examples/wj-tree-design.tex
+latexmk -xelatex -interaction=nonstopmode -halt-on-error tools/latex/examples/wj-tree-design.tex
 ```

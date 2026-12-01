@@ -30,7 +30,7 @@ def main():
     name = f"wj-ch{chapter_number}-preview"
     if args.work_dir is None:
         aux_dir = root / "build" / "wj-preview" / name
-        out_dir = root / "output" / "wj-preview" / name
+        out_dir = root / "output" / "preview"
     else:
         work_dir = args.work_dir.resolve()
         aux_dir = work_dir / "aux" / name

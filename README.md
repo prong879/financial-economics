@@ -61,21 +61,25 @@ latexmk -xelatex 金融经济学_王江_讲义及习题.tex
 latexmk -xelatex 金融经济学_熊和平_习题.tex
 ```
 
-讲义 PDF 写入 `output/`，中间文件写入 `build/<主文档名>/`。从根目录编译 `Beamer/` 的课件时，PDF 写入 `output/Beamer/`，中间文件写入 `build/Beamer/<课件名>/`。课件入口见 [Beamer 构建说明](Beamer/README.md)。
+讲义 PDF 写入 `output/handouts/`，中间文件写入 `build/<主文档名>/`。从根目录编译 `Beamer/` 的课件时，PDF 写入 `output/Beamer/`，中间文件写入 `build/Beamer/<课件名>/`。课件入口见 [Beamer 构建说明](Beamer/README.md)。
+
+输出目录按产物类型分一层。两套教材及不同版本共用 `output/handouts/`。单章与示例预览在 `output/preview/`，精选作业在 `output/assignments/`，单独导出的图形和核对记录分别在 `output/figures/` 和 `output/audit/`。如有同名 SyncTeX 文件，与 PDF 一起保存。
+
+Cursor 的 XeLaTeX 讲义配方也写入 `output/handouts/`。LaTeX Workshop 根据本次编辑器构建记录定位 PDF。重新打开工作区后，可以先运行一次对应配方，或直接打开目标目录中的 PDF。
 
 教师版和学生版（脚本需要 zsh，并使用 macOS 上的 `/Library/TeX/texbin/latexmk`）：
 
 ```sh
-tools/latex/build-dual.sh 金融经济学_王江_讲义及习题.tex output build/金融经济学_王江_讲义及习题
-tools/latex/build-dual.sh 金融经济学_熊和平_习题.tex output build/金融经济学_熊和平_习题
+tools/latex/build-dual.sh 金融经济学_王江_讲义及习题.tex output/handouts build/金融经济学_王江_讲义及习题
+tools/latex/build-dual.sh 金融经济学_熊和平_习题.tex output/handouts build/金融经济学_熊和平_习题
 ```
 
-王江讲义和单章双版预览的学生版使用 `_student.pdf` 后缀。每个 `solution` 显示“证明”或“解答”等标题，标题和书写区的总高度按 `blank-vsep` 设置，缺省为 `5\baselineskip`。
+两套讲义和单章双版预览的学生版统一使用 `_student.pdf` 后缀。王江的学生留白版中，每个 `solution` 显示“证明”或“解答”等标题，标题和书写区的总高度按 `blank-vsep` 设置，缺省为 `5\baselineskip`。
 
 只构建王江学生留白版：
 
 ```sh
-tools/latex/build-dual.sh --student-blank 金融经济学_王江_讲义及习题.tex output build/金融经济学_王江_讲义及习题
+tools/latex/build-dual.sh --student-blank 金融经济学_王江_讲义及习题.tex output/handouts build/金融经济学_王江_讲义及习题
 ```
 
 王江仅习题版：
@@ -97,12 +101,12 @@ python3 tools/latex/export-wj-homework.py 6:1,3 7:4,5
 python3 tools/latex/export-wj-homework.py --prepare-only
 ```
 
-脚本每次读取当前章节源码，复用正式入口的字体和排版定义。精选版连续排版、无页眉文字，标题仅保留章节名称；题干、原题号及星号与解答原文一并保留。PDF 写入 `output/pdf/`，生成入口与缓存写入 `build/作业精选/`，均不纳入 Git。脚本也可从其他工作目录通过绝对路径调用。
+脚本每次读取当前章节源码，复用正式入口的字体和排版定义。精选版连续排版、无页眉文字，标题仅保留章节名称；题干、原题号及星号与解答原文一并保留。PDF 写入 `output/assignments/`，生成入口与缓存写入 `build/作业精选/`，均不纳入 Git。脚本也可从其他工作目录通过绝对路径调用。
 
 默认输出：
 
-- `output/pdf/王江_第6章_作业解答_1-2-3.pdf`
-- `output/pdf/王江_第7章_作业解答_1-4-5.pdf`
+- `output/assignments/王江_第6章_作业解答_1-2-3.pdf`
+- `output/assignments/王江_第7章_作业解答_1-4-5.pdf`
 
 更新章节解答后，重新运行脚本即可更新这两份文件。
 

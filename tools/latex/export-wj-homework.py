@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 MAIN = ROOT / "金融经济学_王江_讲义及习题.tex"
 CHAPTER_DIR = ROOT / "tex/金融经济学_王江"
 BUILD_DIR = ROOT / "build/作业精选"
-OUTPUT_DIR = ROOT / "output/pdf"
+OUTPUT_DIR = ROOT / "output/assignments"
 DEFAULT_SELECTIONS = ["6:1,2,3", "7:1,4,5"]
 BLOCK = re.compile(
     r"^[ \t]*\\begin\{problem\}\s*\\problemno\{([^}]+)\}"

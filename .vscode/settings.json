@@ -1,5 +1,5 @@
 {
-    "latex-workshop.latex.outDir": "%WORKSPACE_FOLDER%/output/%RELATIVE_DIR%",
+    "latex-workshop.latex.outDir": "%DIR%",
     "latex-workshop.latex.auxDir": "%WORKSPACE_FOLDER%/build/%RELATIVE_DIR%/%DOCFILE%",
     "latex-workshop.latex.tools": [
         {
@@ -20,8 +20,8 @@
                 "%WORKSPACE_FOLDER%/tools/latex/build-dual.sh",
                 "--teacher",
                 "%RELATIVE_DOC%.tex",
-                "%OUTDIR%",
-                "%AUXDIR%"
+                "-outdir=%WORKSPACE_FOLDER%/output/handouts",
+                "-auxdir=%AUXDIR%"
             ],
             "cwd": "%WORKSPACE_FOLDER%"
         },
@@ -32,8 +32,46 @@
                 "%WORKSPACE_FOLDER%/tools/latex/build-dual.sh",
                 "--parallel",
                 "%RELATIVE_DOC%.tex",
-                "%OUTDIR%",
-                "%AUXDIR%"
+                "-outdir=%WORKSPACE_FOLDER%/output/handouts",
+                "-auxdir=%AUXDIR%"
+            ],
+            "cwd": "%WORKSPACE_FOLDER%"
+        },
+        {
+            "name": "latexmk-xelatex-beamer",
+            "command": "/bin/zsh",
+            "args": [
+                "%WORKSPACE_FOLDER%/tools/latex/build-dual.sh",
+                "--teacher",
+                "%RELATIVE_DOC%.tex",
+                "-outdir=%WORKSPACE_FOLDER%/output/Beamer",
+                "-auxdir=%AUXDIR%"
+            ],
+            "cwd": "%WORKSPACE_FOLDER%"
+        },
+        {
+            "name": "latexmk-xelatex-beamer-dual",
+            "command": "/bin/zsh",
+            "args": [
+                "%WORKSPACE_FOLDER%/tools/latex/build-dual.sh",
+                "--parallel",
+                "%RELATIVE_DOC%.tex",
+                "-outdir=%WORKSPACE_FOLDER%/output/Beamer",
+                "-auxdir=%AUXDIR%"
+            ],
+            "cwd": "%WORKSPACE_FOLDER%"
+        },
+        {
+            "name": "latexmk-xelatex-preview",
+            "command": "/Library/TeX/texbin/latexmk",
+            "args": [
+                "-xelatex",
+                "-synctex=1",
+                "-interaction=nonstopmode",
+                "-file-line-error",
+                "-outdir=%WORKSPACE_FOLDER%/output/preview",
+                "-auxdir=%AUXDIR%",
+                "%RELATIVE_DOC%.tex"
             ],
             "cwd": "%WORKSPACE_FOLDER%"
         },
@@ -76,6 +114,24 @@
             "name": "latexmk (xelatex，师生双版)",
             "tools": [
                 "latexmk-xelatex-dual"
+            ]
+        },
+        {
+            "name": "latexmk (xelatex，Beamer)",
+            "tools": [
+                "latexmk-xelatex-beamer"
+            ]
+        },
+        {
+            "name": "latexmk (xelatex，Beamer 师生双版)",
+            "tools": [
+                "latexmk-xelatex-beamer-dual"
+            ]
+        },
+        {
+            "name": "latexmk (xelatex，示例预览)",
+            "tools": [
+                "latexmk-xelatex-preview"
             ]
         },
         {
