@@ -1,0 +1,56 @@
+% !TeX root = ../../../金融经济学_王江_讲义及习题.tex
+% 示例参数 w=R=1、rho=1/2。各面板独立缩放纵轴，在绘图区边界截断曲线。
+\begin{center}
+\begin{minipage}{\linewidth}
+\WJFigureStart{fig:wj-two-budget-utility}%
+\centering
+\begin{tikzpicture}[
+    x=3.1cm,y=1cm,>=Stealth,font=\footnotesize,
+    curve/.style={blue!70!black,very thick,domain=.015:.985,samples=100},
+    guide/.style={gray!80,densely dashed}
+]
+  \pgfmathsetmacro{\optimum}{2/3}
+  \foreach \shift/\heading in {
+      0cm/{（a）效用 $V$},
+      4.15cm/{（b）一阶导数 $V'$},
+      8.30cm/{（c）二阶导数 $V''$}
+  } {
+    \begin{scope}[xshift=\shift]
+      \node at (.5,3.30) {\heading};
+      \draw[->] (0,0)--(1.08,0) node[right] {$c_0$};
+      \draw[->] (0,0)--(0,3.07);
+      \draw[guide] (\optimum,0)--(\optimum,2.83);
+      \node[below] at (0,0) {$0$};
+      \node[below] at (\optimum,0) {$c_0^*$};
+      \node[below] at (1,0) {$w$};
+    \end{scope}
+  }
+  \begin{scope}
+    \clip (0,0) rectangle (1,2.85);
+    \draw[curve,domain=.001:.999,samples=160]
+      plot (\x,{2.70+.90*(ln(\x)+.5*ln(1-\x))});
+    \fill[blue!70!black] (\optimum,{2.70+.90*(ln(\optimum)+.5*ln(1-\optimum))})
+      circle (1.6pt) node[above left] {最高点};
+  \end{scope}
+  \begin{scope}[xshift=4.15cm]
+    \draw[gray] (0,1.42) node[left,inner sep=2pt] {$0$} -- (1,1.42);
+    \begin{scope}
+      \clip (0,0) rectangle (1,2.85);
+      \draw[curve] plot (\x,{1.42+.13*(1/\x-.5/(1-\x))});
+    \end{scope}
+    \fill[blue!70!black] (\optimum,1.42) circle (1.6pt);
+    \node at (.25,2.34) {$V'>0$};
+    \node at (.85,.46) {$V'<0$};
+  \end{scope}
+  \begin{scope}[xshift=8.30cm]
+    \draw[gray] (0,2.70) node[left,inner sep=2pt] {$0$} -- (1,2.70);
+    \begin{scope}
+      \clip (0,0) rectangle (1,2.85);
+      \draw[curve] plot (\x,{2.70-.06*(1/(\x)^2+.5/(1-\x)^2)});
+    \end{scope}
+    \node at (.51,1.25) {$V''<0$};
+  \end{scope}
+\end{tikzpicture}
+\WJFigureCaption{预算线上的效用及其一阶、二阶导数（示例取 $w=R=1$、$\rho=\tfrac12$）}
+\end{minipage}
+\end{center}

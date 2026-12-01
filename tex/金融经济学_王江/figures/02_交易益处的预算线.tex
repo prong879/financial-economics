@@ -1,0 +1,41 @@
+% !TeX root = ../../../金融经济学_王江_讲义及习题.tex
+% 取 R=1/20、rho=1：w=120，w-g=2 sqrt(2000)，两条切线的效用分别为 log 180 和 log 100。
+\WJFigureStart{fig:wj-gains-budget-lines}%
+\centering
+\begin{tikzpicture}[
+    x=.030cm,y=.49cm,>=Stealth,font=\footnotesize,
+    budget/.style={draw=red!70!black,thick},
+    utility/.style={draw=blue!70!black,thick,domain=8:130,samples=100},
+    other level/.style={utility,draw=blue!46!white,thin,densely dashed}
+]
+  \pgfmathsetmacro{\remaining}{2*sqrt(2000)}
+  \coordinate (endowment) at (100,1);
+  \coordinate (optimum) at (60,3);
+  \coordinate (compensated) at ({\remaining/2},{\remaining/40});
+  \draw[->] (0,0)--(137,0) node[right] {$c_0$};
+  \draw[->] (0,0)--(0,6.7) node[above] {$c_1$};
+  \node[below left,inner sep=1.5pt] at (0,0) {$0$};
+  \node[left] at (0,6) {$Rw$};
+  \node[left] at (0,{\remaining/20}) {$R(w-g)$};
+
+  \begin{scope}
+    \clip (0,0) rectangle (130,6.5);
+    \foreach \level in {65,125,150,215}{
+      \draw[other level] plot (\x,{\level/\x});
+    }
+    \draw[utility] plot (\x,{180/\x});
+    \draw[utility] plot (\x,{100/\x});
+  \end{scope}
+
+  \draw[budget] (0,6)--(120,0);
+  \draw[budget,dashed] (0,{\remaining/20})--(\remaining,0);
+  \fill (optimum) circle (1.8pt) node[above right=1pt] {$C^*$};
+  \fill (compensated) circle (1.8pt) node[below left=1pt] {$C^{\prime *}$};
+  \fill (endowment) circle (1.8pt) node[below left=1pt] {$E$};
+  \node[above right,blue!70!black] at (100,1.8) {$U^b(w)$};
+  \node[below left,blue!70!black] at (77,{100/77}) {$U^a$};
+  \node[below] at (\remaining,0) {$w-g$};
+  \node[below] at (120,0) {$w$};
+  \draw[<->,budget] (\remaining,-.80)--(120,-.80) node[midway,below] {$g$};
+\end{tikzpicture}
+\WJFigureCaption{消费平面上的交易益处}

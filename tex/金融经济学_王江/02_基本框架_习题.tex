@@ -6,7 +6,7 @@
 \newcommand{\WJTwoProblem}[2]{\refstepcounter{wjTwoExercise}\label{#1}\problemno{\thewjTwoExercise#2}}
 
 \begin{problem}
-\WJTwoProblem{prob:wj-two-1}{} $U(c)$ 和 $V(c)$ 是两个效用函数，$c\in\mathrm{R}_{+}^{N}$，且 $V(x)=f(U(x))$，其中 $f(\cdot)$ 是一正单调函数。证明这两个效用函数表示了相同的偏好。
+\WJTwoProblem{prob:wj-two-1}{} $U(c)$ 和 $V(c)$ 是两个效用函数，$c\in\mathrm{R}_{+}^{N}$，且 $V(x)=f(U(x))$，其中 $f(\cdot)$ 是一正单调函数。证明\textbf{这两个效用函数表示了相同的偏好}。
 \end{problem}
 \begin{solution}[label-content={证明},blank-type=manual,blank-vsep=9\baselineskip]
 \textbf{正单调变换}是指用严格递增的函数 $f$ 对原效用值作变换。也就是说，对 $f$ 定义域内任意 $u<v$，都有 $f(u)<f(v)$。因此，较大的效用值变换后仍然较大，相等的效用值变换后仍然相等。
@@ -36,7 +36,7 @@
     \end{aligned}
 \]
 
-证明它们满足：不满足性、连续性和凸性。
+证明它们满足：\textbf{不满足性、连续性和凸性}。
 \end{problem}
 \begin{solution}[label-content={证明},blank-type=manual,blank-vsep=9\baselineskip]
 三个效用函数都具有形式 $U(c)=u(c_{0})+\tfrac12\bigl(u(c_{1a})+u(c_{1b})\bigr)$。对数效用要求消费严格为正，幂效用也取正的底数。指数效用在整个实数轴上有定义。为在同一个消费集上比较三种偏好，统一取
@@ -51,7 +51,7 @@
     u(x)=-e^{-ax},\qquad x>0.
 \]
 
-幂效用取 $\gamma\ge 0$ 且 $\gamma\ne 1$，指数效用取 $a>0$。若 $\gamma=1$，幂效用的原式无定义。若 $a=0$，指数效用为常数。在上述参数条件下，一阶导数均为正，二阶导数均非正，其中 $\gamma=0$ 时幂效用为线性函数。
+幂效用取 $\gamma\ge 0$ 且 $\gamma\ne 1$，指数效用取 $a>0$。若 $\gamma=1$，幂效用的原式无定义。若 $a=0$，指数效用为常数。三种单期效用的一阶和二阶导数分别为
 \[
     (\log x)'=\frac1x,\quad (\log x)''=-\frac1{x^{2}},
 \]
@@ -62,6 +62,10 @@
 \[
     (-e^{-ax})'=ae^{-ax},\quad (-e^{-ax})''=-a^{2}e^{-ax}.
 \]
+
+在上述条件下，三种 $u$ 都可微，因而连续。一阶导数为正，说明 $u$ 严格递增。二阶导数非正，说明边际效用不随消费增加而上升，因此 $u$ 是凹函数。例如，幂效用在原式有定义时始终有 $u'(x)>0$，而 $\gamma\ge 0$ 保证 $u''(x)\le 0$。其中 $\gamma=0$ 时边际效用恒定，$\gamma>0$ 时边际效用递减。
+
+三种 $U$ 都是单期效用的正权重加总。具体函数形式已用于检验 $u$ 的性质，下面三问只需分别用到 $u$ 的严格递增性、连续性和凹性，因此可以共用一套证明。
 
 \begin{enumerate}[label=(\alph*)]
     \item 不满足性（喜多厌少）。设 $c,c'\in C$ 且 $c>c'$，即各分量满足 $c_i\ge c_i'$，且至少有一个严格不等式。由 $u$ 严格递增，$u(c_i)\ge u(c_i')$，且至少一项严格较大。各项权重均为正，因此 $U(c)>U(c')$。
@@ -74,7 +78,8 @@
     \[
         \lim_{n\to\infty}u\bigl(c_{i}^{(n)}\bigr)=u\Bigl(\lim_{n\to\infty}c_{i}^{(n)}\Bigr)=u(c_{i}).
     \]
-    $U$ 只是三项 $u$ 的和，极限穿过和式：
+
+    $U$ 是三项单期效用的加权和，故
     \[
         \begin{aligned}
             \lim_{n\to\infty}U\bigl(c^{(n)}\bigr)
@@ -85,23 +90,25 @@
             =U(c).
         \end{aligned}
     \]
+
+    固定基准计划 $b\in C$。由于 $U$ 连续，$U(c^{(n)})\ge U(b)$ 在取极限后仍给出 $U(c)\ge U(b)$，反向不等式也同样成立。因此 $b$ 的上等值集和下等值集在 $C$ 中都是闭集，偏好满足连续性。
+
     \item 凸性。$u$ 是凹函数，故对 $\alpha\in[0,1]$ 与 $c,c'\in C$，
     \[
         u\bigl(\alpha c_{i}+(1-\alpha)c_{i}'\bigr)\ge\alpha u(c_{i})+(1-\alpha)u(c_{i}'),
     \]
-    且凸组合仍在 $C$ 中。因此
+    且凸组合仍在 $C$ 中。逐项按正权重加总，得
     \[
         U\bigl(\alpha c+(1-\alpha)c'\bigr)
-        \ge\alpha U(c)+(1-\alpha)U(c')
-        \ge\min\{U(c),U(c')\}.
+        \ge\alpha U(c)+(1-\alpha)U(c').
     \]
 
-    因此，混合消费计划至少和两者中效用较低的计划一样好，偏好满足凸性。
+    若 $c\succ c'$，则 $U(c)>U(c')$。当 $0<\alpha<1$ 时，右端严格大于 $U(c')$，因此 $\alpha c+(1-\alpha)c'\succ c'$，偏好满足凸性。
 \end{enumerate}
 \end{solution}
 
 \begin{problem}
-\WJTwoProblem{prob:wj-two-3}{} $U(c)=c-\tfrac12 a c^{2}$ 是一可能的效用函数，其中 $c\in\mathrm{R}_{+}$，$a$ 是非负的系数。$U(c)$ 具有不满足性吗？如果不是，那么 $a$ 取什么值和/或 $c$ 在什么范围内时 $U(c)$ 具有不满足性？
+\WJTwoProblem{prob:wj-two-3}{} $U(c)=c-\tfrac12 a c^{2}$ 是一可能的效用函数，其中 $c\in\mathrm{R}_{+}$，$a$ 是非负的系数。$U(c)$ \textbf{具有不满足性}吗？如果不是，那么 \textbf{$a$ 取什么值和/或 $c$ 在什么范围内}时 $U(c)$ 具有不满足性？
 \end{problem}
 \begin{solution}[blank-type=manual,blank-vsep=9\baselineskip]
 由 $U'(c)=1-ac$ 可知，$a=0$ 时 $U(c)=c$ 在整个非负消费域上严格递增。
@@ -155,13 +162,13 @@ $a=0$，$U(c)=c$ & $a>0$，$c\in[0,1/a]$ & $a=1$，$U(\tfrac12)<U(1)>U(3)$
 \end{center}
 证券市场包括证券 1 和 2，它们具有如下的支付向量：$X_{1}=\begin{bmatrix}1 \\ 1 \\ 1\end{bmatrix}$ 以及 $X_{2}=\begin{bmatrix}1 \\ 2 \\ 3\end{bmatrix}$。它们的价格分别为 $S_{1}$ 和 $S_{2}$。
 \begin{enumerate}[label=(\alph*)]
-    \item 描述这个经济的支付空间。
-    \item 写出这个经济的市场结构矩阵 $X$。
-    \item 考虑含有 $\theta_{1}$ 单位的证券 1 和 $\theta_{2}$ 单位的证券 2 的组合。写出这个组合的支付向量。这个组合的价格是多少？
-    \item 假设这个市场中总共有 $K$ 个参与者。每个参与者的禀赋是 1 单位的证券 1 和 2 单位的证券 2。这时的市场组合是什么？市场组合的支付向量是什么？市场组合的总价值是多少？
-    \item 写出市场化支付的集合。
-    \item 如果市场不允许卖空。市场化支付的集合是什么？
-    \item 现在引入新的证券 3，它的支付向量为 $X_{3}=\begin{bmatrix}0 \\ 0 \\ 1\end{bmatrix}$。写出新的市场结构矩阵。在这个市场结构下，市场化支付集合是什么？
+    \item 描述这个经济的\textbf{支付空间}。
+    \item 写出这个经济的\textbf{市场结构矩阵 $X$}。
+    \item 考虑含有 $\theta_{1}$ 单位的证券 1 和 $\theta_{2}$ 单位的证券 2 的组合。写出这个组合的\textbf{支付向量}。这个组合的\textbf{价格}是多少？
+    \item 假设这个市场中总共有 $K$ 个参与者。每个参与者的禀赋是 1 单位的证券 1 和 2 单位的证券 2。这时的\textbf{市场组合}是什么？\textbf{市场组合的支付向量}是什么？\textbf{市场组合的总价值}是多少？
+    \item 写出\textbf{市场化支付的集合}。
+    \item 如果市场\textbf{不允许卖空}，\textbf{市场化支付的集合}是什么？
+    \item 现在\textbf{引入新的证券 3}，它的支付向量为 $X_{3}=\begin{bmatrix}0 \\ 0 \\ 1\end{bmatrix}$。写出\textbf{新的市场结构矩阵}。在这个市场结构下，\textbf{市场化支付集合}是什么？
 \end{enumerate}
 \end{problem}
 \begin{solution}[blank-type=manual,blank-vsep=9\baselineskip]
@@ -175,7 +182,7 @@ $a=0$，$U(c)=c$ & $a>0$，$c\in[0,1/a]$ & $a=1$，$U(\tfrac12)<U(1)>U(3)$
 组合在 1 期的支付向量为 $X_1\theta_1+X_2\theta_2$，也可写成矩阵乘积 $X\theta$，其中 $X=[X_1,\,X_2]$。
 
 \begin{enumerate}[label=(\alph*)]
-    \item \textbf{支付空间}：所有可能在三个状态下实现的支付向量的集合，即 $\mathrm{R}^{\Omega}=\mathrm{R}^{3}$（每个分量对应状态 $a,b,c$ 下的支付）。
+    \item \textbf{支付空间。} $\mathrm{R}^{\Omega}=\mathrm{R}^{3}$，三个坐标依次对应状态 $a,b,c$ 下的支付。
 
     \item \textbf{市场结构矩阵}：两列分别为两只证券的支付向量，
     \[
@@ -188,11 +195,12 @@ $a=0$，$U(c)=c$ & $a>0$，$c\in[0,1/a]$ & $a=1$，$U(\tfrac12)<U(1)>U(3)$
         \begin{bmatrix}\theta_1+\theta_2 \\ \theta_1+2\theta_2 \\ \theta_1+3\theta_2\end{bmatrix}.
     \]
 
-    0 期购买成本（组合价格）为 $\theta_1 S_1+\theta_2 S_2$。
+    0 期购买成本（组合价格）为 $S^{\mathsf T}\theta=\theta_1 S_1+\theta_2 S_2$。
 
     \item \textbf{市场组合：}$K$ 个参与者每人禀赋为 $1$ 单位证券 1、$2$ 单位证券 2，加总得市场组合
     \[
-        \theta_M=\begin{bmatrix}K \\ 2K\end{bmatrix}.
+        \theta_M=\sum_{k=1}^K\bar\theta_k=K\begin{bmatrix}1\\2\end{bmatrix}
+        =\begin{bmatrix}K \\ 2K\end{bmatrix}.
     \]
 
     其支付向量为
@@ -205,14 +213,17 @@ $a=0$，$U(c)=c$ & $a>0$，$c\in[0,1/a]$ & $a=1$，$U(\tfrac12)<U(1)>U(3)$
 
     \item \textbf{市场化支付（允许卖空）：}能由证券组合复制的 1 期支付集合为
     \[
-        M=\bigl\{Y\in\mathrm{R}^{3}: Y=X\theta=[X_1,\,X_2]\begin{bmatrix}\theta_1 \\ \theta_2\end{bmatrix}=\theta_1 X_1+\theta_2 X_2,\;\theta_1,\theta_2\in\mathrm{R}\bigr\},
+        M=\left\{Y\in\mathrm{R}^{3}:\ \exists\,\theta\in\mathrm{R}^{2}\ \text{使得}\
+        Y=X\theta=[X_1,\,X_2]\begin{bmatrix}\theta_1 \\ \theta_2\end{bmatrix}
+        =\theta_1 X_1+\theta_2 X_2\right\}.
     \]
 
     $M$ 由两只证券的支付向量张成，维数至多为 $2$。由于 $X_1$ 的三个分量相等，而 $X_2$ 的三个分量不同，两列不成比例，故 $M$ 的维数恰为 $2$。
 
     \item \textbf{禁止卖空：}仅允许 $\theta_1,\theta_2\ge 0$，为 $X_1,X_2$ 的\textbf{非负}线性组合：
     \[
-        M_{+}=\bigl\{Y\in\mathrm{R}^{3}: Y=X\theta=[X_1,\,X_2]\begin{bmatrix}\theta_1 \\ \theta_2\end{bmatrix}=\theta_1 X_1+\theta_2 X_2,\;\theta_1,\theta_2\in\mathrm{R}_{+}\bigr\}.
+        M_{+}=\bigl\{Y\in\mathrm{R}^{3}:\ \exists\,\theta\in\mathrm{R}_{+}^{2}\ \text{使得}\
+        Y=X\theta=\theta_1 X_1+\theta_2 X_2\bigr\}.
     \]
 
     \item \textbf{加入证券 3：}其支付向量为 $X_3=\begin{bmatrix}0 \\ 0 \\ 1\end{bmatrix}$，仅在状态 $c$ 支付 $1$。两只证券时的市场结构是 $X=[X_1,\,X_2]$。加入证券 3 后的市场结构另记为 $X'$，以免与 $X$ 相混：
@@ -222,45 +233,46 @@ $a=0$，$U(c)=c$ & $a>0$，$c\in[0,1/a]$ & $a=1$，$U(\tfrac12)<U(1)>U(3)$
 
     记 $\lvert X'\rvert$ 为方阵 $X'$ 的行列式。沿第三列展开得 $\lvert X'\rvert=1\cdot(2-1)=1$，故三列线性无关，构成 $\mathrm{R}^3$ 的一组基。允许卖空时，持仓系数可以取任意实数，所以任意 $Y\in\mathrm{R}^3$ 都可由这三只证券的组合复制。市场化支付集合为
     \[
-        M'=\bigl\{Y\in\mathrm{R}^{3}: Y=\theta_1 X_1+\theta_2 X_2+\theta_3 X_3,\;\theta_1,\theta_2,\theta_3\in\mathrm{R}\bigr\}=\mathrm{R}^{3}.
+        M'=\bigl\{Y\in\mathrm{R}^{3}:\ \exists\,\theta\in\mathrm{R}^{3}\ \text{使得}\
+        Y=X'\theta=\theta_1 X_1+\theta_2 X_2+\theta_3 X_3\bigr\}=\mathrm{R}^{3}.
     \]
 \end{enumerate}
 \end{solution}
 
 \begin{problem}
-\WJTwoProblem{prob:wj-two-5}{} 在\WJRef{prob:wj-two-4}{练习~} 中定义的只存在证券 1 和 2 的经济中。考虑一个禀赋为 $\theta_{1}$ 单位的证券 1 和 $\theta_{2}$ 单位的证券 2 的参与者。写出他的预算集。
+% 教材练习 5 的初始持仓记为 \theta_1,\theta_2；这里沿用正文的 \bar\theta_1,\bar\theta_2。
+\WJTwoProblem{prob:wj-two-5}{} 在\WJRef{prob:wj-two-4}{练习~} 中定义的只存在证券 1 和 2 的经济中，考虑一个禀赋为 $\bar\theta_{1}$ 单位的证券 1 和 $\bar\theta_{2}$ 单位的证券 2 的参与者。写出他的\textbf{预算集}。
 \end{problem}
 \begin{solution}[blank-type=manual,blank-vsep=9\baselineskip]
-设 $\theta_i$ 为证券 $i$ 的初始持有量，$\alpha_i$ 为交易后的持有量，则净买入量为 $\alpha_i-\theta_i$。本题的禀赋全为证券。初始组合市值为 $w=\theta_1S_1+\theta_2S_2$，扣除新组合市值后的余额用于 0 期消费。要求 $c_0\ge0$，等价于 $\alpha_1S_1+\alpha_2S_2\le w$。
-
-交易后的组合在 1 期提供支付 $c_1=\alpha_1X_1+\alpha_2X_2$。三个状态下的消费都须非负，即 $c_1\in\mathrm{R}_+^3$。市场允许卖空，所以单只证券的持有量 $\alpha_i$ 可以为负。完整的两期预算集为
+记初始持仓为 $\bar\theta$、净交易量为 $\theta$，交易后总持仓为 $\bar\theta+\theta$。本题的禀赋全为证券，不交易时的消费计划是 $(0,X\bar\theta)$。本题有三个未来状态，所以消费集为 $C=\mathrm{R}^{1+\Omega}_{+}=\mathrm{R}_{+}^{4}$。市场允许卖空，由\ifdefined\WJHandoutKnowledge\WJEqRef{eq:wj-2-5}{式~}\else 教材式（2.5）\fi 得到预算集
 \[
-    B_{12}=\Bigl\{(c_0,c_1)\in\mathrm{R}_{+}\times\mathrm{R}_{+}^{3}:
+    B_{12}=\left\{c\in C:\ \exists\,\theta\in\mathrm{R}^{2}\ \text{使得}\
     \begin{aligned}
-        c_0&=w-\alpha_1S_1-\alpha_2S_2,\\
-        c_1&=\alpha_1X_1+\alpha_2X_2,\qquad \alpha_1,\alpha_2\in\mathrm{R}
+        c_0&=-S^{\mathsf T}\theta=-S_1\theta_1-S_2\theta_2,\\
+        c_1&=X(\bar\theta+\theta)
+        =(\bar\theta_1+\theta_1)X_1+(\bar\theta_2+\theta_2)X_2
     \end{aligned}
-    \Bigr\}.
+    \right\}.
 \]
 
-若只考察可实现的未来消费，可消去 $c_0$，只保留满足上述成本上限和逐状态非负约束的 $c_1$。这就是预算集在 1 期消费上的投影。
+初始组合市值为 $w=S^{\mathsf T}\bar\theta$，减去交易后的组合市值 $S^{\mathsf T}(\bar\theta+\theta)$，就得到 0 期可用于消费的余额。若只考察未来消费，预算集在 $c_1$ 上的投影包含所有可由某组总持仓 $\bar\theta+\theta$ 生成的非负支付 $c_1$，且同一组总持仓的市值须不超过 $w$。
 \end{solution}
 
 \begin{problem}
-\WJTwoProblem{prob:wj-two-6}{} 在上面的练习中引入\WJRef{prob:wj-two-4}{练习~} 中定义的证券 3，它的价格为 $S_{3}$。这时，参与者的预算集是什么（他在证券 3 上的禀赋为 0）？证明由证券 1、2、3 构成的预算集包含仅由证券 1、2 构成的预算集。
+\WJTwoProblem{prob:wj-two-6}{} 在上面的练习中引入\WJRef{prob:wj-two-4}{练习~} 中定义的证券 3，它的价格为 $S_{3}$。这时，参与者的\textbf{预算集}是什么（他在证券 3 上的禀赋为 0）？证明\textbf{由证券 1、2、3 构成的预算集包含仅由证券 1、2 构成的预算集}。
 \end{problem}
 \begin{solution}[blank-type=manual,blank-vsep=9\baselineskip]
-证券 3 上的禀赋为 $0$，初始持仓的市值仍为 $w=\theta_1S_1+\theta_2S_2$。允许卖空时，加入证券 3 后的预算集为
+沿用原有两只证券的价格。证券 3 的初始持仓 $\bar\theta_3=0$，所以不交易时的消费计划不变。消费集仍为 $C=\mathrm{R}_+^4$。允许卖空时，加入证券 3 后的预算集为
 \[
-    B_{123}=\Bigl\{(c_0,c_1)\in\mathrm{R}_{+}\times\mathrm{R}_{+}^{3}:
+    B_{123}=\left\{c\in C:\ \exists\,\theta\in\mathrm{R}^{3}\ \text{使得}\
     \begin{aligned}
-        c_0&=w-\alpha_1S_1-\alpha_2S_2-\alpha_3S_3,\\
-        c_1&=\alpha_1X_1+\alpha_2X_2+\alpha_3X_3,\qquad \alpha_1,\alpha_2,\alpha_3\in\mathrm{R}
+        c_0&=-S_1\theta_1-S_2\theta_2-S_3\theta_3,\\
+        c_1&=(\bar\theta_1+\theta_1)X_1+(\bar\theta_2+\theta_2)X_2+\theta_3 X_3
     \end{aligned}
-    \Bigr\}.
+    \right\}.
 \]
 
-\textbf{证明。}任取 $(c_0,c_1)\in B_{12}$，设实现该计划的持仓为 $(\alpha_1,\alpha_2)$。在新市场取 $\alpha_3=0$，则 $\alpha_3S_3=0$、$\alpha_3X_3=0$，所以买入成本和到期支付都与原组合相同，仍可实现同一个 $(c_0,c_1)$。因此 $B_{12}\subseteq B_{123}$。
+\textbf{证明。}任取 $c\in B_{12}$，设实现该计划的净交易量为 $(\theta_1,\theta_2)$。在新市场仍按原数量交易证券 1、2，并取 $\theta_3=0$。此时 $-S_3\theta_3$ 和 $X_3\theta_3$ 都为零，两期消费量与原计划相同，故 $c\in B_{123}$。因此 $B_{12}\subseteq B_{123}$。
 \end{solution}
 
 \begin{problem}
@@ -271,170 +283,207 @@ $a=0$，$U(c)=c$ & $a>0$，$c\in[0,1/a]$ & $a=1$，$U(\tfrac12)<U(1)>U(3)$
 
 系数 $\rho$ 为反映参与者在当前消费和未来消费之间相对偏好的参数。有一只证券，它的 0 期价格为 1、1 期支付为 $1+r_{F}$。这里，$r_{F}$ 是利率。
 \begin{enumerate}[label=(\alph*)]
-    \item 如果这个参与者不能在市场上进行交易，那么他的消费计划以及相应的效用 $U^{a}$ 是什么？
+    \item 如果这个参与者不能在市场上进行交易，那么他的\textbf{消费计划}以及\textbf{相应的效用 $U^{a}$}是什么？
     \item 现在假设他可以在市场上进行交易。
-    \begin{itemize}
-        \item 他的预算集是什么？以当前消费为单位，他的总财富 $w$ 是多少？
-        \item 写出参与者的优化问题。令 $c_{0}$ 为参与者的当前（即 0 期）最优消费，$s$ 为最优储蓄以及 $U^{b}$ 为在最优策略下得到的效用。求解他的最优消费/储蓄选择以及相应的效用。把 $U^{b}$ 表示成财富 $w$、利率 $r_{F}$ 和偏好系数 $\rho$ 的函数。
-        \item 讨论参与者的最优选择如何依赖于利率 $r_{F}$ 和偏好系数 $\rho$。给出解释。
-    \end{itemize}
-    \item 证明 $U^{b}\ge U^{a}$。
+    \begin{enumerate}[label=(\alph{enumi}.\arabic*),leftmargin=*,labelsep=.5em]
+        \item 他的\textbf{预算集}是什么？以当前消费为单位，他的\textbf{总财富 $w$}是多少？
+        \item 写出参与者的\textbf{优化问题}。令 $c_{0}$ 为参与者的当前（即 0 期）最优消费，$s$ 为最优储蓄以及 $U^{b}$ 为在最优策略下得到的效用。求解他的\textbf{最优消费/储蓄选择以及相应的效用}。\textbf{把 $U^{b}$ 表示成财富 $w$、利率 $r_{F}$ 和偏好系数 $\rho$ 的函数}。
+        \item 讨论参与者的\textbf{最优选择如何依赖于利率 $r_{F}$ 和偏好系数 $\rho$}。给出解释。
+    \end{enumerate}
+    \item 证明 $\boldsymbol{U^{b}\ge U^{a}}$。
     \item 令 $g$ 为参与者由于能够在证券市场上交易而获得的益处。它的定义为
     \[
         U^{b}(w-g)=U^{a}.
     \]
 
-    计算 $g$。讨论 $g$ 如何依赖于 $\rho$？$g$ 如何依赖于 $r_{F}$？给出解释。
+    \textbf{计算 $g$}。讨论\textbf{$g$ 如何依赖于 $\rho$}？\textbf{$g$ 如何依赖于 $r_{F}$}？给出解释。
 \end{enumerate}
 \end{problem}
 \begin{solution}[blank-type=manual,blank-vsep=9\baselineskip]
-设 $\rho>0$。禀赋 $e_0=100$、$e_1=1$。无风险证券的 0 期价格为 $1$，1 期支付为 $1+r_F>0$。记 $S$ 为 0 期\textbf{储蓄}（买入该证券的金额，$S<0$ 表示借款）。
+设 $\rho>0$，记 $R=1+r_F>0$。以 0 期消费为单位，记 $s$ 为净买入证券的金额。证券价格为 $1$，故每储蓄一单位，0 期少消费一单位，1 期多消费 $R$ 单位；$s<0$ 表示借款。
 
 \begin{enumerate}[label=(\alph*)]
-    \item \textbf{不能交易（自给自足）：}只能消费禀赋，
+    \item \textbf{不能交易时的消费与效用。}参与者只能消费禀赋 $(100,1)$。记 $U^a$ 为参与者\textbf{不能交易时的效用}，则
     \[
         c_0=100,\qquad c_1=1,\qquad
         U^{a}=\log(100)+\rho\log(1)=\log 100.
     \]
 
+    \Needspace{4\baselineskip}
     \item \textbf{可以交易。}
-    \begin{itemize}
-        \item \textbf{预算集与财富 $w$。}买卖证券等价于在两期之间转移消费：0 期少消费 $S$ 用于储蓄，1 期增加 $S(1+r_F)$。故
+    \begin{enumerate}[label=(\alph{enumi}.\arabic*),leftmargin=*,labelsep=.5em]
+        \item \textbf{预算集与财富。}储蓄为 $s$ 时，两期预算式为
         \[
-            c_0=100-S,\qquad c_1=1+S(1+r_F),\qquad S\in\mathrm{R},\qquad c_0,c_1\ge0.
+            c_0=100-s,\qquad c_1=1+Rs,\qquad s\in\mathrm{R},\qquad c_0,c_1\ge0.
         \]
 
-        以 0 期消费为计价单位，把 1 期禀赋折现到 0 期（用市场利率 $r_F$）：
+        由 $s=100-c_0$ 和 $s=(c_1-1)/R$ 消去 $s$，得到
         \[
-            w=100+\frac{1}{1+r_F}.
+            B=\Bigl\{c\in\mathrm{R}_{+}^{2}:c_0+\frac{c_1}{R}=w\Bigr\},
+            \qquad w=100+\frac{1}{R}.
         \]
 
-        这是参与者以 0 期消费计量的\textbf{总财富}。
+        $w$ 是两期禀赋的现值。预算集中的每个消费计划都可以取 $s=100-c_0$ 来实现。
 
-        \item \textbf{优化问题。}将两期预算式代入效用函数。对数的自变量必须为正，因此两期消费都要严格为正。
+        \item \textbf{最优消费、储蓄与效用。}对数效用要求两期消费均严格为正。
+
+        \textbf{方法一：拉格朗日法（先求消费）。}以 $c_0,c_1$ 为选择变量，保留跨期预算约束，逐项写出消费的一阶条件。
         \[
             \begin{aligned}
-                \max_{S\in\mathrm{R}}\quad &\log(100-S)+\rho\log\bigl[1+S(1+r_F)\bigr]\\
-                \text{s.t.}\quad &
-                \left\{\begin{aligned}
-                    100-S&>0,\\
-                    1+S(1+r_F)&>0.
-                \end{aligned}\right.
+                \max_{c_0,c_1>0}\quad &\log c_0+\rho\log c_1\\
+                \text{s.t.}\quad &c_0+\frac{c_1}{R}=w.
             \end{aligned}
         \]
 
-        由于 $1+r_F>0$，两条约束合起来给出 $-\dfrac{1}{1+r_F}<S<100$。
-
-        储蓄增加一单位，会少消费一单位当期商品，并增加 $1+r_F$ 单位未来消费。一阶条件为
+        构造拉格朗日函数
         \[
-            \underbrace{\frac{1}{100-S}}_{\text{0 期边际效用}}
-            =(1+r_F)\underbrace{\frac{\rho}{1+S(1+r_F)}}_{\text{1 期边际效用}}.
+            \mathcal L(c_0,c_1,\lambda)=\log c_0+\rho\log c_1
+            +\lambda\left(w-c_0-\frac{c_1}{R}\right).
         \]
 
-        整理得 $\bigl[1+S(1+r_F)\bigr]=\rho(1+r_F)(100-S)$，即
+        对 $c_0$、$c_1$ 和 $\lambda$ 分别求偏导并令其为零，得到
         \[
-            1+S(1+r_F)(1+\rho)=100\rho(1+r_F).
-        \]
-        
-        其解记为最优储蓄
-        \[
-            S^{*}=\frac{100\rho(1+r_F)-1}{(1+\rho)(1+r_F)}.
-        \]
-
-        对任意可行的储蓄量 $S$，两期预算约束为 $c_0=100-S$ 和 $c_1=1+S(1+r_F)$。将 $S^*$ 代入两式，得到最优消费
-        \[
-            \begin{aligned}
-                c_0^{*}&=100-S^{*}
-                =100-\frac{100\rho(1+r_F)-1}{(1+\rho)(1+r_F)}
-                =\frac{100(1+r_F)+1}{(1+\rho)(1+r_F)},\\[0.4em]
-                c_1^{*}&=1+S^{*}(1+r_F)
-                =1+(1+r_F)\cdot\frac{100\rho(1+r_F)-1}{(1+\rho)(1+r_F)}
-                =\frac{\rho\bigl[100(1+r_F)+1\bigr]}{1+\rho}.
-            \end{aligned}
+            \left\{\begin{aligned}
+                \frac{1}{c_0}-\lambda&=0,\\
+                \frac{\rho}{c_1}-\frac{\lambda}{R}&=0,\\
+                w-c_0-\frac{c_1}{R}&=0.
+            \end{aligned}\right.
         \]
 
-        财富 \(w=100+\dfrac{1}{1+r_F}=\dfrac{100(1+r_F)+1}{1+r_F}\) 的分子正是上式的 \(100(1+r_F)+1\)，故
+        前两式给出 $1/c_0=R\rho/c_1$。按 0 期消费计价，一单位财富可买一单位当期消费或 $R$ 单位未来消费。最优时，用这单位财富购买任一期消费所增加的边际效用相同，均为 $\lambda$。
+
+        将 $c_1=\rho Rc_0$ 代回预算约束，得到 $(1+\rho)c_0=w$。先求出两期消费，再由 $s=100-c_0$ 得到最优储蓄：
         \[
             c_0^{*}=\frac{w}{1+\rho},\qquad
-            c_1^{*}=\frac{\rho(1+r_F)}{1+\rho}\,w.
+            c_1^{*}=\frac{\rho Rw}{1+\rho},\qquad
+            s^{*}=100-c_0^{*}=\frac{100\rho R-1}{(1+\rho)R}.
         \]
 
-        两式相除，得到两期最优消费的关系
+        两期消费均为正，且效用函数在预算线上严格凹，故该组合是唯一最优解。最优乘子 $\lambda^*=(1+\rho)/w$ 是给定利率和偏好时的财富边际效用。
+
+        \textbf{方法二：代入法（先求储蓄）。}用 $s$ 表示两期消费并代入效用函数。由于 $100-s>0$、$1+Rs>0$，可直接在一元可行区间上求解：
         \[
-            c_1^{*}=\rho(1+r_F)\,c_0^{*}.
+            \max_{-1/R<s<100}
+            \bigl\{\log(100-s)+\rho\log(1+Rs)\bigr\}.
         \]
 
-        两期消费均严格为正，且目标函数严格凹，因此这是唯一最优解。按 0 期消费计价，两期的支出份额分别是 $c_0^*/w=1/(1+\rho)$ 和 $[c_1^*/(1+r_F)]/w=\rho/(1+\rho)$，只取决于 $\rho$。代入效用函数得到
+        对 $s$ 求导并令导数为零，得到一阶条件
         \[
-            U^{b}=\log\Bigl(\frac{w}{1+\rho}\Bigr)+\rho\log\Bigl(\frac{\rho(1+r_F)}{1+\rho}\,w\Bigr).
+            \underbrace{\frac{1}{100-s}}_{\text{0 期边际效用}}
+            =R\underbrace{\frac{\rho}{1+Rs}}_{\text{1 期边际效用}}.
         \]
 
-        \item \textbf{比较静态。}上面已经求出最优消费量：
+        这与方法一的 $1/c_0=R\rho/c_1$ 相同。最优时，多储蓄一点造成的当期效用损失，恰好等于未来消费增加带来的效用。整理一阶条件得到
         \[
-            c_0^{*}=\frac{100(1+r_F)+1}{(1+\rho)(1+r_F)}
-            =\frac{1}{1+\rho}\Bigl(100+\frac{1}{1+r_F}\Bigr),\qquad
-            c_1^{*}=\frac{\rho\bigl[100(1+r_F)+1\bigr]}{1+\rho}.
+            1+Rs=\rho R(100-s)
+            \quad\Longrightarrow\quad
+            s^*=\frac{100\rho R-1}{(1+\rho)R}.
         \]
-        \(r_F\) 只出现在 \(c_0^{*}\) 的 \(1/(1+r_F)\) 里，故 \(r_F\) 上升时 \(c_0^{*}\) 下降；\(\rho\) 在分母，\(\rho\) 上升时 \(c_0^{*}\) 也下降。
-        
-        把 $c_1^*$ 写成 $\frac{\rho}{1+\rho}[100(1+r_F)+1]$。固定 $\rho$ 时，后一个因子随 $r_F$ 增大。固定 $r_F$ 时，前一个因子随 $\rho$ 增大。因此，单独提高任一参数都会使 $c_1^*$ 上升。
-        
-        由 $S^*=100-c_0^*$，提高任一参数都会增加最优储蓄。利率升高提高了储蓄回报，$\rho$ 升高则提高了未来消费的权重。
-    \end{itemize}
 
-    \item \textbf{证明。}\textbf{$U^{b}\ge U^{a}$。}不能交易时只能消费禀赋，\((c_0,c_1)=(100,1)\)，效用为 \(U^{a}=\log 100\)。
-    
-    能交易时 \(S=0\) 仍可行，对应的消费还是 \((100,1)\)，效用仍是 \(\log 100=U^{a}\)。\(U^{b}\) 是所有可行储蓄里的最大效用，而 \(S=0\) 只是其中一个可行点，最大值不会低于这一点：
+        将 $s^*$ 代回两期预算式，得到与方法一相同的正消费组合 $c_0^*=w/(1+\rho)$、$c_1^*=\rho Rw/(1+\rho)$。因此 $s^*$ 是可行的内点，由一元目标函数的严格凹性可知它是唯一最优解。
+
+        \textbf{可以交易时的最优效用。}记 $U^b$ 为参与者可以交易并作出最优选择时的效用。将最优消费代入效用函数，得到
+        \[
+            U^b(w,r_F,\rho)
+            =(1+\rho)\log\!\left(\frac{w}{1+\rho}\right)+\rho\log(\rho R),
+            \qquad R=1+r_F.
+        \]
+
+        \item \textbf{最优选择如何随利率和偏好变化。}先由 $s^*$ 的符号判断交易方向：
+        \[
+            \begin{array}{ccl}
+                100\rho R<1 & \Longrightarrow s^*<0 & \text{借款},\\
+                100\rho R=1 & \Longrightarrow s^*=0 & \text{不交易},\\
+                100\rho R>1 & \Longrightarrow s^*>0 & \text{储蓄}.
+            \end{array}
+        \]
+
+        固定禀赋，将财富 $w=100+1/R$ 代回最优消费：
+        \[
+            c_0^*=\frac{100+1/R}{1+\rho},\qquad
+            c_1^*=\frac{\rho}{1+\rho}(100R+1).
+        \]
+
+        \textbf{提高 $r_F$，固定 $\rho$。}随着 $R$ 上升，未来禀赋的现值 $1/R$ 下降，故 $c_0^*$ 下降；当期禀赋按 1 期消费计量的价值 $100R$ 上升，故 $c_1^*$ 上升。
+
+        \textbf{提高 $\rho$，固定 $r_F$。}参与者更重视未来消费，分给 1 期的财富份额 $\rho/(1+\rho)$ 上升，因此 $c_0^*$ 下降而 $c_1^*$ 上升。
+
+        两种变化都使 $s^*=100-c_0^*$ 上升，表现为少借、增加储蓄，或跨过 $s^*=0$ 从借款转为储蓄。
+    \end{enumerate}
+
+    \item \textbf{比较两种效用。}允许交易时，参与者可以从所有可行的储蓄方案中选择效用最高的一个，得到最优效用 $U^b$。因此，任一可行方案的效用都至多等于 $U^b$。其中，$s=0$ 也是可行的，它对应消费禀赋 $(100,1)$，效用恰好是不能交易时的效用 $U^a$。所以
     \[
-        U^{b}=\max_{-1/(1+r_F)<S<100}\,U\bigl(100-S,\,1+S(1+r_F)\bigr)
+        U^{b}=\max_{-1/R<s<100}\,U\bigl(100-s,\,1+Rs\bigr)
         \ge U(100,1)=U^{a}.
     \]
 
-    由最优解的唯一性，等号当且仅当 $S^*=0$，即 $100\rho(1+r_F)=1$。
+    最优解唯一，故等号成立当且仅当不交易本身就是最优选择，即 $s^*=0$（$100\rho R=1$）。
 
-    \item \textbf{交易益处 $g$。}记 $U^b(z)$ 为拥有 0 期财富 $z$ 时，通过交易可达到的最高效用。令 $\hat w$ 满足 $U^b(\hat w)=U^a$，即允许交易时，只需财富 $\hat w$ 就能达到自给自足的效用。交易益处 $g=w-\hat w$ 衡量在保有交易机会的情况下，可以放弃多少 0 期财富而仍达到 $U^a$。
-
-    将 $U^{a}=\log 100$ 与上式 $U^{b}$ 联立，记 $w-g=\hat w$，则
+    \item \textbf{交易益处 $g$。}设参与者保留交易机会，财富从 $w$ 减少到 $w-g$。给定利率 $r_F$ 和偏好系数 $\rho$，新的预算约束为
     \[
-        (1+\rho)\log\hat w+\rho\log\bigl(\rho(1+r_F)\bigr)-(1+\rho)\log(1+\rho)=\log 100.
+        c_0+\frac{c_1}{R}=w-g.
     \]
 
-    取指数并整理：
+    \textbf{在新预算下重新求最优消费。}预算线的斜率和效用函数都相同，因此在 (b.2) 的最优解中把财富 $w$ 换成 $w-g$，得到新的最优消费组合
     \[
-        \hat w^{1+\rho}\,\frac{\bigl[\rho(1+r_F)\bigr]^{\rho}}{(1+\rho)^{1+\rho}}=100
-        \quad\Rightarrow\quad
-        \hat w=\rho^{-\frac{\rho}{1+\rho}}(1+r_F)^{-\frac{\rho}{1+\rho}}
-        100^{\frac{1}{1+\rho}}(1+\rho).
+        C^{\prime *}
+        =\left(\frac{w-g}{1+\rho},\,\frac{\rho R(w-g)}{1+\rho}\right).
     \]
 
-    故
+    \textbf{令新效用等于基准效用，求 $g$。}将 $C^{\prime *}$ 代入效用函数，并令新预算下的最优效用等于\textbf{不能交易时的效用} $U^a=\log 100$。先解出所需财富 $w-g$，再从原财富 $w=100+1/R$ 中减去它。
     \[
-        g=w-\hat w
-        =w-\rho^{-\frac{\rho}{1+\rho}}(1+r_F)^{-\frac{\rho}{1+\rho}}
-        100^{\frac{1}{1+\rho}}(1+\rho).
+        \begin{aligned}
+            U^b(w-g)
+            &=U^a=\log 100,\\
+            \log\!\left(\frac{w-g}{1+\rho}\right)
+            +\rho\log\!\left(\frac{\rho R(w-g)}{1+\rho}\right)
+            &=\log 100,\\
+            (1+\rho)\log\!\left(\frac{w-g}{1+\rho}\right)
+            &=\log 100-\rho\log(\rho R),\\
+            \log\!\left(\frac{w-g}{1+\rho}\right)
+            &=\frac{\log 100-\rho\log(\rho R)}{1+\rho},\\
+            \frac{w-g}{1+\rho}
+            &=\left(\frac{100}{(\rho R)^\rho}\right)^{1/(1+\rho)},\\
+            w-g
+            &=\frac{1+\rho}{\rho R}(100\rho R)^{1/(1+\rho)},\\
+            g
+            &=\boxed{100+\frac1R-\frac{1+\rho}{\rho R}(100\rho R)^{1/(1+\rho)}}.
+        \end{aligned}
     \]
+
+    由 (c)，原财富下允许交易的最优效用 $U^b(w)$ 至少为 $U^a$。最优效用随财富严格递增，所以 $g\ge0$；恰好在原财富下选择不交易（$s^*=0$）时，$g=0$。
 
     % 学生版不写入隐藏图注的标签。
-    \IfRefUndefinedExpandable{fig:wj-gains-from-trade}{}{\WJRef{fig:wj-gains-from-trade}{图~} 中，先从 $U^a$ 水平移到 $U^b(z)$ 曲线，再向下读出 $\hat w$。横轴上 $\hat w$ 到 $w$ 的距离就是 $g$。}
+    \IfRefUndefinedExpandable{fig:wj-gains-budget-lines}{}{%
+        两图取 $R=1/20$、$\rho=1$。\WJRef{fig:wj-gains-budget-lines}{图~}中，$C^{\prime *}$ 与禀赋点 $E$ 同处效用为 $U^a$ 的无差异曲线上，两条预算线的横截距相差 $g$。%
+    }
+    \IfRefUndefinedExpandable{fig:wj-gains-from-trade}{}{\WJRef{fig:wj-gains-from-trade}{图~}从 $U^a$ 沿水平线到 $U^b(z)$ 曲线，再向下读出 $w-g$。}
 
-    \WJInputFigure{02_交易益处}
+    {\centering
+        \begin{minipage}[t]{.48\linewidth}
+            \WJInputFigure{02_交易益处的预算线}
+        \end{minipage}\hfill
+        \begin{minipage}[t]{.48\linewidth}
+            \WJInputFigure{02_交易益处}
+        \end{minipage}\par
+    }
 
-    \textbf{比较静态。}由上面的效用等式，
+    \textbf{比较利率和偏好变化的影响。}固定禀赋，每次只变动一个参数。$\rho$ 只影响所需财富 $w-g$；$r_F$ 通过 $R=1+r_F$ 同时影响 $w$ 和 $w-g$。将所需财富写成
+    $\log(w-g)=\log(1+\rho)-\log(\rho R)+\log(100\rho R)/(1+\rho)$，求偏导后乘以 $w-g$，即可得到所需财富的偏导。因此
     \[
-        \log\hat w=\log(1+\rho)
-        +\frac{\log 100-\rho\log[\rho(1+r_F)]}{1+\rho}.
+        \begin{aligned}
+            \frac{\partial g}{\partial\rho}
+            &=-\frac{\partial(w-g)}{\partial\rho}
+            =\frac{(w-g)\log(100\rho R)}{(1+\rho)^2},\\
+            \frac{\partial g}{\partial r_F}
+            &=-\frac1{R^2}+\frac{\rho(w-g)}{(1+\rho)R}
+            =\frac{(100\rho R)^{1/(1+\rho)}-1}{R^2}.
+        \end{aligned}
     \]
 
-    对右边求偏导，再乘以 $\hat w$，得到 $\hat w$ 的偏导。由 $g=w-\hat w$ 及 $w=100+1/(1+r_F)$，可得
-    \[
-        \frac{\partial g}{\partial \rho}
-        =\frac{\hat w\log\!\bigl[100\rho(1+r_F)\bigr]}{(1+\rho)^2},
-        \qquad
-        \frac{\partial g}{\partial r_F}
-        =\frac{\bigl[100\rho(1+r_F)\bigr]^{1/(1+\rho)}-1}{(1+r_F)^2}.
-    \]
+    \textbf{借款时（$100\rho R<1$）。}利率上升使借款更贵，$\rho$ 上升使参与者更在意偿还借款所需放弃的未来消费，所以提高任一参数都会减小 $g$。
 
-    当 $100\rho(1+r_F)<1$ 时，参与者最优选择借款，单独提高 $\rho$ 或 $r_F$ 会使 $g$ 下降，直到 $100\rho(1+r_F)=1$。此时最优选择恰好是不交易，$g=0$。越过这一点后，参与者选择储蓄，继续提高任一参数会使 $g$ 上升。
+    \textbf{储蓄时（$100\rho R>1$）。}利率上升提高储蓄回报，$\rho$ 上升使参与者更重视储蓄带来的未来消费，所以提高任一参数都会增大 $g$。在临界点 $100\rho R=1$，参与者不交易，$g=0$。\qedhere
 \end{enumerate}
 \end{solution}
 

@@ -79,7 +79,7 @@
 
 \subsection{参与者的经济资源}
 \subsubsection{禀赋}
-即\textbf{参与者初始占有的资源}，是模型开始时归他所有的商品或资本品（不要求来自出生时）。给定两个时期，且第二时期有多个状态，那么他的禀赋可表示为：
+\textbf{禀赋}是参与者在模型开始时已经拥有的资源。在两期模型中，用他原本在各期、各状态下可得的商品数量来表示禀赋。记参与者 $k$ 的禀赋为 $e_k$，其中 $e_{k,0}$ 是第 0 期的禀赋，$e_{k,1\omega}$ 是第 1 期状态 $\omega$ 下的禀赋：
     \[
     e_k=\begin{bmatrix}e_{k,0} \\ e_{k,1}\end{bmatrix}
     =\begin{bmatrix}e_{k,0} \\ \begin{bmatrix}e_{k,11} \\ \vdots \\ e_{k,1\Omega}\end{bmatrix}
@@ -87,7 +87,7 @@
     \quad k=1,\cdots,K
     \]
 
-    在数学上，可以把参与者的禀赋看成是 $1+\Omega$ 维实空间 $\mathrm{R}^{1+\Omega}$ 中的一个元素，且假设参与者的禀赋非负，那么禀赋 $e_k \in \mathrm{R}^{1+\Omega}_{+}$。
+    假设禀赋非负，则 $e_k\in\mathrm{R}^{1+\Omega}_{+}$。上标 $1+\Omega$ 表示向量有 $1+\Omega$ 个分量，下标 $+$ 表示每个分量都非负，即 $e_{k,0}\ge 0$，且第 1 期每个状态下都有 $e_{k,1\omega}\ge 0$。
 
     \begin{tcolorbox}[knowledge,title=向量不等号约定]
 对于列向量 $a=\begin{bmatrix}a_1 \\ a_2 \\ \vdots \\ a_n\end{bmatrix}$，约定：
@@ -128,7 +128,7 @@ c_k \equiv \begin{bmatrix}c_{k,0} \\ c_{k,1}\end{bmatrix}=
 \end{tcolorbox}
 
 \begin{tcolorbox}[knowledge,title=消费集]
-所有可能的消费计划的集合叫做消费集，记作 $C$。假设消费非负时，取 $C=\mathrm{R}^{1+\Omega}_{+}$。
+所有可能的消费计划的集合叫做消费集，记作 $C$。本章取 $C=\mathrm{R}^{1+\Omega}_{+}$。这里的下标 $+$ 同样表示各分量非负，即 $c_k\in C$ 要求 $c_{k,0}\ge 0$，且第 1 期每个状态下都有 $c_{k,1\omega}\ge 0$。
 \tcbline
 \textbf{说明。} 给定禀赋、证券支付和价格后，能够通过交易实现的计划还要满足预算约束。
 \end{tcolorbox}
@@ -155,7 +155,7 @@ c_k \equiv \begin{bmatrix}c_{k,0} \\ c_{k,1}\end{bmatrix}=
 \textbf{假设 1} 消费集 $C=\mathrm{R}^{1+\Omega}_{+}$ 是 $\mathrm{R}^{1+\Omega}$ 中的一个闭凸子集。
 \end{tcolorbox}
 
-\WJRef{fig:wj-closed-convex-consumption}{图~}画出第 1 期只有一个状态时的消费集。\textbf{混合消费计划}是把两个计划在同一时期、同一状态的消费量逐项加权平均。图（a）看两个计划之间的线段，图（b）看一串计划逐渐逼近的边界点。
+\WJRef{fig:wj-closed-convex-consumption}{图~}以第 1 期只有一个状态的情形说明消费集的凸性和闭性。图（a）中，\textbf{混合消费计划} $m=\alpha a+(1-\alpha)b$ 是对两个计划的消费量逐项加权平均。当 $\alpha$ 遍历 $[0,1]$ 时，$m$ 走遍线段 $ab$，始终在 $C$ 内。图（b）标出序列 $c^{(n)}=(1/n,1)$ 在 $n=1,2,4,8$ 时的点。随着 $n$ 增大，第 0 期消费趋于零，第 1 期消费保持为 $1$，红色实心点 $c=(0,1)$ 是仍属于 $C$ 的极限计划。
 
 \WJInputFigure{02_闭凸消费集}
 
@@ -170,20 +170,25 @@ c_k \equiv \begin{bmatrix}c_{k,0} \\ c_{k,1}\end{bmatrix}=
 
 \begin{tcolorbox}[knowledge]
 % 教材印刷第 13 页列完备性、传递性；课件第 2-14 页另列自反性。
-\WJTwoDefinition{def:wj-two-3}\textbf{（偏好关系）} 偏好是 $C$ 上的一个二元关系，表示为 $\succeq$，它满足如下条件：
+\WJTwoDefinition{def:wj-two-3}\textbf{（偏好关系）} 偏好是 $C$ 上的一个二元关系，表示为 $\succeq$（读作“弱偏好于”或“至少不差于”），它满足如下条件：
 \begin{itemize}
     \item \textbf{完备性。} 对任意 $a,b\in C$，有 $a\succeq b$ 或 $b\succeq a$，或两者都成立。
     \item \textbf{传递性。} 若 $a\succeq b$ 且 $b\succeq c$，则 $a\succeq c$。
+    \item \textbf{自反性。} 对任意 $a\in C$，有 $a\succeq a$。
 \end{itemize}
 \tcbline
-\textbf{课件补充。} 自反性要求对任意 $a\in C$，有 $a\succeq a$。
-
-\textbf{说明。} 完备性保证任意两个计划可以比较，传递性保证比较前后一致。在完备性中取 $b=a$，即可得到自反性。
+\textbf{说明。} 完备性要求任意两个消费计划都可以比较。传递性保证前后的比较一致，沿着比较顺序可以推出首尾的关系。自反性表示每个计划都至少和它自己一样好。在完备性中取 $b=a$，即可得到自反性。
 \end{tcolorbox}
 
 
-\begin{tcolorbox}[knowledge,title=偏好符号的读法]
-$a\succeq b$ 读作“$a$ 至少和 $b$ 一样好”（弱偏好）。若 $a\succeq b$ 成立而 $b\succeq a$ 不成立，记作 $a\succ b$，读作“更喜欢 $a$”（严格偏好）。若两个方向的弱偏好都成立，记作 $a\sim b$，读作“$a$ 和 $b$ 一样好”（无差异）。
+\begin{tcolorbox}[knowledge,unbreakable,title=偏好符号的读法]
+\begin{itemize}
+    \item \textbf{严格偏好 $a\succ b$。} 读作“$a$ 严格偏好于 $b$”。此时 $a\succeq b$ 成立，$b\succeq a$ 不成立。
+    \item \textbf{弱偏好（非严格偏好）$a\succeq b$。} 读作“$a$ 弱偏好于 $b$”或“$a$ 至少不差于 $b$”。
+    \item \textbf{无差异 $a\sim b$。} 读作“$a$ 和 $b$ 一样好”。此时 $a\succeq b$ 和 $b\succeq a$ 都成立。
+\end{itemize}
+
+弱偏好包括严格偏好和无差异两种情形，即 $a\succeq b$ 当且仅当 $a\succ b$ 或 $a\sim b$。
 
 $a>b$ 比较的是各项消费量，意思是每一项都不少于 $b$，且至少有一项更多。$a\succ b$ 比较的是参与者对整个计划的评价。
 \end{tcolorbox}
@@ -209,20 +214,38 @@ $a>b$ 比较的是各项消费量，意思是每一项都不少于 $b$，且至�
 \begin{tcolorbox}[knowledge]
 \WJTwoAxiom{axiom:wj-two-2}\textbf{（连续性）} 对任意 $c\in C$，集合 $\{a\in C:a\succeq c\}$ 和 $\{b\in C:b\preceq c\}$ 是闭的。
 \tcbline
-\textbf{说明。} 对基准计划 $b$，\textbf{上等值集} $A_b=\{c\in C:c\succeq b\}$ 收集所有至少与 $b$ 一样好的计划，\textbf{下等值集} $B_b=\{c\in C:c\preceq b\}$ 收集所有至多与 $b$ 一样好的计划。两者的交集是与 $b$ 无差异的计划。若 $A_b$ 中的一串计划收敛到 $c$，则 $c$ 也至少与 $b$ 一样好；对 $B_b$ 同样检查极限。
+\textbf{说明。} 对基准计划 $b$，\textbf{上等值集} $A_b=\{c\in C:c\succeq b\}$ 收集所有至少与 $b$ 一样好的计划，\textbf{下等值集} $B_b=\{c\in C:c\preceq b\}$ 收集所有至多与 $b$ 一样好的计划。两者的交集是与 $b$ 无差异的计划。
+
+用闭集来表述连续性，就是说弱比较在取极限时仍然成立。固定 $b$，如果一串消费计划 $a_n$ 每一个都至少和 $b$ 一样好，并且 $a_n$ 越来越接近计划 $a$，那么极限计划 $a$ 也至少和 $b$ 一样好：
+\[
+ a_n\succeq b\ \text{对每个 }n\text{ 成立},
+ \qquad a_n\to a
+ \quad\Longrightarrow\quad a\succeq b.
+\]
+
+反方向同理。如果每个 $a_n$ 都满足 $a_n\preceq b$，并且 $a_n\to a$，那么 $a\preceq b$。
 \end{tcolorbox}
 
 % 教材印刷第 15 页、课件第 2-15 页的公理使用严格比较。
-\begin{tcolorbox}[knowledge]
+\begin{tcolorbox}[knowledge,unbreakable]
 \WJTwoAxiom{axiom:wj-two-3}\textbf{（凸性）} 对任意 $a,b\in C$ 及 $\alpha\in(0,1)$，如果 $a\succ b$，那么 $\alpha a+(1-\alpha)b\succ b$。
+
+\textbf{公理 3 的含义。} 固定基准计划 $b$，令 $A_b^+=\{c\in C:c\succ b\}$ 为它的\textbf{严格上等值集}。若 $a\in A_b^+$，从 $b$ 到 $a$ 的线段上，每个内部混合点都必须在 $A_b^+$ 内，也就是严格优于 $b$。
 \tcbline
-\phantomsection\label{sec:wj-two-weak-convexity}%
-\textbf{说明。} \textbf{弱凸性}要求每个 $A_b$ 都是凸集。等价地，若 $a\succeq b$，则任意 $\alpha\in[0,1]$ 都有 $\alpha a+(1-\alpha)b\succeq b$。消费集的凸性保证混合计划仍在 $C$ 中；上等值集的凸性还要求混合计划仍在 $A_b$ 中。
+
+\begin{itemize}
+    \item \phantomsection\label{sec:wj-two-weak-convexity}\textbf{弱凸性。} 将公理 3 前提和结论中的严格偏好都改为弱偏好。对任意 $a,b\in C$ 及 $\alpha\in(0,1)$，如果 $a\succeq b$，那么 $\alpha a+(1-\alpha)b\succeq b$。
+    \item \textbf{弱凸性的含义。} 从上等值集 $A_b=\{c\in C:c\succeq b\}$ 中任选两个计划，连接它们的整条线段都留在 $A_b$ 内。这就要求每个 $A_b$ 都是凸集。混合点可以严格优于 $b$，也可以恰好与 $b$ 无差异。
+\end{itemize}
 \end{tcolorbox}
 
-\WJRef{fig:wj-consumption-preferences}{图~}[（b）]取同一条无差异曲线上的 $a$ 和 $b$ 为例，连接它们的整条线段都在上等值集内。
-
 \WJInputFigure{02_集合与偏好}
+
+\WJRef{fig:wj-consumption-preferences}{图~}[（b）]中，计划 $a_1,a_2,a_3,\ldots$ 沿虚线逼近边界点 $a$。它们都在上等值集 $A_b$ 内，连续性保证极限 $a$ 也属于 $A_b$。
+
+\WJRef{fig:wj-consumption-preferences}{图~}[（c）]中，空心点 $b$ 位于无差异边界上。红线连接 $b$ 和严格更好的 $a$，每个内部混合点都在严格上等值集 $A_b^+$ 内。
+
+\WJRef{fig:wj-consumption-preferences}{图~}[（d）]中，阴影和蓝色无差异曲线都属于上等值集 $A_b$。绿色虚线连接两个无差异的计划 $a'$ 和 $b$，整条线段都在 $A_b$ 内。图中线段的内部落在阴影区域，弱凸性也允许混合点恰好位于无差异曲线上。
 
 在消费平面上判断集合是否凸，要看连接两个计划的线段是否留在集合内。在函数图像上，纵轴表示函数值，判断函数的凹凸性要比较曲线和弦的高度。
 
@@ -582,12 +605,19 @@ $f''(x)\le 0$ &
 记 $S=[S_1,\ldots,S_N]^{\mathsf T}$ 为 $0$ 期的证券价格列向量，其中 $S_n$ 是第 $n$ 只证券每份的价格。价格与持仓均按支付矩阵 $X$ 的列序排列。
 
 \begin{tcolorbox}[knowledge,title=证券组合与市场组合]
-对每只证券的持有数量构成\textbf{证券组合}（security portfolio），简称\textbf{组合}（portfolio）。若 $\theta_n$ 为证券 $n$ 的持有数量，则组合由向量 $\theta=[\theta_1,\ldots,\theta_N]^{\mathsf T}$ 表示。在状态 $\omega$，先用每份证券的支付乘以持有数量，再把各证券的支付加起来。对每个状态都做一次，就得到组合的支付向量 $X\theta$：
+对每只证券的持有数量构成\textbf{证券组合}（security portfolio），简称\textbf{组合}（portfolio）。若 $\theta_n$ 为证券 $n$ 的持有数量，则组合由向量 $\theta=[\theta_1,\ldots,\theta_N]^{\mathsf T}$ 表示。把各只证券的支付向量按持有数量加权相加，就得到组合在第 1 期的支付向量：
     \[
-        (X\theta)_\omega=X_{\omega,\cdot}\theta
-        =\sum_{n=1}^N x_{\omega,n}\theta_n.
+        X\theta
+        =\begin{bmatrix}X_1 & \cdots & X_N\end{bmatrix}
+         \begin{bmatrix}\theta_1 \\ \vdots \\ \theta_N\end{bmatrix}
+        =\theta_1X_1+\cdots+\theta_NX_N.
     \]
-对每个参与者 $k$，记其交易前的\textbf{初始证券组合}为 $\bar\theta_k$。将所有参与者的初始持仓按证券分别相加，就得到\textbf{市场组合}（market portfolio）$\theta_M$：
+
+因此，组合的支付向量是支付矩阵 $X$ 各列的线性组合，系数就是各只证券的持有数量。
+
+对每个参与者 $k$，记其交易前的\textbf{初始证券组合}为 $\bar\theta_k$。参与者的初始资源除了实物禀赋，还可能包括已经持有的这组证券。它在第 1 期各状态下带来的支付为 $X\bar\theta_k$，这些支付与未来禀赋的关系见\WJRef{sec:wj-two-marketed}{第~}[~节（市场化）]。
+
+将所有参与者的初始持仓按证券分别相加，就得到\textbf{市场组合}（market portfolio）$\theta_M$：
     \[
         \theta_M=\sum_{k=1}^{K}\bar{\theta}_k,
     \]
@@ -607,6 +637,8 @@ $f''(x)\le 0$ &
 
 \begin{tcolorbox}[example]
 \textbf{课堂算例：股票与债券能生成哪些支付。}Lucas 树股票支付 $[200,50]^{\mathsf T}$，单位无风险债券支付 $[1,1]^{\mathsf T}$，所以
+给定初始组合 $\bar\theta_k$，$X\bar\theta_k$ 给出参与者凭已有证券在第 1 期各状态下可得的商品，因此这部分支付可以计入未来禀赋。反过来，给定一笔未来禀赋 $x$，若 $X\theta=x$ 有解，就可以用求得的证券组合逐状态表示这笔资源。
+
 \[
  X=\begin{bmatrix}200&1\\50&1\end{bmatrix}.
 \]
@@ -625,14 +657,47 @@ $f''(x)\le 0$ &
 例如支付 $[1,0]^{\mathsf T}$ 可由 $1/150$ 份股票与 $-1/3$ 份债券复制。股票与债券共同生成全部两状态支付；仅有股票时，只能生成其支付列的倍数。复制成本 $S^{\mathsf T}\theta$ 等于股票单价乘以股票持有量，再加上债券单价乘以债券持有量。
 \end{tcolorbox}
 
-\subsection{交易过程}
+\subsection{交易过程}\label{sec:wj-two-trading-process}
 \subsubsection{交易方式与市场出清}
-交易可以通过\textbf{集中化交易}（centralized exchange）或\textbf{柜台交易}（over-the-counter，OTC）完成；具体的交易安排称为\textbf{市场微观结构}（market micro-structure）。所有价格均以 0 期商品为计价单位。给定价格向量 $S$，记 $h_k(S)$ 为参与者的\textbf{交易后总持仓}，$\bar\theta_k$ 为初始持仓。总持仓出清条件为
+交易可以通过\textbf{集中化交易}（centralized exchange）或\textbf{柜台交易}（over-the-counter，OTC）完成。具体的交易安排称为\textbf{市场微观结构}（market micro-structure）。所有价格均以 0 期商品为计价单位。
+
+% 教材印刷第 20、25 页；夏晖课件第 22、35 页。
+\begin{tcolorbox}[knowledge,title=实际禀赋与证券持仓]
+暂略参与者下标。记一位参与者的实物禀赋为列向量 $e=\begin{bmatrix}e_0\\e_1\end{bmatrix}$。他的初始证券组合 $\bar\theta$ 在第 1 期带来支付 $X\bar\theta$。将两部分合在一起，就得到他不做新交易时可得的全部资源，即\textbf{实际禀赋（个人总禀赋）}(可以理解为，一个人的禀赋包括实物资产+证券资产)。
 \[
- \sum_k h_k(S)=\sum_k\bar\theta_k=\theta_M.
+ e=\begin{bmatrix}e_0\\ e_1\end{bmatrix},
+ \qquad
+ e_{\mathrm{Total}}=
+ \begin{bmatrix}
+   e_0\\[2pt]
+   \underbrace{e_1}_{\text{第 1 期实物禀赋}}
+   +\underbrace{X\bar\theta}_{\text{初始组合的支付}}
+ \end{bmatrix}.
 \]
 
-若改用净交易量 $\theta_k(S)=h_k(S)-\bar\theta_k$，出清条件等价地写成 $\sum_k\theta_k(S)=0$：所有人的净买入与净卖出恰好相抵。总持仓对应证券总供给，净交易量对应持仓的变动。
+$\bar\theta$ 记录他初始持有的各只证券的数量。在此基础上，如果他想进一步交易，记各只证券的\textbf{净交易量}为 $\theta$。净买入记为正，净卖出记为负。交易后总持仓就是初始持仓加上净交易量，即 $\bar\theta+\theta$。
+
+用可乐和雪碧举例。一个人原有 10 瓶可乐和 2 瓶雪碧，觉得可乐太多、雪碧太少，于是卖出 8 瓶可乐，同时买进 5 瓶雪碧。按可乐、雪碧的顺序记下数量，有
+\[
+ \bar\theta=\begin{bmatrix}10\\2\end{bmatrix},
+ \qquad
+ \theta=\begin{bmatrix}-8\\5\end{bmatrix},
+ \qquad
+ \bar\theta+\theta=\begin{bmatrix}2\\7\end{bmatrix}.
+\]
+
+恢复参与者下标后，对参与者 $k$，上面的实际禀赋就是前面定义的 $e_k$，其中 $e_{k,1}$ 已包含初始证券组合在第 1 期的支付。他交易后的证券总持仓为 $\bar\theta_k+\theta_k$。
+\end{tcolorbox}
+
+给定价格向量 $S$，记 $\theta_k(S)$ 为参与者 $k$ 想进行的净交易量。他希望达到的总持仓为 $\bar\theta_k+\theta_k(S)$。本章的商品不可储存，证券交易可以转让对未来商品的要求权。模型给定每只证券的供给，等于所有参与者进入经济时该证券的初始持有量之和。交易就像重新切分同一块蛋糕：想少持有的人卖出一部分，想多持有的人买入，证券总量保持不变。市场出清时，每只证券想买入的总量恰好等于想卖出的总量，买卖双方的意愿都能得到满足。因此，按总持仓和按净交易量写，出清条件分别为
+\[
+ \underbrace{\sum_k\bigl(\bar\theta_k+\theta_k(S)\bigr)
+ =\sum_k\bar\theta_k=\theta_M}_{\text{总持仓等于证券总供给}}
+ \quad\Longleftrightarrow\quad
+ \underbrace{\sum_k\theta_k(S)=0}_{\text{净交易量加总为零}}.
+\]
+
+教材式（2.3）中的证券需求按交易后总持仓计，对应这里的 $\bar\theta_k+\theta_k(S)$。
 
 % 摘录整理自教师 PPT 第 26 页；保留情境与数值，统一以净交易量表示买卖意愿。
 \begin{tcolorbox}[example,title=课堂例题：开盘报价与市场出清]
@@ -652,7 +717,7 @@ $f''(x)\le 0$ &
 \[
     \sum_k\theta_k(153.8)=0,
     \qquad\text{等价于}\qquad
-    \sum_k h_k(153.8)=\theta_M.
+    \sum_k\bigl(\bar\theta_k+\theta_k(153.8)\bigr)=\theta_M.
 \]
 
 因此，出清价格使参与者愿意持有的证券总量恰好等于市场现有供给。
@@ -683,7 +748,7 @@ $f''(x)\le 0$ &
     \item 经济中有 $K$ 个参与者（$k=1,\dots,K$）：
     \begin{enumerate}[label=(\alph*)]
         \item 每一参与者对未来状态发生的可能性都有\textbf{相同的信息}，由 $P$ 描述；
-        \item 每一参与者具有\textbf{禀赋} $e_k\in\mathrm{R}^{1+\Omega}_{+}$；
+        \item 每一参与者具有\textbf{实际禀赋} $e_k\in\mathrm{R}^{1+\Omega}_{+}$，其构成见\WJRef{sec:wj-two-trading-process}{第~}[~节（交易过程）]；
         \item 每一参与者有定义于 $C=\mathrm{R}^{1+\Omega}_{+}$ 上、且满足\WJRef{axiom:wj-two-1}{公理~}[（不满足性）]、\WJRef{axiom:wj-two-2}{公理~}[（连续性）]和\WJLink{sec:wj-two-weak-convexity}{弱凸性}的偏好。
     \end{enumerate}
     \item 有一个市场结构为 $X$ 的\textbf{无摩擦证券市场}。
@@ -691,24 +756,26 @@ $f''(x)\le 0$ &
 \end{tcolorbox}
 
 \begin{tcolorbox}[knowledge]
-\WJTwoDefinition{def:wj-two-6}\textbf{（证券市场经济）}\quad 在上面定义的经济中，如果所有参与者的 1 期禀赋都可表示为其初始证券组合的支付，即对每个 $k$ 有
+\WJTwoDefinition{def:wj-two-6}\textbf{（证券市场经济）}\quad 在上面定义的经济中，如果每位参与者的全部第 1 期实际禀赋都可表示为其初始证券组合的支付，即对每个 $k$ 有
 \[
 e_{k,1}=X\bar{\theta}_k
 \]
-则我们称之为\textbf{证券市场经济}（security-market economy）。其中 $\bar{\theta}_k$ 是投资者 k 的初始证券持仓向量。
+则称该经济为\textbf{证券市场经济}（security-market economy）。这里 $e_{k,1}$ 是个人总禀赋的第 1 期部分。
 \end{tcolorbox}
 
-证券市场经济考察\textbf{每个人的实际禀赋是否可\WJLink{sec:wj-two-marketed}{市场化}}（要求每个人实际拥有的未来禀赋都能由现有证券组合复制，意味着你可以根据自己的需要，把自己的未来禀赋与人用证券进行交易）；“\WJLink{def:wj-three-complete}{完全市场}”则考察\textbf{所有状态支付是否都可市场化，意味着任意一种未来状态支付都能由现有证券组合复制}。例如，两状态下只有支付 $[1,1]^{\mathsf T}$ 的债券，若人人的 1 期禀赋都是该向量的倍数，就满足证券市场经济的定义；其可交易支付仍局限于两状态数量相同的向量，因而市场不完全。
+证券市场经济考察每个人的全部未来禀赋是否可\WJLink{sec:wj-two-marketed}{市场化}。\WJLink{def:wj-three-complete}{完全市场}则要求任意状态支付都可市场化。
 
 \begin{tcolorbox}[knowledge,title=补充：从线性方程组看证券市场经济与完全市场]
 支付矩阵 $X\in\mathrm R^{\Omega\times N}$ 的每一行对应一个未来状态，每一列对应一只证券。给定目标支付 $y$，方程组 $X\theta=y$ 要求用同一组持仓 $\theta$ 满足每个状态的支付条件。
 
 \begin{itemize}
-    \item \textbf{证券市场经济。} 对每个参与者 $k$，以他的实际未来禀赋 $e_{k,1}$ 为右端项，方程 $X\bar\theta_k=e_{k,1}$ 有解。也就是说，各人的未来禀赋都在 $X$ 的列空间 $M$ 中。
+    \item \textbf{证券市场经济。} 要检验参与者 $k$ 的全部第 1 期实际禀赋能否用证券表示，以 $e_{k,1}$ 为右端项求解 $X\theta=e_{k,1}$。有解意味着 $e_{k,1}$ 在 $X$ 的列空间 $M$ 中。把求得的组合作为初始组合来表示这笔禀赋时，$X\bar\theta_k$ 和 $e_{k,1}$ 对应同一笔资源。
     \item \textbf{完全市场。} 对任意 $y\in\mathrm R^\Omega$，$X\theta=y$ 都有解，即 $M=\mathrm R^\Omega$，等价于 $X$ 行满秩（$\operatorname{rank}(X)=\Omega$）。只需检验能否复制每个单位状态支付，因为它们构成 $\mathrm R^\Omega$ 的一组基。
 \end{itemize}
 
-沿用上面的债券例子。复制 $[3,3]^{\mathsf T}$ 时，两式都要求 $\theta=3$，所以有解。复制只在第二种状态支付的 $[0,1]^{\mathsf T}$ 时，两式分别要求 $\theta=0$ 和 $\theta=1$，所以无解。
+若复制方程有解，参与者就可以卖出复制组合的一部分，向他人转让相应的未来支付，以换取当期资源或其他未来支付。具体能实现的消费计划取决于证券价格和个人预算。
+
+例如，两状态下只有一只支付 $[1,1]^{\mathsf T}$ 的债券。复制 $[3,3]^{\mathsf T}$ 时，两式都要求 $\theta=3$，所以有解。复制 $[0,1]^{\mathsf T}$ 时，两式分别要求 $\theta=0$ 和 $\theta=1$，所以无解。若每个人的禀赋在两状态下都相同，各自的禀赋都可复制，市场仍不完全。
 \end{tcolorbox}
 
 % 摘录整理自教师 PPT 第 30—31 页；将收入来源与可交易要求权的区别具体化。
@@ -718,7 +785,7 @@ e_{k,1}=X\bar{\theta}_k
 若引入与这些收入相联系、且支付无法由现有证券组合复制的新证券，就能扩大市场化支付集合，为收入转移和风险分担提供更多选择。
 \end{tcolorbox}
 
-\WJRef{fig:wj-marketed-endowments}{图~} 以第 1 期三个状态的支付为坐标，两只证券张成 $x_aOx_b$ 平面 $M$。各持有一份证券，即取持仓列向量 $[1,1]^{\mathsf T}$，得到支付 $X_1+X_2=e_{1,1}$，所以该禀赋可市场化。$e_{2,1}$ 位于平面外，无法复制，因此该示例不满足证券市场经济的定义。
+\WJRef{fig:wj-marketed-endowments}{图~} 以第 1 期三个状态的支付为坐标，两只证券张成 $x_aOx_b$ 平面 $M$。图中的 $e_{1,1}$ 和 $e_{2,1}$ 分别是两位参与者全部的第 1 期实际禀赋。各持有一份证券，得到支付 $X_1+X_2=e_{1,1}$，所以第一位参与者的禀赋可市场化。$e_{2,1}$ 位于平面外，无法复制，因此该示例不满足证券市场经济的定义。
 
 \WJInputFigure{02_市场化与禀赋}
 
@@ -733,9 +800,7 @@ e_{k,1}=X\bar{\theta}_k
 \end{enumerate}
 
 \subsection{参与者各自优化}
-记 $\theta=\begin{bmatrix}\theta_1 \\ \vdots \\ \theta_N\end{bmatrix}$ 为\textbf{净购买}的证券组合（相对初始持有量的交易量），$\theta_n>0$ 表示\textbf{净买入}，$\theta_n<0$ 表示\textbf{净卖出}；最终总持仓 $h_{k,n}$ 的正负才分别表示多头和空头。该组合在 0 期的市场价值（成本）为 $S^{\mathsf T}\theta$。
-
-参与者 $k$ 的禀赋 $e_k$ 给出他保持初始持仓、不进行新交易时各期、各状态下可供消费的资源，其中第 1 期禀赋已经包含初始证券组合的支付。净购买 $\theta_k$ 后，消费计划 $c_k=\begin{bmatrix}c_{k,0} \\ c_{k,1}\end{bmatrix}$ 为
+给定证券价格 $S$ 和实际禀赋 $e_k$，参与者 $k$ 选择净交易量 $\theta_k$。第 0 期结算净交易支出，第 1 期在实际禀赋上计入这次交易带来的支付变化。消费计划 $c_k=\begin{bmatrix}c_{k,0} \\ c_{k,1}\end{bmatrix}$ 为
     \[
     \begin{aligned}
         c_{k,0}&=e_{k,0}-\underbrace{S^{\mathsf T}\theta_k}_{\text{第 0 期净交易支出}},\\[1ex]
@@ -748,8 +813,7 @@ e_{k,1}=X\bar{\theta}_k
 \textbf{预算集}是在给定禀赋、证券支付和价格后，能够通过交易实现的消费计划集合。要判断一个计划是否在预算集内，就看是否存在一组净购买量 $\theta_k$，既能在 $0$ 期付清交易支出，也能在 $1$ 期的每个状态兑现该计划的消费。
     \begin{equation*}
         B(e_k,\{X,S\})
-        =\biggl\{(c_0,c_1)\ge 0\;\bigg|\;
-        \exists\,\theta_k\in\mathrm{R}^{N}:
+        =\biggl\{c\in C:\ \exists\,\theta_k\in\mathrm{R}^{N}\ \text{使得}\
         \begin{aligned}
          c_0&=e_{k,0}-S^{\mathsf T}\theta_k,\\
          c_1&=e_{k,1}+X\theta_k
@@ -789,18 +853,22 @@ e_{k,1}=X\bar{\theta}_k
 % 利率为给定参数；推导消费与证券净购买需求，不在此求市场均衡利率。
 \begin{tcolorbox}[example,title=补充算例：两期消费与储蓄]
 \begin{question}
-本例把上面的效用最大化问题具体化，求给定利率下的\textbf{最优消费计划与证券净购买量}，并比较不同效用形式下的消费支出份额。
-
-\textbf{问题设定。}省略参与者下标 $k$。设两个时期的禀赋为 $e_0,e_1\ge0$，且不同时为零，第 1 期只有一个状态。市场上只有一只无风险证券，0 期价格归一化为 $1$，1 期支付为 $R=1+r_F>0$；允许借贷，没有交易成本或持仓限制。参与者的效用为
+设两期禀赋为 $e_0,e_1\ge0$，且不同时为零，第 1 期只有一个状态。市场上只有一只无风险证券，0 期价格为 $1$，1 期支付为 $R=1+r_F>0$。参与者可以借贷，交易没有成本或持仓限制。参与者的效用为
 \[
  U(c_0,c_1)=\log c_0+\rho\log c_1,
  \qquad \rho>0,\quad c_0,c_1>0,
 \]
 
-其中 $\rho$ 是未来消费效用的权重。给定利率和禀赋，求最优消费 $c_0^*,c_1^*$，以及最优证券净购买量 $\theta^*$，并判断参与者是储蓄还是借款。
+其中 $\rho$ 是未来消费效用的权重。给定利率和禀赋，回答下列问题。
+\begin{enumerate}[label=(\arabic*)]
+ \item 分别用拉格朗日法和代入法求最优消费 $c_0^*,c_1^*$ 及最优证券净购买量 $\theta^*$。
+ \item 根据 $\theta^*$ 判断参与者何时储蓄、何时借款、何时不交易。
+ \item 两期消费支出的现值各占总财富多少？
+ 若每期效用改为 $u(c)=c^{1-\gamma}/(1-\gamma)$（$\gamma>0$ 且 $\gamma\ne1$），份额对利率的依赖有何变化？
+\end{enumerate}
 \end{question}
 \begin{solution}[blank-type=manual,blank-vsep=5\baselineskip]
-\textbf{从证券选择到消费选择。}净购买 $\theta$ 份证券时，0 期支出为 $\theta$，1 期新增支付为 $R\theta$，所以
+\textbf{（1）求最优消费与证券净购买量。}净购买 $\theta$ 份证券时，0 期支出为 $\theta$，1 期新增支付为 $R\theta$，因此
 \[
  \left\{\begin{aligned}
  c_0&=e_0-\theta,\\
@@ -808,39 +876,38 @@ e_{k,1}=X\bar{\theta}_k
  \end{aligned}\right.
 \]
 
-对数效用要求两期消费都严格为正。由 $c_0=e_0-\theta>0$ 得 $\theta<e_0$；由 $c_1=e_1+R\theta>0$ 且 $R>0$ 得 $\theta>-e_1/R$。两条限制须同时满足，因此 $\theta$ 的可行区间为 $(-e_1/R,e_0)$。在任一端点，恰有一期消费为零。
-
-以证券净购买量为变量，效用最大化问题为
-\[
- \max_{-e_1/R<\theta<e_0}
- \bigl\{\log(\underbrace{e_0-\theta}_{c_0})+\rho\log(\underbrace{e_1+R\theta}_{c_1})\bigr\}.
-\]
-
-若改用消费量作为选择变量，先分别从两期预算关系解出 $\theta$，再令右边相等：
-\[
- \theta=e_0-c_0,\qquad \theta=\frac{c_1-e_1}{R}
- \quad\Longrightarrow\quad
- e_0-c_0=\frac{c_1-e_1}{R}.
-\]
-
-将消费项移到左边、禀赋项移到右边，得到跨期预算约束
+由 $e_0-c_0=\theta=(c_1-e_1)/R$ 消去 $\theta$，得到跨期预算约束
 \[
  c_0+\frac{c_1}{R}=e_0+\frac{e_1}{R}\equiv w>0.
 \]
 
-$w$ 是以 0 期商品计价的禀赋现值。反过来，给定满足该等式的正消费组合，取 $\theta=e_0-c_0$，就能同时满足两期预算关系。因此，也可以直接求解消费选择问题：
+$w$ 是以 0 期商品计价的禀赋现值。给定 $\theta$，两期预算式确定消费组合。反过来，预算线上的消费组合可由 $\theta=e_0-c_0$ 实现。因此，可以从消费或证券交易量出发求解同一个问题。
+
+\textbf{先看预算线上的效用。}单期效用 $u(c)=\log c$ 满足 $u'(c)=1/c>0$、$u''(c)=-1/c^2<0$，所以消费越多效用越高，但边际效用递减。两期对数效用以正权重 $1$ 和 $\rho$ 相加，在正消费区域内仍严格凹。预算线上的两个正消费组合按比例混合后仍在预算线上，因此沿预算线也保持严格凹性。
+
+沿预算线变动 $c_0$ 时，$c_1=R(w-c_0)$ 随之变动。把它代入效用函数，得到一元函数 $V$ 及其导数：
 \[
  \begin{aligned}
- &\max_{c_0,c_1}\;\log c_0+\rho\log c_1\\
- &\text{s.t.}\quad
- \left\{\begin{aligned}
- c_0+\frac{c_1}{R}&=w,\\
- c_0,c_1&>0.
- \end{aligned}\right.
+ V(c_0)&=\log c_0+\rho\log\!\bigl[R(w-c_0)\bigr],
+        \qquad 0<c_0<w,\\
+ V'(c_0)&=\frac1{c_0}-\frac{\rho}{w-c_0},\\
+ V''(c_0)&=-\frac1{c_0^2}-\frac{\rho}{(w-c_0)^2}<0.
  \end{aligned}
 \]
 
-\textbf{求解最优消费。}构造拉格朗日函数
+$V''<0$ 说明 $V'$ 严格递减。一旦找到使 $V'=0$ 的可行内点，其左侧 $V'>0$，右侧 $V'<0$，效用便在该点达到唯一最大值。\WJRef{fig:wj-two-budget-utility}{图~}用同一条虚线标出了这个点。
+
+\WJInputFigure{02_预算线上的效用与导数}
+
+\textbf{方法一：拉格朗日法（选择两期消费）。}对数效用要求两期消费严格为正。以 $c_0,c_1$ 为选择变量，保留跨期预算约束，得到
+\[
+ \begin{aligned}
+ \max_{c_0,c_1>0}\quad &\log c_0+\rho\log c_1\\
+ \text{s.t.}\quad &c_0+\frac{c_1}{R}=w.
+ \end{aligned}
+\]
+
+构造拉格朗日函数
 \[
  \mathcal L=\log c_0+\rho\log c_1
    +\lambda\left(w-c_0-\frac{c_1}{R}\right).
@@ -866,67 +933,95 @@ $w$ 是以 0 期商品计价的禀赋现值。反过来，给定满足该等式�
 
 将其代入预算约束，有 $c_0+\rho c_0=w$，所以
 \[
- \boxed{c_0^*=\frac{w}{1+\rho}},\qquad
- \boxed{c_1^*=\frac{\rho Rw}{1+\rho}}.
+ c_0^*=\frac{w}{1+\rho},\qquad
+ c_1^*=\frac{\rho Rw}{1+\rho}.
 \]
 
-效用函数严格凹；沿预算线趋近任一端点时，一期消费趋于零，效用趋于负无穷。因此，上述正消费内点解是唯一最优解。
+把 $c_1=R(w-c_0)$ 代入 $1/c_0=\rho R/c_1$，恰好得到 $V'(c_0)=0$。最优乘子 $\lambda^*=1/c_0^*=(1+\rho)/w$，表示给定利率和偏好时，以 0 期商品计价的财富的边际效用。
 
-\textbf{由最优消费求储蓄或借款。}由 $\theta=e_0-c_0$ 得
+由最优消费反推证券净购买量，得到
 \[
  \theta^*=e_0-\frac{w}{1+\rho}
  =\frac{\rho e_0-e_1/R}{1+\rho}.
 \]
 
-若 $\rho R e_0>e_1$，则 $\theta^*>0$，参与者净买入证券，把当前资源转移到未来，即储蓄；若 $\rho R e_0<e_1$，则 $\theta^*<0$，参与者通过卖出证券借款，把未来资源转移到当前；相等时不交易。
+\textbf{方法二：代入法（选择证券净购买量）。}用 $\theta$ 表示两期消费并代入效用函数。由 $e_0-\theta>0$ 和 $e_1+R\theta>0$ 得到可行区间，故
+\[
+ \max_{-e_1/R<\theta<e_0} F(\theta),
+ \qquad F(\theta)=\log(e_0-\theta)+\rho\log(e_1+R\theta).
+\]
+
+由于 $F(\theta)=V(e_0-\theta)$，由链式法则得到
+\[
+ \begin{aligned}
+ F'(\theta)&=-V'(e_0-\theta)
+   =-\frac1{e_0-\theta}+\frac{\rho R}{e_1+R\theta},\\
+ F''(\theta)&=V''(e_0-\theta)
+   =-\frac1{(e_0-\theta)^2}-\frac{\rho R^2}{(e_1+R\theta)^2}<0.
+ \end{aligned}
+\]
+
+令 $F'(\theta)=0$ 并整理，得到
+\[
+ \frac{1}{e_0-\theta}=\frac{\rho R}{e_1+R\theta}
+ \quad\Longrightarrow\quad
+ e_1+R\theta=\rho R(e_0-\theta)
+ \quad\Longrightarrow\quad
+ \theta^*=\frac{\rho e_0-e_1/R}{1+\rho}.
+\]
+
+一阶条件 $1/(e_0-\theta)=\rho R/(e_1+R\theta)$ 表示，多买一点证券造成的当期边际效用损失，恰好等于未来边际效用的增加。写成消费量就是方法一得到的 $1/c_0=\rho R/c_1$。
+
+将 $\theta^*$ 代回两期预算式，两种方法得到同一组结果
+\[
+ \boxed{c_0^*=\frac{w}{1+\rho},\qquad
+ c_1^*=\frac{\rho Rw}{1+\rho},\qquad
+ \theta^*=\frac{\rho e_0-e_1/R}{1+\rho}}.
+\]
+
+两期消费均为正，所以两种方法找到的都是同一个可行内点。$V'$ 和 $F'$ 在各自的可行区间内严格递减，并在各自的驻点由正变负，因此上式给出唯一最优解。
 
 \tcbline
 
-\textbf{可复用的结论及其范围。}对数效用下，两期消费支出的现值份额为
+\textbf{（2）判断储蓄、借款或不交易。}将 $\theta^*$ 的分子、分母同乘 $R$。分母 $R(1+\rho)>0$，因此只需比较 $\rho R e_0$ 和 $e_1$：
+\[
+ \begin{array}{ccl}
+ \rho R e_0>e_1 & \Longrightarrow \theta^*>0 & \text{净买入证券，储蓄},\\
+ \rho R e_0<e_1 & \Longrightarrow \theta^*<0 & \text{净卖出证券，借款},\\
+ \rho R e_0=e_1 & \Longrightarrow \theta^*=0 & \text{不交易，消费禀赋}.
+ \end{array}
+\]
+
+\tcbline
+
+\textbf{（3）比较两种效用下的财富分配。}用第 0 期商品计价，两期消费支出分别是 $c_0^*$ 和 $c_1^*/R$，合计为 $w$。将各期支出除以 $w$，便得到各期分到的财富份额。
+
+\textbf{对数效用。}直接用第（1）问的最优消费计算，得到
 \[
  \frac{c_0^*}{w}=\frac1{1+\rho},\qquad
  \frac{c_1^*/R}{w}=\frac{\rho}{1+\rho}.
 \]
 
-这两个份额仅由 $\rho$ 决定，不随财富水平或利率改变。固定禀赋时，利率仍可通过 $w=e_0+e_1/R$ 影响 $c_0^*$；$c_1^*$ 还直接包含 $R$。\textbf{固定的是消费支出的现值份额，储蓄量 $\theta^*=e_0-c_0^*$ 则取决于禀赋在两期的分布。}
-
-若改用幂效用 $u(c)=c^{1-\gamma}/(1-\gamma)$，其中 $\gamma>0$、$\gamma\ne1$，并令 $U=u(c_0)+\rho u(c_1)$，同样的一阶条件给出
+\textbf{幂效用。}保持未来效用权重 $\rho$ 不变，代入边际效用 $u'(c)=c^{-\gamma}$，同样的一阶条件给出
 \[
  u'(c_0)=\rho R u'(c_1)
  \quad\Longrightarrow\quad
  \frac{c_1^*}{c_0^*}=(\rho R)^{1/\gamma}.
 \]
 
-代入预算约束，得到
+记两期支出之比为 $a=(c_1^*/R)/c_0^*=\rho^{1/\gamma}R^{1/\gamma-1}$。两期支出之和为 $w$，因此各自的份额为
 \[
- c_0^*\left[1+\rho^{1/\gamma}R^{1/\gamma-1}\right]=w,
- \qquad
- \frac{c_0^*}{w}
- =\frac1{1+\rho^{1/\gamma}R^{1/\gamma-1}}.
+ \frac{c_0^*}{w}=\frac{1}{1+a},\qquad
+ \frac{c_1^*/R}{w}=\frac{a}{1+a}.
 \]
 
-幂效用下，这一份额仍不依赖财富水平，但一般随利率变化；对数情形对应的 $\gamma=1$ 才使利率项消去。本例求出的是给定利率下的个人需求，市场均衡还需下一节的出清条件。
+\textbf{比较。}对数效用下，两期份额只由 $\rho$ 决定。幂效用下，两期份额还随利率变化，因为支出之比 $a$ 中的利率指数 $1/\gamma-1$ 非零。两种效用下，份额均不随财富水平改变。即使份额固定，利率仍可能通过 $w=e_0+e_1/R$ 影响当期消费和储蓄量。
 \end{solution}
 \end{tcolorbox}
 
 \subsection{市场出清}
 % 教材印刷第 25--26 页，式（2.8）--（2.9）；夏晖课件第 35--38 页及教材页边批注。
-给定价格向量 $S$，上一节的个人优化问题给出投资者 $k$ 的证券需求 $\theta_k(e_k,S)$。市场出清要求每只证券的总需求等于总供给。
-
-暂略去投资者下标。设一位投资者的实物禀赋为 $e=(e_0,e_1)$，其中 $e_0$ 是第 0 期的实物禀赋，$e_1$ 是第 1 期各状态下的实物禀赋向量。他初始持有的证券组合 $\bar\theta$ 会在第 1 期带来支付 $X\bar\theta$，可以把这部分支付并入未来禀赋，得到\textbf{实际禀赋（参与者 k 的总禀赋）}
-\[
- e_{\mathrm{Total}}\xlongequal{\text{对于参与者 }k}e_k
- =\begin{bmatrix}e_{k,0}\\ e_{k,1}\end{bmatrix}
- =\begin{bmatrix}
-   e_0\\[2pt]
-   \underbrace{e_1}_{\text{第 1 期实物禀赋}}
-   +\underbrace{X\bar\theta}_{\text{初始组合的支付}}
- \end{bmatrix}.
-\]
-
-为便于计算和推导，我们以\textbf{净交易量} $\theta_k$ 为研究对象，即投资者 $k$ 在初始持仓基础上进一步买入或卖出的数量。假如投资者 $k$ 想多买一份证券 $a$，那么 $\theta_k$ 的第 $a$ 个分量为 $(\theta_k)_a=1$，市场上必须有交易者愿意给他卖出一份 a 证券，例如由另一位投资者 $j$ 卖出手中的一份证券 $a$ 来满足这笔需求，那么 $(\theta_j)_a=-1$。这就像重新分配一块蛋糕：这份证券从卖方转到买方，市场上的证券总量保持不变。
-
-因此，市场出清时，对每只证券，所有投资者的净交易量加总必为零。将各只证券的条件合写为向量等式，得到\textbf{证券市场出清条件}
+给定价格向量 $S$，上一节的个人优化问题给出参与者 $k$ 的最优净交易需求 $\theta_k(e_k,S)$。将各人的最优净交易需求代入\WJRef{sec:wj-two-trading-process}{第~}[~节（交易过程）]的出清关系，得到\textbf{证券市场出清条件}
 \begin{equation}
  \underbrace{\sum_{k=1}^{K}\theta_k(e_k,S)}_{\text{各只证券的总净需求}}=0.
  \tag{2.8}\label{eq:wj-2-8}
@@ -1023,7 +1118,7 @@ $w$ 是以 0 期商品计价的禀赋现值。反过来，给定满足该等式�
 并且至少有一位参与者的效用严格提高，即存在某个 $j$ 使 $U_j(c_j)>U_j(c_j')$，那么配置 $\{c_k\}_{k=1}^{K}$ \textbf{Pareto 占优于}配置 $\{c_k'\}_{k=1}^{K}$。
 \end{tcolorbox}
 
-帕累托占优只比较参与者的效用，因此一个配置也可能仅仅因为使用了更多资源而占优。要判断\textbf{给定资源能否分配得更好}，需要先确定哪些配置能用同一组资源实现。记 $\{e_k\}_{k=1}^{K}$ 为各参与者的实际禀赋，$\sum_{k=1}^{K}e_k$ 就是按时期和状态排列的总资源向量。
+帕累托占优只比较参与者的效用，因此一个配置也可能仅仅因为使用了更多资源而占优。要判断\textbf{给定资源能否分配得更好}，需要先确定哪些配置能用同一组资源实现。将各参与者的实际禀赋 $e_k$ 加总，得到按时期和状态排列的\textbf{经济总禀赋} $\sum_{k=1}^{K}e_k$。
 
 % 教材印刷第 26--27 页定义 2.8--2.9，式（2.11）；夏晖课件第 40 页。
 \begin{tcolorbox}[knowledge]
