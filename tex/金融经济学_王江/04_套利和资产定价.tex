@@ -488,10 +488,10 @@
 
 $x$ 是按未来状态排列的支付向量，$s$ 是这笔支付的当期价格。按\WJRef{sec:wj-four-market}{第~}[~节（一般市场结构）]，可达支付空间为
 \[
- \mathcal M=\{X\theta:\theta\in\mathbb R^N\}.
+ M=\{X\theta:\theta\in\mathbb R^N\}.
 \]
 
-给定 $x\in\mathcal M$，可以从复制组合 $\theta$ 的当期成本 $S^{\mathsf T}\theta$ 出发。要使\WJEqRef{eq:wj-four-1}{式~}给出只取决于 $x$ 的价格，必须先说明所有复制 $x$ 的组合成本相同。
+给定 $x\in M$，可以从复制组合 $\theta$ 的当期成本 $S^{\mathsf T}\theta$ 出发。要使\WJEqRef{eq:wj-four-1}{式~}给出只取决于 $x$ 的价格，必须先说明所有复制 $x$ 的组合成本相同。
 
 \WJRef{ex:wj-four-1}{本讲的例~}[（三只证券的套利）]中，两份证券 $A$ 与证券 $B,C$ 各一份都产生支付 $[2,2,2]^{\mathsf T}$，当期成本却分别为 $2$ 和 $3$。在这组报价下，同一笔支付的复制成本会随所选组合而变。
 
@@ -520,7 +520,7 @@ $x$ 是按未来状态排列的支付向量，$s$ 是这笔支付的当期价格
 \textbf{零支付推论。}零持仓的未来支付和当期成本都为零。任取一个未来各状态支付都为零的组合，它与零持仓的支付相同。由一价定律，这个组合的当期成本也为零，因此 $V(0)=0$。
 \end{solution}
 
-因此，给定可达支付 $x\in\mathcal M$，任选一个满足 $X\theta=x$ 的复制组合，都可用 $V(x)=S^{\mathsf T}\theta$ 定价。单独持有一份证券 $n$ 就得到支付 $x_n$，所以 $V(x_n)=S_n$。
+因此，给定可达支付 $x\in M$，任选一个满足 $X\theta=x$ 的复制组合，都可用 $V(x)=S^{\mathsf T}\theta$ 定价。单独持有一份证券 $n$ 就得到支付 $x_n$，所以 $V(x_n)=S_n$。
 
 排除第 1 类套利保证同一支付有唯一价格。再排除第 2 类和第 3 类套利，就能确定正支付的价格符号，并按逐状态的支付大小比较价格。沿用\WJRef{sec:wj-four-arbitrage}{第~}[~节（套利）]的约定，$x>0$ 表示各状态支付都非负且至少一项为正，$x\gg0$ 表示每一项都严格为正。
 
@@ -551,7 +551,7 @@ $x$ 是按未来状态排列的支付向量，$s$ 是这笔支付的当期价格
 一价定律还有一个直接应用。若一笔支付可以拆成几部分分别买卖，整笔交易的价格须等于各部分的成本之和。
 
 \begin{tcolorbox}[knowledge]
-\WJFourTheorem{thm:wj-four-6}\textbf{（线性）}在无摩擦且无套利的市场中，定价算子是可达支付空间 $\mathcal M$ 上的递增线性算子。对任意 $a,b\in\mathbb R$ 以及可达支付 $x$、$y$，
+\WJFourTheorem{thm:wj-four-6}\textbf{（线性）}在无摩擦且无套利的市场中，定价算子是可达支付空间 $M$ 上的递增线性算子。对任意 $a,b\in\mathbb R$ 以及可达支付 $x$、$y$，
 \begin{equation}
     V(ax+by)=aV(x)+bV(y).
  \label{eq:wj-four-5}
@@ -568,7 +568,7 @@ $x$ 是按未来状态排列的支付向量，$s$ 是这笔支付的当期价格
 由\WJRef{thm:wj-four-3}{定理~}[（一价定律）]，这个成本就是 $V(ax+by)$。特别地，若还有一只证券直接支付 $z=ax+by$，它的报价也必须等于同样的复制成本。再结合\WJRef{thm:wj-four-5}{定理~}[（单调性）]，可知 $V$ 是递增的线性算子。
 \end{solution}
 
-线性也给出 $V(0)=0$。进一步，可从 $\mathcal M$ 选出一组基支付 $b_1,\ldots,b_r$。由于这些支付线性独立，$r$ 条方程 $b_j^{\mathsf T}\phi=V(b_j)$ 对 $\Omega$ 维权重 $\phi$ 至少有一组解。于是，对任意可达支付 $x=\sum_j a_jb_j$，线性给出
+线性也给出 $V(0)=0$。进一步，可从 $M$ 选出一组基支付 $b_1,\ldots,b_r$。由于这些支付线性独立，$r$ 条方程 $b_j^{\mathsf T}\phi=V(b_j)$ 对 $\Omega$ 维权重 $\phi$ 至少有一组解。于是，对任意可达支付 $x=\sum_j a_jb_j$，线性给出
 \[
  V(x)=\sum_{j=1}^r a_jV(b_j)
  =\phi^{\mathsf T}\sum_{j=1}^r a_jb_j

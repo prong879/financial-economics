@@ -480,7 +480,7 @@ $\eta^{(n)}$ 是确定的期望收益误差，$\widetilde\varepsilon^{(n)}$ 是�
 
 由此可见，\WJEqRef{eq:wj-14-7b}{式~}比\WJRef{sec:wj-fourteen-1}{第~}[~节]的不相关条件更强。它不仅使剩余支付与各个因子的乘积期望为零，还能使剩余支付与因子的非线性函数的乘积期望为零。后面将用到由因子决定的边际效用。
 
-记 $\mathcal M$ 为可交易支付的线性空间，$\mathcal F=\operatorname{span}\{1,\widetilde f_1,\ldots,\widetilde f_F\}$ 为常数支付与共同因子生成的空间，$\mathcal E=\operatorname{span}\{\widetilde\varepsilon_n\}$ 为剩余支付生成的空间。常数 $1$ 是无风险证券的到期支付。
+记 $M$ 为可交易支付的线性空间，$\mathcal F=\operatorname{span}\{1,\widetilde f_1,\ldots,\widetilde f_F\}$ 为常数支付与共同因子生成的空间，$\mathcal E=\operatorname{span}\{\widetilde\varepsilon_n\}$ 为剩余支付生成的空间。常数 $1$ 是无风险证券的到期支付。
 
 沿用基本框架中的两期预算约束与\WJLink{sec:wj-two-frictions}{无摩擦交易}。为写出下面证明所用的条件期望和个人 Euler 方程，设参与者使用共同概率信念，效用为 $u_{k,0}(c_{k,0})+\mathrm E[u_{k,1}(\widetilde c_{k,1})]$。两期效用函数均可微且严格递增，均衡处的当期边际效用为正，所用期望均有限。在这一框架下，定理对支付、消费、禀赋、风险厌恶和均衡配置作如下限制。
 
@@ -488,7 +488,7 @@ $\eta^{(n)}$ 是确定的期望收益误差，$\widetilde\varepsilon^{(n)}$ 是�
 \WJFourteenTheorem{thm:wj-fourteen-5} 假设：
 \begin{enumerate}
  \item 证券支付满足\WJEqRef{eq:wj-14-7}{式~}，且含无风险证券；
- \item 各因子可由证券支付线性生成，即 $\mathcal F\subseteq\mathcal M$；
+ \item 各因子可由证券支付线性生成，即 $\mathcal F\subseteq M$；
  \item 每个参与者的第 $1$ 期消费可由证券支付线性表出；
  \item 第 $1$ 期总禀赋可由共同因子和无风险支付线性表出，即 $\widetilde C_1\in\mathcal F$；
  \item 参与者严格风险厌恶，即终期效用函数 $u_{k,1}$ 严格凹；
@@ -502,7 +502,7 @@ $\eta^{(n)}$ 是确定的期望收益误差，$\widetilde\varepsilon^{(n)}$ 是�
 先用因子可交易的条件分解个人消费，再用条件 Jensen 不等式和个人预算说明为什么均衡会消去剩余消费。这样，个人定价核只依赖共同因子，可以在 Euler 方程中分别给各因子定价。
 
 \begin{solution}[label-content={证明（均衡消费）},blank-type=none]
-由支付结构，$\mathcal M\subseteq\mathcal F+\mathcal E$。由于 $\mathcal F\subseteq\mathcal M$，从每项可交易支付扣掉常数和因子部分，得到的剩余支付仍可交易，即 $\mathcal E\subseteq\mathcal M$。所以 $\mathcal M=\mathcal F+\mathcal E$。将个人终期消费分解为
+由支付结构，$M\subseteq\mathcal F+\mathcal E$。由于 $\mathcal F\subseteq M$，从每项可交易支付扣掉常数和因子部分，得到的剩余支付仍可交易，即 $\mathcal E\subseteq M$。所以 $M=\mathcal F+\mathcal E$。将个人终期消费分解为
 \[
  \widetilde c_{k,1}
  =\underbrace{\widetilde c_{k,1}^{\mathcal F}}_{\in\mathcal F}
@@ -524,7 +524,7 @@ $\eta^{(n)}$ 是确定的期望收益误差，$\widetilde\varepsilon^{(n)}$ 是�
  =p\Bigl(\sum_k\widetilde\varepsilon_{c,k}\Bigr)=p(0)=0.
 \]
 
-若还有人持有非零剩余支付，这些人中至少有一人的该项价格非负。剩余支付属于 $\mathcal M$，可以通过交易复制它的证券组合来卖出。
+若还有人持有非零剩余支付，这些人中至少有一人的该项价格非负。剩余支付属于 $M$，可以通过交易复制它的证券组合来卖出。
 
 让这位参与者卖出比例 $s\in(0,1)$ 的剩余支付。当期收到 $s\,p(\widetilde\varepsilon_{c,k})$，并将所得全部用于当期消费，所以个人预算仍成立，当期效用不降。未来消费减去卖出的支付，恰好变为
 \[
