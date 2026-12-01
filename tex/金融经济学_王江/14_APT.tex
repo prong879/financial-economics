@@ -475,7 +475,7 @@ $\eta^{(n)}$ 是确定的期望收益误差，$\widetilde\varepsilon^{(n)}$ 是�
 \[
  \mathrm E[g(F)X]=\mathrm E\bigl[g(F)\,\mathrm E[X\mid F]\bigr].
 \]
-因此 $\mathrm E[X\mid F]=0$ 可以消去 $X$ 与任意这类因子函数的乘积期望。若 $u$ 凹且相关期望存在，$\mathrm E[u(Y)\mid F]\le u(\mathrm E[Y\mid F])$。若 $u$ 严格凹，在给定信息后 $Y$ 仍有随机波动时，不等式严格。
+因此 $\mathrm E[X\mid F]=0$ 可以消去 $X$ 与任意这类因子函数的乘积期望。给定因子信息 $F$ 后，按 $Y$ 的条件分布应用\WJLink{sec:wj-seven-jensen}{第七讲的 Jensen 不等式}。若 $u$ 凹且相关期望存在，$\mathrm E[u(Y)\mid F]\le u(\mathrm E[Y\mid F])$。若 $u$ 严格凹，在给定信息后 $Y$ 仍有随机波动时，不等式严格。
 \end{tcolorbox}
 
 由此可见，\WJEqRef{eq:wj-14-7b}{式~}比\WJRef{sec:wj-fourteen-1}{第~}[~节]的不相关条件更强。它不仅使剩余支付与各个因子的乘积期望为零，还能使剩余支付与因子的非线性函数的乘积期望为零。后面将用到由因子决定的边际效用。

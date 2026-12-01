@@ -629,7 +629,7 @@ $e$ 是点弹性。若初始财富在当前水平附近增加 $1\%$，最优风�
  =w(1+r_F).
 \]
 
-由第七讲\WJRef{thm:wj-seven-3}{定理~}[（风险厌恶与效用凹性）]证明中用过的 Jensen 不等式（$\mathrm E[u(\tilde w)]\le u(\mathrm E[\tilde w])$），
+对组合的随机期末财富应用\WJLink{sec:wj-seven-jensen}{第七讲的 Jensen 不等式}，
 \[
  \mathrm E[u(\tilde w)]\le u(\mathrm E[\tilde w])=u(w(1+r_F)),
 \]
@@ -730,7 +730,7 @@ $\Delta a^*/a^*\approx e(w)\,\Delta w/w$ 估算。金额和比例按下表变化
 设初始财富为 $10$，无风险净收益率为零，效用为 $u(t)=\log t$。两只风险证券的超额收益率分别为 $Y+Z$ 和 $Y+2Z$。$Y$ 取 $0.10$ 或 $-0.10$，概率分别为 $0.6$ 和 $0.4$；$Z$ 独立于 $Y$，以相同概率取 $0.05$ 或 $-0.05$。允许借贷和卖空，要求每个状态的期末财富为正。求最优投资金额。
 \end{question}
 \begin{solution}[blank-type=manual,blank-vsep=8\baselineskip]
-记 $t=a_1+a_2$、$s=a_1+2a_2$，期末财富为 $10+tY+sZ$。两只证券的风险溢价均为 $\mathrm E[Y]=0.02$。给定 $t$，投资者已经确定了组合的期望收益，接下来可以调整 $s$ 来管理额外的风险。因为 $\mathrm E[Z\mid Y]=0$，对 $Z$ 取条件期望并用 Jensen 不等式，得
+记 $t=a_1+a_2$、$s=a_1+2a_2$，期末财富为 $10+tY+sZ$。两只证券的风险溢价均为 $\mathrm E[Y]=0.02$。给定 $t$，投资者已经确定了组合的期望收益，接下来可以调整 $s$ 来管理额外的风险。给定 $Y$ 的取值后，只对 $Z$ 的两个可能取值应用两点 Jensen 不等式。由 $\mathrm E[Z\mid Y]=0$ 得
 \[
  \mathrm E[\log(10+tY+sZ)\mid Y]\le\log(10+tY).
 \]

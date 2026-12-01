@@ -254,6 +254,8 @@ $a>b$ 比较的是各项消费量，意思是每一项都不少于 $b$，且至�
 \begin{tcolorbox}[knowledge,title=凹凸函数的判别]
 在横轴取两个输入 $x_1,x_2$，其混合点为 $m=\lambda x_1+(1-\lambda)x_2$，其中 $0<\lambda<1$。连接曲线上对应的两点，弦在 $m$ 处的高度就是 $\lambda f(x_1)+(1-\lambda)f(x_2)$。对每一条弦，若曲线都不高于弦，则 $f$ 凸；若曲线都不低于弦，则 $f$ 凹。
 
+把两个权重 $\lambda$ 和 $1-\lambda$ 读作概率，这就是\WJLink{sec:wj-seven-jensen}{第七讲的 Jensen 不等式}的两点形式。
+
 还可以用切线或二阶导数判别。部分高数教材用“凹弧”和“凸弧”描述图像的弯曲方向，与本讲义的函数术语对照见下表。
 
 {\small
@@ -1222,7 +1224,7 @@ Pareto 最优配置也叫做\textbf{有效}（efficient）配置。若证券市�
 
             \item 比较 B 与 C：$U_1(C)=22.5>U_1(B)$，但 $U_2(C)=0<U_2(B)$，有人变差，故 C 不 Pareto 占优 B，B 也不 Pareto 占优 C。
 
-            \item \textbf{配置 B 是 Pareto 最优的。}对任一节点，记总资源为 $E$，两人分别消费 $x$ 和 $E-x$，其中 $x\in[0,E]$。平方根函数的严格凹性给出
+            \item \textbf{配置 B 是 Pareto 最优的。}对任一节点，记总资源为 $E$，两人分别消费 $x$ 和 $E-x$，其中 $x\in[0,E]$。对同一节点的两人消费各取一半，由平方根函数的严格凹性和两点 Jensen 不等式得到
             \[
                 \frac{\sqrt{x}+\sqrt{E-x}}{2}
                 \le \sqrt{\frac{x+(E-x)}{2}}

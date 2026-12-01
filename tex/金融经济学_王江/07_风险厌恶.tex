@@ -173,22 +173,63 @@
 若上述不等式对每项非退化的公平赌博均严格成立，则称参与者是\textbf{严格风险厌恶}的。$\tilde g\equiv0$ 时两边相等。
 \end{tcolorbox}
 
-\begin{tcolorbox}[knowledge,title=Jensen 不等式]
-设 $u$ 在区间 $I$ 上凹，随机变量 $\tilde x$ 取值于 $I$，且 $\mathrm E[\tilde x]$ 与 $\mathrm E[u(\tilde x)]$ 均有限，则
-\[
- \underbrace{u\bigl(\mathrm E[\tilde x]\bigr)}_{\text{先求平均结果，再算效用}}
- \ \ge\
- \underbrace{\mathrm E[u(\tilde x)]}_{\text{先算各结果的效用，再求平均}}.
-\]
-
-如果 $\tilde x$ 以概率 $p$ 和 $1-p$ 分别取 $x$ 和 $y$，上式就化为
+\subsection{Jensen 不等式}\label{sec:wj-seven-jensen}
+\textbf{两点形式。} 假设 $\tilde x$ 以概率 $p$ 和 $1-p$ 分别取 $x$ 和 $y$。把\WJRef{def:wj-seven-1}{定义~} 中的混合权重读作概率，便得到凹函数的两点 Jensen 不等式：
 \[
  u\bigl(px+(1-p)y\bigr)\ge pu(x)+(1-p)u(y).
 \]
 
-这就是\WJRef{def:wj-seven-1}{定义~}[（凹函数）] 的两点形式。在\WJRef{fig:wj-seven-concavity-quasiconcavity}{图~} 中，消费量 $1$ 和 $3$ 各以一半的概率出现。沿蓝色凹曲线读数，平均消费量 $2$ 的效用是 $4.5$，两端效用的平均值是弦上的 $4$。若 $u$ 严格凹且 $\tilde x$ 不以概率 $1$ 取同一个值，不等式严格。
+左边是曲线在平均消费处的高度，右边是连接两个结果点的弦在同一横坐标处的高度。若 $u$ 是凸函数，曲线在弦下方，不等号反向。
+
+\begin{tcolorbox}[knowledge,title=有限多点形式]
+设 $u$ 在区间 $I$ 上凹，$x_1,\ldots,x_n\in I$，且 $p_i\ge0$、$\sum_{i=1}^{n}p_i=1$。则
+\[
+ u\!\left(\sum_{i=1}^{n}p_ix_i\right)\ge\sum_{i=1}^{n}p_i u(x_i).
+\]
 \end{tcolorbox}
 
+以三个正概率的结果为例。先合并前两个结果，令 $s=p_1+p_2$，组内平均消费为 $m=(p_1x_1+p_2x_2)/s$。全组的平均消费就是 $sm+p_3x_3$。先对组均值 $m$ 和第三个结果用两点形式，再对组内的两个结果用一次：
+\[
+ \begin{aligned}
+ u(sm+p_3x_3)
+ &\ge s\,u(m)+p_3u(x_3)\\
+ &\ge p_1u(x_1)+p_2u(x_2)+p_3u(x_3).
+ \end{aligned}
+\]
+
+任意有限个结果也可将前 $n-1$ 个结果合为一组，再与最后一个结果应用两点形式。由两点起逐次合并即得结论。概率为零的结果可直接略去。
+
+\WJRef{fig:wj-seven-jensen-geometric}{图~}中，$P$ 是将曲线上的结果点按概率加权所得的点，横坐标是平均消费，纵坐标是期望效用。$Q$ 在同一竖线上的曲线上。两点时 $P$ 在弦上，多点时 $P$ 在结果点张成的凸包内。三点图的 $M$ 是前两点的组内加权点，$P$ 落在 $M$ 与第三点的连线上。随着取值网格加密，相邻点连成的折线从下方贴近曲线。加权点 $P$ 的高度取决于各点的概率，点数增加本身不能推出 $P$ 趋近 $Q$。
+
+\begin{center}
+\begin{minipage}{\linewidth}
+% 将链接锚点放在整组子图上方，不随插图盒的基线移动。
+\vbox to 0pt{\hbox{\WJFigureStart{fig:wj-seven-jensen-geometric}}\vss}%
+\nointerlineskip
+\centering
+\WJInputFigure{07_Jensen不等式的两点与多点形式}
+\WJFigureCaption{两点与多点的 Jensen 不等式。各组内等概率，平均消费均为 $5$}
+\end{minipage}
+\end{center}
+
+\begin{tcolorbox}[knowledge,title=一般随机变量的 Jensen 不等式]
+设 $u$ 在区间 $I$ 上凹，$\tilde x$ 以概率 $1$ 取值于 $I$，且 $\tilde x$ 和 $u(\tilde x)$ 都可积，则
+\[
+ \underbrace{u\bigl(\mathrm E[\tilde x]\bigr)}_{\text{先求平均消费，再算效用}}
+ \ \ge\
+ \underbrace{\mathrm E[u(\tilde x)]}_{\text{先算各结果的效用，再求平均}}.
+\]
+若 $u$ 严格凹且 $\tilde x$ 不以概率 $1$ 取同一个值，则不等式严格。
+\end{tcolorbox}
+
+\textbf{证明。} 记 $\mu=\mathrm E[\tilde x]$。若 $\mu$ 是区间端点，$\tilde x-\mu$ 始终同号且期望为零，故 $\tilde x=\mu$ 几乎处处，两边相等。若 $\mu$ 在区间内部，凹性保证可以取一条经过 $(\mu,u(\mu))$ 且位于曲线上方的支撑线。具体来说，过该点向左作弦的斜率都不小于向右作弦的斜率，取两者之间的斜率 $s$ 即可。当 $u$ 在 $\mu$ 可微时，支撑线就是切线。于是对任意 $x\in I$，
+\[
+ u(x)\le u(\mu)+s(x-\mu).
+\]
+
+代入 $\tilde x$ 并取期望，线性项 $s\mathrm E[\tilde x-\mu]$ 为零，得到 $\mathrm E[u(\tilde x)]\le u(\mu)$。若 $u$ 严格凹，曲线不能在 $\mu$ 以外再接触这条支撑线，否则两接触点之间的曲线将严格高于该直线。非退化的 $\tilde x$ 以正概率偏离 $\mu$，所以取期望后不等式严格。\hfill$\square$
+
+\subsection{风险厌恶与效用凹性}
 \begin{tcolorbox}[knowledge]
 \WJSevenTheorem{thm:wj-seven-3} 参与者（严格）风险厌恶，当且仅当 $u$ 是（严格）凹函数。
 \end{tcolorbox}
@@ -707,7 +748,7 @@ $A(w)$ 可以用来比较两个人，或同一个人在不同财富上的态度�
 
 分式 $u_1'(w)/[u_2'(w)]^2$ 为正，式首的负号使 $f''$ 与 $A_1-A_2$ 符号相反，所以 $A_1\ge A_2$ 当且仅当 $f''\le0$。又因为 $f(u_2(w))=u_1(w)$，这就把“更厌恶风险”与“对另一个效用再作递增凹变换”连起来。
 
-\textbf{（第 3 条 $\Rightarrow$ 第 4 条）}对公平赌博 $\tilde g$，
+\textbf{（第 3 条 $\Rightarrow$ 第 4 条）}对公平赌博 $\tilde g$，将\WJLink{sec:wj-seven-jensen}{Jensen 不等式}用于凹变换 $f$，随机输入为 $u_2(w+\tilde g)$：
 \begin{align*}
     u_1(w-\pi_1)
     &=\mathrm{E}\bigl[u_1(w+\tilde{g})\bigr]

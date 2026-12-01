@@ -1,0 +1,64 @@
+% !TeX root = ../../../金融经济学_王江_讲义及习题.tex
+\begin{tikzpicture}[
+  x=.57cm,y=1.29cm,>=Stealth,font=\small,
+  declare function={jensenUtility(\t)=3-2*exp(-(\t-1)/2);},
+  jensen curve/.style={blue!70!black,very thick},
+  jensen polygon/.style={teal!70!black,thick},
+  jensen gap/.style={red!75!black,thick},
+]
+\newcommand{\WJJensenPanel}[3]{%
+  \node[font=\small\bfseries] at (5.2,3.49) {#1};
+  \draw[->] (.55,.53)--(10.05,.53) node[right] {$x$};
+  \draw[->] (.55,.53)--(.55,3.18) node[above] {$u(x)$};
+  \foreach \jensenTick in {1,2,3}{
+    \draw[gray!28] (.55,\jensenTick)--(9.75,\jensenTick);
+    \node[left] at (.55,\jensenTick) {$\jensenTick$};
+  }
+  \foreach \jensenTick in {1,5,9}{
+    \draw (\jensenTick,.53)--++(0,-.07) node[below] {$\jensenTick$};
+  }
+  \ifnum#2>2\relax
+    \fill[teal!10] (1,1) foreach \jensenX in {#3}
+      {-- (\jensenX,{jensenUtility(\jensenX)})} -- cycle;
+    \draw[gray!65] (1,1)--(9,{jensenUtility(9)});
+  \fi
+  \draw[jensen polygon] (1,1) foreach \jensenX in {#3}
+    {-- (\jensenX,{jensenUtility(\jensenX)})};
+  \draw[jensen curve,domain=.7:9.7,samples=90]
+    plot (\x,{jensenUtility(\x)});
+  \pgfmathsetmacro{\jensenCurveMean}{jensenUtility(5)}
+  \ifnum#2=3\relax
+    \coordinate (jensenGroup) at (3,{(1+\jensenCurveMean)/2});
+    \draw[gray!80,dashed] (jensenGroup)--(9,{jensenUtility(9)});
+    \fill[gray!85!black] (jensenGroup) circle (1.25pt)
+      node[below right,inner sep=2pt] {$M$};
+  \fi
+  \foreach \jensenX [count=\jensenIndex,
+    remember=\jensenRunningTotal as \jensenPriorTotal (initially 0)] in {#3}{
+    \pgfmathsetmacro{\jensenY}{jensenUtility(\jensenX)}
+    \pgfmathsetmacro{\jensenRunningTotal}{\jensenPriorTotal+\jensenY}
+    \fill[blue!70!black] (\jensenX,\jensenY) circle (1.65pt);
+    \ifnum\jensenIndex=#2\relax
+      \pgfmathsetmacro{\jensenMeanUtility}{\jensenRunningTotal/#2}
+      \draw[gray,densely dotted] (5,.53)--(5,\jensenMeanUtility);
+      \draw[jensen gap] (5,\jensenMeanUtility)--(5,\jensenCurveMean);
+      \fill[red!75!black] (5,\jensenMeanUtility) circle (1.9pt)
+        node[below right,inner sep=2pt,text=black] {$P$};
+      \draw[blue!70!black,thick] (5,\jensenCurveMean) circle (2.8pt)
+        node[above right,inner sep=2pt,text=black] {$Q$};
+    \fi
+  }%
+}
+\begin{scope}
+  \WJJensenPanel{（a）两点}{2}{1,9}
+\end{scope}
+\begin{scope}[shift={(11.25,0)}]
+  \WJJensenPanel{（b）三点}{3}{1,5,9}
+\end{scope}
+\begin{scope}[shift={(0,-3.64)}]
+  \WJJensenPanel{（c）五点}{5}{1,2.5,5,7.5,9}
+\end{scope}
+\begin{scope}[shift={(11.25,-3.64)}]
+  \WJJensenPanel{（d）七点}{7}{1,2.5,3.75,5,6.25,7.5,9}
+\end{scope}
+\end{tikzpicture}

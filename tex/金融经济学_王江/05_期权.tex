@@ -135,7 +135,7 @@ ETF 的初始价格为每份 $3.00$ 元。一张看涨期权的执行价为 $3.0
  [\alpha a+(1-\alpha)b]_+\le\alpha[a]_++(1-\alpha)[b]_+.
 \]
 
-令 $K_\alpha=\alpha K_1+(1-\alpha)K_2$。分别取 $(a,b)=(\tilde X-K_1,\tilde X-K_2)$ 与 $(K_1-\tilde X,K_2-\tilde X)$，得到
+这是凸函数 $[\cdot]_+$ 的\WJLink{sec:wj-seven-jensen}{两点 Jensen 不等式}。令 $K_\alpha=\alpha K_1+(1-\alpha)K_2$。固定一个到期状态，分别取 $(a,b)=(\tilde X-K_1,\tilde X-K_2)$ 与 $(K_1-\tilde X,K_2-\tilde X)$，就是在这个状态下混合两个执行价所对应的行权差额：
 \[
  \begin{aligned}
  [\tilde X-K_\alpha]_+&\le\alpha[\tilde X-K_1]_++(1-\alpha)[\tilde X-K_2]_+,\\
@@ -179,7 +179,7 @@ ETF 的初始价格为每份 $3.00$ 元。一张看涨期权的执行价为 $3.0
  \le\sum_i\theta_i[K_i-\tilde X_i]_+.
 \]
 
-由逐状态支付比较得到价格比较。
+这也是对同一到期状态下各证券的行权差额应用多点 Jensen 不等式。若总权重 $h=\sum_i\theta_i>0$，先用权重 $\theta_i/h$ 应用凸函数的多点形式，再由 $[hz]_+=h[z]_+$ 恢复原权重。若 $h=0$，两边均为零。由逐状态支付比较得到价格比较。
 \end{solution}
 
 \Needspace{8\baselineskip}

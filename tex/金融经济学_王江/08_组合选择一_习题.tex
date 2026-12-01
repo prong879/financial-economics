@@ -26,7 +26,7 @@
  =\frac1{N!}\sum_\sigma\widetilde W(\theta^{(\sigma)}).
 \]
 
-对这些财富应用 Jensen 不等式\ifdefined\WJHandoutKnowledge（见\WJRef{sec:wj-seven-2}{第七讲第~}[~节（风险厌恶的定义）]）\fi\footnote{效用函数凹时，先对财富取平均再算效用，至少不低于先算效用再取平均（$u(\mathrm E[	ilde x])\ge\mathrm E[u(	ilde x)]$）。本题先固定一组收益率，对权重的各个排列应用此不等式，随后才对随机收益率取期望。}，再对收益率取期望，得到
+先固定同一组收益率，对 $N!$ 种权重排列产生的期末财富等权应用多点 Jensen 不等式\ifdefined\WJHandoutKnowledge（见\WJLink{sec:wj-seven-jensen}{第七讲的 Jensen 不等式}）\fi，再对随机收益率取期望，得到
 \[
  F(\bar\theta)
  =F\left(\frac1{N!}\sum_\sigma\theta^{(\sigma)}\right)
