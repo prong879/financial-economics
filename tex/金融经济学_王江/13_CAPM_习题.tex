@@ -402,19 +402,19 @@ $\Gamma$ 正定保证任何非零的 $a$ 国头寸在对冲后仍有正方差，
 \begin{enumerate}[label=(\alph*)]
     \item 写出 $\phi_{\omega}$，$\omega\in\Omega$ 的无套利条件。
     \item 一个状态或有要求权的组合是 $w=\begin{bmatrix}w_{1} \\ \cdots \\ w_{\omega} \\ \cdots \\ w_{\Omega}\end{bmatrix}$，其中 $w_{\omega}$ 是投资于状态 $\omega$ 状态或有要求权的资金比例，$\sum_{\omega}w_{\omega}=1$。
-    \begin{itemize}
+    \begin{enumerate}[label=(\alph{enumi}.\arabic*),leftmargin=*,labelsep=.5em]
         \item 计算组合收益率的均值和方差。
         \item 计算两个组合 $w$ 和 $w'$ 之间的协方差。
-    \end{itemize}
+    \end{enumerate}
     \item 考虑如下的两个组合 $w^{a}$ 和 $w^{b}$
     \[
         \forall\,\omega\in\Omega:\quad w_{\omega}^{a}=\frac{\phi_{\omega}}{\sum_{\omega}\phi_{\omega}},\quad w_{\omega}^{b}=\frac{\phi_{\omega}q_{\omega}}{\sum_{\omega}\phi_{\omega}q_{\omega}}
     \]
     其中 $q_{\omega}=\phi_{\omega}/\pi_{\omega}$。
-    \begin{itemize}
+    \begin{enumerate}[label=(\alph{enumi}.\arabic*),leftmargin=*,labelsep=.5em]
         \item 验证 $w^{a}$ 是 $t=0$ 期价格为 1 的无风险组合。
         \item 证明所有的前沿组合都是组合 $w^{a}$ 和 $w^{b}$ 的凸组合。
-    \end{itemize}
+    \end{enumerate}
 \end{enumerate}
 \end{problem}
 \end{minipage}\par
@@ -423,28 +423,41 @@ $\Gamma$ 正定保证任何非零的 $a$ 国头寸在对冲后仍有正方差，
 \begin{enumerate}[label=(\alph*)]
 \item 无套利当且仅当每个 $\phi_\omega>0$。若某个状态价格非正，买入该状态证券即可套利。反之，任一非负且至少一项为正的支付向量，在正状态价格下必有严格正的成本。令 $B=\sum_\omega\phi_\omega$，则单位无风险支付的价格为 $B>0$，总无风险收益率为 $1/B$。相应净无风险利率为 $r_F=1/B-1$，当 $B>1$ 时为负。
 
-\item $w_\omega$ 表示0期投资于该状态证券的资金比例，持有数量为 $w_\omega/\phi_\omega$。组合成本为1，状态 $\omega$ 的净收益为 $w_\omega/\phi_\omega-1$。因此
+\item \textbf{组合收益率。}$w_\omega$ 表示 0 期投资于该状态证券的资金比例，持有数量为 $w_\omega/\phi_\omega$。组合成本为 1，状态 $\omega$ 的净收益为 $w_\omega/\phi_\omega-1$。
+\begin{enumerate}[label=(\alph{enumi}.\arabic*),leftmargin=*,labelsep=.5em]
+\item \textbf{均值与方差。}按状态概率求期望，得到
 \[
  \begin{aligned}
  \bar r_w&=\sum_\omega\pi_\omega\frac{w_\omega}{\phi_\omega}-1,\\
  \sigma_w^2&=\sum_\omega\pi_\omega\left(\frac{w_\omega}{\phi_\omega}\right)^2
- -\left(\sum_\omega\pi_\omega\frac{w_\omega}{\phi_\omega}\right)^2,\\
- \operatorname{Cov}(\widetilde r_w,\widetilde r_{w'})
- &=\sum_\omega\pi_\omega\frac{w_\omega w'_\omega}{\phi_\omega^2}
- -\left(\sum_\omega\pi_\omega\frac{w_\omega}{\phi_\omega}\right)
- \left(\sum_\omega\pi_\omega\frac{w'_\omega}{\phi_\omega}\right).
+ -\left(\sum_\omega\pi_\omega\frac{w_\omega}{\phi_\omega}\right)^2.
  \end{aligned}
 \]
 
-\item 原题的 $q_\omega=\phi_\omega/\pi_\omega$ 是状态价格密度，即消费定价核\ifdefined\WJHandoutKnowledge（第十讲\WJEqRef{eq:wj-10-16}{式~}）\fi。将状态价格除以单位无风险债券价格 $B$，才得到风险中性概率 $Q(\omega)=\phi_\omega/B=\pi_\omega q_\omega/B$\ifdefined\WJHandoutKnowledge（\WJEqRef{eq:wj-four-8}{式~}）\fi\footnote{对任意状态支付 $X_\omega$，把状态价格写成 $\phi_\omega=\pi_\omega q_\omega$（真实概率 $\pi_\omega>0$），就可把价格 $\sum_\omega\phi_\omega X_\omega$ 写成真实概率下的期望 $\mathrm E[qX]$。在无套利的状态证券市场中，$\phi_\omega>0$，而单位无风险支付的价格 $B=\sum_\omega\phi_\omega$。因此 $\phi_\omega/B$ 为正且加总为 $1$，证券价格也可写成 $B\,\mathrm E^Q[X]$。}。
-
-记 $\widetilde q$ 为取值为 $q_\omega$ 的定价核，令 $J=\sum_\omega\phi_\omega q_\omega=\mathrm E[\widetilde q^{\,2}]$。两只基金的成本都为 $1$，各状态的支付分别为
+\item \textbf{两个组合的协方差。}分别用 $w_\omega/\phi_\omega-1$ 和 $w'_\omega/\phi_\omega-1$ 计算，得到
 \[
- \frac{w^a_\omega}{\phi_\omega}=\frac1B,\qquad
+ \begin{aligned}
+ \operatorname{Cov}(\widetilde r_w,\widetilde r_{w'})
+ &=\sum_\omega\pi_\omega\frac{w_\omega w'_\omega}{\phi_\omega^2}
+ \\[-.3ex]
+ &\quad-\left(\sum_\omega\pi_\omega\frac{w_\omega}{\phi_\omega}\right)
+ \left(\sum_\omega\pi_\omega\frac{w'_\omega}{\phi_\omega}\right).
+ \end{aligned}
+\]
+\end{enumerate}
+
+\item \textbf{无风险组合与前沿组合。}
+\begin{enumerate}[label=(\alph{enumi}.\arabic*),leftmargin=*,labelsep=.5em]
+\item \textbf{验证 $w^a$ 是无风险组合。}各项权重之和为 1，故组合的 0 期成本为 1。每个状态的支付都是 $w_\omega^a/\phi_\omega=1/B$，所以 $w^a$ 是无风险组合。
+
+\item \textbf{求前沿组合。}原题的 $q_\omega=\phi_\omega/\pi_\omega$ 是状态价格密度，即消费定价核\ifdefined\WJHandoutKnowledge（第十讲\WJEqRef{eq:wj-10-16}{式~}）\fi。将状态价格除以单位无风险债券价格 $B$，才得到风险中性概率 $Q(\omega)=\phi_\omega/B=\pi_\omega q_\omega/B$\ifdefined\WJHandoutKnowledge（\WJEqRef{eq:wj-four-8}{式~}）\fi\footnote{对任意状态支付 $X_\omega$，把状态价格写成 $\phi_\omega=\pi_\omega q_\omega$（真实概率 $\pi_\omega>0$），就可把价格 $\sum_\omega\phi_\omega X_\omega$ 写成真实概率下的期望 $\mathrm E[qX]$。在无套利的状态证券市场中，$\phi_\omega>0$，而单位无风险支付的价格 $B=\sum_\omega\phi_\omega$。因此 $\phi_\omega/B$ 为正且加总为 $1$，证券价格也可写成 $B\,\mathrm E^Q[X]$。}。
+
+记 $\widetilde q$ 为取值为 $q_\omega$ 的定价核，令 $J=\sum_\omega\phi_\omega q_\omega=\mathrm E[\widetilde q^{\,2}]$。组合 $w^b$ 的成本也为 1，各状态的支付为
+\[
  \frac{w^b_\omega}{\phi_\omega}=\frac{q_\omega}{J}.
 \]
 
-\textbf{证明。}因此 $w^a$ 是无风险组合，$w^b$ 的支付则与定价核成正比。允许卖空，故权重可以取负值。在给定总期望收益 $M=1+\bar r_w$ 时，最小方差等价于最小化支付的二阶矩：
+因此 $w^b$ 的支付与定价核成正比。允许卖空，故权重可以取负值。在给定总期望收益 $M=1+\bar r_w$ 时，最小方差等价于最小化支付的二阶矩：
 \[
  \begin{aligned}
  \min_w\quad &\frac12\sum_\omega\pi_\omega\left(\frac{w_\omega}{\phi_\omega}\right)^2\\
@@ -478,6 +491,7 @@ $\Gamma$ 正定保证任何非零的 $a$ 国头寸在对冲后仍有正方差，
 两只基金的期望总收益分别是 $1/B$ 和 $\mathrm E[\widetilde q]/J=B/J$。当 $D>0$ 时，$B/J<1/B$，因此只有目标收益 $M$ 介于这两个数之间时，两个系数才都非负。若取 $M>1/B$，则 $\delta<0$，需要卖空低期望收益的 $w^b$，将所得资金连同初始资金投入无风险组合。所以全部前沿组合都是两只基金的仿射组合，凸组合只能覆盖其中一段。
 
 若 $D=0$，定价核为常数，所有资产的期望总收益均为 $1/B$，且 $w^a=w^b$；最小方差前沿退化为无风险点。\qedhere
+\end{enumerate}
 \end{enumerate}
 \end{solution}
 

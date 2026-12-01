@@ -61,15 +61,15 @@
 \WJNineExercise{exer:wj-nine-2}{} 两只风险资产的收益率分别为 $\tilde{r}_{A}$ 和 $\tilde{r}_{B}$。考虑一个投资者，他的初始财富为 $w=1$、效用函数为 $u(\cdot)$，其中 $u'(\cdot)>0$ 且 $u''(\cdot)<0$。他最大化期望效用 $E[u(\tilde{w})]$。令他的最优组合为 $[a,1-a]$。
 \begin{enumerate}[label=(\alph*)]
     \item 假设 $\tilde{r}_{A}=\tilde{x}$，$\tilde{r}_{B}=\tilde{x}+\tilde{e}$，其中 $\tilde{e}$ 和 $\tilde{x}$ 互相独立且 $E[\tilde{e}]=0$。
-    \begin{itemize}
+    \begin{enumerate}[label=(\alph{enumi}.\arabic*),leftmargin=*,labelsep=.5em]
         \item $\tilde{r}_{A}$ 是否二阶随机占优于 $\tilde{r}_{B}$？
         \item 对于投资者的最优投资组合 $a$，你能得到什么样的结论？
-    \end{itemize}
+    \end{enumerate}
     \item 假设 $\tilde{r}_{A}=\tilde{x}$，$\tilde{r}_{B}=\tilde{y}+\tilde{e}$，$\tilde{x}$、$\tilde{y}$、$\tilde{e}$ 互相独立，$\tilde{x}\sim_{d}\tilde{y}$ 且 $E[\tilde{e}]=0$。
-    \begin{itemize}
+    \begin{enumerate}[label=(\alph{enumi}.\arabic*),leftmargin=*,labelsep=.5em]
         \item $\tilde{r}_{A}$ 是否二阶随机占优于 $\tilde{r}_{B}$？
         \item 证明投资者在资产 $A$ 上的投资额要大于他在资产 $B$ 上的投资额，即 $a>1/2$。
-    \end{itemize}
+    \end{enumerate}
     \item 解释上面两种情形下结论之间的差异。
 \end{enumerate}
 \end{problem}
@@ -80,9 +80,11 @@
  \tilde w=1+a\tilde r_A+(1-a)\tilde r_B.
 \]
 \begin{enumerate}[label=(\alph*)]
- \item \textbf{解答}\quad 由独立性，$\mathrm E[\tilde e\mid\tilde x]=0$，所以 $\tilde r_B=\tilde x+\tilde e$ 是 $\tilde r_A=\tilde x$ 的均值保持扩散。由\ifdefined\WJHandoutKnowledge \WJRef{thm:wj-nine-3}{定理~}[（均值保持扩散判据）]\else 二阶随机占优的均值保持扩散判据\fi，$A\succeq_{\mathrm{SSD}}B$。
+ \item \textbf{两只资产共用基础收益。}
+ \begin{enumerate}[label=(\alph{enumi}.\arabic*),leftmargin=*,labelsep=.5em]
+ \item \textbf{判断二阶随机占优。}由独立性，$\mathrm E[\tilde e\mid\tilde x]=0$，所以 $\tilde r_B=\tilde x+\tilde e$ 是 $\tilde r_A=\tilde x$ 的均值保持扩散。由\ifdefined\WJHandoutKnowledge \WJRef{thm:wj-nine-3}{定理~}[（均值保持扩散判据）]\else 二阶随机占优的均值保持扩散判据\fi，$A\succeq_{\mathrm{SSD}}B$。
 
- 代入期末财富式，得到 $\tilde w=1+\tilde x+(1-a)\tilde e$，给定 $\tilde x$ 时的条件均值为 $1+\tilde x$。对任意可行的 $a$，条件 Jensen 不等式给出
+ \item \textbf{求最优权重。}代入期末财富式，得到 $\tilde w=1+\tilde x+(1-a)\tilde e$，给定 $\tilde x$ 时的条件均值为 $1+\tilde x$。对任意可行的 $a$，条件 Jensen 不等式给出
  \[
  \begin{aligned}
  \mathrm E[u(\tilde w)]
@@ -92,10 +94,13 @@
  \]
 
  全部投资于 $A$（$a=1$）达到上界。若 $\tilde e$ 非退化，严格凹性使 $a\ne1$ 时不等式严格，故 $a^*=1$ 唯一；若 $\tilde e=0$，两资产收益相同，任意可行配置均最优。
+ \end{enumerate}
 
- \item \textbf{解答}\quad 由独立性，$\mathrm E[\tilde e\mid\tilde y]=0$，所以 $\tilde y+\tilde e$ 是 $\tilde y$ 的均值保持扩散。又因 $\tilde x\sim_d\tilde y$，仍有 $A\succeq_{\mathrm{SSD}}B$。
+ \item \textbf{两只资产的基础收益独立同分布。}
+ \begin{enumerate}[label=(\alph{enumi}.\arabic*),leftmargin=*,labelsep=.5em]
+ \item \textbf{判断二阶随机占优。}由独立性，$\mathrm E[\tilde e\mid\tilde y]=0$，所以 $\tilde y+\tilde e$ 是 $\tilde y$ 的均值保持扩散。又因 $\tilde x\sim_d\tilde y$，仍有 $A\succeq_{\mathrm{SSD}}B$。
 
- \textbf{证明最优权重。}记
+ \item \textbf{比较最优权重。}记
  \[
  V(a)=\mathrm E[u(1+a\tilde x+(1-a)\tilde y+(1-a)\tilde e)],
  \]
@@ -130,6 +135,7 @@
  若 $[0,1]$ 内的配置均可行，且 $\tilde x$ 与 $\tilde e$ 都非退化，则 $V''<0$，所以 $V'$ 严格递减。由于 $V'(1/2)>0>V'(1)$，$V'$ 在 $(1/2,1)$ 内恰有一个零点，即唯一的最优权重 $a^*$。
 
  若 $\tilde x$ 为常数而 $\tilde e$ 非退化，全部投资 $A$ 最优，仍有 $a^*>1/2$。若 $\tilde e=0$ 而 $\tilde x$ 非退化，交换对称性给出 $a^*=1/2$；若两者均退化，所有可行权重等效。因此题目的严格比较需要额外噪声非退化。
+ \end{enumerate}
 
  \item \textbf{解答}\quad 当额外噪声非退化时，第一种情形的两资产共享同一个基础收益，持有 $B$ 只会增加噪声，因此最优选择是全部投资 $A$。第二种情形的基础收益相互独立，可以通过持有两只资产分散基础风险，而 $B$ 的额外噪声使最优权重偏向 $A$。
 \end{enumerate}
@@ -160,12 +166,12 @@
 \begin{solution}[blank-type=manual,blank-vsep=7\baselineskip]
 沿用本章的共同概率信念，记 $\bar r_{\max}=\max_i\mathrm E[\tilde r_i]$，并令
 \[
- I=\{i:\mathrm E[\tilde r_i]=\bar r_{\max}\},\qquad m=|I|.
+ I=\{i\in\{1,\ldots,N\}:\mathrm E[\tilde r_i]=\bar r_{\max}\},\qquad m=|I|.
 \]
 
 风险中性者最大化 $\mathrm E[\tilde w]=w(1+\sum_i z_i\mathrm E[\tilde r_i])$。禁止卖空时，组合期望收益率是各证券期望收益率的加权平均，只有把权重全部放在 $I$ 中才能达到 $\bar r_{\max}$。因此最优权重集合为
 \[
- \mathcal Z^*=\left\{z:z_i\ge0,\ \sum_i z_i=1,\ z_i=0\ (i\notin I)\right\}.
+ \mathcal Z^*=\left\{z\in\mathbb R_+^N:\sum_{i=1}^N z_i=1,\ z_i=0\ (i\notin I)\right\}.
 \]
 
 按\ifdefined\WJHandoutKnowledge \WJRef{def:wj-nine-4}{定义~}[（共同基金分离）]\else 共同基金分离的定义\fi，只需每人都能从共同基金中选到一个最优组合。任选 $j\in I$，所有人都可把全部财富投于证券 $j$，所以单基金已经足够。用 $K$ 只基金时，可将其余基金的权重取为零。

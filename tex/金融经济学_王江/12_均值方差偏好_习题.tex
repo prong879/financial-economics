@@ -19,8 +19,9 @@
 \end{problem}
 \end{minipage}\par
 \Needspace{5\baselineskip}
-\begin{solution}[label-content={(a) 解答}]
-先给定组合权重 $z$。这里的 $v$ 是该组合带来的期望效用，计算它之后才可以比较不同的组合。按严格风险厌恶取 $a>0$。由 $-u''(t)/u'(t)=a$ 解得 $u(t)=A-Be^{-at}$（$B>0$），可归一化为 $u(t)=-e^{-at}$。将 $\tilde x=\iota+\tilde r$ 和 $\iota^{\mathsf T}z=1$ 代入期末财富式，得到均值和方差
+\begin{solution}
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{计算期望效用。}先给定组合权重 $z$。这里的 $v$ 是该组合带来的期望效用，计算它之后才可以比较不同的组合。按严格风险厌恶取 $a>0$。由 $-u''(t)/u'(t)=a$ 解得 $u(t)=A-Be^{-at}$（$B>0$），可归一化为 $u(t)=-e^{-at}$。将 $\tilde x=\iota+\tilde r$ 和 $\iota^{\mathsf T}z=1$ 代入期末财富式，得到均值和方差
 \[
  \bar w=w(1+z^{\mathsf T}\bar r),\qquad
  \sigma_w^2=w^2z^{\mathsf T}\Sigma z.
@@ -31,10 +32,10 @@
  v(\bar w,\sigma_w)=-\exp\left(-a\bar w+\frac12a^2\sigma_w^2\right).
 \]
 
-(b) \textbf{证明}\quad 由 (a) 的表达式可见，期望效用只依赖期末财富的均值和方差，因此具有均值--方差表示。
+\item \textbf{均值--方差表示。}由 (a) 的表达式可见，期望效用只依赖期末财富的均值和方差，因此具有均值--方差表示。
 
 % 原书 12.1(c) 的二阶导数误用 u，题面已按均值--标准差效用 v 校正，并区分零波动边界。
-(c) \textbf{证明}\quad 对 $v$ 求导。第二个自变量是标准差 $\sigma_w$，方差则是 $\sigma_w^2$。令 $E=\exp(-a\bar w+a^2\sigma_w^2/2)>0$，有
+\item \textbf{偏导数与联合凹性。}对 $v$ 求导。第二个自变量是标准差 $\sigma_w$，方差则是 $\sigma_w^2$。令 $E=\exp(-a\bar w+a^2\sigma_w^2/2)>0$，有
 \[
  \begin{aligned}
  v_1&=aE>0,&v_2&=-a^2\sigma_wE,\\
@@ -49,6 +50,7 @@
 \]
 
 由于 $v_{11}<0$ 且 Hessian 的行列式为正，Hessian 负定，所以 $v$ 对均值和标准差联合严格凹。
+\end{enumerate}
 \end{solution}
 
 \Needspace{8\baselineskip}
