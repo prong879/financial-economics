@@ -16,10 +16,12 @@ CHAPTER_DIR = ROOT / "tex/金融经济学_王江"
 BUILD_DIR = ROOT / "build/作业精选"
 OUTPUT_DIR = ROOT / "output/assignments"
 DEFAULT_SELECTIONS = ["6:1,2,3", "7:1,4,5"]
-BLOCK = re.compile(
-    r"^[ \t]*\\begin\{problem\}\s*\\problemno\{([^}]+)\}"
-    r".*?\\end\{problem\}\s*\\begin\{solution\}.*?\\end\{solution\}",
-    re.MULTILINE | re.DOTALL,
+PROBLEM_START = re.compile(r"^[ \t]*\\begin\{problem\}", re.MULTILINE)
+SOLUTION = re.compile(r"\\begin\{solution\}.*?\\end\{solution\}", re.DOTALL)
+NUMBER = re.compile(
+    r"\\problemno\{(?P<literal>\d+\.\d+)\*?\}"
+    r"|\\WJ(?P<chapter_name>[A-Za-z]+?)(?:Problem|Exercise)"
+    r"(?:\{(?P<label>[^{}]+?-(?P<number>\d+))\})?\{(?P<star>\*?)\}"
 )
 
 
@@ -48,11 +50,30 @@ def make_document(chapter: int, numbers: list[int], preamble: str) -> tuple[str,
         raise ValueError(f"未找到章节标题：{chapter_source}")
 
     blocks: dict[str, str] = {}
-    for match in BLOCK.finditer(source.read_text(encoding="utf-8")):
-        label = match[1].rstrip("*")
+    implicit_number = 0
+    for block in PROBLEM_START.split(source.read_text(encoding="utf-8"))[1:]:
+        problem, end, following = block.partition(r"\end{problem}")
+        marker = NUMBER.search(problem)
+        if not end or marker is None:
+            continue
+        if marker["literal"]:
+            label = marker["literal"]
+        else:
+            anchor = marker["label"]
+            number = marker["number"]
+            if number is None:
+                implicit_number += 1
+                number = str(implicit_number)
+                anchor = f"prob:wj-{marker['chapter_name'].lower()}-{number}"
+            label = f"{chapter}.{number}"
+            numbered = rf"\WJExportProblem{{{label}}}{{{marker['star']}}}{{{anchor}}}"
+            problem = problem[:marker.start()] + numbered + problem[marker.end():]
+        solutions = SOLUTION.findall(following)
+        if not solutions:
+            continue
         if label in blocks:
             raise ValueError(f"题号重复：{label}（{source.name}）")
-        blocks[label] = match[0].strip()
+        blocks[label] = "\n".join([r"\begin{problem}" + problem + end, *solutions])
     labels = [f"{chapter}.{number}" for number in numbers]
     missing = [label for label in labels if label not in blocks]
     if missing:
@@ -63,6 +84,10 @@ def make_document(chapter: int, numbers: list[int], preamble: str) -> tuple[str,
     document = (
         "% 自动生成；请修改章节源码后重新运行 tools/latex/export-wj-homework.py。\n"
         + preamble
+        + "\n\\makeatletter\n"
+        + "\\newcommand{\\WJExportProblem}[3]{\\phantomsection"
+        + "\\def\\@currentlabel{#1}\\label{#3}\\problemno{#1#2}}\n"
+        + "\\makeatother\n"
         + "\n\\begin{document}\n\\fancyhead{}\n"
         + rf"\begin{{center}}\LARGE\bfseries 第{chapter}章　{heading[1]}\end{{center}}"
         + "\n\n"
