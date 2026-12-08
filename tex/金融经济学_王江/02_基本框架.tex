@@ -897,7 +897,7 @@ $w$ 是以 0 期商品计价的禀赋现值。给定 $\theta$，两期预算式�
  \end{aligned}
 \]
 
-$V''<0$ 说明 $V'$ 严格递减。一旦找到使 $V'=0$ 的可行内点，其左侧 $V'>0$，右侧 $V'<0$，效用便在该点达到唯一最大值。\WJRef{fig:wj-two-budget-utility}{图~}用同一条虚线标出了这个点。
+$V''<0$ 说明 $V'$ 严格递减。一旦找到满足 $V'(c_0^*)=0$ 的可行内点，其左侧 $V'>0$，右侧 $V'<0$，效用便在该点达到唯一最大值。\WJRef{fig:wj-two-budget-utility}{图~}用同一条虚线标出了这个点。
 
 \WJInputFigure{02_预算线上的效用与导数}
 
@@ -915,31 +915,28 @@ $V''<0$ 说明 $V'$ 严格递减。一旦找到使 $V'=0$ 的可行内点，其�
    +\lambda\left(w-c_0-\frac{c_1}{R}\right).
 \]
 
-内点解的一阶条件为
+在内点最优解 $(c_0^*,c_1^*,\lambda^*)$ 处，三个偏导均为零，即
 \[
  \left\{\begin{aligned}
- \frac{\partial\mathcal L}{\partial c_0}
-   &=\frac1{c_0}-\lambda=0,\\
- \frac{\partial\mathcal L}{\partial c_1}
-   &=\frac{\rho}{c_1}-\frac{\lambda}{R}=0,\\
- \frac{\partial\mathcal L}{\partial\lambda}
-   &=w-c_0-\frac{c_1}{R}=0.
+ \frac1{c_0^*}-\lambda^*&=0,\\
+ \frac{\rho}{c_1^*}-\frac{\lambda^*}{R}&=0,\\
+ w-c_0^*-\frac{c_1^*}{R}&=0.
  \end{aligned}\right.
 \]
 
-由前两式消去 $\lambda$，可得
+由前两式消去 $\lambda^*$，可得
 \[
- \frac1{c_0}=\frac{\rho R}{c_1}
- \quad\Longrightarrow\quad c_1=\rho R c_0.
+ \frac1{c_0^*}=\frac{\rho R}{c_1^*}
+ \quad\Longrightarrow\quad c_1^*=\rho R c_0^*.
 \]
 
-将其代入预算约束，有 $c_0+\rho c_0=w$，所以
+将其代入预算约束，有 $c_0^*+\rho c_0^*=w$，所以
 \[
  c_0^*=\frac{w}{1+\rho},\qquad
  c_1^*=\frac{\rho Rw}{1+\rho}.
 \]
 
-把 $c_1=R(w-c_0)$ 代入 $1/c_0=\rho R/c_1$，恰好得到 $V'(c_0)=0$。最优乘子 $\lambda^*=1/c_0^*=(1+\rho)/w$，表示给定利率和偏好时，以 0 期商品计价的财富的边际效用。
+把 $c_1^*=R(w-c_0^*)$ 代入 $1/c_0^*=\rho R/c_1^*$，恰好得到 $V'(c_0^*)=0$。最优乘子 $\lambda^*=1/c_0^*=(1+\rho)/w$，表示给定利率和偏好时，以 0 期商品计价的财富的边际效用。
 
 由最优消费反推证券净购买量，得到
 \[
@@ -963,16 +960,16 @@ $V''<0$ 说明 $V'$ 严格递减。一旦找到使 $V'=0$ 的可行内点，其�
  \end{aligned}
 \]
 
-令 $F'(\theta)=0$ 并整理，得到
+令 $F'(\theta^*)=0$ 并整理，得到
 \[
- \frac{1}{e_0-\theta}=\frac{\rho R}{e_1+R\theta}
+ \frac{1}{e_0-\theta^*}=\frac{\rho R}{e_1+R\theta^*}
  \quad\Longrightarrow\quad
- e_1+R\theta=\rho R(e_0-\theta)
+ e_1+R\theta^*=\rho R(e_0-\theta^*)
  \quad\Longrightarrow\quad
  \theta^*=\frac{\rho e_0-e_1/R}{1+\rho}.
 \]
 
-一阶条件 $1/(e_0-\theta)=\rho R/(e_1+R\theta)$ 表示，多买一点证券造成的当期边际效用损失，恰好等于未来边际效用的增加。写成消费量就是方法一得到的 $1/c_0=\rho R/c_1$。
+一阶条件 $1/(e_0-\theta^*)=\rho R/(e_1+R\theta^*)$ 表示，多买一点证券造成的当期边际效用损失，恰好等于未来边际效用的增加。写成消费量就是方法一得到的 $1/c_0^*=\rho R/c_1^*$。
 
 将 $\theta^*$ 代回两期预算式，两种方法得到同一组结果
 \[
@@ -1006,7 +1003,7 @@ $V''<0$ 说明 $V'$ 严格递减。一旦找到使 $V'=0$ 的可行内点，其�
 
 \textbf{幂效用。}保持未来效用权重 $\rho$ 不变，代入边际效用 $u'(c)=c^{-\gamma}$，同样的一阶条件给出
 \[
- u'(c_0)=\rho R u'(c_1)
+ u'(c_0^*)=\rho R u'(c_1^*)
  \quad\Longrightarrow\quad
  \frac{c_1^*}{c_0^*}=(\rho R)^{1/\gamma}.
 \]
@@ -1080,21 +1077,21 @@ $V''<0$ 说明 $V'$ 严格递减。一旦找到使 $V'=0$ 的可行内点，其�
 \end{tcolorbox}
 
 \begin{tcolorbox}[knowledge]
-\textbf{均衡的两个条件。}价格 $S$ 与配置 $\{c_k^*\}$ 构成均衡，需要各参与者在该价格下实现最优选择，并且净交易需求出清：
+\textbf{均衡的两个条件。}价格 $S^*$ 与配置 $\{c_k^*\}$ 构成均衡，需要各参与者在该价格下实现最优选择，并且净交易需求出清：
 \[
- c_k^*\in\operatorname*{arg\,max}_{c_k\in B(e_k,\{X,S\})}U_k(c_k)
+ c_k^*\in\operatorname*{arg\,max}_{c_k\in B(e_k,\{X,S^*\})}U_k(c_k)
  \quad(k=1,\ldots,K),\qquad
  \sum_{k=1}^{K}\theta_k^*=0.
 \]
 
-其中，$\theta_k^*$ 是在价格 $S$ 下实现最优消费计划 $c_k^*$ 的净交易向量。
+其中，$\theta_k^*$ 是在价格 $S^*$ 下实现最优消费计划 $c_k^*$ 的净交易向量。
 \end{tcolorbox}
 
 \textbf{求解均衡。}首先，对任意给定的价格向量 $S$，求各参与者的最优证券需求 $\theta_k(e_k,S)$。第二，将这些需求代入\WJEqRef{eq:wj-2-8}{式~}，求使证券市场出清的价格，再由该价格下的出清组合和个人预算关系得到均衡消费配置。如果个人最优组合不唯一，就从各自的最优组合中选取能够共同出清的一组。
 
 价格影响每个人愿意买卖的数量，所有人的最优交易需求又共同决定什么价格能够使市场出清。均衡价格对经济基本要素的依赖可形式化地写为
 \[
- S=S\bigl(P;\,\{U_k,e_k\}_{k=1}^{K};\,X\bigr).
+ S^*=S^*\bigl(P;\,\{U_k,e_k\}_{k=1}^{K};\,X\bigr).
 \]
 
 其中，$P$ 给出未来状态的概率分布，描述经济面临的\textbf{风险}；$U_k$ 和 $e_k$ 分别表示参与者的\textbf{偏好}和\textbf{实际禀赋}；$X$ 给出各证券在不同状态下的支付，刻画证券市场的\textbf{结构}。这些要素是经济的\textbf{基本面}（fundamentals），也称为\textbf{本源}（primitives）。例如，证券支付给定时，禀赋变化仍可能改变参与者的净需求，进而影响均衡价格与配置。比较静态分析考察的就是这类变化。具体模型还需检验均衡是否存在、是否唯一。

@@ -101,7 +101,7 @@
  =S_{\setminus j}^{\mathsf T}(\theta_{\setminus j}+\theta_j\theta^*_{\setminus j}),
 \]
 
-其中 $S_{\setminus j}$ 是其余证券的价格向量。替换前后的当期成本和未来各状态的支付相同，所以由\WJEqRef{eq:wj-2-6}{第二讲个人选择问题~}的预算关系（$c_0=e_0-S^{\mathsf T}\theta$、$c_1=e_1+X\theta$），两套证券可以实现相同的消费计划。初始证券持仓也按相同规则换算。就资源配置而言，$X$ 与 $X_{\setminus j}$ 提供了等价的市场结构。
+其中 $S_{\setminus j}$ 是其余证券的价格向量。替换前后的当期成本和未来各状态的支付相同，所以由\WJEqRef{eq:wj-2-6}{第二讲个人选择问题~}的预算关系（$c_0=e_0-S^{\mathsf T}\theta$、$c_1=e_1+X\theta$），两套证券可以实现相同的消费计划。初始证券持仓也按相同规则换算。\textbf{就资源配置而言，$X$ 与 $X_{\setminus j}$ 提供了等价的市场结构}。
 
 \Needspace{5\baselineskip}
 \textbf{有摩擦时，支付冗余的证券仍可能有用。}直接买一份证券可能比逐笔买卖其余证券来复制它更便宜。若复制需要卖空，而市场限制卖空，这个组合甚至可能无法建立。因此，保留这只证券可能让参与者以更低的成本、或在交易限制下获得原本难以取得的支付。此时，判断这只证券在经济上是否冗余，要看有它和没有它时的均衡配置是否相同。
@@ -415,37 +415,37 @@
 \end{tcolorbox}
 
 \begin{solution}[label-content={证明},blank-type=none]
-用反证法。给定支付矩阵 $X$，设 $S$ 是均衡价格，$\{c_k\}_{k=1}^K$ 是均衡消费配置，并假设在这组价格下存在套利组合 $\theta$。按\WJRef{def:wj-four-1}{定义~}[（套利机会）]，它满足
+用反证法。给定支付矩阵 $X$，设 $S^*$ 是均衡价格，$\{c_k^*\}_{k=1}^K$ 是均衡消费配置，并假设在这组价格下存在套利组合 $\theta$。按\WJRef{def:wj-four-1}{定义~}[（套利机会）]，它满足
 \[
- S^{\mathsf T}\theta\le 0,\qquad X\theta\ge 0,
- \qquad \text{且 }S^{\mathsf T}\theta<0\text{ 或 }X\theta>0.
+ (S^*)^{\mathsf T}\theta\le 0,\qquad X\theta\ge 0,
+ \qquad \text{且 }(S^*)^{\mathsf T}\theta<0\text{ 或 }X\theta>0.
 \]
 
 其中，$X\theta>0$ 表示各状态的净支付都非负，且至少一个状态的净支付为正。
 
-取一名满足\WJRef{axiom:wj-two-1}{第二讲的公理~}[（不满足性）]的参与者 $k$，记实现其均衡消费计划 $c_k$ 的净交易为 $\theta_k^*$。在无摩擦市场中，他可以按同一组价格 $S$ 在原交易上追加 $\theta$。把新交易 $\theta_k^*+\theta$ 代入\WJEqRef{eq:wj-2-6}{第二讲的证券交易预算关系~}，得到
+取一名满足\WJRef{axiom:wj-two-1}{第二讲的公理~}[（不满足性）]的参与者 $k$，记实现其均衡消费计划 $c_k^*$ 的净交易为 $\theta_k^*$。在无摩擦市场中，他可以按同一组价格 $S^*$ 在原交易上追加 $\theta$。把新交易 $\theta_k^*+\theta$ 代入\WJEqRef{eq:wj-2-6}{第二讲的证券交易预算关系~}，得到
 \[
  c'_k=\begin{bmatrix}
-   e_{k,0}-S^{\mathsf T}(\theta_k^*+\theta)\\
+   e_{k,0}-(S^*)^{\mathsf T}(\theta_k^*+\theta)\\
    e_{k,1}+X(\theta_k^*+\theta)
   \end{bmatrix}
  =\underbrace{\begin{bmatrix}
-   e_{k,0}-S^{\mathsf T}\theta_k^*\\
+   e_{k,0}-(S^*)^{\mathsf T}\theta_k^*\\
    e_{k,1}+X\theta_k^*
-  \end{bmatrix}}_{c_k}
-  +\underbrace{\begin{bmatrix}-S^{\mathsf T}\theta\\ X\theta\end{bmatrix}}_{A\theta}
-  =c_k+A\theta.
+  \end{bmatrix}}_{c_k^*}
+  +\underbrace{\begin{bmatrix}-(S^*)^{\mathsf T}\theta\\ X\theta\end{bmatrix}}_{A\theta}
+  =c_k^*+A\theta.
 \]
 
-先检查新计划是否可行。由于 $S^{\mathsf T}\theta\le0$，追加交易无须投入额外的当期资源，当期消费不会减少。由于 $X\theta\ge0$，未来各状态的消费也不会减少。因此 $c'_k\ge c_k\ge0$。新计划可以由净交易 $\theta_k^*+\theta$ 实现，因而仍在参与者的预算集内。
+先检查新计划是否可行。由于 $(S^*)^{\mathsf T}\theta\le0$，追加交易无须投入额外的当期资源，当期消费不会减少。由于 $X\theta\ge0$，未来各状态的消费也不会减少。因此 $c'_k\ge c_k^*\ge0$。新计划可以由净交易 $\theta_k^*+\theta$ 实现，因而仍在参与者的预算集内。
 
 再看哪一处消费严格增加。按当期净成本分两种情形。
 \begin{enumerate}
-    \item \textbf{净成本为零（第 2 类套利）。}若 $S^{\mathsf T}\theta=0$，追加交易在当期收支相抵，当期消费不变。套利条件此时要求 $X\theta>0$，所以至少有一个未来状态的消费严格增加。
-    \item \textbf{净成本为负（第 1 类或第 3 类套利）。}若 $S^{\mathsf T}\theta<0$，追加交易带来净收入 $-S^{\mathsf T}\theta>0$，所以当期消费严格增加。未来消费在 $X\theta=0$ 时保持原样，在 $X\theta>0$ 时至少有一个状态也会增加。
+    \item \textbf{净成本为零（第 2 类套利）。}若 $(S^*)^{\mathsf T}\theta=0$，追加交易在当期收支相抵，当期消费不变。套利条件此时要求 $X\theta>0$，所以至少有一个未来状态的消费严格增加。
+    \item \textbf{净成本为负（第 1 类或第 3 类套利）。}若 $(S^*)^{\mathsf T}\theta<0$，追加交易带来净收入 $-(S^*)^{\mathsf T}\theta>0$，所以当期消费严格增加。未来消费在 $X\theta=0$ 时保持原样，在 $X\theta>0$ 时至少有一个状态也会增加。
 \end{enumerate}
 
-两种情形下，$c'_k-c_k=A\theta>0$，即消费逐项不减且至少一项严格增加。由不满足性，$c'_k\succ_k c_k$。而\WJRef{sec:wj-two-equilibrium}{第二讲第~}[~节（市场均衡）]要求参与者 $k$ 在给定价格和禀赋下，从预算集中选出最优消费计划。既然 $c'_k$ 可行且严格优于 $c_k$，原计划就无法满足个人最优条件。这与 $c_k$ 是均衡消费计划矛盾，所以均衡中不存在套利机会。
+两种情形下，$c'_k-c_k^*=A\theta>0$，即消费逐项不减且至少一项严格增加。由不满足性，$c'_k\succ_k c_k^*$。而\WJRef{sec:wj-two-equilibrium}{第二讲第~}[~节（市场均衡）]要求参与者 $k$ 在给定价格和禀赋下，从预算集中选出最优消费计划。既然 $c'_k$ 可行且严格优于 $c_k^*$，原计划就无法满足个人最优条件。这与 $c_k^*$ 是均衡消费计划矛盾，所以均衡中不存在套利机会。
 \end{solution}
 
 均衡要求每个人都选到了最优计划，因此只需一名参与者满足不满足性，套利就会与均衡相矛盾。证明只用到参与者对消费改进的偏好，无须指定效用函数的形式、状态概率或禀赋分布。这使无套利可以作为一般的定价原理。
@@ -496,13 +496,13 @@ $x$ 是按未来状态排列的支付向量，$s$ 是这笔支付的当期价格
 \WJRef{ex:wj-four-1}{本讲的例~}[（三只证券的套利）]中，两份证券 $A$ 与证券 $B,C$ 各一份都产生支付 $[2,2,2]^{\mathsf T}$，当期成本却分别为 $2$ 和 $3$。在这组报价下，同一笔支付的复制成本会随所选组合而变。
 
 \begin{tcolorbox}[knowledge]
-\WJFourTheorem{thm:wj-four-3}\textbf{（一价定律）}两个证券（或证券组合）如果在未来每个状态的支付都相同，那么它们的当期价格必定相同。即
+\WJFourTheorem{thm:wj-four-3}\textbf{（一价定律）}在无摩擦且不存在第 1 类套利的市场中，如果两个证券（或证券组合）在未来每个状态的支付都相同，那么它们的当期价格必定相同。即
 \begin{equation}
     x=y\implies V(x)=V(y).
  \label{eq:wj-four-2}
 \end{equation}
 
-在无摩擦市场中，由不存在\WJRef{sec:wj-four-arbitrage}{第~}[~节所述的第 1 类套利]（当期有净收入，$S^{\mathsf T}\theta<0$，未来各状态的净支付为零$X\theta=0$）即可推出一价定律。
+\WJRef{sec:wj-four-arbitrage}{第~}[~节所述的第 1 类套利]是指当期有净收入（$S^{\mathsf T}\theta<0$），未来各状态的净支付为零（$X\theta=0$）。
 
 \textbf{推论。}未来各状态的支付都为零的证券或证券组合，其当期价格为零，即 $V(0)=0$。
 \end{tcolorbox}

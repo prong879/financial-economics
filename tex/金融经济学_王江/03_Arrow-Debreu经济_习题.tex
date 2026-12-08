@@ -43,11 +43,11 @@
 \begin{enumerate}[label=(\alph*)]
     \item Arrow-Debreu 证券的支付向量是 $X^{AD}_{\cdot,a}=\begin{bmatrix}1 \\ 0\end{bmatrix}$、$X^{AD}_{\cdot,b}=\begin{bmatrix}0 \\ 1\end{bmatrix}$，对应的价格向量为 $\phi=[\phi_a,\phi_b]^{\mathsf T}$。
     \item 复制未来禀赋所需的持仓为 $\bar\theta=[2,1]^{\mathsf T}$，即持有两份状态 $a$ 的证券和一份状态 $b$ 的证券。这组持仓产生的支付是 $X^{AD}\bar\theta=2X^{AD}_{\cdot,a}+X^{AD}_{\cdot,b}=[2,1]^{\mathsf T}$。
-    \item 0 期禀赋为 $0$，1 期禀赋是 $2$ 单位状态 $a$ 或有要求与 $1$ 单位状态 $b$ 或有要求，金融财富为 $w=2\phi_{a}+\phi_{b}$。在消费集 $\mathrm{R}_{+}^{3}$ 上，预算集是
+    \item 金融财富是全部禀赋按第 0 期价格计算的市值\ifdefined\WJHandoutKnowledge（见\WJEqRef{eq:wj-three-wealth}{正文式~}）\fi。当期禀赋为 $0$。由 (b)，未来禀赋可用两份状态 $a$ 的证券和一份状态 $b$ 的证券复制，因此 $w=0+2\phi_a+\phi_b$。用同一组价格计算消费支出，在消费集 $\mathrm{R}_{+}^{3}$ 上，预算集是
     \[
         \bigl\{c\in\mathrm{R}_{+}^{3}:c_{0}+\phi_{a}c_{1a}+\phi_{b}c_{1b}\le w\bigr\}.
     \]
-    \item 本问允许 $c\in\mathrm{R}^3$，并设 $\phi_a>0$、$\phi_b>0$。若预算有剩余，增加 $c_0$ 即可提高效用，故最优时预算取等号。优化问题为
+    \item 本问允许 $c\in\mathrm{R}^3$，并设 $\phi_a>0$、$\phi_b>0$。预算等式上的每个可行点都可沿该约束作小幅双向调整，因此可用等式约束的一阶条件。若预算有剩余，增加 $c_0$ 即可提高效用，故最优时预算取等号。优化问题为
     \[
         \begin{aligned}
             \max_{\{c_{0},c_{1a},c_{1b}\}}\ &\bigl\{-e^{-c_{0}}-\tfrac12\bigl(e^{-c_{1a}}+e^{-c_{1b}}\bigr)\bigr\}\\
@@ -60,30 +60,31 @@
         \mathcal{L}=-e^{-c_{0}}-\tfrac12\bigl(e^{-c_{1a}}+e^{-c_{1b}}\bigr)+\lambda\bigl(w-c_{0}-\phi_{a}c_{1a}-\phi_{b}c_{1b}\bigr)
     \]
 
-    对消费求导，一阶条件为
+    分别对三项消费求偏导并令其为零，得到
     \[
-        e^{-c_{0}}=\lambda,\qquad
-        \tfrac12 e^{-c_{1a}}=\lambda\phi_{a},\qquad
-        \tfrac12 e^{-c_{1b}}=\lambda\phi_{b}
+        e^{-c_0^*}=\lambda^*,\qquad
+        \tfrac12 e^{-c_{1a}^*}=\lambda^*\phi_{a},\qquad
+        \tfrac12 e^{-c_{1b}^*}=\lambda^*\phi_{b}.
     \]
+    令 $\partial\mathcal L/\partial\lambda=0$，恢复预算等式 $c_0^*+\phi_a c_{1a}^*+\phi_b c_{1b}^*=w$。
 
-    由第一式得 $\lambda>0$。对三式分别取对数，得到
+    由第一式得 $\lambda^*>0$。对三式分别取对数，得到
     \[
-        c_{0}^{*}=-\log\lambda,\qquad
-        c_{1a}^{*}=-\log(2\lambda\phi_{a}),\qquad
-        c_{1b}^{*}=-\log(2\lambda\phi_{b})
+        c_{0}^{*}=-\log\lambda^*,\qquad
+        c_{1a}^{*}=-\log(2\lambda^*\phi_{a}),\qquad
+        c_{1b}^{*}=-\log(2\lambda^*\phi_{b})
     \]
 
     代入预算约束：
     \[
-        -\log\lambda-\phi_{a}\log(2\lambda\phi_{a})-\phi_{b}\log(2\lambda\phi_{b})=w
+        -\log\lambda^*-\phi_{a}\log(2\lambda^*\phi_{a})-\phi_{b}\log(2\lambda^*\phi_{b})=w
     \]
-    将含 $\log\lambda$ 的项合并，得到
+    将含 $\log\lambda^*$ 的项合并，得到
     \[
-        \log\lambda=-\frac{w+\phi_{a}\log(2\phi_{a})+\phi_{b}\log(2\phi_{b})}{1+\phi_a+\phi_b}
+        \log\lambda^*=-\frac{w+\phi_{a}\log(2\phi_{a})+\phi_{b}\log(2\phi_{b})}{1+\phi_a+\phi_b}
     \]
 
-    从而 $c_{0}^{*}=-\log\lambda$，且 $c_{1a}^{*}=-\log\lambda-\log(2\phi_{a})$、$c_{1b}^{*}=-\log\lambda-\log(2\phi_{b})$。代入 $w=2\phi_{a}+\phi_{b}$ 得到
+    从而 $c_{0}^{*}=-\log\lambda^*$，且 $c_{1a}^{*}=-\log\lambda^*-\log(2\phi_{a})$、$c_{1b}^{*}=-\log\lambda^*-\log(2\phi_{b})$。代入 $w=2\phi_{a}+\phi_{b}$ 得到
     \[
         \begin{aligned}
             c_{0}^{*}&=\frac{2\phi_{a}+\phi_{b}+\phi_{a}\log(2\phi_{a})+\phi_{b}\log(2\phi_{b})}{1+\phi_{a}+\phi_{b}}\\
@@ -93,27 +94,81 @@
     \]
 
     该计划满足预算等式与一阶条件。效用函数严格凹，预算等式给出的可行集是凸集，故这是唯一的全局最优解。
-    \item 设状态 $j$ 的价格 $\phi_j$ 变动，另一状态的价格 $\phi_k$ 固定。由 (d) 的一阶条件 $c_{1j}^{*}=c_0^{*}-\log(2\phi_j)$ 和 $c_{1k}^{*}=c_0^{*}-\log(2\phi_k)$ 得
+    \item 每次只改变一种状态证券的价格。由 (d) 的最优消费式，$c_0^*=-\log\lambda^*$，所以两个状态的未来消费可写为
     \[
-        \frac{\partial c_{1k}^{*}}{\partial\phi_j}
-        =\frac{\partial c_0^{*}}{\partial\phi_j},
+        c_{1a}^*=c_0^*-\log(2\phi_a),
         \qquad
-        \frac{\partial c_{1j}^{*}}{\partial\phi_j}
-        =\frac{\partial c_0^{*}}{\partial\phi_j}-\frac{1}{\phi_j}.
+        c_{1b}^*=c_0^*-\log(2\phi_b).
     \]
 
-    对预算等式 $c_0^*+\phi_a c_{1a}^*+\phi_b c_{1b}^*=2\phi_a+\phi_b$ 关于 $\phi_j$ 求导，再用上面两式将未来消费的导数写成当期消费的导数，得到
+    设变化的是状态 $j$ 的价格 $\phi_j$，另一状态记为 $k$，其价格 $\phi_k$ 固定。对两项未来消费关于 $\phi_j$ 求偏导时，只有状态 $j$ 的对数项随 $\phi_j$ 变化，因此
+    \[
+        \left\{\begin{aligned}
+            \frac{\partial c_{1j}^*}{\partial\phi_j}
+            &=\frac{\partial c_0^*}{\partial\phi_j}-\frac{1}{\phi_j},\\[4pt]
+            \frac{\partial c_{1k}^*}{\partial\phi_j}
+            &=\frac{\partial c_0^*}{\partial\phi_j}.
+        \end{aligned}\right.
+    \]
+
+    要判断各项消费的变化方向，还需求出当期消费的偏导。对预算等式
+    \[
+        c_0^*+\phi_a c_{1a}^*+\phi_b c_{1b}^*=2\phi_a+\phi_b
+    \]
+    分别关于 $\phi_a$ 和 $\phi_b$ 求偏导。对 $\phi_a$ 求导时，乘积 $\phi_a c_{1a}^*$ 中的两个因子都随 $\phi_a$ 变化，按乘积法则得到 $c_{1a}^*+\phi_a\,\partial c_{1a}^*/\partial\phi_a$。对 $\phi_b$ 求导时，$\phi_b c_{1b}^*$ 同样产生两项。于是
+    \[
+        \left\{\begin{aligned}
+            \frac{\partial c_0^*}{\partial\phi_a}
+            +\phi_a\frac{\partial c_{1a}^*}{\partial\phi_a}
+            +\phi_b\frac{\partial c_{1b}^*}{\partial\phi_a}
+            +c_{1a}^*&=2,\\[4pt]
+            \frac{\partial c_0^*}{\partial\phi_b}
+            +\phi_a\frac{\partial c_{1a}^*}{\partial\phi_b}
+            +\phi_b\frac{\partial c_{1b}^*}{\partial\phi_b}
+            +c_{1b}^*&=1.
+        \end{aligned}\right.
+    \]
+
+    将未来消费的偏导代入第一行，得到
+    \[
+        2=\frac{\partial c_0^*}{\partial\phi_a}
+        +\phi_a\left(\frac{\partial c_0^*}{\partial\phi_a}-\frac{1}{\phi_a}\right)
+        +\phi_b\frac{\partial c_0^*}{\partial\phi_a}+c_{1a}^*
+        =(1+\phi_a+\phi_b)\frac{\partial c_0^*}{\partial\phi_a}
+        +c_{1a}^*-1.
+    \]
+
+    代入第二行，得到
+    \[
+        1=\frac{\partial c_0^*}{\partial\phi_b}
+        +\phi_a\frac{\partial c_0^*}{\partial\phi_b}
+        +\phi_b\left(\frac{\partial c_0^*}{\partial\phi_b}-\frac{1}{\phi_b}\right)+c_{1b}^*
+        =(1+\phi_a+\phi_b)\frac{\partial c_0^*}{\partial\phi_b}
+        +c_{1b}^*-1.
+    \]
+
+    两式中，当期消费偏导数的三个系数相加得到 $1+\phi_a+\phi_b$，而 $-1$ 来自 $\phi_j(-1/\phi_j)$。记 $e_{1a}=2$、$e_{1b}=1$ 为两个状态的禀赋，两式可合写为
     \[
         (1+\phi_a+\phi_b)\frac{\partial c_0^*}{\partial\phi_j}
-        +\underbrace{c_{1j}^*}_{\text{原消费的支出增量}}
-        -\underbrace{1}_{\text{相对消费减少所节省的支出}}
-        =\underbrace{e_{1j}}_{\text{禀赋增值}},
-        \qquad e_{1a}=2,\quad e_{1b}=1.
+        +c_{1j}^*-1=e_{1j},
+        \qquad j\in\{a,b\}.
     \]
 
-    当期消费与价格未变的状态消费同向变化。由于 $1+\phi_a+\phi_b>0$，$\phi_a$ 上升时，$c_0^*$ 与 $c_{1b}^*$ 的变化方向由 $3-c_{1a}^*$ 的符号决定。$\phi_b$ 上升时，$c_0^*$ 与 $c_{1a}^*$ 的变化方向由 $2-c_{1b}^*$ 的符号决定。价格上升的状态还要从当期消费的导数中扣去 $1/\phi_j$，差值为正时，该状态的消费才会上升。
+    解出当期消费的偏导，再代回未来消费的偏导关系，得到
+    \[
+        \left\{\begin{aligned}
+            \frac{\partial c_0^*}{\partial\phi_j}
+            &=\frac{e_{1j}+1-c_{1j}^*}{1+\phi_a+\phi_b},\\[4pt]
+            \frac{\partial c_{1k}^*}{\partial\phi_j}
+            &=\frac{e_{1j}+1-c_{1j}^*}{1+\phi_a+\phi_b},\\[4pt]
+            \frac{\partial c_{1j}^*}{\partial\phi_j}
+            &=\frac{e_{1j}+1-c_{1j}^*}{1+\phi_a+\phi_b}-\frac{1}{\phi_j}.
+        \end{aligned}\right.
+    \]
 
-    例如，固定 $\phi_b$，小幅提高 $\phi_a$。在下表的两组价格处，偏导数的正负分别表示对应的消费量上升或下降。
+    当期消费和价格固定的状态消费有相同的偏导。由于 $1+\phi_a+\phi_b>0$，小幅提高 $\phi_a$ 时，$c_0^*$ 与 $c_{1b}^*$ 的变化方向由 $3-c_{1a}^*$ 的符号决定。小幅提高 $\phi_b$ 时，$c_0^*$ 与 $c_{1a}^*$ 的变化方向由 $2-c_{1b}^*$ 的符号决定。价格上升的状态还要从当期消费的偏导中扣去 $1/\phi_j$，差值为正时，该状态的消费才会上升。
+
+    例如，固定 $\phi_b$，小幅提高 $\phi_a$。在下表的两组价格处，先用 (d) 算出最优消费，再代入上面的偏导公式。
     \begin{center}
         \begin{tabular}{@{}crrr@{}}
             $(\phi_a,\phi_b)$ &
@@ -125,13 +180,56 @@
             $(0.01,1)$  & $-0.87$ & $-100.87$ & $-0.87$
         \end{tabular}
     \end{center}
-    \item \textbf{证明。}当 $\phi_{a}=\phi_{b}=0.1$ 时，$w=0.3$，$1+\phi_a+\phi_b=1.2$，
+
+    第一组价格下，当期消费和状态 $b$ 的消费上升，状态 $a$ 的消费因额外扣去 $1/0.1=10$ 而下降。第二组价格下，当期消费和状态 $b$ 的消费都下降，状态 $a$ 的消费下降得更多。
+    \item 沿用 (d) 允许消费取负值的设定。要说明最优消费可能为负，只需找到一组状态价格，使某一项最优消费为负。取 $\phi_a=\phi_b=0.1$。参与者的当期禀赋为 $0$，未来状态 $a$ 和 $b$ 的禀赋分别为 $2$ 和 $1$，所以禀赋按当期价格计算的价值为
     \[
-        c_{0}^{*}=\frac{0.3+0.2\log(0.2)}{1.2}\approx -0.0182<0.
+        w=2\phi_a+\phi_b=2(0.1)+0.1=0.3.
     \]
 
-    该计划满足预算等式，但 $c_{0}^{*}<0$，因而不属于 (c) 的预算集。
+    由 (d)，最优计划中的两项未来消费满足
+    \[
+        c_{1a}^*=c_{1b}^*=c_0^*-\log(2\lambda^*\phi_{a})=c_0^*-\log(2\lambda^*\phi_{b})=c_0^*-\log(0.2).
+    \]
+    由于 $\log(0.2)<0$，两项未来消费都比当期消费多约 $1.6094$。代入预算等式，得
+    \[
+        \begin{aligned}
+            0.3=c_0^*+0.1\bigl(c_0^*-\log(0.2)\bigr)+0.1\bigl(c_0^*-\log(0.2)\bigr)=1.2c_0^*-0.2\log(0.2).
+        \end{aligned}
+    \]
+    因此
+    \[
+        c_0^*=\frac{0.3+0.2\log(0.2)}{1.2}\approx -0.0182<0.
+    \]
+
+    若从当期消费为 $0$ 出发，同时保持上述消费关系，两项未来消费的总支出约为 $0.2\times 1.6094=0.3219$，已经超过财富 $0.3$。沿着这个关系，三项消费必须一起下调，直到总支出等于财富，因此解出的当期消费为负。
+
+    这组价格下，(d) 的最优计划虽然满足预算等式，但当期消费为负，因而落在 (c) 要求各项消费非负的预算集之外。
 \end{enumerate}
+
+\begin{tcolorbox}[knowledge,title=负指数效用的最优消费]
+设 $U(c)=-\sum_i\alpha_i e^{-c_i}$，其中 $\alpha_i>0$。当期价格为 $p_i>0$，沿用本题允许消费取任意实数的设定。最优时用尽预算，即 $\sum_i p_i c_i^*=w$。由单位支出的边际效用相等，
+\[
+ \alpha_i e^{-c_i^*}=\lambda^* p_i
+ \quad\Longrightarrow\quad
+ c_i^*=-\log\lambda^*+\log\frac{\alpha_i}{p_i}.
+\]
+令 $P=\sum_j p_j$。代回预算等式消去 $\lambda^*$，得到
+\[
+ \boxed{\displaystyle
+ c_i^*=\frac{w}{P}
+ +\log\frac{\alpha_i}{p_i}
+ -\sum_j\frac{p_j}{P}\log\frac{\alpha_j}{p_j}.}
+\]
+
+$w/P$ 是各项消费量相等时的共同数量。后两项给出相对这一基准的调整，调整量按价格加权后合计为零。因此，先用权重与价格确定各项消费量之差，再用预算确定消费水平。价格不变时，财富增加 $\Delta w$，每项消费都增加 $\Delta w/P$。
+
+本题取 $p_0=1$、$p_{1\omega}=\phi_\omega$，以及 $\alpha_0=1$、$\alpha_{1\omega}=1/2$。因此
+\[
+ c_{1a}^*-c_0^*=-\log(2\phi_a),\qquad
+ c_{1b}^*-c_0^*=-\log(2\phi_b).
+\]
+\end{tcolorbox}
 \end{solution}
 
 \par\noindent
@@ -153,53 +251,71 @@
 \end{minipage}\par
 \begin{solution}[blank-type=manual,blank-vsep=9\baselineskip]
 \begin{enumerate}[label=(\alph*),ref=(\alph*)]
-    \item\label{prob:wj-three-2-answer-a} 设 $\rho>0$。每份债券当期花费 $1$，$r_F$ 是扣除本金后的净利率，$R=1+r_F>0$ 是含本金的到期支付。参与者 1 净买入 $\theta_1$ 份债券，当期支出 $\theta_1$，到期收到 $R\theta_1$，因此
+    \item\label{prob:wj-three-2-answer-a} 设 $\rho>0$，$R=1+r_F>0$ 为每份债券含本金的到期支付。参与者 1 净买入 $\theta_1$ 份债券，两期消费与净买入量的关系为
     \[
         c_{1,0}=100-\theta_1,\qquad c_{1,1}=1+R\theta_1.
     \]
 
-    将两期消费代入效用函数后，只需选择 $\theta_1$。对数效用要求 $c_{1,0}>0$、$c_{1,1}>0$，分别给出储蓄和借款的上限。于是有
+    一份债券今天花 $1$、第 1 期支付 $R$。买入 $1/R$ 份债券，今天花 $1/R$，第 1 期恰好收到一单位消费品。由于第 1 期只有一个状态，其状态价格就是 $\phi_1=1/R$。当期禀赋按价格 $1$ 计值，未来禀赋按 $\phi_1$ 计值\ifdefined\WJHandoutKnowledge（见\WJEqRef{eq:wj-three-wealth}{正文式~}）\fi。消去 $\theta_1$，得到以第 0 期消费品计价的跨期预算约束
     \[
-        \begin{aligned}
-            \max_{\theta_1}\quad &\log(100-\theta_1)+\rho\log(1+R\theta_1)\\
-            \text{s.t.}\quad &-\frac{1}{R}<\theta_1<100.
-        \end{aligned}
+        c_{1,0}+\frac{c_{1,1}}{R}=w,\qquad w=100+\phi_1\cdot 1=100+\frac{1}{R}.
     \]
 
-    对任意可行的 $\theta_1$，由前面两式确定的消费都满足预算等式，因此可以直接对 $\theta_1$ 求导，无需另写拉格朗日函数。用链式法则求导，内点最优时有
+    \textbf{方法一（拉格朗日法）。}以 $c_{1,0},c_{1,1}$ 为选择变量。任一期消费趋于零时，效用趋于负无穷，故最优解是内点。由互补松弛，两项消费非负约束的乘子为零。给预算等式配上乘子 $\lambda$，得到
     \[
-        \frac{\mathrm d}{\mathrm d\theta_1}
-        \bigl[\log(100-\theta_1)+\rho\log(1+R\theta_1)\bigr]
-        =-\frac{1}{100-\theta_1}+\frac{\rho R}{1+R\theta_1}
-        =0\qquad\text{（一阶条件）}
+        \mathcal L=\log c_{1,0}+\rho\log c_{1,1}
+        +\lambda\left(w-c_{1,0}-\frac{c_{1,1}}{R}\right).
+    \]
+    对 $c_{1,0},c_{1,1}$ 分别求偏导并令其为零，得 $1/c_{1,0}^*=\lambda^*$、$\rho/c_{1,1}^*=\lambda^*/R$。对 $\lambda$ 求偏导并令其为零，得到原预算等式。消去 $\lambda^*$ 得 $c_{1,1}^{*}=\rho R c_{1,0}^{*}$，代回预算等式，得到
+    \[
+        c_{1,0}^{*}=\frac{w}{1+\rho},\qquad
+        c_{1,1}^{*}=\frac{\rho Rw}{1+\rho}.
+    \]
+    效用严格凹，所以这是一阶条件给出的唯一最优解。由当期消费反推证券净买入量，得到
+    \[
+        \theta_1^{*}(R)=100-c_{1,0}^{*}=\frac{100\rho R-1}{(1+\rho)R}.
     \]
 
-    移项并交叉相乘得 $1+R\theta_1=\rho R(100-\theta_1)$。整理得 $(1+\rho)R\theta_1=100\rho R-1$，所以证券需求为
+    \textbf{方法二（柯布--道格拉斯支出份额法）。}由\ifdefined\WJHandoutKnowledge 正文的\hyperlink{wj-three-cobb-douglas}{\textcolor{WJReferenceColor}{柯布--道格拉斯最优消费公式}}\else 柯布--道格拉斯最优消费公式\fi，对数效用的权重 $(1,\rho)$ 对应两期支出份额 $1/(1+\rho)$ 和 $\rho/(1+\rho)$。两期消费的当期价格分别为 $1$ 和 $1/R$，所以
+    \[
+        c_{1,0}^{*}=\frac{w}{1+\rho},\qquad
+        \frac{c_{1,1}^{*}}{R}=\frac{\rho w}{1+\rho}.
+    \]
+    将未来消费的支出除以 $1/R$ 得到 $c_{1,1}^{*}$，再由 $\theta_1^{*}=100-c_{1,0}^{*}$ 得到证券需求。
+
+    \textbf{方法三（代入法）。}这里有两个消费变量。利用财富式（跨期预算等式），可以把一个消费变量表示为另一个消费变量的函数。代入效用后，就得到沿预算线的一元函数求最大值问题。也可以用证券净买入量同时表示两期消费，得到同一问题的一元写法。
+
+    \textbf{以当期消费 $c_{1,0}$ 为变量。}由预算约束得 $c_{1,1}=R(w-c_{1,0})$。两期消费均须为正，故在 $0<c_{1,0}<w$ 上最大化
+    \[
+        V(c_{1,0})=\log c_{1,0}+\rho\log\bigl(R(w-c_{1,0})\bigr).
+    \]
+    一阶条件为
+    \[
+        V'(c_{1,0}^*)=\frac{1}{c_{1,0}^*}-\frac{\rho}{w-c_{1,0}^*}=0.
+    \]
+    先求得 $c_{1,0}^{*}=w/(1+\rho)$，再由 $c_{1,1}^{*}=R(w-c_{1,0}^{*})$ 和 $\theta_1^{*}=100-c_{1,0}^{*}$ 得到未来消费和证券需求。
+
+    \textbf{以证券净买入量 $\theta_1$ 为变量。}把两期消费代入效用函数，在 $-1/R<\theta_1<100$ 上最大化
+    \[
+        F(\theta_1)=\log(100-\theta_1)+\rho\log(1+R\theta_1).
+    \]
+    一阶条件为
+    \[
+        F'(\theta_1^*)=-\frac{1}{100-\theta_1^*}+\frac{\rho R}{1+R\theta_1^*}=0.
+    \]
+    由此得到 $1+R\theta_1^{*}=\rho R(100-\theta_1^{*})$，即
     \[
         \theta_1^{*}(R)=\frac{100\rho R-1}{(1+\rho)R}.
     \]
-
-    代回两期预算式，得到
-    \[
-        c_{1,0}^{*}=\frac{100R+1}{(1+\rho)R},\qquad
-        c_{1,1}^{*}=\frac{\rho(100R+1)}{1+\rho}.
-    \]
-
-    两期消费均为正，所以解在可行区间内。目标函数严格凹，因此这是一阶条件给出的唯一最优解。
+    将 $\theta_1^{*}$ 代回两期消费与净买入量的关系，即得最优消费。由于 $F(\theta_1)=V(100-\theta_1)$，两种代入方式沿同一条预算线求解。两个一元目标函数都严格凹，所得解都位于各自的可行区间内。
     \item 出清要求所有参与者的最优证券净买入量之和为零。经济中只有参与者 1，因此出清条件为 $\theta_1^{*}(R)=0$。
-    \item\label{prob:wj-three-2-answer-c} 由 (b)，均衡时 $\theta_1^*(R^*)=0$，其中 $R^*=1+r_F^*$。代入 (a) 求得的证券需求式，得到
+    \item\label{prob:wj-three-2-answer-c} 由 (b)，均衡时 $\theta_1^*(R^*)=0$，所以两期消费等于初始禀赋，即 $c_{1,0}^{*}=100$、$c_{1,1}^{*}=1$。代入 (a) 得到的最优消费关系 $c_{1,1}^{*}=\rho R^*c_{1,0}^{*}$，得到
     \[
-        \theta_1^{*}(R^*)=\frac{100\rho R^*-1}{(1+\rho)R^*}=0.
-    \]
-
-    在 $\rho>0$、$R^*>0$ 的范围内，分母严格为正，故只需令分子为零。
-    \[
-        100\rho R^*-1=0
+        1=100\rho R^*
         \quad\Longrightarrow\quad R^*=\frac{1}{100\rho}
         \quad\Longrightarrow\quad r_F^{*}=\frac{1}{100\rho}-1.
     \]
-
-    这个解满足 $R^*>0$。由于均衡时净买入量为零，两期消费就是初始禀赋 $(100,1)$。
+    由于 $\rho>0$，所得 $R^*$ 严格为正。
     \item 均衡利率 $r_F^{*}=1/(100\rho)-1$ 随 $\rho$ 增大而下降。一份债券当期花费 $1$、未来支付 $R$，所以一单位未来消费的当期价格是 $q=1/R$。均衡时
     \[
       q^{*}=100\rho,\qquad R^{*}=\frac1{100\rho}.
@@ -225,36 +341,72 @@
 \WJRef{prob:wj-three-2}{练习~} 只有参与者 1，出清时他的证券净买入量为零。本题的第 1 期仍只有一个可能状态。加入参与者 2 后，先分别求两人的证券需求，再用两人的净买入量之和为零求均衡利率。
 
 \begin{enumerate}[label=(\alph*)]
-    \item 沿用\WJThreeAnswerRef{prob:wj-three-2}{a} 的记号。参与者 2 净买入 $\theta_2$ 单位债券后，$c_{2,0}=1-\theta_2$，$c_{2,1}=100+R\theta_2$。把两期消费代入效用函数，并要求两者都为正，得到
+    \item 沿用\WJThreeAnswerRef{prob:wj-three-2}{a} 的记号。记参与者 $k$ 的禀赋为 $(e_{k,0},e_{k,1})$，其中 $k=1,2$。两人的效用形式相同，因此可以先求统一的需求式，再代入各自的禀赋。给定 $R=1+r_F>0$，净买入 $\theta_k$ 份债券后，两期消费为
     \[
-        \begin{aligned}
-            \max_{\theta_2}\quad &\log(1-\theta_2)+\rho\log(100+R\theta_2)\\
-            \text{s.t.}\quad &-\frac{100}{R}<\theta_2<1.
-        \end{aligned}
+        c_{k,0}=e_{k,0}-\theta_k,\qquad c_{k,1}=e_{k,1}+R\theta_k.
+    \]
+    沿用上一题唯一未来状态的价格 $\phi_1=1/R$，两人的未来禀赋和消费都按这一价格折算为第 0 期价值。消去 $\theta_k$，得到
+    \[
+        c_{k,0}+\frac{c_{k,1}}{R}=w_k,\qquad
+        w_k=e_{k,0}+\phi_1 e_{k,1}=e_{k,0}+\frac{e_{k,1}}{R}.
     \]
 
-    用同样的链式法则对 $\theta_2$ 求导，内点最优时有
+    \textbf{方法一（拉格朗日法）。}以 $c_{k,0},c_{k,1}>0$ 为选择变量。与上一题相同，对数效用在消费趋近于零时趋于负无穷，最优解是内点。由互补松弛，只需给预算等式配上乘子 $\lambda_k$，得到
     \[
-        \frac{\mathrm d}{\mathrm d\theta_2}
-        \bigl[\log(1-\theta_2)+\rho\log(100+R\theta_2)\bigr]
-        =-\frac{1}{1-\theta_2}+\frac{\rho R}{100+R\theta_2}
-        =0\qquad\text{（一阶条件）}
+        \mathcal L_k(c_{k,0},c_{k,1},\lambda_k)=
+        \log c_{k,0}+\rho\log c_{k,1}
+        +\lambda_k\left(w_k-c_{k,0}-\frac{c_{k,1}}{R}\right).
+    \]
+    分别对两期消费和乘子求偏导，并令各偏导为零，得到
+    \[
+        \frac{1}{c_{k,0}^*}=\lambda_k^*,\qquad
+        \frac{\rho}{c_{k,1}^*}=\frac{\lambda_k^*}{R},\qquad
+        c_{k,0}^*+\frac{c_{k,1}^*}{R}=w_k.
+    \]
+    消去 $\lambda_k^*$ 得 $c_{k,1}^{*}=\rho R c_{k,0}^{*}$。代回预算等式，得到 $c_{k,0}^{*}=w_k/(1+\rho)$ 和 $c_{k,1}^{*}=\rho Rw_k/(1+\rho)$。效用严格凹，所得正消费解是唯一最优解。
+
+    \textbf{方法二（柯布--道格拉斯支出份额法）。}直接用\ifdefined\WJHandoutKnowledge\hyperlink{wj-three-cobb-douglas}{\textcolor{WJReferenceColor}{柯布--道格拉斯最优消费公式}}\else 柯布--道格拉斯最优消费公式\fi。两期消费的权重都是 $(1,\rho)$，所以两人都按同一比例分配各自的禀赋现值：
+    \[
+        c_{k,0}^{*}=\frac{w_k}{1+\rho},\qquad
+        \frac{c_{k,1}^{*}}{R}=\frac{\rho w_k}{1+\rho}.
     \]
 
-    移项并交叉相乘得 $100+R\theta_2=\rho R(1-\theta_2)$，所以
+    \textbf{方法三（代入法）。}这里有两个消费变量。利用财富式（跨期预算等式），可以把一个消费变量表示为另一个消费变量的函数。代入效用后，就得到沿预算线的一元函数求最大值问题。也可以用证券净买入量同时表示两期消费，得到同一问题的一元写法。
+
+    \textbf{以当期消费 $c_{k,0}$ 为变量。}用 $c_{k,1}=R(w_k-c_{k,0})$ 消去未来消费。两期消费均须为正，因此在 $0<c_{k,0}<w_k$ 上最大化
     \[
-        \theta_2^*(R)=\frac{\rho R-100}{(1+\rho)R}.
+        V_k(c_{k,0})=\log c_{k,0}+\rho\log\bigl(R(w_k-c_{k,0})\bigr).
     \]
-
-    将最优证券净买入量 $\theta_2^*(R)$ 代入两期消费式，得到
+    对 $V_k$ 求导，令
     \[
-        c_{2,0}^{*}=1-\theta_2^*(R)=\frac{R+100}{(1+\rho)R},\qquad
-        c_{2,1}^{*}=100+R\theta_2^*(R)=\frac{\rho(R+100)}{1+\rho}.
+        V_k'(c_{k,0}^*)=\frac{1}{c_{k,0}^*}-\frac{\rho}{w_k-c_{k,0}^*}=0.
     \]
+    整理得 $w_k-c_{k,0}^{*}=\rho c_{k,0}^{*}$，所以 $c_{k,0}^{*}=w_k/(1+\rho)$。代回即可得到 $c_{k,1}^{*}$ 和 $\theta_k^{*}$。
 
-    由此还可发现，$c_{2,0}^*=\frac{1}{\rho}\cdot\frac{c_{2,1}^*}{R}=\frac{w_2}{1+\rho}$，其中 $w_2=1+100/R$ 是禀赋现值。
+    \textbf{以证券净买入量 $\theta_k$ 为变量。}将两期消费代入效用，在 $-e_{k,1}/R<\theta_k<e_{k,0}$ 上最大化
+    \[
+        F_k(\theta_k)=\log(e_{k,0}-\theta_k)+\rho\log(e_{k,1}+R\theta_k).
+    \]
+    对 $F_k$ 求导，令
+    \[
+        F_k'(\theta_k^*)=-\frac{1}{e_{k,0}-\theta_k^*}+\frac{\rho R}{e_{k,1}+R\theta_k^*}=0.
+    \]
+    交叉相乘得 $e_{k,1}+R\theta_k^{*}=\rho R(e_{k,0}-\theta_k^{*})$，移项得
+    \[
+        (1+\rho)R\theta_k^{*}=\rho R e_{k,0}-e_{k,1}.
+    \]
+    在可行区间内，$V_k''(c_{k,0})=-1/c_{k,0}^2-\rho/(w_k-c_{k,0})^2<0$。由 $F_k(\theta_k)=V_k(e_{k,0}-\theta_k)$，有 $F_k''(\theta_k)=V_k''(e_{k,0}-\theta_k)<0$。两种代入方式所得的驻点都在各自的可行区间内，因此都是唯一的全局最大值点。
 
-    两期消费都为正，且目标函数严格凹，所以这是唯一最优解。
+    三种方法给出相同的需求。由 $\theta_k^{*}=e_{k,0}-c_{k,0}^{*}$，代入两人的禀赋得到
+    \[
+        \theta_1^{*}=\frac{100\rho R-1}{(1+\rho)R},\qquad
+        \theta_2^{*}=\frac{\rho R-100}{(1+\rho)R}.
+    \]
+    其中参与者 2 的两期最优消费为
+    \[
+        c_{2,0}^{*}=\frac{R+100}{(1+\rho)R},\qquad
+        c_{2,1}^{*}=\frac{\rho(R+100)}{1+\rho}.
+    \]
     \item 两人的禀赋现值分别为 $w_1=100+1/R$、$w_2=1+100/R$。由两人的最优消费式可见，他们都把财富的 $1/(1+\rho)$ 用于当期消费，剩余财富用于购买未来消费。按当期价格计，两人用于当期消费和未来消费的支出之比都是 $1:\rho$，两项支出分别为
     \[
       c_{k,0}^*=\frac{w_k}{1+\rho},\qquad
@@ -322,29 +474,43 @@
     加入参与者 2 后，总禀赋从 $(100,1)$ 变为 $(101,101)$，未来商品相对更充裕。一单位未来商品的当期价格 $1/R^*$ 从 $100\rho$ 降为 $\rho$，因此均衡利率更高。
 
     \Needspace{13\baselineskip}
-    \item \textbf{证明。}记 $c_k^*$ 为参与者 $k$ 的均衡消费计划。由 (c)，两期消费均严格为正，且 $c_{k,1}^*=\rho R^*c_{k,0}^*$。因此，未来消费相对于当期消费的跨期边际替代率为
+    \item \textbf{证明。}记 $c_k^*$ 为参与者 $k$ 的均衡消费计划。由 (c)，两期消费均严格为正，可以应用\ifdefined\WJHandoutKnowledge 正文的\WJEqRef{eq:wj-three-mrs}{内点最优条件~}\else 内点最优条件\fi：未来消费相对于当期消费的跨期边际替代率，等于一单位未来消费的当期价格。本题只有一个未来状态。今天花 $1/R^*$，下一期恰好得到一单位商品，所以这里的状态价格就是 $1/R^*$。
+
+    由 $U_k(c_k)=\log c_{k,0}+\rho\log c_{k,1}$，在均衡点，两期的边际效用分别是 $1/c_{k,0}^*$ 和 $\rho/c_{k,1}^*$。取两者之比，应用上述内点最优条件，再代入 (c) 求出的 $R^*=1/\rho$，得到
     \[
         \frac{\partial_1U_k(c_k^*)}{\partial_0U_k(c_k^*)}
         =\rho\frac{c_{k,0}^*}{c_{k,1}^*}
         =\frac{1}{R^*}=\rho.
     \]
 
-    这个比率衡量在效用不变时，参与者愿为增加未来消费放弃多少当期消费。在均衡点，它等于一单位未来商品的当期价格 $1/R^*$\ifdefined\WJHandoutKnowledge（见正文\WJEqRef{eq:wj-three-mrs}{内点最优条件~}）\fi。
-
-    假设存在另一组可行消费计划 $\{a_k\}$，使两人的效用都不下降，且至少一人严格提高。记 $\Delta c_{k,t}=a_{k,t}-c_{k,t}^*$，其中 $t=0,1$。沿从 $c_k^*$ 到 $a_k$ 的线段，效用是凹的，所以在 $c_k^*$ 处用边际效用算出的线性变化，是实际效用增量的上界。也就是
+    假设存在另一组可行消费计划 $\{a_k\}$，使两人的效用都不下降，且至少一人严格提高。记 $\Delta c_{k,t}=a_{k,t}-c_{k,t}^*$，其中 $t=0,1$。由于 $\log x$ 是凹函数，其图像在 $x=1$ 处的切线 $x-1$ 下方，即 $\log x\le x-1$（$x>0$）。将它分别用于两期的新旧消费之比，得到
     \[
-      0\le U_k(a_k)-U_k(c_k^*)
-      \le \partial_0 U_k(c_k^*)\,\Delta c_{k,0}
-          +\partial_1 U_k(c_k^*)\,\Delta c_{k,1}.
+        \begin{aligned}
+            U_k(a_k)-U_k(c_k^*)
+            &=\bigl[\log a_{k,0}+\rho\log a_{k,1}\bigr]
+            -\bigl[\log c_{k,0}^*+\rho\log c_{k,1}^*\bigr]
+            =\log\frac{a_{k,0}}{c_{k,0}^*}
+            +\rho\log\frac{a_{k,1}}{c_{k,1}^*}\\[4pt]
+            &\le\frac{a_{k,0}-c_{k,0}^*}{c_{k,0}^*}
+            +\rho\frac{a_{k,1}-c_{k,1}^*}{c_{k,1}^*}
+            =\underbrace{\frac{1}{c_{k,0}^*}}_{\text{当期边际效用}}
+             \underbrace{\bigl(a_{k,0}-c_{k,0}^*\bigr)}_{\text{当期消费变化}}
+            +\underbrace{\frac{\rho}{c_{k,1}^*}}_{\text{未来边际效用}}
+             \underbrace{\bigl(a_{k,1}-c_{k,1}^*\bigr)}_{\text{未来消费变化}}\\[4pt]
+            &=\partial_0 U_k(c_k^*)\,\Delta c_{k,0}
+            +\partial_1 U_k(c_k^*)\,\Delta c_{k,1}.
+        \end{aligned}
     \]
 
-    两边除以正数 $\partial_0 U_k(c_k^*)$，就把效用增量的上界换算成当期商品。利用上面的边际替代率，得到
+    由假设，实际效用增量 $U_k(a_k)-U_k(c_k^*)$ 大于等于零。将它和上界都除以正数 $\partial_0 U_k(c_k^*)$，上界中当期消费变化的系数变为 $1$，未来消费变化的系数变为边际替代率 $\partial_1 U_k(c_k^*)/\partial_0 U_k(c_k^*)=1/R^*$，因此
     \[
       0\le \frac{U_k(a_k)-U_k(c_k^*)}{\partial_0 U_k(c_k^*)}
       \le \Delta c_{k,0}+\frac{\Delta c_{k,1}}{R^*}.
     \]
 
-    右边正是按均衡价格计算的消费支出变化。两人的支出都不会减少，效用严格提高的人还必须增加支出，因此总支出会增加。但两期总资源都固定，任何可行的重新分配都满足 $\sum_k\Delta c_{k,0}=\sum_k\Delta c_{k,1}=0$，按同一组价格计算的总支出变化只能为零。两者矛盾，故均衡配置是 Pareto 最优的\ifdefined\WJHandoutKnowledge。这与正文\WJRef{thm:wj-three-welfare}{定理~}[（福利经济学第一定理）]的计价思路相同\fi。\qedhere
+    右边正是按均衡价格计算的消费支出变化。两人的效用都不下降，所以两人的支出变化都大于等于零。至少一人的效用增量严格为正，所以他的支出必须严格增加。两人加总，总支出必须增加。
+
+    但由 (c)，均衡时两期的总消费都等于总禀赋 $101$。可行的重新分配在每一期最多只能用掉这 $101$ 单位商品，所以 $\sum_k\Delta c_{k,0}\le0$、$\sum_k\Delta c_{k,1}\le0$。两期的价格均为正，按同一组价格计算的总支出无法增加。两者矛盾，故均衡配置是 Pareto 最优的\ifdefined\WJHandoutKnowledge。这与正文\WJRef{thm:wj-three-welfare}{定理~}[（福利经济学第一定理）]的计价思路相同\fi。\qedhere
 \end{enumerate}
 \end{solution}
 
@@ -373,7 +539,11 @@
 \WJRef{prob:wj-three-2}{练习~} 只有一位参与者，\WJRef{prob:wj-three-3}{练习~} 增加到两位，两题的第 1 期都只有一个可能状态。本题仍有两位参与者，第 1 期有三个等可能的状态 $a,b,c$。前两题用一个利率描述跨期交换，本题要分别求三个状态下未来消费的价格 $\phi_a,\phi_b,\phi_c$。
 
 \begin{enumerate}[label=(\alph*)]
-    \item 先在给定的正状态价格下求个人需求\ifdefined\WJHandoutKnowledge（状态价格的正性见\WJEqRef{eq:wj-three-positive-price}{正文式~}）\fi。消费不能为负，效用式的分母也不能为零，所以各项消费都必须为正。在这一范围内，效用严格递增、严格凹。按当期商品计价，禀赋财富为 $w_k=e_{k,0}+\sum_{\omega=a,b,c}\phi_\omega e_{k,1\omega}$\ifdefined\WJHandoutKnowledge（见\WJEqRef{eq:wj-three-wealth}{正文式~}）\fi。代入两人的禀赋，得
+    \item 先在给定的正状态价格下求个人需求\ifdefined\WJHandoutKnowledge（状态价格的正性见\WJEqRef{eq:wj-three-positive-price}{正文式~}）\fi。消费不能为负，效用式的分母也不能为零，所以各项消费都必须为正。在这一范围内，效用严格递增、严格凹。当期禀赋按价格 $1$ 计值。未来状态 $\omega$ 的每单位禀赋可用一份该状态的阿罗证券复制，其当期价格是 $\phi_\omega$。把各状态的禀赋分别计价后与当期禀赋相加\ifdefined\WJHandoutKnowledge（见\WJEqRef{eq:wj-three-wealth}{正文式~}）\fi，得到
+    \[
+       w_k=e_{k,0}+\sum_{\omega=a,b,c}\phi_\omega e_{k,1\omega}.
+    \]
+    参与者 1 的禀赋都在当期，参与者 2 的禀赋都在未来，因此
     \[
        w_1=100,\qquad w_2=200\phi_a+100\phi_b+50\phi_c.
     \]
@@ -387,7 +557,7 @@
       \end{aligned}
     \]
 
-    以 $\lambda_k$ 为预算等式的乘子，写出拉格朗日函数
+    \textbf{方法一（拉格朗日法）。}正价格和正财富保证存在正消费计划，各项消费也有上界。任一项消费趋近于零时，效用趋于负无穷，所以最优解是内点。由互补松弛，各项消费非负约束的乘子为零。以 $\lambda_k$ 为预算等式的乘子，写出拉格朗日函数
     \[
        \mathcal L_k=
        -\frac1{c_{k,0}}-\frac13\sum_{\omega=a,b,c}\frac1{c_{k,1\omega}}
@@ -396,15 +566,15 @@
 
     对 $\lambda_k$ 求导并令导数为零，得到原预算等式。分别对 $c_{k,0}$ 和 $c_{k,1\omega}$ 求导并令导数为零，得到
     \[
-       \frac1{c_{k,0}^2}=\lambda_k,\qquad
-       \frac1{3c_{k,1\omega}^2}=\lambda_k\phi_\omega
+       \frac1{(c_{k,0}^*)^2}=\lambda_k^*,\qquad
+       \frac1{3(c_{k,1\omega}^*)^2}=\lambda_k^*\phi_\omega
        \qquad\text{（一阶条件）}.
     \]
 
-    用第一式消去 $\lambda_k$，由消费为正取正平方根，得到 $c_{k,1\omega}=c_{k,0}/\sqrt{3\phi_\omega}$。代回预算等式，得
+    用第一式消去 $\lambda_k^*$，由消费为正取正平方根，得到 $c_{k,1\omega}^*=c_{k,0}^*/\sqrt{3\phi_\omega}$。代回预算等式，得
     \[
-       w_k=c_{k,0}+\sum_{\omega=a,b,c}\phi_\omega\frac{c_{k,0}}{\sqrt{3\phi_\omega}}
-       =c_{k,0}\underbrace{\left(1+\sum_{\omega=a,b,c}\sqrt{\frac{\phi_\omega}{3}}\right)}_{A}.
+       w_k=c_{k,0}^*+\sum_{\omega=a,b,c}\phi_\omega\frac{c_{k,0}^*}{\sqrt{3\phi_\omega}}
+       =c_{k,0}^*\underbrace{\left(1+\sum_{\omega=a,b,c}\sqrt{\frac{\phi_\omega}{3}}\right)}_{A}.
     \]
 
     因此两人的最优消费为
@@ -414,7 +584,22 @@
        \quad k=1,2,\ \omega=a,b,c.
     \]
 
-    这些消费均严格为正且满足预算，目标函数严格凹，所以这是一阶条件给出的唯一最优解。每份阿罗证券在对应状态支付一单位商品，因此参与者在状态 $\omega$ 的最优净买入量为 $\theta_{k,\omega}^*=c_{k,1\omega}^*-e_{k,1\omega}$\ifdefined\WJHandoutKnowledge（见正文\WJRef{sec:wj-three-budget}{第~}[~节（禀赋财富与预算约束）]的净交易关系）\fi。参与者 1 在三个状态都没有未来禀赋，所需的未来消费都由证券买入取得。参与者 2 则分别从三个状态的最优消费中扣除禀赋 $200,100,50$，得到净买入量。
+    这些消费均严格为正且满足预算，目标函数严格凹，所以这是一阶条件给出的唯一最优解。
+
+    \textbf{方法二（柯西--施瓦茨不等式法）。}用 $i\in\{0,1a,1b,1c\}$ 统记四项消费。将效用写为 $-\sum_i\alpha_i/c_{k,i}$，其中 $\alpha_0=1$、$\alpha_{1\omega}=1/3$。记各项消费的当期价格为 $p_0=1$、$p_{1\omega}=\phi_\omega$。由预算等式和柯西--施瓦茨不等式，
+    \[
+        w_k\sum_i\frac{\alpha_i}{c_{k,i}}
+        =\left(\sum_i p_i c_{k,i}\right)\left(\sum_i\frac{\alpha_i}{c_{k,i}}\right)
+        \ge \left(\sum_i\sqrt{\alpha_i p_i}\right)^2=A^2.
+    \]
+    最大化效用等价于最小化 $\sum_i\alpha_i/c_{k,i}$，其下界为 $A^2/w_k$。等号成立当且仅当存在正数 $t_k$，使每一项都满足 $\sqrt{p_i c_{k,i}}=t_k\sqrt{\alpha_i/c_{k,i}}$。因此 $c_{k,i}=t_k\sqrt{\alpha_i/p_i}$。代回预算等式，得到
+    \[
+        w_k=t_k\sum_i\sqrt{\alpha_i p_i}=t_k A,\qquad
+        c_{k,i}^{*}=\frac{w_k}{A}\sqrt{\frac{\alpha_i}{p_i}}.
+    \]
+    这一消费计划满足预算等式，并使倒数加权和达到下界。代入当期和各状态的价格、权重，与方法一的结果一致。
+
+    每份阿罗证券在对应状态支付一单位商品，因此参与者在状态 $\omega$ 的最优净买入量为 $\theta_{k,\omega}^*=c_{k,1\omega}^*-e_{k,1\omega}$\ifdefined\WJHandoutKnowledge（见正文\WJRef{sec:wj-three-budget}{第~}[~节（禀赋财富与预算约束）]的净交易关系）\fi。参与者 1 在三个状态都没有未来禀赋，所需的未来消费都由证券买入取得。参与者 2 则分别从三个状态的最优消费中扣除禀赋 $200,100,50$，得到净买入量。
 
     \item 用 $E_{1\omega}=\sum_k e_{k,1\omega}$ 表示题面所记的 $e_{1\omega}$，即状态 $\omega$ 的第 1 期经济总禀赋。当期出清要求 $\sum_k c_{k,0}^*=100$。由 (a) 的最优消费关系，在均衡状态价格 $\phi_\omega^*$ 下，
     \[
@@ -423,7 +608,12 @@
         =\frac{100}{\sqrt{3\phi_\omega^*}}.
     \]
 
-    令各状态的总消费等于该状态的总禀赋，得到
+    每个状态的总消费都等于该状态的总禀赋，因此均衡状态价格满足
+    \[
+        E_{1\omega}=\frac{100}{\sqrt{3\phi_\omega^*}},
+        \qquad \omega\in\{a,b,c\}.
+    \]
+    分别代入状态 $a,b,c$ 的总禀赋 $200,100,50$，得到三个出清等式
     \[
        \frac{100}{\sqrt{3\phi_a^*}}=200,\qquad
        \frac{100}{\sqrt{3\phi_b^*}}=100,\qquad
@@ -444,7 +634,7 @@
        w_2^*=\frac{200}{12}+\frac{100}{3}+\frac43\cdot50=\frac{350}{3}.
     \]
 
-    例如，参与者 1 的当期消费为 $100/(13/6)=600/13$。由于 $\sqrt{3\phi_a^*}=1/2$，他在状态 $a$ 的消费为 $2c_{1,0}^*=1200/13$。用 (a) 的公式算得各项消费如下。
+    例如，参与者 1 的当期消费为 $c_{1,0}^*=100/(13/6)=600/13$。由于 $\sqrt{3\phi_a^*}=1/2$，他在状态 $a$ 的消费为 $2c_{1,0}^*=1200/13$。用 (a) 的公式算得各项消费如下。
     \begin{center}
     \begin{tabular}{lcccc}
       \toprule
@@ -459,8 +649,8 @@
 
     各列的总消费都等于对应的总禀赋。按 (a) 的净交易公式，参与者 1 在三个状态的净买入量就是表中的未来消费量。参与者 2 在每个状态的净卖出量恰好与之相等，因此三个状态的证券市场也都出清。
 
-    \Needspace{8\baselineskip}
-    \item \textbf{证明。}这里比较的是各状态的总禀赋。由 (a) 的个人最优消费式和 (b) 的状态出清式，对任一参与者 $k$ 都有
+
+    \item \textbf{证明。}这里比较的是各状态的总禀赋。(a) 的个人最优消费式给出 $c_{k,1\omega}^*=c_{k,0}^*/\sqrt{3\phi_\omega^*}$。(b) 由市场出清得到 $E_{1\omega}=100/\sqrt{3\phi_\omega^*}$，所以 $1/\sqrt{3\phi_\omega^*}=E_{1\omega}/100$。把这个共同因子代回 (a) 的个人最优消费式，得到
     \[
        c_{k,1\omega}^*
        =\frac{c_{k,0}^*}{\sqrt{3\phi_\omega^*}}
@@ -498,4 +688,29 @@
 
     从状态 $c$ 到状态 $a$，总禀赋和两人的消费量都变为原来的四倍。两人以各自的固定份额分担总禀赋的波动。
 \end{enumerate}
+
+\begin{tcolorbox}[knowledge,title=倒数效用的最优消费与支出份额]
+设 $U(c)=-\sum_i\alpha_i/c_i$，其中 $c_i>0$、$\alpha_i>0$。当期价格为 $p_i>0$，财富为 $w>0$，最优消费满足预算等式 $\sum_i p_i c_i^*=w$。由单位支出的边际效用相等，
+\[
+ \frac{\alpha_i}{p_i(c_i^*)^2}=\lambda^*
+ \quad\Longrightarrow\quad
+ p_i c_i^*=\frac{\sqrt{\alpha_i p_i}}{\sqrt{\lambda^*}}.
+\]
+将各项支出加总，令 $A=\sum_j\sqrt{\alpha_j p_j}$，得到
+\[
+ \boxed{\displaystyle
+   c_i^*=\frac{w}{A}\sqrt{\frac{\alpha_i}{p_i}},
+   \qquad
+   \frac{p_i c_i^*}{w}=\frac{\sqrt{\alpha_i p_i}}{A}.}
+\]
+
+与\ifdefined\WJHandoutKnowledge\hyperlink{wj-three-cobb-douglas}{\textcolor{WJReferenceColor}{柯布--道格拉斯支出份额法}}\else 柯布--道格拉斯支出份额法\fi 一样，先分配财富，再用各项支出除以价格得到消费量。柯布--道格拉斯用 $\alpha_i$ 作为支出权重，倒数效用用 $\sqrt{\alpha_i p_i}$ 作为支出权重。两种情形都要用权重除以权重之和，得到支出份额。
+
+本题取 $p_0=1$、$p_{1\omega}=\phi_\omega$，以及 $\alpha_0=1$、$\alpha_{1\omega}=1/3$，因此
+\[
+ A=1+\sum_{\omega=a,b,c}\sqrt{\frac{\phi_\omega}{3}},\qquad
+ c_{k,0}^{*}=\frac{w_k}{A},\qquad
+ c_{k,1\omega}^{*}=\frac{w_k}{A\sqrt{3\phi_\omega}}.
+\]
+\end{tcolorbox}
 \end{solution}
