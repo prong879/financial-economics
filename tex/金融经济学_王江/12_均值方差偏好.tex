@@ -1519,14 +1519,14 @@ MVF（均值--方差前沿）组合强调在给定均值下方差最小，MVE（
 \[
  L(z,\lambda)=\tfrac12 z^{\mathsf T}\Sigma z+\lambda(1-\iota^{\mathsf T}z),
  \qquad
- \Sigma z=\lambda\iota,\quad \iota^{\mathsf T}z=1.
+ \Sigma z_{\mathrm{MVP}}=\lambda^*\iota,\quad \iota^{\mathsf T}z_{\mathrm{MVP}}=1.
 \]
 
-由第一式得 $z=\lambda\Sigma^{-1}\iota$。代入预算约束，
+由一阶条件得 $z_{\mathrm{MVP}}=\lambda^*\Sigma^{-1}\iota$。代入预算约束，
 \[
- 1=\lambda\,\iota^{\mathsf T}\Sigma^{-1}\iota=\lambda c
+ 1=\lambda^*\,\iota^{\mathsf T}\Sigma^{-1}\iota=\lambda^* c
  \quad\Longrightarrow\quad
- \lambda=\frac1c,\qquad z_{\mathrm{MVP}}=\frac{\Sigma^{-1}\iota}{c}.
+ \lambda^*=\frac1c,\qquad z_{\mathrm{MVP}}=\frac{\Sigma^{-1}\iota}{c}.
 \]
 
 由于 $\Sigma$ 正定，方差严格凸，因此这个可行的一阶解是唯一的全局最小点。由\WJEqRef{eq:wj-12-portfolio-mean}{组合均值公式~}和\WJEqRef{eq:wj-12-portfolio-variance}{组合方差公式~}，权重为 $z$ 的组合满足
@@ -1536,7 +1536,7 @@ MVF（均值--方差前沿）组合强调在给定均值下方差最小，MVE（
  \sigma_z^2=z^{\mathsf T}\Sigma z.
 \]
 
-在均值式中代入 $z_{\mathrm{MVP}}$，利用 $\Sigma^{-1}$ 的对称性。在方差式中，用一阶条件 $\Sigma z_{\mathrm{MVP}}=\lambda\iota$ 和预算约束 $z_{\mathrm{MVP}}^{\mathsf T}\iota=1$ 化简，得到
+在均值式中代入 $z_{\mathrm{MVP}}$，利用 $\Sigma^{-1}$ 的对称性。在方差式中，用一阶条件 $\Sigma z_{\mathrm{MVP}}=\lambda^*\iota$ 和预算约束 $z_{\mathrm{MVP}}^{\mathsf T}\iota=1$ 化简，得到
 \[
  \begin{aligned}
  \bar r_{\mathrm{MVP}}
@@ -1545,16 +1545,16 @@ MVF（均值--方差前沿）组合强调在给定均值下方差最小，MVE（
  =\frac{\iota^{\mathsf T}\Sigma^{-1}\bar r}{c}=\frac ac,\\
  \sigma_{\mathrm{MVP}}^2
  &=z_{\mathrm{MVP}}^{\mathsf T}\Sigma z_{\mathrm{MVP}}
- =z_{\mathrm{MVP}}^{\mathsf T}(\lambda\iota)
- =\lambda\underbrace{z_{\mathrm{MVP}}^{\mathsf T}\iota}_{1}
- =\lambda=\frac1c.
+ =z_{\mathrm{MVP}}^{\mathsf T}(\lambda^*\iota)
+ =\lambda^*\underbrace{z_{\mathrm{MVP}}^{\mathsf T}\iota}_{1}
+ =\lambda^*=\frac1c.
  \end{aligned}
 \]
 
-在 $d>0$ 的前沿直线情形下，$h=z_1-z_0$ 的权重和为零，即 $h^{\mathsf T}\iota=0$。对最优点处的一阶条件 $\Sigma z_{\mathrm{MVP}}=\lambda\iota$ 左乘 $h^{\mathsf T}$，也得到
+在 $d>0$ 的前沿直线情形下，$h=z_1-z_0$ 的权重和为零，即 $h^{\mathsf T}\iota=0$。对最优点处的一阶条件 $\Sigma z_{\mathrm{MVP}}=\lambda^*\iota$ 左乘 $h^{\mathsf T}$，也得到
 \[
  h^{\mathsf T}\Sigma z_{\mathrm{MVP}}
- =\lambda h^{\mathsf T}\iota=0.
+ =\lambda^* h^{\mathsf T}\iota=0.
 \]
 \end{solution}
 

@@ -425,7 +425,7 @@ $\eta^{(n)}$ 是确定的期望收益误差，$\widetilde\varepsilon^{(n)}$ 是�
  =-\exp\!\left(-\mathrm E[\widetilde c_1]
              +\tfrac12\operatorname{Var}(\widetilde c_1)\right).
 \]
-由第十三讲\WJEqRef{eq:wj-13-normal-ce}{正态财富的确定性等价~}，最大化期望效用等价于最大化 $W_0+\theta^{\mathsf T}(v\iota-p)-\tfrac12\sigma^2\theta^{\mathsf T}\theta$。该式对 $\theta$ 严格凹，一阶条件 $v\iota-p-\sigma^2\theta=0$ 给出唯一需求 $\theta=(v\iota-p)/\sigma^2$。风险证券以 $\theta=\iota$ 出清，此时预算也给出 $\theta_F=0$。于是每只证券的均衡价格为 $p_n=p=v-\sigma^2>0$，其净收益率为
+由第十三讲\WJEqRef{eq:wj-13-normal-ce}{正态财富的确定性等价~}，最大化期望效用等价于最大化 $W_0+\theta^{\mathsf T}(v\iota-p)-\tfrac12\sigma^2\theta^{\mathsf T}\theta$。该式对 $\theta$ 严格凹，一阶条件 $v\iota-p-\sigma^2\theta^*=0$ 给出唯一需求 $\theta^*=(v\iota-p)/\sigma^2$。风险证券以 $\theta^*=\iota$ 出清，此时预算也给出 $\theta_F^*=0$。于是每只证券的均衡价格为 $p_n^*=v-\sigma^2>0$，下文记其共同值为 $p$，其净收益率为
 \[
  \widetilde r_n=\frac{v+\widetilde\varepsilon_n-p}{p}
  =\underbrace{\frac{\sigma^2}{v-\sigma^2}}_{\text{期望超额收益}}
@@ -645,11 +645,11 @@ Ross 提出 APT，Huberman 发展了基于极限套利的证明，Chamberlain �
 \begin{solution}[label-content={证明},blank-type=none]
 加入 $I$ 使 $S_n$ 正定，即使某些剩余方差为零也有逆矩阵。若这些约束下的实际方差没有统一的正下界，可在递增的市场规模 $n_j$ 中选取方差趋于零的组合。对 $n_j\le n<n_{j+1}$，沿用前 $n_j$ 只资产的头寸，只将新增资产的头寸设为零。从 $n_1$ 起，这些组合的成本和因子载荷都为零，期望支付恒为 $1$，方差趋于零。此前有限个市场可取零头寸，由此得到极限套利序列。因此实际方差有统一的正下界，加入 $I$ 后的最小值也有同一正下界。
 
-拉格朗日函数为 $z^{\mathsf T}S_nz+2\gamma^{\mathsf T}(e_1-X_n^{\mathsf T}z)$，一阶条件给出 $S_nz=X_n\gamma$。目标函数严格凸，且 $X_n$ 满列秩使 $X_n^{\mathsf T}S_n^{-1}X_n$ 正定可逆。代回约束和目标函数得到唯一最小点及其目标值，
+拉格朗日函数为 $z^{\mathsf T}S_nz+2\gamma^{\mathsf T}(e_1-X_n^{\mathsf T}z)$，一阶条件给出 $S_nz^*=X_n\gamma^*$。目标函数严格凸，且 $X_n$ 满列秩使 $X_n^{\mathsf T}S_n^{-1}X_n$ 正定可逆。代回约束和目标函数得到唯一最小点及其目标值，
 \begin{align*}
- X_n^{\mathsf T}S_n^{-1}X_n\gamma&=e_1,
- &\gamma&=(X_n^{\mathsf T}S_n^{-1}X_n)^{-1}e_1,\\
- z^{\mathsf T}S_nz&=z^{\mathsf T}X_n\gamma
+ X_n^{\mathsf T}S_n^{-1}X_n\gamma^*&=e_1,
+ &\gamma^*&=(X_n^{\mathsf T}S_n^{-1}X_n)^{-1}e_1,\\
+ (z^*)^{\mathsf T}S_nz^*&=(z^*)^{\mathsf T}X_n\gamma^*
  =e_1^{\mathsf T}(X_n^{\mathsf T}S_n^{-1}X_n)^{-1}e_1 .
 \end{align*}
 

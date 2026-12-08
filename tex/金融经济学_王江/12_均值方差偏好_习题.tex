@@ -259,7 +259,7 @@
 \[
  \mathcal L(z,\lambda)=\tfrac12 z^{\mathsf T}\Sigma z-\lambda(\iota^{\mathsf T}z-1).
 \]
-对 $z$ 求导，得 $\Sigma z=\lambda\iota$（一阶条件），即 $z=\lambda\Sigma^{-1}\iota$。代入预算约束得 $\lambda c=1$，其中 $c=\iota^{\mathsf T}\Sigma^{-1}\iota$。正定性保证解唯一，故
+对 $z$ 求导，令最小方差点处的梯度为零，得 $\Sigma z_{\mathrm{MVP}}=\lambda^*\iota$，即 $z_{\mathrm{MVP}}=\lambda^*\Sigma^{-1}\iota$。代入预算约束得 $\lambda^* c=1$，其中 $c=\iota^{\mathsf T}\Sigma^{-1}\iota$。正定性保证解唯一，故
 \[
  z_{\mathrm{MVP}}=\frac{\Sigma^{-1}\iota}{\iota^{\mathsf T}\Sigma^{-1}\iota}.
 \]

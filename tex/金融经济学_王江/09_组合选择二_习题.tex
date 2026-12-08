@@ -230,15 +230,15 @@
         -\frac a2 w^2[(R_F+x^{\mathsf T}\mu)^2+x^{\mathsf T}\Sigma x].
     \]
 
-    预算已通过债券权重代入，且允许借贷与卖空，所以可直接对风险权重列向量 $x\in\mathbb R^N$ 求导。对第 $i$ 个权重，$(R_F+x^{\mathsf T}\mu)^2$ 的偏导为 $2(R_F+x^{\mathsf T}\mu)\mu_i$。协方差矩阵对称，故 $x^{\mathsf T}\Sigma x$ 的偏导为 $2(\Sigma x)_i$。将各分量排成列向量，记 $H=\Sigma+\mu\mu^{\mathsf T}$，一阶条件为
+    预算已通过债券权重代入，且允许借贷与卖空，所以可直接对风险权重列向量 $x\in\mathbb R^N$ 求导。对第 $i$ 个权重，$(R_F+x^{\mathsf T}\mu)^2$ 的偏导为 $2(R_F+x^{\mathsf T}\mu)\mu_i$。协方差矩阵对称，故 $x^{\mathsf T}\Sigma x$ 的偏导为 $2(\Sigma x)_i$。将各分量排成列向量，记 $H=\Sigma+\mu\mu^{\mathsf T}$，得到目标梯度
     \[
     \begin{aligned}
         \nabla J(x)&=w\mu-aw^2\bigl[(R_F+x^{\mathsf T}\mu)\mu+\Sigma x\bigr]\\
-        &=w(1-awR_F)\mu-aw^2Hx=0.
+        &=w(1-awR_F)\mu-aw^2Hx.
     \end{aligned}
     \]
 
-    对任何非零方向 $b$，$b^{\mathsf T}Hb=b^{\mathsf T}\Sigma b+(b^{\mathsf T}\mu)^2>0$。所以海塞矩阵 $-aw^2H$ 负定，目标严格凹。将一阶条件两边除以 $aw^2$，再左乘 $H^{-1}$，得到唯一的最优风险资产权重
+    对任何非零方向 $b$，$b^{\mathsf T}Hb=b^{\mathsf T}\Sigma b+(b^{\mathsf T}\mu)^2>0$。所以海塞矩阵 $-aw^2H$ 负定，目标严格凹。令 $\nabla J(x^*)=0$，再解这个线性方程，得到唯一的最优风险资产权重
     \[
         x^*=\frac{1-awR_F}{aw}H^{-1}\mu.
     \]
@@ -284,10 +284,10 @@
     \]
     其中 $\mu=\bar r-r_F\iota$。预算已代入。沿用上一题的分量求导，均值项的梯度为 $w\mu$，方差惩罚项的梯度为 $-aw^2\Sigma x$。最优权重须满足
     \[
-        w\mu-aw^{2}\Sigma x=0\qquad\text{（一阶条件）}.
+        w\mu-aw^{2}\Sigma x^*=0\qquad\text{（一阶条件）}.
     \]
 
-    由于 $\Sigma$ 正定，海塞矩阵 $-aw^2\Sigma$ 负定，确定性等价对权重严格凹。由 $aw\Sigma x=\mu$ 解得唯一的最优风险资产权重及投资金额
+    由于 $\Sigma$ 正定，海塞矩阵 $-aw^2\Sigma$ 负定，确定性等价对权重严格凹。由 $aw\Sigma x^*=\mu$ 解得唯一的最优风险资产权重及投资金额
     \[
         x^*=\frac{\Sigma^{-1}\mu}{aw},\qquad
         wx^*=\frac{\Sigma^{-1}\mu}{a}.

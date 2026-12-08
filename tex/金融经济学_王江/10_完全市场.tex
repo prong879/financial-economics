@@ -338,49 +338,49 @@ $\phi_\omega/p_\omega$ 称为\textbf{状态价格密度}，即每单位概率对
 
 \textbf{参与者 1。}对数效用的一阶条件为
 \[
- \frac1{c_{1,0}}=\lambda_1,\qquad
- \frac1{2c_{1,\omega}}=\lambda_1\phi_\omega
+ \frac1{c_{1,0}^*}=\lambda_1^*,\qquad
+ \frac1{2c_{1,\omega}^*}=\lambda_1^*\phi_\omega
  \quad(\omega=a,b).
 \]
 
 将一阶条件给出的消费代入价值预算，三个节点的支出依次为
 \[
- c_{1,0}+\phi_a c_{1,a}+\phi_b c_{1,b}
- =\frac{1}{\lambda_1}+\frac{1}{2\lambda_1}+\frac{1}{2\lambda_1}
- =\frac{2}{\lambda_1}=w_1=1.
+ c_{1,0}^*+\phi_a c_{1,a}^*+\phi_b c_{1,b}^*
+ =\frac{1}{\lambda_1^*}+\frac{1}{2\lambda_1^*}+\frac{1}{2\lambda_1^*}
+ =\frac{2}{\lambda_1^*}=w_1=1.
 \]
 
-因此 $\lambda_1=2$。参与者 1 将财富的 $1/2$ 用于当期消费，将 $1/4$ 分别用于两种未来状态的消费。用 $w_1=1$ 代入后，消费为
+因此 $\lambda_1^*=2$。参与者 1 将财富的 $1/2$ 用于当期消费，将 $1/4$ 分别用于两种未来状态的消费。用 $w_1=1$ 代入后，消费为
 \[
- (c_{1,0},c_{1,a},c_{1,b})
+ (c_{1,0}^*,c_{1,a}^*,c_{1,b}^*)
  =\left(\frac12,\frac1{4\phi_a},\frac1{4\phi_b}\right).
 \]
 
 \textbf{参与者 2。}平方根效用的一阶条件为
 \[
- \frac1{\sqrt{c_{2,0}}}=\lambda_2,\qquad
- \frac1{2\sqrt{c_{2,\omega}}}=\lambda_2\phi_\omega
+ \frac1{\sqrt{c_{2,0}^*}}=\lambda_2^*,\qquad
+ \frac1{2\sqrt{c_{2,\omega}^*}}=\lambda_2^*\phi_\omega
  \quad(\omega=a,b).
 \]
 
-由一阶条件解出 $c_{2,0}=1/\lambda_2^2$ 和 $c_{2,\omega}=1/(4\lambda_2^2\phi_\omega^2)$。代入预算，得到
+由一阶条件解出 $c_{2,0}^*=1/(\lambda_2^*)^2$ 和 $c_{2,\omega}^*=1/(4(\lambda_2^*)^2\phi_\omega^2)$。代入预算，得到
 \[
- c_{2,0}+\phi_a c_{2,a}+\phi_b c_{2,b}
- =\frac{\underbrace{1+1/(4\phi_a)+1/(4\phi_b)}_{A}}{\lambda_2^2}
+ c_{2,0}^*+\phi_a c_{2,a}^*+\phi_b c_{2,b}^*
+ =\frac{\underbrace{1+1/(4\phi_a)+1/(4\phi_b)}_{A}}{(\lambda_2^*)^2}
  =w_2=S.
 \]
 
-所以 $\lambda_2^2=A/S$。代回个人需求，第二人的消费为
+所以 $(\lambda_2^*)^2=A/S$。代回个人需求，第二人的消费为
 \[
- (c_{2,0},c_{2,a},c_{2,b})
+ (c_{2,0}^*,c_{2,a}^*,c_{2,b}^*)
  =\left(\frac SA,\frac S{4A\phi_a^2},\frac S{4A\phi_b^2}\right).
 \]
 
 \textbf{市场出清。}经济在当期、状态 $a$ 和状态 $b$ 的总资源依次为 $1,2,1$。将两人的需求分别代入三条出清条件：
 \[
  \begin{aligned}
- 1&=c_{1,0}+c_{2,0}=\tfrac12+S/A,\\
- C_\omega&=c_{1,\omega}+c_{2,\omega}
+ 1&=c_{1,0}^*+c_{2,0}^*=\tfrac12+S/A,\\
+ C_\omega&=c_{1,\omega}^*+c_{2,\omega}^*
  =\underbrace{\frac{1}{4\phi_\omega}}_{\text{参与者 1 的需求}}
   +\underbrace{\frac{S}{4A\phi_\omega^2}}_{\text{参与者 2 的需求}},
  \qquad \omega=a,b.
@@ -395,11 +395,11 @@ $\phi_\omega/p_\omega$ 称为\textbf{状态价格密度}，即每单位概率对
 
 分别乘以 $8\phi_a^2$ 和 $8\phi_b^2$，得到 $16\phi_a^2-2\phi_a-1=0$ 和 $8\phi_b^2-2\phi_b-1=0$。取正根并恢复证券价格：
 \[
- \phi_a=\frac{1+\sqrt{17}}{16},\quad\phi_b=\frac12,\qquad
- S=\frac{5+\sqrt{17}}8,\quad B=\frac{9+\sqrt{17}}{16}.
+ \phi_a^*=\frac{1+\sqrt{17}}{16},\quad\phi_b^*=\frac12,\qquad
+ S^*=\frac{5+\sqrt{17}}8,\quad B^*=\frac{9+\sqrt{17}}{16}.
 \]
 
-将这组价格代回 $A=1+1/(4\phi_a)+1/(4\phi_b)$，得到 $A=(5+\sqrt{17})/4=2S$，所以先前用于求根的当期出清条件 $S/A=1/2$ 确实成立。再代回需求，两人的均衡消费计划分别为
+将这组价格代回 $A=1+1/(4\phi_a)+1/(4\phi_b)$，得到 $A^*=(5+\sqrt{17})/4=2S^*$，所以先前用于求根的当期出清条件 $S/A=1/2$ 确实成立。再代回需求，两人的均衡消费计划分别为
 \[
  c_1^*=\left[\tfrac12,\tfrac{\sqrt{17}-1}{4},\tfrac12\right]^{\mathsf T},
  \qquad
@@ -417,7 +417,7 @@ $\phi_\omega/p_\omega$ 称为\textbf{状态价格密度}，即每单位概率对
  \qquad \theta_2^*=-\theta_1^*.
 \]
 
-总持仓之和为 $[0,1]^{\mathsf T}$，等于初始证券总供给。净交易量之和为零。参与者 1 买入债券和股票，净支出 $B\theta_{1,B}^*+S\theta_{1,S}^*=1/2$，正好是其当期禀赋减去当期消费。两人的禀赋都有零分量，本例的均衡存在性由上述构造和回代验证。任何均衡的状态价格都为正，个人最优都是内点，因而须满足上面的两条二次方程。每条方程只有一个正根，所以本例的均衡价格和消费配置唯一。支付矩阵可逆，净交易也唯一。
+总持仓之和为 $[0,1]^{\mathsf T}$，等于初始证券总供给。净交易量之和为零。参与者 1 买入债券和股票，净支出 $B^*\theta_{1,B}^*+S^*\theta_{1,S}^*=1/2$，正好是其当期禀赋减去当期消费。两人的禀赋都有零分量，本例的均衡存在性由上述构造和回代验证。任何均衡的状态价格都为正，个人最优都是内点，因而须满足上面的两条二次方程。每条方程只有一个正根，所以本例的均衡价格和消费配置唯一。支付矩阵可逆，净交易也唯一。
 \end{solution}
 \end{tcolorbox}
 

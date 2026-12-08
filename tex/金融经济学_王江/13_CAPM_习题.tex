@@ -471,21 +471,21 @@ $\Gamma$ 正定保证任何非零的 $a$ 国头寸在对冲后仍有正方差，
 
 一阶条件为
 \[
- \pi_\omega\frac{w_\omega}{\phi_\omega^2}
- =\lambda_r\frac{\pi_\omega}{\phi_\omega}+\lambda_1,
- \qquad w_\omega=\lambda_r\phi_\omega+\lambda_1\phi_\omega q_\omega.
+ \pi_\omega\frac{w_\omega^*}{\phi_\omega^2}
+ =\lambda_r^*\frac{\pi_\omega}{\phi_\omega}+\lambda_1^*,
+ \qquad w_\omega^*=\lambda_r^*\phi_\omega+\lambda_1^*\phi_\omega q_\omega.
 \]
 
 目标的 Hessian 是对角矩阵，其对角元 $\pi_\omega/\phi_\omega^2$ 均为正。两个约束都是仿射的，因此同时满足约束与一阶条件的权重是唯一的全局最小值点。
 
-把一阶条件解出的权重代回两个约束，得 $\lambda_r+B\lambda_1=M$、$B\lambda_r+J\lambda_1=1$。若 $D=J-B^2=\operatorname{Var}(\widetilde q)>0$，则
+把一阶条件解出的权重代回两个约束，得 $\lambda_r^*+B\lambda_1^*=M$、$B\lambda_r^*+J\lambda_1^*=1$。若 $D=J-B^2=\operatorname{Var}(\widetilde q)>0$，则
 \[
- \lambda_r=\frac{MJ-B}{D},\qquad\lambda_1=\frac{1-MB}{D}.
+ \lambda_r^*=\frac{MJ-B}{D},\qquad\lambda_1^*=\frac{1-MB}{D}.
 \]
 
-由两只基金的定义，$w=\lambda_r B w^a+\lambda_1J w^b$。令 $\delta=\lambda_1J$，预算约束给出 $\lambda_r B=1-\delta$，于是
+由两只基金的定义，$w^*=\lambda_r^* B w^a+\lambda_1^*J w^b$。令 $\delta=\lambda_1^*J$，预算约束给出 $\lambda_r^* B=1-\delta$，于是
 \[
- \boxed{w=(1-\delta)w^a+\delta w^b,\qquad
+ \boxed{w^*=(1-\delta)w^a+\delta w^b,\qquad
  \delta=\frac{J(1-MB)}{D}}.
 \]
 两只基金的期望总收益分别是 $1/B$ 和 $\mathrm E[\widetilde q]/J=B/J$。当 $D>0$ 时，$B/J<1/B$，因此只有目标收益 $M$ 介于这两个数之间时，两个系数才都非负。若取 $M>1/B$，则 $\delta<0$，需要卖空低期望收益的 $w^b$，将所得资金连同初始资金投入无风险组合。所以全部前沿组合都是两只基金的仿射组合，凸组合只能覆盖其中一段。

@@ -208,34 +208,34 @@
  \]
  对三项消费分别求偏导，得到
  \[
- \frac1{c_{k,0}}=\lambda_k,\quad
- \frac{\rho\pi}{c_{k,a}}=\lambda_k\phi_a,\quad
- \frac{\rho(1-\pi)}{c_{k,b}}=\lambda_k\phi_b
+ \frac1{c_{k,0}^*}=\lambda_k^*,\quad
+ \frac{\rho\pi}{c_{k,a}^*}=\lambda_k^*\phi_a,\quad
+ \frac{\rho(1-\pi)}{c_{k,b}^*}=\lambda_k^*\phi_b
  \qquad\text{（一阶条件）}.
  \]
 
- 三条一阶条件给出各项支出 $1/\lambda_k$、$\rho\pi/\lambda_k$、$\rho(1-\pi)/\lambda_k$。加总等于 $w_k$，故 $\lambda_k=(1+\rho)/w_k$，从而
+ 三条一阶条件给出各项支出 $1/\lambda_k^*$、$\rho\pi/\lambda_k^*$、$\rho(1-\pi)/\lambda_k^*$。加总等于 $w_k$，故 $\lambda_k^*=(1+\rho)/w_k$，从而
  \[
- c_{k,0}=\frac{w_k}{1+\rho},\qquad
- c_{k,a}=\frac{\rho\pi w_k}{(1+\rho)\phi_a},\qquad
- c_{k,b}=\frac{\rho(1-\pi)w_k}{(1+\rho)\phi_b}.
+ c_{k,0}^*=\frac{w_k}{1+\rho},\qquad
+ c_{k,a}^*=\frac{\rho\pi w_k}{(1+\rho)\phi_a},\qquad
+ c_{k,b}^*=\frac{\rho(1-\pi)w_k}{(1+\rho)\phi_b}.
  \]
 
- 这组消费严格为正，严格凹性保证它是唯一最优消费。初始持仓为 $\bar\theta_k=[0,s_k]^{\mathsf T}$。以 $\theta_k=[\theta_{k,B},\theta_{k,S}]^{\mathsf T}$ 表示净购买量，则交易后持仓为 $\bar\theta_k+\theta_k$。由 $X(\bar\theta_k+\theta_k)=[c_{k,a},c_{k,b}]^{\mathsf T}$ 得
+ 这组消费严格为正，严格凹性保证它是唯一最优消费。初始持仓为 $\bar\theta_k=[0,s_k]^{\mathsf T}$。以 $\theta_k^*=[\theta_{k,B}^*,\theta_{k,S}^*]^{\mathsf T}$ 表示净购买量，则交易后持仓为 $\bar\theta_k+\theta_k^*$。由 $X(\bar\theta_k+\theta_k^*)=[c_{k,a}^*,c_{k,b}^*]^{\mathsf T}$ 得
  \[
- \theta_{k,B}+uC(s_k+\theta_{k,S})=c_{k,a},\qquad
- \theta_{k,B}+dC(s_k+\theta_{k,S})=c_{k,b}.
+ \theta_{k,B}^*+uC(s_k+\theta_{k,S}^*)=c_{k,a}^*,\qquad
+ \theta_{k,B}^*+dC(s_k+\theta_{k,S}^*)=c_{k,b}^*.
  \]
 
- 两式相减得到 $(u-d)C(s_k+\theta_{k,S})=c_{k,a}-c_{k,b}$。先解出股票净购买量，再代回任一状态的支付式解出债券净购买量：
+ 两式相减得到 $(u-d)C(s_k+\theta_{k,S}^*)=c_{k,a}^*-c_{k,b}^*$。先解出股票净购买量，再代回任一状态的支付式解出债券净购买量：
  \[
- \theta_{k,B}=\frac{u c_{k,b}-d c_{k,a}}{u-d},\qquad
- \theta_{k,S}=\frac{c_{k,a}-c_{k,b}}{C(u-d)}-s_k.
+ \theta_{k,B}^*=\frac{u c_{k,b}^*-d c_{k,a}^*}{u-d},\qquad
+ \theta_{k,S}^*=\frac{c_{k,a}^*-c_{k,b}^*}{C(u-d)}-s_k.
  \]
 
  \item \textbf{解答}\quad 令 $W=\sum_k w_k$ 为经济中的总财富。将各人的当期需求相加，当期出清要求
  \[
- C=\sum_k c_{k,0}=\frac{W}{1+\rho},
+ C=\sum_k c_{k,0}^*=\frac{W}{1+\rho},
  \qquad W=(1+\rho)C.
  \]
 
@@ -450,17 +450,17 @@
  c_{k,a}=c_{k,0}+d_a,\quad c_{k,b}=c_{k,0}+d_b.
  \]
 
- 若所得三项均为正，严格凹性保证这是唯一最优消费。为处理零消费，记 $q=(1,\phi_a,\phi_b)$、$\beta=(1,\rho\pi,\rho(1-\pi))$，下标按 $0,a,b$ 排列。若 $c_{k,s}=0$，只能从零向上增加该项消费，最优时零点的边际效用 $\alpha\beta_s$ 不超过这项支出的边际效用成本 $\lambda_kq_s$。若 $c_{k,s}>0$，两者在最优消费处相等，即 $\alpha\beta_s e^{-\alpha c_{k,s}}=\lambda_kq_s$。合写为
+ 若所得三项均为正，严格凹性保证这是唯一最优消费。为处理零消费，记 $q=(1,\phi_a,\phi_b)$、$\beta=(1,\rho\pi,\rho(1-\pi))$，下标按 $0,a,b$ 排列。若 $c_{k,s}^*=0$，只能从零向上增加该项消费，最优时零点的边际效用 $\alpha\beta_s$ 不超过这项支出的边际效用成本 $\lambda_k^*q_s$。若 $c_{k,s}^*>0$，两者在最优消费处相等，即 $\alpha\beta_s e^{-\alpha c_{k,s}^*}=\lambda_k^*q_s$。合写为
  \[
- c_{k,s}=\max\!\left\{0,\frac1\alpha
-             \log\frac{\alpha\beta_s}{\lambda_kq_s}\right\}.
+ c_{k,s}^*=\max\!\left\{0,\frac1\alpha
+             \log\frac{\alpha\beta_s}{\lambda_k^*q_s}\right\}.
  \]
- 给定价格，由 $\sum_s q_sc_{k,s}=s_kW$ 确定 $\lambda_k$。
+ 给定价格，由 $\sum_s q_sc_{k,s}^*=s_kW$ 确定 $\lambda_k^*$。
 
- 初始持仓为 $\bar\theta_k=[0,s_k]^{\mathsf T}$。由 $X(\bar\theta_k+\theta_k)=[c_{k,a},c_{k,b}]^{\mathsf T}$，得到债券和股票的净购买量：
+ 初始持仓为 $\bar\theta_k=[0,s_k]^{\mathsf T}$。由 $X(\bar\theta_k+\theta_k^*)=[c_{k,a}^*,c_{k,b}^*]^{\mathsf T}$，得到债券和股票的净购买量：
  \[
- \theta_{k,B}=\frac{C_{1a}c_{k,b}-C_{1b}c_{k,a}}{C_{1a}-C_{1b}},\qquad
- \theta_{k,S}=\frac{c_{k,a}-c_{k,b}}{C_{1a}-C_{1b}}-s_k.
+ \theta_{k,B}^*=\frac{C_{1a}c_{k,b}^*-C_{1b}c_{k,a}^*}{C_{1a}-C_{1b}},\qquad
+ \theta_{k,S}^*=\frac{c_{k,a}^*-c_{k,b}^*}{C_{1a}-C_{1b}}-s_k.
  \]
 
  \item \textbf{解答}\quad 先用内点需求求候选均衡。逐项出清要求 $\sum_kc_{k,0}^*=C_0$、$\sum_kc_{k,a}^*=C_{1a}$、$\sum_kc_{k,b}^*=C_{1b}$。在 (b) 中，每人的未来消费比当期分别多 $d_a,d_b$，因此对各人求和后，$Kd_a=C_{1a}-C_0$、$Kd_b=C_{1b}-C_0$。代回 $d_a,d_b$ 的定义，
@@ -513,9 +513,9 @@
 
 因此在当期和状态 $b$，从零开始增加消费的边际效用分别为 $\alpha$ 和 $\alpha/2$，均低于相应的边际支出成本 $\lambda_1$ 和 $\lambda_1\phi_b$。参与者 1 满足零消费的最优条件，参与者 2 的预算由总预算和参与者 1 的预算推出。消费按构造逐项出清，故得到角点均衡
 \[
- \phi_a\approx0.19141,\qquad
- B=\phi_a+\phi_b\approx0.69141,\qquad
- S_0=2\phi_a+\phi_b\approx0.88283.
+ \phi_a^*\approx0.19141,\qquad
+ B^*=\phi_a^*+\phi_b^*\approx0.69141,\qquad
+ S_0^*=2\phi_a^*+\phi_b^*\approx0.88283.
 \]
 
 由 (b) 的支付关系，参与者 1 的债券和股票净购买量分别为 $-x$ 和 $x-1/32$，参与者 2 持有相反的净头寸。若改为两人各持一半禀赋，内点公式给出 $B^*=0.75$、$S_0^*=1$。总资源未变，价格随禀赋份额变化，说明下题的禀赋分布无关性依赖于内点条件。
