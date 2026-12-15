@@ -115,7 +115,8 @@ python3 tools/latex/export-wj-homework.py --prepare-only
 - `tex/金融经济学_王江/`：第 1—15 章的讲义及第 2—15 章的习题，共 29 个文件。
 - `tex/金融经济学_熊和平/`：第 1—15 章的小结、习题和布朗运动附录，共 31 个文件。
 - `tex/_shared/`：从 431 复制的独立排版主题，保留原有命令与封面。
-- `texmf/`：项目定制的 exam-zh 运行时与许可说明。
+- `texmf/`：项目定制的 exam-zh 运行时与许可说明。构建时只优先搜索 `texmf/tex/latex/exam-zh/`。
+- XeLaTeX 跨页框颜色依赖 tcolorbox 6.11.0 或更高版本。主包与 breakable 库由同一套 TeX Live 提供，保留 `use color stack`。旧版 6.10.0 的本地补丁已由[上游 PR #374](https://github.com/T-F-S/tcolorbox/pull/374) 合入，无需单独安装。
 - `fonts/`：当前排版实际使用的 6 个字体。
 - `tools/latex/`：构建脚本，以及历史拆分/编号维护工具。历史工具会写入源码，正常编译无需运行。
 - `docs/migration.md`、`docs/migration-manifest.json`：迁移来源和文件哈希。

@@ -46,7 +46,7 @@ elif [[ $is_beamer == true && $student_blank == false ]]; then
 fi
 
 # 直接运行脚本时也优先加载项目内的定制 exam-zh。
-export TEXINPUTS="$project_root/texmf//:${TEXINPUTS:-}"
+export TEXINPUTS="$project_root/texmf/tex/latex/exam-zh//:${TEXINPUTS:-}"
 
 mkdir -p "$out_dir" "$aux_dir"
 
