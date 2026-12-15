@@ -131,7 +131,7 @@
 \subsection{证券市场的等价描述}
 沿用上一小节的无摩擦市场设定。由一价定律，可逐一删去能由其余证券复制的冗余证券。记保留的证券数为 $N$，其支付矩阵为 $X\in\mathbb R^{\Omega\times N}$，当期价格列向量为 $S\in\mathbb R^N$。$X$ 的 $N$ 列线性无关，因此 $\operatorname{rank}(X)=N\le\Omega$。这个秩就是原市场的可达支付空间的维数，保留证券的支付向量构成该空间的一组基。
 
-\textbf{用保留证券构造新证券。}选取 $N$ 个线性无关的持仓列向量 $\theta_1,\ldots,\theta_N$，把每个组合视为一只新证券。$\theta_j$ 的第 $i$ 个分量 $\theta_{i,j}$ 表示构造一份第 $j$ 只新证券时，第 $i$ 只保留证券的持仓份数。将这些列向量并排，得到 $N\times N$ 的持仓矩阵 $H$，其行对应保留证券，列对应新证券。
+以保留证券为基础，选取 $N$ 个线性无关的持仓列向量 $\theta_1,\ldots,\theta_N$，把每个组合视为一只新证券。$\theta_j$ 的第 $i$ 个分量 $\theta_{i,j}$ 表示构造一份第 $j$ 只新证券时，第 $i$ 只保留证券的持仓份数。将这些列向量并排，得到 $N\times N$ 的持仓矩阵 $H$，其行对应保留证券，列对应新证券。
 \[
  \theta_j=\begin{bmatrix}\theta_{1,j}\\\vdots\\\theta_{N,j}\end{bmatrix},
  \qquad
@@ -153,14 +153,14 @@
 
 这里 $X_\theta$ 的下标指整组构造新证券的持仓组合。右乘 $H$ 是对 $X$ 的列做线性变换：$H$ 的第 $j$ 列给出组合系数，$XH$ 的第 $j$ 列就是用这些系数组合得到的新证券支付。
 
-\textbf{在两组证券之间换算持仓。}由于 $H$ 的 $N$ 列线性无关，$\operatorname{rank}(H)=N$。$H$ 是满秩方阵，因而可逆，可以在两组证券之间双向换算持仓。将 $X_{\theta}=XH$ 两边右乘 $H^{-1}$，得到 $X=X_{\theta}H^{-1}$。再两边右乘按保留证券计的任意持仓列向量 $\theta$，得到
+由于 $H$ 的 $N$ 列线性无关，$\operatorname{rank}(H)=N$。这个满秩方阵可逆，因此两组证券的持仓可以双向换算。将 $X_{\theta}=XH$ 两边右乘 $H^{-1}$，得到 $X=X_{\theta}H^{-1}$。再两边右乘按保留证券计的任意持仓列向量 $\theta$，得到
 \[
  X\theta=X_{\theta}(H^{-1}\theta).
 \]
 
 因此，用新证券复制这笔支付时，持仓为 $\eta=H^{-1}\theta$。反过来，若按新证券持有 $\eta$，其中 $\eta_j$ 份第 $j$ 只新证券相当于按 $\eta_j\theta_j$ 持有保留证券。加总得到保留证券的持仓 $H\eta$，支付为 $XH\eta=X_\theta\eta$。两组证券由此生成同一个支付空间。
 
-\textbf{判断新支付矩阵的秩。}由 $X_\theta=XH$ 和 $X=(XH)H^{-1}$，分别比较 $XH$ 与 $X$ 的秩。矩阵乘积的秩不超过任一因子的秩，因此
+这一换算也表明新旧支付矩阵的秩相同。由 $X_\theta=XH$ 和 $X=(XH)H^{-1}$，利用矩阵乘积的秩不超过任一因子的秩，可得
 \[
  \operatorname{rank}(X)
  =\operatorname{rank}\bigl((XH)H^{-1}\bigr)
@@ -172,7 +172,7 @@
 
 复制一只保留证券是上述换算的特例。取 $\theta=e_j$，即只持有一份第 $j$ 只保留证券，则 $H^{-1}e_j$ 是 $H^{-1}$ 的第 $j$ 列，给出所需的新证券持仓。例如，若以 $A$ 和 $C=2A+B$ 为新证券，卖空两份 $A$、持有一份 $C$ 就能复制 $B$。
 
-\textbf{核对当期成本。}在无摩擦市场中，一份第 $j$ 只新证券的组建成本是 $S^{\mathsf T}\theta_j$。若新证券单独交易，由一价定律，其价格等于这一成本。记新证券的当期价格列向量为 $S_\theta$，将各只新证券的价格并成一行，得到
+确认两组证券能够生成相同的支付后，再比较持仓换算前后的当期成本。在无摩擦市场中，一份第 $j$ 只新证券的组建成本是 $S^{\mathsf T}\theta_j$。若新证券单独交易，由一价定律，其价格等于这一成本。记新证券的当期价格列向量为 $S_\theta$，将各只新证券的价格并成一行，得到
 \[
  S_{\theta}^{\mathsf T}
  =[S^{\mathsf T}\theta_1,\ldots,S^{\mathsf T}\theta_N]
@@ -602,7 +602,9 @@ $x$ 是按未来状态排列的支付向量，$s$ 是这笔支付的当期价格
  _{\text{未来净支付的现值}}.
 \]
 
-若未来支付全为零，上式给出的当期成本也为零，排除第 1 类套利。若未来支付非负且至少一个状态有正支付，由于每个 $\phi_\omega>0$，右边各项都非负，且至少一项严格为正。因此组合当期必须付出正成本，排除第 2、3 类套利。
+若未来支付全为零，上式给出的当期成本也为零，排除第 1 类套利。
+
+若未来支付非负且至少一个状态有正支付，由于每个 $\phi_\omega>0$，右边各项都非负，且至少一项严格为正。因此组合当期必须付出正成本，排除第 2、3 类套利。
 \end{solution}
 
 反过来，从无套利推出严格正状态价格，要把任何组合都无法产生套利的条件转化成一组线性方程有严格正解。这一步用到以下引理。
@@ -613,12 +615,16 @@ $x$ 是按未来状态排列的支付向量，$s$ 是这笔支付的当期价格
  \left\{\theta\in\mathbb R^n:
  \begin{bmatrix}-S^{\mathsf T}\theta\\ X\theta\end{bmatrix}>0\right\}.
 \]
+
+即不存在 $\theta\in\mathbb R^n$，使 $-S^{\mathsf T}\theta$ 与 $X\theta$ 的各分量均非负，且至少一项为正。
+
+在证券市场中，$-S^{\mathsf T}\theta$ 是组合的当期净收入，$X\theta$ 是未来各状态的净支付。集合中的每个 $\theta$ 都是一个套利组合，因为它当期无须净支出，未来各状态的净支付均非负，而且当期有净收入或至少一个未来状态有正的净支付。集合为空就表示市场没有套利机会。
 \end{tcolorbox}
 
-这里的向量 $>0$ 指各分量非负且至少一项为正。一般矩阵形式及其证明见\WJLink{sec:wj-four-stiemke-proof}{本讲附录（Stiemke 引理的证明）}。
+一般矩阵形式及其证明见\WJLink{sec:wj-four-stiemke-proof}{本讲附录（Stiemke 引理的证明）}。
 
 \begin{solution}[label-content={必要性（无套利推出严格正状态价格）},blank-type=none]
-按\WJRef{def:wj-four-1}{本讲的定义~}[（套利机会）]，引理中的扩展支付向量 $[-S^{\mathsf T}\theta,(X\theta)^{\mathsf T}]^{\mathsf T}$ 包含一项当期净收入及各状态的未来净支付。无套利意味着不存在 $\theta$ 能让这些分量全部非负、至少一项为正，所以引理中的集合为空。取 $m=\Omega$、$n=N$，由\WJRef{lem:wj-four-stiemke}{本讲的引理~}[（Stiemke 引理）]得到一组 $\phi\gg0$，满足 $S=X^{\mathsf T}\phi$，从而同时为所有交易证券定价。
+按\WJRef{def:wj-four-1}{本讲的定义~}[（套利机会）]，无套利意味着\WJRef{lem:wj-four-stiemke}{引理~}[（Stiemke 引理）]中的集合为空。取 $m=\Omega$、$n=N$，由引理得到一组 $\phi\gg0$，满足 $S=X^{\mathsf T}\phi$，从而同时为所有交易证券定价。
 \end{solution}
 
 定理给出的是严格正状态价格的存在性。计算时，每增加一只交易证券，就多出一条必须同时满足的定价等式。下面沿用\WJRef{ex:wj-four-1}{例~}的价格与支付，看看加入证券怎样改变严格正解的集合。
@@ -638,36 +644,52 @@ $x$ 是按未来状态排列的支付向量，$s$ 是这笔支付的当期价格
 求每一步能为全部已交易证券定价的严格正向量集合，并判断是否存在套利。
 \end{question}
 \begin{solution}
-先只有证券 $A$，价格为 $1$，三个状态下支付均为 $1$。买入任意正数量的 $A$ 都须在当期付费，卖空则在所有未来状态都有交付义务，所以单凭 $A$ 无法套利。定价时，将三个状态的单位支付现值相加，要求其和等于报价 $1$。全部严格正解为
+支付矩阵 $X$ 的每一列是一只证券的支付向量。每加入一只证券，$X$ 就增加一列，定价方程组 $X^{\mathsf T}\phi=S$ 就增加一行，右端对应这只证券的当期价格。由\WJRef{thm:wj-four-7}{定理~}[（资产定价基本定理）]，市场无套利当且仅当方程组存在严格正解。
+
+\textbf{（1）只有证券 $A$。} 定价方程组为
 \[
-    \Phi_A=\{\phi\gg 0:\phi_1+\phi_2+\phi_3=1\}.
+ \underbrace{\begin{bmatrix}1&1&1\end{bmatrix}}
+ _{\text{支付矩阵的转置 }X_A^{\mathsf T}}
+ \begin{bmatrix}\phi_1\\\phi_2\\\phi_3\end{bmatrix}
+ =\begin{bmatrix}1\end{bmatrix}.
 \]
 
-$\Phi_A$ 包含无穷多组严格正解，例如 $[1/3,1/3,1/3]^{\mathsf T}$。按\WJRef{thm:wj-four-7}{定理~}[（资产定价基本定理）]，解集非空也说明只有 $A$ 的市场无套利。
-
-再加入证券 $B$，报价为 $1$，支付为 $[0,2,2]^{\mathsf T}$，所以它单独要求 $2\phi_2+2\phi_3=1$。能为它定价的是
+这条方程要求三个状态价格之和为 $1$。全部严格正解构成集合
 \[
-    \Phi_B=\{\phi\gg 0:2\phi_2+2\phi_3=1\}.
+ \Phi_A=\{\phi\gg 0:\phi_1+\phi_2+\phi_3=1\}.
 \]
 
-由 $B$ 的报价得到 $\phi_2+\phi_3=\tfrac12$。把这个和代入 $A$ 的定价等式，得到 $\phi_1=\tfrac12$。同时给 $A$、$B$ 定价的状态价格是交集
+方程组有无穷多组严格正解，例如 $[1/3,1/3,1/3]^{\mathsf T}$，因此只有 $A$ 时市场无套利。
+
+\textbf{（2）加入证券 $B$。} 定价方程组为
 \[
-    \Phi_A\cap\Phi_B=\{\phi\gg 0:\phi_1=\tfrac12,\;\phi_2+\phi_3=\tfrac12\},
+ \underbrace{\begin{bmatrix}1&1&1\\0&2&2\end{bmatrix}}
+ _{\text{支付矩阵的转置 }X_{AB}^{\mathsf T}}
+ \begin{bmatrix}\phi_1\\\phi_2\\\phi_3\end{bmatrix}
+ =\begin{bmatrix}1\\1\end{bmatrix}.
 \]
 
-取 $\phi_2=t$、$\phi_3=1/2-t$，其中 $0<t<1/2$，便得到无穷多组严格正解，例如 $[1/2,1/4,1/4]^{\mathsf T}$。因此，加入 $B$ 缩小了定价权重的解集，市场仍然无套利。
-
-再加入证券 $C$，报价为 $2$，支付为 $[2,0,0]^{\mathsf T}$，因此它单独要求 $2\phi_1=2$，即
+第二行给出 $2\phi_2+2\phi_3=1$，所以 $\phi_2+\phi_3=\tfrac12$。代入第一行 $\phi_1+\phi_2+\phi_3=1$，得到 $\phi_1=\tfrac12$。能同时为 $A$、$B$ 定价的全部严格正解为
 \[
-    \Phi_C=\{\phi\gg 0:\phi_1=1\}.
+ \phi=\begin{bmatrix}\tfrac12\\t\\\tfrac12-t\end{bmatrix},
+ \qquad 0<t<\tfrac12.
 \]
 
-$A,B$ 的报价要求 $\phi_1=\tfrac12$，$C$ 的报价却要求 $\phi_1=1$，所以
+两行线性独立，矩阵的秩为 $2$。加入 $B$ 后，$\phi_2+\phi_3$ 固定为 $\tfrac12$，两者仍可在保持总和不变的条件下调整。方程组仍有无穷多组严格正解，所以市场仍然无套利。
+
+\textbf{（3）再加入证券 $C$。} 定价方程组为
 \[
- \Phi_A\cap\Phi_B\cap\Phi_C=\varnothing.
+ \underbrace{\begin{bmatrix}1&1&1\\0&2&2\\2&0&0\end{bmatrix}}
+ _{\text{支付矩阵的转置 }X_{ABC}^{\mathsf T}}
+ \begin{bmatrix}\phi_1\\\phi_2\\\phi_3\end{bmatrix}
+ =\begin{bmatrix}1\\1\\2\end{bmatrix}.
 \]
 
-由资产定价基本定理，三只证券同时交易时存在套利。回到持仓看，$C$ 的支付可由 $2A-B$ 复制，因此加入 $C$ 时，可达支付空间保持原样，但它的报价 $2$ 与复制成本 $2\cdot1-1=1$ 冲突。按报价 $2$ 卖空 $C$、同时买入复制组合，当期净收入为 $1$，未来净支付为零。这就是\WJRef{ex:wj-four-1}{例~}中的第 1 类套利。
+左侧矩阵的第三行等于第一行的两倍减去第二行，所以三行线性相关，矩阵的秩仍为 $2$。对应地，支付矩阵 $X_{ABC}$ 的第三列满足 $x_C=2x_A-x_B$。
+
+把第三条方程减去第一条方程的两倍，再加上第二条方程，左端化为 $0$，右端却是 $2-2\times 1+1=1$。因此方程组无解，市场存在套利。
+
+两份 $A$ 减去一份 $B$ 可以复制一份 $C$ 的支付，复制成本为 $2\times 1-1=1$，而 $C$ 的报价为 $2$。买入两份 $A$，同时卖空一份 $B$ 和一份 $C$，当期净收入为 $1+2-2\times 1=1$，未来各状态的净支付均为零。这就是\WJRef{ex:wj-four-1}{例~}中的第 1 类套利。
 \end{solution}
 \end{tcolorbox}
 
@@ -718,7 +740,7 @@ $A,B$ 的报价要求 $\phi_1=\tfrac12$，$C$ 的报价却要求 $\phi_1=1$，�
 
 投入一单位当期消费品可以买入 $1/S_1$ 份债券，到期确定收到 $1/S_1=1+r_F$ 单位。无风险利率 $r_F$ 衡量今天放弃一单位资源、换取未来确定资源所得到的净回报，体现了\textbf{货币的时间价值}（time value of money）。
 
-反过来，要在到期时确定收到 $c$ 单位，可以买入 $c$ 份债券。它的支付向量是 $c\iota$，因此现值为
+反过来，要在到期时确定收到 $c$ 单位（在每个状态都要实现），可以买入 $c$ 份债券。它的支付向量是 $c\iota$，因此现值为
 \[
  V(c\iota)=\phi^{\mathsf T}(c\iota)
  =c\sum_{\omega=1}^{\Omega}\phi_\omega
@@ -753,7 +775,7 @@ $A,B$ 的报价要求 $\phi_1=\tfrac12$，$C$ 的报价却要求 $\phi_1=1$，�
 \end{equation}
 $\phi_\omega$ 是只在状态 $\omega$ 收到一单位的现值，$S_1$ 是在 1 期确定收到一单位的现值。因此，$q_\omega$ 衡量前者占后者的份额，也就是状态 $\omega$ 的相对定价权重。
 
-由 $\phi_\omega>0$ 和 $S_1>0$ 可知 $q_\omega>0$，而 $\sum_\omega q_\omega=\sum_\omega\phi_\omega/S_1=1$。因此这组权重在同一个状态空间上确定了一个概率测度 $Q$，称为\textbf{风险中性测度}（risk-neutral measure）。单个状态的概率为 $Q(\{\omega\})=q_\omega$。对由若干状态组成的事件 $A$，将其中各状态的概率相加，就得到 $Q(A)=\sum_{\omega\in A}q_\omega$。
+由 $\phi_\omega>0$ 和 $S_1>0$ 可知 $q_\omega>0$，而 $\sum_\omega q_\omega=\sum_\omega\phi_\omega/S_1=1$。因此这组权重在同一个状态空间上确定了一个概率测度 $Q$（即为每个事件分配概率的规则），称为\textbf{风险中性测度}（risk-neutral measure）。单个状态的概率为 $Q(\{\omega\})=q_\omega$。对由若干状态组成的事件 $A$，将其中各状态的概率相加，就得到 $Q(A)=\sum_{\omega\in A}q_\omega$。
 \end{tcolorbox}
 
 例如，上一例中晴天和雨天的状态价格分别为 $0.3$ 和 $0.5$，除以总和 $0.8$，得到 $q_{\text{晴}}=3/8$、$q_{\text{雨}}=5/8$。两者说明每个状态占总定价权重的比例。
@@ -769,9 +791,8 @@ $\phi_\omega$ 是只在状态 $\omega$ 收到一单位的现值，$S_1$ 是在 1
 将上式逐项代入证券 $n=1,\ldots,N$ 的定价式，再提出共同的折现因子，得到
 \begin{equation}
  \begin{aligned}
- S_n&=\sum_{\omega=1}^{\Omega}\phi_\omega x_{\omega n}
-     =S_1\sum_{\omega=1}^{\Omega}q_\omega x_{\omega n}\\
-    &=\frac{\mathrm E^Q[\tilde x_n]}{1+r_F},
+ S_n=\sum_{\omega=1}^{\Omega}\phi_\omega x_{\omega n}
+     =S_1\sum_{\omega=1}^{\Omega}q_\omega x_{\omega n}=\frac{\mathrm E^Q[\tilde x_n]}{1+r_F},
       \qquad n=1,\ldots,N.
  \end{aligned}
  \label{eq:wj-four-9}
@@ -799,13 +820,30 @@ $\phi_\omega$ 是只在状态 $\omega$ 收到一单位的现值，$S_1$ 是在 1
 \begin{solution}
 证券 $1$ 是无风险债券。当期价格和到期支付都等于 $1$，所以 $1+r_F=1/1$，即 $r_F=0$。在真实概率 $P=(1/2,1/2)$ 下，证券 $1$ 确定支付 $1$，证券 $2$ 的期望支付为 $\tfrac12\cdot2+\tfrac12\cdot0=1$。两只证券的真实期望支付相同，市场价格却分别为 $1$ 和 $1/2$。证券 $1$ 在两个状态都支付 $1$，证券 $2$ 则把支付集中在状态 $a$。要解释两者的价格差，必须看市场怎样给各状态的支付定价。
 
-由两只证券的价格得 $\phi_a+\phi_b=1$、$2\phi_a=1/2$，故 $\phi_a=1/4$、$\phi_b=3/4$。状态价格之和为 $1$，所以归一化后得到 $q_a=1/4$、$q_b=3/4$。用 $Q$ 的权重计算期望支付，再按 $r_F=0$ 折现，得到
+将两只证券的支付和价格代入状态价格公式，得到方程组及其解
 \[
-    \frac{\mathrm{E}^{Q}[\tilde{x}_1]}{1+0}
-    =\tfrac14\cdot 1+\tfrac34\cdot 1=1,
+ \begin{cases}
+  \phi_a+\phi_b=1,\\
+  2\phi_a=\tfrac12
+ \end{cases}
+ \quad\Longrightarrow\quad
+ \phi_a=\tfrac14,\qquad \phi_b=1-\tfrac14=\tfrac34.
+\]
+
+将各状态价格除以总和 $\phi_a+\phi_b=1$，得到风险中性概率
+\[
+ q_a=\frac{\phi_a}{\phi_a+\phi_b}=\frac{\tfrac14}{1}=\tfrac14,
+ \qquad
+ q_b=\frac{\phi_b}{\phi_a+\phi_b}=\frac{\tfrac34}{1}=\tfrac34.
+\]
+
+用 $Q$ 的权重计算期望支付，再按 $r_F=0$ 折现，得到
+\[
+    \frac{\mathrm{E}^{Q}[\tilde{x}_1]}{1+r_F}
+    =\frac{\tfrac14\cdot 1+\tfrac34\cdot 1}{1+0}=1,
     \qquad
-    \frac{\mathrm{E}^{Q}[\tilde{x}_2]}{1+0}
-    =\tfrac14\cdot 2+\tfrac34\cdot 0=\tfrac12.
+    \frac{\mathrm{E}^{Q}[\tilde{x}_2]}{1+r_F}
+    =\frac{\tfrac14\cdot 2+\tfrac34\cdot 0}{1+0}=\tfrac12.
 \]
 
 证券 $1$ 在两种状态下都支付 $1$，改变概率权重仍给出同样的期望支付。证券 $2$ 只在状态 $a$ 支付，而市场价格给这个状态的定价权重 $q_a=1/4$ 低于真实概率 $p_a=1/2$。以 $1/2$ 买入证券 $2$，按 $P$ 计算的期望净收益率是 $1/(1/2)-1=100\%$，比 $r_F=0$ 高 $100$ 个百分点，这个差就是风险溢价。按 $Q$ 计算，期望净收益率则是 $(1/2)/(1/2)-1=0$。两种计算用的是同一只证券，到期仍然是状态 $a$ 支付 $2$、状态 $b$ 支付 $0$。
@@ -815,23 +853,34 @@ $\phi_\omega$ 是只在状态 $\omega$ 收到一单位的现值，$S_1$ 是在 1
 \WJRef{ex:wj-four-3}{例~}中的风险溢价还可以直接从两组概率权重读出。对价格 $S_n>0$ 的证券，按真实概率 $P$ 计算的期望净收益率减去无风险利率，就是它的\textbf{风险溢价}。用 $r_F=\mathrm E^Q[\tilde r_n]$ 代入，有
 % 下式由教材式 (4.9) 推出，用于说明例 4.3 中真实概率下的风险溢价。
 \[
- \mathrm E^P[\tilde r_n]-r_F
- =\frac{\mathrm E^P[\tilde x_n]-\mathrm E^Q[\tilde x_n]}{S_n}
- =\frac{\sum_{\omega=1}^{\Omega}(p_\omega-q_\omega)x_{\omega n}}{S_n}.
+ \begin{aligned}
+  \mathrm E^P[\tilde r_n]-r_F
+  &=\mathrm E^P[\tilde r_n]-\mathrm E^Q[\tilde r_n]
+   =\left(\frac{\mathrm E^P[\tilde x_n]}{S_n}-1\right)
+    -\left(\frac{\mathrm E^Q[\tilde x_n]}{S_n}-1\right)\\
+  &=\frac{\mathrm E^P[\tilde x_n]-\mathrm E^Q[\tilde x_n]}{S_n}
+   =\frac{\sum_{\omega=1}^{\Omega}(p_\omega-q_\omega)x_{\omega n}}{S_n}.
+ \end{aligned}
 \]
 
 风险溢价取决于证券在哪些状态支付，以及真实概率 $p_\omega$ 与定价权重 $q_\omega$ 在这些状态上相差多少。确定支付在各状态都相同，两种权重给出的期望支付相同，因此风险溢价为零。
 
-\WJRef{sec:wj-three-equilibrium}{第三讲第~}[~节（市场均衡）]用个人最优与市场出清解释报价如何形成，投资者的风险偏好和禀赋会影响这些报价。本节把市场报价和支付矩阵作为已知条件，反过来求能复现这些报价的风险中性权重。令 $q=[q_1,\ldots,q_\Omega]^{\mathsf T}$，将 $\phi=S_1q$ 代入\WJEqRef{eq:wj-four-6}{式~}，得到
+\WJRef{sec:wj-three-equilibrium}{第三讲第~}[~节（市场均衡）]用投资者的最优选择与市场出清解释报价如何形成。现在从市场报价 $S$ 和支付矩阵 $X$ 出发，求能同时给所有已交易证券定价的风险中性权重 $q=[q_1,\ldots,q_\Omega]^{\mathsf T}$。将 $\phi=S_1q$ 代入\WJEqRef{eq:wj-four-6}{式~}，再除以 $S_1$，得到
 \[
- X^{\mathsf T}q=\frac{S}{S_1}=(1+r_F)S,
- \qquad q_\omega>0\ (\omega=1,\ldots,\Omega),\qquad
- \sum_{\omega=1}^{\Omega}q_\omega=1.
+ \begin{gathered}
+  S=X^{\mathsf T}\phi=X^{\mathsf T}(S_1q)=S_1X^{\mathsf T}q,\\
+  X^{\mathsf T}q=\frac{S}{S_1}=(1+r_F)S.
+ \end{gathered}
 \]
 
-方程 $X^{\mathsf T}q=S/S_1$ 要求同一组权重同时复现每只交易证券的报价。其中第 1 条就是 $\iota^{\mathsf T}q=1$。可以直接求 $q$，也可以先由 $X^{\mathsf T}\phi=S$ 求状态价格，再按\WJEqRef{eq:wj-four-8}{式~}归一化。在无套利的完全市场中，由\WJRef{thm:wj-four-8}{定理~}[（状态价格唯一性）]，状态价格向量唯一，因此 $Q$ 也唯一。
+求解时要求每个 $q_\omega>0$。第 $1$ 条方程对应单位无风险债券，已经给出 $\sum_{\omega=1}^{\Omega}q_\omega=1$。也可以先解出状态价格 $\phi$，再按\WJEqRef{eq:wj-four-8}{式~}归一化。在无套利的完全市场中，\WJRef{thm:wj-four-8}{定理~}[（状态价格唯一性）]保证 $\phi$ 唯一，因此 $Q$ 也唯一。
 
-用能复现已有报价的 $Q$，也可以为新支付定价。若目标支付能由已有证券复制，它与复制组合在每个状态下的支付都相同。用同一个 $Q$ 对两者的支付加权并折现，得到的价格都等于复制组合的成本。即使不完全市场中有多组可行的 $Q$，每一组也都给出这个复制成本。无法复制的支付则可能因所用的 $Q$ 不同而得到不同估值。下例用两种方法计算可复制支付的价格。
+求得能复现已有报价的 $Q$ 后，可以用它给新支付定价。若新支付 $x$ 可由已有证券组合 $\theta$ 复制，即 $x=X\theta$，则任一组满足上述定价方程的权重 $q$ 都给出
+\[
+ S_1q^{\mathsf T}x=S_1q^{\mathsf T}X\theta=S^{\mathsf T}\theta.
+\]
+
+左端是按 $Q$ 算出的期望支付现值，右端是复制组合的当期成本。即使不完全市场中有多组 $Q$，它们也都给出同一个复制成本。对无法复制的支付，选用不同的 $Q$ 可能得到不同估值。下例用复制和风险中性定价分别计算同一笔支付的价格。
 
 % 来源：教师 PPT 第 30—31 页。
 \begin{tcolorbox}[example,title=课堂例题：套餐支付的价格由复制成本决定]
@@ -847,47 +896,49 @@ $\phi_\omega$ 是只在状态 $\omega$ 收到一单位的现值，$S_1$ 是在 1
 
 \subsection{债券计价与等价鞅测度}
 % 教材印刷第 61—62 页、教师 PPT 第 32—33 页：债券计价与鞅条件。
-前面的定价公式把价格和未来支付都以消费品表示。现在改用无风险债券作为计价单位，把证券的价值写成相当于几份债券。0 期，一份证券 $n$ 值 $S_n$ 单位消费品，一份债券值 $S_1$ 单位消费品，所以一份证券值 $S_n/S_1$ 份债券。1 期，证券的价值就是到期支付 $\tilde x_n$，每份债券支付 $\tilde x_1=1$，所以证券的支付相当于 $\tilde x_n/\tilde x_1$ 份债券的到期支付。
+以无风险债券计价，就是把证券在各期的价值写成相当于同期几份债券。0 期用证券的买入价格 $S_n$ 除以一份债券的价格 $S_1$。1 期用证券的到期支付 $\tilde x_n$ 除以一份债券的到期支付 $\tilde x_1=1$。虽然到期除以 $1$ 不改变数值，但这个比值表明 1 期的价值也以债券为单位。
 
-\WJEqRef{eq:wj-four-9}{本讲的风险中性定价式~}可写为 $S_n=S_1\mathrm E^Q[\tilde x_n]$，其中 $S_1=1/(1+r_F)$。两边除以 $S_1$，再利用 $\tilde x_1=1$，就把等式两边都写成了债券单位
+\begin{tcolorbox}[knowledge,unbreakable,title=债券计价下的两期定价关系]
+记 $S_{n,t}$ 为证券 $n$ 在 $t$ 期以消费品计的价值，$\hat S_{n,t}=S_{n,t}/S_{1,t}$ 为同一期以债券计的价值。由\WJEqRef{eq:wj-four-9}{风险中性定价式~}有 $S_n=S_1\mathrm E^Q[\tilde x_n]$。两边除以 $S_1$，再用 $\tilde x_1=1$，得到
 \[
- \frac{S_n}{S_1}=\mathrm E^Q[\tilde x_n]
- =\mathrm E^Q\!\left[\frac{\tilde x_n}{\tilde x_1}\right].
+ \underbrace{\frac{S_n}{S_1}}_{\hat S_{n,0}}
+ =\mathrm E^Q[\tilde x_n]
+ =\mathrm E^Q\!\left[\underbrace{\frac{\tilde x_n}{\tilde x_1}}_{\hat S_{n,1}}\right].
 \]
 
-\begin{tcolorbox}[knowledge,title=债券计价与价格的鞅关系]
-记证券 $n$ 在 $t$ 期以当期消费品计的价值为 $S_{n,t}$，以债券计的价值为 $\hat S_{n,t}=S_{n,t}/S_{1,t}$。0 期的证券价值是买入价格，1 期的证券价值是到期支付，因此
-\[
- \hat S_{n,0}=\frac{S_{n,0}}{S_{1,0}}=\frac{S_n}{S_1},
- \qquad
- \hat S_{n,1}=\frac{S_{n,1}}{S_{1,1}}
-   =\frac{\tilde x_n}{\tilde x_1}=\tilde x_n.
-\]
-
-用这两个记号重写上面的定价式，得到
+所以，以债券计价的 0 期价值等于 1 期价值在 $Q$ 下的期望。把两期记作 $t$ 和 $t+1$，可写成
 \begin{equation}
     \hat S_{n,t}=\mathrm E^Q[\hat S_{n,t+1}],\qquad t=0.
  \label{eq:wj-four-10}
 \end{equation}
 \end{tcolorbox}
 
-把各期以债券计价的证券价值按时间排列，得到随机过程 $(\hat S_{n,t})$。\WJEqRef{eq:wj-four-10}{本讲的债券计价关系~}说明该过程的 0 期值等于 $Q$ 下的 1 期期望值。在多期表述中，每一期都要用当时已经掌握的信息预测下一期，因此要用条件期望。
+在多期模型中，各期以债券计价的证券价值构成随机过程 $(\hat S_{n,t})$。用第 $t$ 期已经掌握的信息预测下一期价值时，需要把普通期望改写成给定当期信息的条件期望，由此引出鞅的定义。
 
 \begin{tcolorbox}[knowledge]
 \WJFourDefinition{def:wj-four-3}设 $\mathcal F_t$ 表示截至 $t$ 期已知的信息。若随机过程 $z_t$ 的每期取值都由当期信息确定（即适应于 $(\mathcal F_t)$），各期均满足 $\mathrm E^Q|z_t|<\infty$，且在每个有下一期的时点满足
 \[
  z_t=\mathrm E^Q[z_{t+1}\mid\mathcal F_t],
 \]
-则称为测度 $Q$ 下的\textbf{鞅}。因为 $z_t$ 在给定 $\mathcal F_t$ 时已经知道，上式也可写为 $\mathrm E^Q[z_{t+1}-z_t\mid\mathcal F_t]=0$。也就是说，用当前掌握的信息和 $Q$ 的权重预测下一期，平均变动为零，各状态下的实际变动仍可以不同。
+则称为测度 $Q$ 下的\textbf{鞅}。
+
+也就是说，只要还有下一期，过程的当前值就等于根据当期信息对下一期值所取的条件期望。因为 $z_t$ 在给定 $\mathcal F_t$ 时已经知道，上式也可写为 $\mathrm E^Q[z_{t+1}-z_t\mid\mathcal F_t]=0$。用当前掌握的信息和 $Q$ 的权重预测下一期，平均变动为零，各状态下的实际变动仍可以不同。
 \end{tcolorbox}
 
 两期模型中只有从 0 期到 1 期这一步。$\mathcal F_0$ 尚未区分任何未来状态，$\mathcal F_1$ 则揭示实现的状态。价格过程在 0 期取已知报价，在 1 期取已实现的支付，两期的取值都由当期信息确定。状态有限且支付有限，期望值存在。由于 $\mathrm E^Q[\hat S_{n,1}\mid\mathcal F_0]=\mathrm E^Q[\hat S_{n,1}]$，\WJEqRef{eq:wj-four-10}{债券计价关系~}正是\WJRef{def:wj-four-3}{定义~}[（鞅）]在 $t=0$ 的情形。改用债券计价后，共同的时间价值已包含在计价单位中，当前相对价值等于未来相对价值的 $Q$ 期望。
 
 \begin{tcolorbox}[knowledge,title=等价鞅测度]
-若 $Q$ 与真实概率测度 $P$ 有相同的零概率事件，则称二者\textbf{等价}。在有限状态空间中，这等价于 $p_\omega=0$ 当且仅当 $q_\omega=0$。两种测度保留同一组可能状态，赋给这些状态的概率大小可以不同。本章只列出真实概率为正的状态，且 $\phi\gg0$ 给出 $q\gg0$，所以 $Q$ 与 $P$ 等价。
+若 $Q$ 与真实概率测度 $P$ 有相同的零概率事件，则称二者\textbf{等价}。任一事件在 $P$ 下的概率为正，当且仅当它在 $Q$ 下的概率为正，具体概率可以不同。在有限状态空间中，只需逐一检查 $p_\omega=0$ 当且仅当 $q_\omega=0$。本章只列出真实概率为正的状态，且 $\phi\gg0$ 给出 $q\gg0$，所以 $Q$ 与 $P$ 等价。
 
 若一个测度 $Q$ 既与 $P$ 等价，又使所有交易证券以无风险债券计价的价格成为鞅，就称它为\textbf{等价鞅测度}（equivalent martingale measure）。
 \end{tcolorbox}
+
+期初用同额资金分别买入风险证券和无风险债券，按 $Q$ 计算，两笔投资的期末期望支付相同。以无风险债券为计价单位时，无风险利息已计入比较基准。证券期末折合的债券份数可以随状态变化，但其在 $Q$ 下的期望仍等于该证券期初折合的债券份数。
+
+回看\WJRef{ex:wj-four-3}{例~}，$P=(1/2,1/2)$ 和 $Q=(1/4,3/4)$ 都给两个状态赋予正概率，所以二者等价。证券 $2$ 今天值 $\tfrac12$ 份债券，到期在两个状态分别值 $2$ 份和 $0$ 份。按 $Q$ 计算，到期债券份数的期望为
+\[
+ \mathrm E^Q[\hat S_{2,1}]=\tfrac14\cdot 2+\tfrac34\cdot 0=\tfrac12=\hat S_{2,0}.
+\]
 
 等价性在定价中有一个直接含义。只要某个事件有可能发生，在这个事件上支付一单位的合约，用 $Q$ 计算就会得到正的期望支付。
 
@@ -909,7 +960,7 @@ $\phi_\omega$ 是只在状态 $\omega$ 收到一单位的现值，$S_1$ 是在 1
 \end{solution}
 \end{tcolorbox}
 
-由\WJRef{thm:wj-four-7}{本讲的定理~}[（资产定价基本定理）]可知，在无风险债券价格 $S_1>0$ 的两期市场中，无套利当且仅当存在等价鞅测度。无套利时，把定理给出的严格正状态价格除以 $S_1$，就得到上面的 $Q$。反过来，等价性保证各可能状态的 $q_\omega>0$，鞅条件给出 $S_n=S_1\mathrm E^Q[\tilde x_n]$。于是 $\phi_\omega=S_1q_\omega>0$ 满足\WJEqRef{eq:wj-four-6}{式~}，由定理可知市场无套利。
+由\WJRef{thm:wj-four-7}{本讲的定理~}[（资产定价基本定理）]可知，在无风险债券价格 $S_1>0$ 的两期市场中，无套利当且仅当存在等价鞅测度。无套利时，把定理给出的严格正状态价格除以 $S_1$，就得到上面的 $Q$。反过来，等价性保证各可能状态的 $q_\omega>0$，鞅条件给出 $S_n=S_1\mathrm E^Q[\tilde x_n]$。于是 $\phi_\omega=S_1q_\omega>0$ \mbox{满足\WJEqRef{eq:wj-four-6}{式~}}，由定理可知市场无套利。
 
 本节用价格过程写出两期定价，是为了与动态模型衔接。两期模型已经展示了背后的经济含义：选定无风险资产作为计价单位后，风险中性定价就表现为相对价值的条件期望关系。推广到多期时，同样在每一期用当时已知的信息取条件期望。有中间支付时，在适用的等价鞅测度下，应把各期支付按收到时的无风险账户价值换算，并与除息价格一同计入鞅关系。
 
@@ -923,7 +974,7 @@ $\phi_\omega$ 是只在状态 $\omega$ 收到一单位的现值，$S_1$ 是在 1
     \item \textbf{无套利原理。}证券市场中不存在套利机会时，市场满足\WJRef{def:wj-four-2}{本讲的定义~}[（无套利原理）]。无摩擦且至少一名参与者满足不满足性时，均衡中不存在套利机会，因而无套利是市场均衡的必要条件。见\WJRef{thm:wj-four-2}{本讲的定理~}[（市场均衡排除套利）]。
     \item \textbf{资产定价基本定理。}证券市场无套利，当且仅当存在同一组严格为正的状态价格 $\phi\gg0$ 为所有交易证券定价（$S=X^{\mathsf T}\phi$）。见\WJRef{thm:wj-four-7}{本讲的定理~}[（资产定价基本定理）]和\WJEqRef{eq:wj-four-6}{状态价格公式~}。
     \item \textbf{状态价格的唯一性。}由\WJRef{thm:wj-four-8}{本讲的定理~}[（完全市场中的唯一性）]，无套利的完全市场中，状态价格向量唯一。若 $\theta_\omega$ 复制状态 $\omega$ 的阿罗证券（$X\theta_\omega=\mathbf 1_\omega$），则复制成本唯一确定该状态的价格（$\phi_\omega=S^{\mathsf T}\theta_\omega$）。
-    \item \textbf{风险中性定价。}用单位无风险债券的价格 $S_1=\sum_\omega\phi_\omega=1/(1+r_F)$ 归一化状态价格，得到风险中性测度 $Q$（$q_\omega=\phi_\omega/S_1$）。所有交易证券都可以先按 $Q$ 求期望支付，再用无风险利率折现（$S_n=\mathrm E^Q[\tilde x_n]/(1+r_F)$）。真实概率 $P$ 描述状态发生的可能性。见\WJEqRef{eq:wj-four-8}{本讲的风险中性权重式~}与\WJEqRef{eq:wj-four-9}{定价式~}。
+    \item \textbf{风险中性定价。}用单位无风险债券的价格 $S_1=\sum_\omega\phi_\omega=1/(1+r_F)$ 归一化状态价格，得到风险中性测度 $Q$（$q_\omega=\phi_\omega/S_1$）。所有交易证券都可以先按 $Q$ 求期望支付，再用无风险利率折现（$S_n=\mathrm E^Q[\tilde x_n]/(1+r_F)$）。真实概率 $P$ 描述状态发生的可能性。见\mbox{\WJEqRef{eq:wj-four-8}{本讲的风险中性权重式~}}与\WJEqRef{eq:wj-four-9}{定价式~}。
     \item \textbf{等价鞅测度。}以无风险债券为计价单位（$\hat S_{n,t}=S_{n,t}/S_{1,t}$），证券的相对价格过程在 $Q$ 下为鞅。在本章的两期模型中，这就是\WJEqRef{eq:wj-four-10}{本讲的债券计价关系~}（$\hat S_{n,0}=\mathrm E^Q[\hat S_{n,1}]$）。$Q$ 与真实测度 $P$ 有相同的零概率事件，因而 $Q$ 是等价鞅测度。
 \end{enumerate}
 \end{tcolorbox}

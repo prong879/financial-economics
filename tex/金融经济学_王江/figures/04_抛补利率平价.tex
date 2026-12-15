@@ -1,0 +1,25 @@
+% !TeX root = ../../../金融经济学_王江_讲义及习题.tex
+% 按练习 4.7 中到期取得 1 英镑的两种策略绘制。
+\begin{tikzpicture}[
+    >=Stealth,
+    font=\small,
+    amount/.style={draw=black, text=black, thick, minimum width=2.8cm, minimum height=1cm, align=center},
+]
+    \node[amount] (usd-for-forward) at (0,1.15) {0 期美元\\$F_0/(1+r_A)$};
+    \node[amount] (usd-for-spot) at (0,-1.15) {0 期美元\\$S_0/(1+r_B)$};
+    \node[amount] (usd-at-delivery) at (5,1.15) {1 期美元\\$F_0$};
+    \node[amount] (gbp-deposit) at (5,-1.15) {0 期英镑\\$1/(1+r_B)$};
+    \node[amount] (gbp-at-maturity) at (10.7,0) {1 期英镑\\$1$};
+
+    \draw[->, thick, blue!70!black] (usd-for-forward.east) -- (usd-at-delivery.west)
+        node[midway, above] {美元存款}
+        node[midway, below] {$\times(1+r_A)$};
+    \draw[->, thick, blue!70!black] (usd-at-delivery.east) -- ([yshift=3mm]gbp-at-maturity.west)
+        node[midway, above] {远期交割};
+    \draw[->, thick, red!70!black] (usd-for-spot.east) -- (gbp-deposit.west)
+        node[midway, above] {即期换汇}
+        node[midway, below] {$\div S_0$};
+    \draw[->, thick, red!70!black] (gbp-deposit.east) -- ([yshift=-3mm]gbp-at-maturity.west)
+        node[midway, above] {英镑存款}
+        node[midway, below] {$\times(1+r_B)$};
+\end{tikzpicture}

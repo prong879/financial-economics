@@ -76,19 +76,32 @@
 
     \item\label{prob:wj-four-1-answer-c} \textbf{证明。}因为 $X_1=X_2-X_3$，买入一份证券 $2$ 并卖出一份证券 $3$ 就可复制证券 $1$，所以证券 $1$ 是冗余证券。
 
-    \item\label{prob:wj-four-1-answer-d} 以证券 $2,3,4,5$ 为复制工具。记 $\mathbf e_i$ 为 $\mathrm R^4$ 的第 $i$ 个单位向量。复制状态 $1$ 的证券时，令 $Y\beta=\mathbf e_1$。由于 $Y$ 为下三角矩阵，第一行给出证券 $2$ 的持仓为 $1$，再让后三行的支付逐一为零，得到证券 $3,4,5$ 的持仓分别为 $-2,1,0$。对四个目标支付逐行求解，得到
+    \item\label{prob:wj-four-1-answer-d} 以证券 $2,3,4,5$ 为复制工具。记 $\mathbf e_i$ 为 $\mathrm R^4$ 的第 $i$ 个单位向量，$a_i$ 为复制支付 $\mathbf e_i$ 的持仓列向量，分量按证券 $2,3,4,5$ 的顺序排列。将四个复制条件 $Ya_i=\mathbf e_i$ 合写为矩阵方程
     \[
-      \begin{aligned}
-       X_2-2X_3+X_4&=\mathbf e_1,\\
-       X_3-2X_4+X_5&=\mathbf e_2,\\
-       X_4-2X_5&=\mathbf e_3,\\
-       X_5&=\mathbf e_4,
-      \end{aligned}
+      \begin{bmatrix}
+        1&0&0&0\\
+        2&1&0&0\\
+        3&2&1&0\\
+        4&3&2&1
+      \end{bmatrix}
+      [a_1\ a_2\ a_3\ a_4]
+      = \begin{bmatrix}
+        1&0&0&0\\
+        0&1&0&0\\
+        0&0&1&0\\
+        0&0&0&1
+      \end{bmatrix} = I_4.
     \]
-    四个状态或有组合在证券 $2,3,4,5$ 上的持仓分别为
+
+    由于 $Y$ 为下三角矩阵，从第一行起逐行求解，得到四个状态或有组合的持仓矩阵
     \[
-      a_1=[1,-2,1,0]^{\mathsf T},\quad a_2=[0,1,-2,1]^{\mathsf T},\quad
-      a_3=[0,0,1,-2]^{\mathsf T},\quad a_4=[0,0,0,1]^{\mathsf T}.
+      [a_1\ a_2\ a_3\ a_4] = Y^{-1} =
+      \begin{bmatrix}
+         1& 0& 0&0\\
+        -2& 1& 0&0\\
+         1&-2& 1&0\\
+         0& 1&-2&1
+      \end{bmatrix}.
     \]
 
     \item 原组合 $\theta=[\theta_1,\ldots,\theta_5]^{\mathsf T}$ 的四个状态支付为
@@ -144,7 +157,9 @@
     \]
 
     这是第 2 类套利。因此无套利要求 $r_{ia}\ge r_{ib}$。
-    \item 记最高存款利率为 $r_b^*=\max(r_{1b},r_{2b})$，最低贷款利率为 $r_a^*=\min(r_{1a},r_{2a})$。如果 $r_b^*>r_a^*$，就按最低利率借入 $1$，再按最高利率存入。和 (a) 一样，当期净流入为零，到期可净赚 $r_b^*-r_a^*>0$。所以无套利要求 $r_b^*\le r_a^*$。
+    \item 记最高存款利率为 $r_b^*=\max(r_{1b},r_{2b})$，最低贷款利率为 $r_a^*=\min(r_{1a},r_{2a})$。
+
+    如果 $r_b^*>r_a^*$，就按最低利率借入 $1$，再按最高利率存入。和 (a) 一样，当期净流入为零，到期可净赚 $r_b^*-r_a^*>0$。所以无套利要求 $r_b^*\le r_a^*$。
 
     反过来，设 $r_b^*\le r_a^*$。记在银行 $i$ 的借款、存款分别为 $\theta_i\ge0$ 和 $\delta_i\ge0$，总借款为 $L=\sum_i\theta_i$，总存款为 $D=\sum_i\delta_i$。若当期净流入 $L-D\ge0$，则到期净流入满足
     \[
@@ -160,12 +175,29 @@
 \end{solution}
 
 \begin{problem}
-\WJFourProblem{prob:wj-four-4}{} 考虑\WJRef{prob:wj-four-1}{练习~} 中定义的市场。假设 5 只交易证券的价格分别为 $1$，$2$，$3/2$，$1$，$1/2$。
+\WJFourProblem{prob:wj-four-4}{} 考虑\WJRef{prob:wj-four-1}{练习~} 中定义的市场。设支付矩阵 $X$ 和 $0$ 期价格向量 $S$ 分别为
+\[
+    X=\begin{bmatrix}
+        1 & 1 & 0 & 0 & 0 \\
+        1 & 2 & 1 & 0 & 0 \\
+        1 & 3 & 2 & 1 & 0 \\
+        1 & 4 & 3 & 2 & 1
+    \end{bmatrix},
+    \qquad
+    S=\begin{bmatrix}
+        1 \\
+        2 \\
+        \tfrac{3}{2} \\
+        1 \\
+        \tfrac{1}{2}
+    \end{bmatrix}.
+\]
 \begin{enumerate}[label=(\alph*)]
     \item 在这样的价格和支付下存在套利机会吗？
     \item 你能构建第 1、2 以及 3 类套利机会吗？
 \end{enumerate}
 \end{problem}
+\Needspace{5\baselineskip}
 \begin{solution}[blank-type=manual,blank-vsep=9\baselineskip]
 \begin{enumerate}[label=(\alph*)]
     \item 由\WJFourAnswerRef{d}，买入证券 $4$ 一份、卖出证券 $5$ 两份，可复制状态 $3$ 的单位支付 $\mathbf e_3=[0,0,1,0]^{\mathsf T}$。代入本题价格，复制成本为 $S_4-2S_5=1-2\times(1/2)=0$。这个组合在每个状态的支付都非负，且在状态 $3$ 有正支付，因此构成第 2 类套利。
@@ -276,7 +308,12 @@
 得到的远期价格、现时汇率和利率之间的关系就叫作抛补利率平价理论（Covered Interest Rate Parity）。
 \end{problem}
 \begin{solution}[blank-type=manual,blank-vsep=9\baselineskip]
-设 $1+r_A>0$、$1+r_B>0$，两种货币都可无风险借贷、兑换且无交易费用。$S_0$ 的单位为美元/英镑，远期价格 $F_0$ 也以美元/英镑报价。
+设 $1+r_A>0$、$1+r_B>0$，两种货币都可无风险借贷、兑换且无交易费用。$S_0$ 是 0 期的即期汇率，表示当期买入 $1$ 英镑需要支付的美元数。
+\[
+    S_0=\frac{\text{0 期支付的美元金额}}{\text{0 期买入的英镑金额}}
+    \qquad\text{（美元/英镑）}.
+\]
+因此，0 期用 $1$ 美元可以买入 $1/S_0$ 英镑。远期价格 $F_0$ 也以美元/英镑报价，由双方在 0 期约定，在 1 期交割时支付。
 
 比较两种在 1 期取得 $1$ 英镑、且到期无需另付美元的做法。
 \begin{enumerate}
@@ -290,10 +327,51 @@
 \]
 
 这就是以美元/英镑报价的抛补利率平价关系。
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\IfRefUndefinedExpandable{fig:wj-four-covered-interest-parity}{下图}{\WJRef{fig:wj-four-covered-interest-parity}{图~}}左侧是两种策略各自所需的 0 期美元成本，右侧是两种策略在 1 期都取得的 $1$ 英镑。
+\par\medskip
+\centering
+\renewcommand{\thewjFigure}{\thechapter.S\arabic{wjFigure}}%
+\WJFigureStart{fig:wj-four-covered-interest-parity}%
+\WJInputFigure{04_抛补利率平价}\par
+\WJFigureCaption{到期取得 $1$ 英镑的两种策略}
+\end{minipage}
+\end{center}
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\IfRefUndefinedExpandable{fig:wj-four-covered-interest-parity-usd}{下图}{\WJRef{fig:wj-four-covered-interest-parity-usd}{图~}}从 0 期投入 $1$ 美元出发，比较直接存美元与换成英镑存款并在 0 期锁定远期汇率的两条路径。两条路径都按 1 期的美元本息计量。
+\par\medskip
+\centering
+\renewcommand{\thewjFigure}{\thechapter.S\arabic{wjFigure}}%
+\WJFigureStart{fig:wj-four-covered-interest-parity-usd}%
+\WJInputFigure{04_抛补利率平价_美元投资}\par
+\WJFigureCaption{从 $1$ 美元出发的两种投资策略}
+\end{minipage}
+\end{center}
 \end{solution}
 
+\Needspace{12\baselineskip}
 \begin{problem}
-\WJFourProblem{prob:wj-four-8}{} 考虑\WJRef{prob:wj-four-1}{练习~} 定义的市场。假设证券 1，2，4，5 的价格分别是 $0.8$，$2$，$0.6$，$0.2$。
+\WJFourProblem{prob:wj-four-8}{} 考虑\WJRef{prob:wj-four-1}{练习~} 定义的市场。支付矩阵 $X$ 和 $0$ 期价格向量 $S$ 如下，其中 $S_3$ 为证券 $3$ 的未知价格。
+\[
+    X=\begin{bmatrix}
+        1 & 1 & 0 & 0 & 0 \\
+        1 & 2 & 1 & 0 & 0 \\
+        1 & 3 & 2 & 1 & 0 \\
+        1 & 4 & 3 & 2 & 1
+    \end{bmatrix},
+    \qquad
+    S=\begin{bmatrix}
+        0.8 \\
+        2 \\
+        S_3 \\
+        0.6 \\
+        0.2
+    \end{bmatrix}.
+\]
 \begin{enumerate}[label=(\alph*)]
     \item 计算状态价格和利率。
     \item 构建等价鞅测度。
@@ -302,17 +380,30 @@
 \end{problem}
 \begin{solution}[blank-type=manual,blank-vsep=9\baselineskip]
 \begin{enumerate}[label=(\alph*)]
-    \item \WJRef{prob:wj-four-1}{练习~} 给出 $X_3=X_2-X_1$，因此证券 $1,2,4,5$ 足以复制证券 $3$，也生成全部四个状态的支付。先用这四只证券的已知价格求状态价格，再由复制关系确定 $S_3$。对应的四个定价方程为
+    \item \WJRef{prob:wj-four-1}{练习~} 给出 $X_3=X_2-X_1$，因此证券 $1,2,4,5$ 足以复制证券 $3$，也生成全部四个状态的支付。先用这四只证券的已知价格求状态价格，再由复制关系确定 $S_3$。在定价方程 $X^{\mathsf T}\phi=S$ 中，取证券 $1,2,4,5$ 对应的四行，得到
     \[
-      \begin{aligned}
-       \phi_1+\phi_2+\phi_3+\phi_4&=0.8,\\
-       \phi_1+2\phi_2+3\phi_3+4\phi_4&=2,\\
-       \phi_3+2\phi_4&=0.6,\\
-       \phi_4&=0.2.
-      \end{aligned}
+      \begin{bmatrix}
+        1 & 1 & 1 & 1 \\
+        1 & 2 & 3 & 4 \\
+        0 & 0 & 1 & 2 \\
+        0 & 0 & 0 & 1
+      \end{bmatrix}
+      \begin{bmatrix}
+        \phi_1 \\
+        \phi_2 \\
+        \phi_3 \\
+        \phi_4
+      \end{bmatrix}
+      =
+      \begin{bmatrix}
+        0.8 \\
+        2 \\
+        0.6 \\
+        0.2
+      \end{bmatrix}.
     \]
 
-    后两式给出 $\phi_4=\phi_3=0.2$；前两式相减得 $\phi_2+2\phi_3+3\phi_4=1.2$，故 $\phi_2=0.2$，进而 $\phi_1=0.2$。因此
+    最后两行给出 $\phi_4=\phi_3=0.2$。第二行减去第一行得到 $\phi_2+2\phi_3+3\phi_4=1.2$，故 $\phi_2=0.2$，代回第一行得到 $\phi_1=0.2$。因此
     \[
        \phi=[0.2,0.2,0.2,0.2]^{\mathsf T},\qquad
        S_3=S_2-S_1=2-0.8=1.2.

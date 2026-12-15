@@ -1,0 +1,28 @@
+% !TeX root = ../../../金融经济学_王江_讲义及习题.tex
+% 改绘自 431 计算讲义第三章 fig_07_irp_mechanism.tex，沿用练习 4.7 的货币及利率记号。
+\begin{tikzpicture}[
+    >=Stealth,
+    font=\small,
+    amount/.style={draw=black, text=black, thick, minimum width=2.8cm, minimum height=1cm, align=center},
+]
+    \node[amount] (usd-now) at (0,3) {0 期美元\\$1$};
+    \node[amount] (usd-later) at (7.4,3) {1 期美元\\两条路径的本息};
+    \node[amount] (gbp-now) at (0,0) {0 期英镑\\$1/S_0$};
+    \node[amount] (gbp-later) at (7.4,0) {1 期英镑\\$(1+r_B)/S_0$};
+
+    \draw[->, thick, blue!70!black] (usd-now) -- (usd-later)
+        node[midway, above] {美元存款（$\times(1+r_A)$）};
+    \draw[->, thick, red!70!black] (usd-now) -- (gbp-now)
+        node[midway, left, align=center] {即期换汇\\（$\div S_0$）};
+    \draw[->, thick, red!70!black] (gbp-now) -- (gbp-later)
+        node[midway, below] {英镑存款（$\times(1+r_B)$）};
+    \draw[->, thick, red!70!black] (gbp-later) -- (usd-later)
+        node[midway, right, align=center] {按远期汇率换回\\（$\times F_0$）};
+
+    \node[align=center, text=black] at (3.7,1.5) {
+        \textbf{无套利时美元本息相等}\\[2pt]
+        ${\color{blue!70!black}1+r_A}={\color{red!70!black}\dfrac{1+r_B}{S_0}\,F_0}$\\
+        $\Updownarrow$\\
+        $\displaystyle\frac{F_0}{S_0}=\frac{1+r_A}{1+r_B}$
+    };
+\end{tikzpicture}
