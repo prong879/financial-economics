@@ -309,30 +309,43 @@ ETF 的初始价格为每份 $3.00$ 元。一张看涨期权的执行价为 $3.0
 提前执行会提前支付执行价格，并放弃到期时按实际股价选择是否执行的权利。正利率下，推迟支付 $K$ 具有时间价值；到期保留放弃执行的选择，则使 $[\tilde X-K]_+$ 不低于无条件交易所得 $\tilde X-K$。
 
 \subsubsection{美式看跌}
-立即执行看跌期权可得 $K-S$，继续持有的价值为 $p(S,K)\ge0$。由\WJEqRef{eq:wj-five-3}{式~}[（欧式看涨—看跌平价）]，
+% 王江教材印刷第 74 页（PDF 第 89 页），夏晖课件第 18 页。
+在两期模型中，持有人若在 0 期立即行权，净得 $K-S$。若等到 1 期再决定是否行权，期权在 0 期的价值就等于欧式看跌期权的价格 $p(S,K)$。因此，
 \[
- P(S,K)=\max\{K-S,p(S,K)\}
- =\max\left\{K-S,\frac K R-S+c(S,K)\right\}.
+ P(S,K)=\max\{K-S,\,p(S,K)\}.
 \]
 
-如果承诺到期以 $K$ 卖出股票，支付是 $K-\tilde X$。看跌期权在 $\tilde X>K$ 时可以放弃交易，从而避开这项承诺的负支付。两种支付的差额为
+由欧式看涨—看跌平价\WJEqRef{eq:wj-five-3}{式~}，$p(S,K)=K/R-S+c(S,K)$。代入得
 \[
- [K-\tilde X]_+-(K-\tilde X)=[\tilde X-K]_+.
-\]
-右端是看涨期权的到期支付，所以这项选择权值 $c(S,K)$。立即执行严格更优的条件 $K-S>p(S,K)$ 可改写为
-\[
- \underbrace{K-\frac K R}_{\text{提前收款的时间价值}}
- =\frac{r_F}{R}K
- >\underbrace{c(S,K)}_{\text{保留到期选择的价值}}.
+ P(S,K)=\max\left\{K-S,\,\frac K R-S+c(S,K)\right\}.
 \]
 
-正利率下，看跌期权若深度实值、放弃到期行权的选择价值很小，提前收款的好处就可能占优。
+两项都含有 $-S$，只需比较提前收到 $K$ 的利息现值 $K-K/R$ 与看涨期权的价格 $c(S,K)$。
+\[
+ P(S,K)=
+ \left\{\begin{array}{lll}
+ K-S, & K-K/R>c(S,K), & \text{立即行权更优},\\
+ K-S=p(S,K), & K-K/R=c(S,K), & \text{两种选择等价},\\
+ p(S,K), & K-K/R<c(S,K), & \text{继续持有更优}.
+ \end{array}\right.
+\]
 
 \subsection{股利与含息、除息价格}
 \subsubsection{当前分红与行权选择}
-\begin{tcolorbox}[knowledge,title=含息价格与除息价格]
-设股票在 0 期执行决定之后立即支付确定股利 $D$，随后至到期不再分红。记含息价格为 $S^-$，除息价格为 $S^+$，有 $S^-=S^++D$。欧式期权以除息后股票的未来支付为标的。
-\end{tcolorbox}
+% 王江教材印刷第 74—75 页，夏晖课件第 19—21 页。
+% 教材第 74 页将 S 定义为除息价，第 75 页及 PPT 第 21 页的含 D 平价却沿用 S。此处用 S^-、S^+ 显式区分，并保留其两种等价写法。
+设股票在 0 期支付一笔确定的现金股利 $D$，此后直到 1 期到期日都不再分红。美式期权的持有人先决定是否行权，随后公司立即向此时持有股票的人支付股利。若这次不行权，下一次行权机会就是到期日。
+
+记分红前一股股票的含息价格为 $S^-$，分红后的除息价格为 $S^+$。在分红前买入一股股票，随即可以收到股利 $D$，手中还留有一股价值为 $S^+$ 的股票。由于这两件事之间没有时间间隔，无套利要求
+\[
+ S^-=S^++D.
+\]
+
+持有一份美式看涨期权的投资者若立即行权，就支付 $K$ 取得一股股票，赶在分红前成为股东。收到股利 $D$ 后，投资者还可以按除息价 $S^+$ 卖出股票，净得 $D+S^+-K$。若继续持有期权，投资者就领不到这笔股利，只能等到 1 期再决定是否买入股票。因此，继续持有的价值等于以除息股票为标的的欧式看涨期权价格 $c(S^+,K)$。
+
+对于美式看跌期权，立即行权意味着在分红前交出一股股票，换回 $K$。如果投资者需要买入股票用于交割，就要支付含息价 $S^-$。即使已经持有股票，交出股票也意味着放弃一股除息股票和即将收到的股利。因此，立即行权的净所得为 $K-S^-=K-S^+-D$。若等到 1 期再决定是否卖出股票，期权的继续持有价值为 $p(S^+,K)$。
+
+分别比较立即行权的净所得与继续持有的价值，就得到分红前两种美式期权的价格。
 \begin{tcolorbox}[knowledge,title=当前分红下的美式期权]
 \[
  \begin{aligned}
@@ -341,37 +354,97 @@ ETF 的初始价格为每份 $3.00$ 元。一张看涨期权的执行价为 $3.0
  \end{aligned}
 \]
 \end{tcolorbox}
-看涨持有人立即执行后，收到股利并可卖出除息股票，所得为 $S^++D-K$；看跌持有人立即执行需先按含息价买入股票，所得为 $K-S^-=K-S^+-D$。继续持有的价值分别为 $c(S^+,K)$、$p(S^+,K)$，两者均非负，已包含放弃行权的选择。
 
-固定除息股票的支付与价格，$D$ 增大提高看涨的立即行权所得，降低看跌的立即行权所得。因此股利增加了看涨的提前执行动机，并减弱看跌的提前执行动机。看涨提前执行的严格条件还可由平价改写为
+由于持有人总可以选择等待，仍有\WJEqRef{eq:wj-five-4}{式~}所给出的价格关系
 \[
- S^++D-K>c(S^+,K)
- \quad\Longleftrightarrow\quad
- \underbrace{D}_{\text{提前行权取得的股利}}
- >\underbrace{p(S^+,K)}_{\text{放弃的到期选择价值}}
-  +\underbrace{\frac{r_F}{R}K}_{\text{提前付款的时间成本}}.
+ C(S^+,D,K)\ge c(S^+,K),\qquad P(S^+,D,K)\ge p(S^+,K).
 \]
 
-若承诺到期以 $K$ 买入股票，支付为 $\tilde X-K$。继续持有看涨期权保留了到期不买的选择，相比这项承诺多出支付 $[K-\tilde X]_+$，其价值是 $p(S^+,K)$。
+要看出股利如何影响行权决定，还需要比较两个最大值中的各项。保持除息股价和到期支付不变，两种期权的继续持有价值都不变。股利每增加一元，看涨期权立即行权的净所得就增加一元，看跌期权立即行权的净所得却减少一元。因此，股利使看涨期权更有可能提前行权，使看跌期权更有可能继续持有。
+
+对美式看涨，由\WJEqRef{eq:wj-five-3}{式~}[（欧式看涨—看跌平价）]，$c(S^+,K)=S^+-K/R+p(S^+,K)$。代入最大值函数，提取两项共有的 $S^+-K/R$，得到
+\[
+ C(S^+,D,K)=S^+-\frac K R+\max\left\{D-\left(K-\frac K R\right),\ p(S^+,K)\right\}.
+\]
+
+因此，只需比较股利 $D$ 与提前付款的时间成本 $K-K/R$ 加上放弃到期选择的代价 $p(S^+,K)$。后者对应到期股价低于 $K$ 时可以避免的损失 $[K-\tilde X]_+$，恰好是欧式看跌期权的到期支付。按两项的大小分类，得到
+\[
+ C(S^+,D,K)=
+ \left\{\begin{array}{lll}
+ S^++D-K, & D>K-K/R+p(S^+,K), & \text{立即行权更优},\\
+ c(S^+,K), & D=K-K/R+p(S^+,K), & \text{两种选择等价},\\
+ c(S^+,K), & D<K-K/R+p(S^+,K), & \text{继续持有更优}.
+ \end{array}\right.
+\]
+
+对美式看跌，把 $p(S^+,K)=K/R-S^++c(S^+,K)$ 代入最大值函数，提取两项共有的 $K/R-S^+$，得到
+\[
+ P(S^+,D,K)=\frac K R-S^++\max\left\{K-\frac K R-D,\ c(S^+,K)\right\}.
+\]
+
+提前收到 $K$ 所得的利息现值为 $K-K/R$。将它与放弃股利和到期选择的代价 $D+c(S^+,K)$ 比较，得到
+\[
+ P(S^+,D,K)=
+ \left\{\begin{array}{lll}
+ K-S^+-D, & K-K/R>D+c(S^+,K), & \text{立即行权更优},\\
+ p(S^+,K), & K-K/R=D+c(S^+,K), & \text{两种选择等价},\\
+ p(S^+,K), & K-K/R<D+c(S^+,K), & \text{继续持有更优}.
+ \end{array}\right.
+\]
+
+当 $D=0$ 时，看跌期权的比较条件回到上一小节的结果。
+
+% 参照《431 计算讲义》第三讲“美式期权，是否提前行权？”，按本节两时点模型列出四种情形。
+\begin{tcolorbox}[knowledge,title=美式期权何时值得提前行权？]
+设 $r_F\ge 0$，今天若不行权，就只能等到到期日再行权。下表列出立即行权严格优于继续持有的条件，其中 $K-K/R$ 是提前支付或收到 $K$ 所涉及的利息的现值。
+\[
+ \begin{array}{c|cc}
+ & \text{无股利} & \text{今天行权决定后立即分红 }D\\ \hline
+ \text{美式看涨} & \text{提前行权不会更优，}C=c
+ & D>K-K/R+p(S^+,K)\\[4pt]
+ \text{美式看跌} & K-K/R>c(S,K)
+ & K-K/R>D+c(S^+,K)
+ \end{array}
+\]
+
+看涨期权提前行权要提前付款，只有取得的股利足以弥补利息损失和放弃到期选择的代价，才值得提前行权。看跌期权提前行权能提前收款，但要放弃股利和到期选择。因而在其他条件不变时，分红使看涨期权更倾向于提前行权，使看跌期权更倾向于等待。
+
+表中不等式两边相等时，两种选择等价。若到期前还有其他行权机会，就要把这些机会的价值也计入继续持有价值。
+\end{tcolorbox}
 
 \subsubsection{有股利时的欧式平价}
-比较两个在除息前建立的组合。组合一买入一份看涨期权和 $K+RD$ 份单位债券，债券的 0 期成本为 $K/R+D$。组合二买入一份看跌期权和一股含息股票，收到 0 期股利 $D$ 后将其投入无风险债券，1 期得到 $RD$。两组组合在 1 期的支付分别为 $[\tilde X-K]_++K+RD$ 和 $[K-\tilde X]_++\tilde X+RD$，逐状态比较有
+前面按除息价 $S^+$ 计算继续持有价值。如果在分红前买入股票，支付的是含息价 $S^-$，还会立即收到股利 $D$。要用含息价写出欧式看涨与看跌期权的平价关系，就要把这笔股利也计入组合的现金流。
+
+先考虑在分红前买入一份欧式看跌期权和一股股票的组合。将收到的股利 $D$ 按无风险利率投资至 1 期，到期可得 $RD$。加上股票和看跌期权，这个组合到期共得
 \[
-\begin{array}{c|cc}
- & \tilde X\le K & \tilde X>K\\\hline
- \text{组合一} & K+RD & \tilde X+RD\\
- \text{组合二} & K+RD & \tilde X+RD
-\end{array}
+ \tilde X+[K-\tilde X]_++RD=\max\{\tilde X,K\}+RD.
 \]
 
-两组组合的到期支付相同，由一价定律，其 0 期成本相等，得到含息价格下的平价
+为了用一份欧式看涨期权和无风险债券复制这笔支付，除了用 $K/R$ 买入到期支付 $K$ 的债券，还需多投入 $D$，使债券到期再支付 $RD$。因此，债券的总成本为 $K/R+D$，整个组合到期共得
+\[
+ [\tilde X-K]_++K+RD=\max\{\tilde X,K\}+RD.
+\]
+
+将两个组合的初始成本和到期支付列在一起，可见无论到期股价是否超过执行价格，两个组合的支付都相同。
+\[
+ \begin{array}{c|c|cc}
+  & \text{分红前的买入成本} & \tilde X\le K & \tilde X>K\\ \hline
+  \text{看涨期权与债券} & c(S^+,K)+K/R+D & K+RD & \tilde X+RD\\
+  \text{看跌期权与股票} & p(S^+,K)+S^- & K+RD & \tilde X+RD
+ \end{array}
+\]
+
+由\WJLink{thm:wj-four-3}{一价定律}，两个组合的买入成本也必须相同，因而
 \[
  c(S^+,K)+\frac K R+D=p(S^+,K)+S^-.
 \]
-% 教材第 74 页将 S 定义为除息价，第 75 页及 PPT 第 21 页的含 D 平价却沿用 S。此处用 S^-、S^+ 显式区分，并保留其两种等价写法。
-代入 $S^--D=S^+$，也可写成除息股票的平价 $c(S^+,K)+K/R=p(S^+,K)+S^+$。
 
-当股利在未来确定日期支付时，同一复制比较中的 $D$ 改为该股利的现值；标的含息、除息口径及期权执行时点相应确定。
+右端的含息股价 $S^-$ 已经包含领取本次股利的权利。将左端的 $D$ 移到右端，用 $S^--D=S^+$ 代入，就得到前面计算行权条件时所用的平价关系
+\[
+ c(S^+,K)+\frac K R=p(S^+,K)+S^+.
+\]
+
+两种写法的区别在于股价是否包含这笔股利。若确定的股利在今天之后、期权到期之前支付，则应从今天的含息股价中扣除这笔股利的现值。
 
 \section{完全市场中的期权定价}\label{sec:wj-five-complete}
 \subsection{状态价格定价}
@@ -489,8 +562,10 @@ $q\in(0,1)$。将 $\phi_u=q/R$、$\phi_d=(1-q)/R$ 代入股票的定价式，并
 % 教材练习 5.6—5.9 使用三时点模型；补充逐节点复制与最优执行的共同递推步骤。
 设交易日期为 $t=0,1,\ldots,T$，股票无股利，$S_0>0$，每期使用相同的参数 $0<d<R<u$，且每个节点的两条后续分支均有正条件概率。各节点股价 $S_t>0$，股票与一期债券的支付矩阵均满秩，所以每个节点都可复制下一期的任意两种支付。每个节点都使用由\WJEqRef{eq:wj-five-q}{风险中性概率公式~}给出的同一个 $q$。
 % 单期模型可取 d=0；这里采用教材练习 5.8 的 d>0，以保证每个后续节点股价为正、局部市场完全。
-\begin{tcolorbox}[knowledge,title=逐节点定价与执行]
-设 $g(S_t)$ 为在股价 $S_t$ 时立即行权的价值，例如看涨期权为 $[S_t-K]_+$。到期时 $V_T^{\mathrm E}=V_T^{\mathrm A}=g(S_T)$。令 $V_{t+1}^{u}$、$V_{t+1}^{d}$ 为下一期两个节点的期权价值。从 $T-1$ 期倒推到 0 期，继续持有价值与期权价值分别满足
+\begin{tcolorbox}[knowledge,unbreakable,title=逐节点定价与执行]
+在第 $t$ 期的一个节点，$S_t$ 是股价，$g(S_t)$ 是立即行权的价值。例如看涨期权的 $g(S_t)=[S_t-K]_+=\max\{S_t-K,0\}$，其中 $K$ 是行权价。$V_t^{\mathrm E}$、$V_t^{\mathrm A}$ 分别是该节点欧式和美式期权的价值。两者在到期日 $T$ 都等于到期支付，即 $V_T^{\mathrm E}=V_T^{\mathrm A}=g(S_T)$。
+
+从当前节点出发，$V_{t+1}^{u}$、$V_{t+1}^{d}$ 分别是下一期股价上涨、下跌时的期权价值，$q$、$1-q$ 是对应的风险中性概率。将这两个价值按概率加权，再除以一期无风险总收益率 $R$ 折现，就得到当前的继续持有价值 $H_t$。从 $T-1$ 期倒推到 0 期，有
 \begin{equation}
  \begin{aligned}
  H_t&=\frac{qV_{t+1}^{u}+(1-q)V_{t+1}^{d}}R,\\
@@ -500,7 +575,7 @@ $q\in(0,1)$。将 $\phi_u=q/R$、$\phi_d=(1-q)/R$ 代入股票的定价式，并
  \label{eq:wj-five-backward}
 \end{equation}
 
-给欧式或美式期权定价时，右边分别代入相应的节点价值。只有下一期就是到期日时，才直接代入到期支付。
+计算 $H_t$ 时，给哪类期权定价，就代入该类期权的下一期节点价值。到期前，欧式期权只能继续持有，美式期权则在立即行权和继续持有之间取价值较高者。
 \end{tcolorbox}
 对欧式期权，在 $t$ 期节点持有 $\theta_{S,t}$ 股股票和 $\theta_{B,t}$ 份下一期支付 $1$ 的债券。要求下一期组合价值分别等于 $V_{t+1}^{u}$、$V_{t+1}^{d}$，解得
 \[
@@ -593,30 +668,45 @@ $q\in(0,1)$。将 $\phi_u=q/R$、$\phi_d=(1-q)/R$ 代入股票的定价式，并
 状态分离使每个状态具有不同的执行价阈值。若两个状态下的标的支付相同，则依赖同一标的支付的期权也在这两个状态下支付相同。
 
 \subsection{用蝴蝶组合复制阿罗证券}
-为展示构造，设状态 $i=1,\ldots,\Omega$ 下指数证券支付为 $i\delta$。记 $C_n$ 为执行价 $n\delta$ 的看涨期权的支付列向量，其第 $i$ 项为 $[i\delta-n\delta]_+$。其中 $C_0$ 与指数证券的支付向量相同。$C_\Omega,C_{\Omega+1}$ 均为 $\Omega$ 维零向量，因为相应执行价达到或超过最高支付。执行价 $0,\delta,\ldots,(\Omega-1)\delta$ 对应的支付矩阵为
+为展示构造，设状态 $i=1,\ldots,\Omega$ 下指数证券支付为 $i\delta$，其中 $\delta>0$。记 $C_n$ 为执行价 $n\delta$ 的看涨期权的支付列向量，其第 $i$ 项为 $[i\delta-n\delta]_+$。其中 $C_0$ 与指数证券的支付向量相同。$C_\Omega,C_{\Omega+1}$ 均为 $\Omega$ 维零向量，因为相应执行价达到或超过最高支付。执行价 $0,\delta,\ldots,(\Omega-1)\delta$ 对应的支付矩阵为
 \[
  A_\delta=\begin{bmatrix}
  \delta&0&\cdots&0\\
  2\delta&\delta&\cdots&0\\
  \vdots&\vdots&\ddots&\vdots\\
  \Omega\delta&(\Omega-1)\delta&\cdots&\delta
- \end{bmatrix}.
+ \end{bmatrix}
+ =\bigl[C_0\;C_1\;C_2\;\cdots\;C_{\Omega-1}\bigr].
 \]
 
-记 $\mathbf e_i$ 为第 $i$ 个分量是 $1$、其余分量是 $0$ 的支付向量，即只在状态 $i$ 支付一单位的\WJLink{def:wj-three-claim}{阿罗证券}的支付。先用相邻执行价的看涨价差构造状态 $1$ 的支付
+记 $\mathbf e_i$ 为第 $i$ 个分量是 $1$、其余分量是 $0$ 的支付向量，即只在状态 $i$ 支付一单位的\WJLink{def:wj-three-claim}{阿罗证券}的支付。沿用\WJLink{sec:wj-four-complete}{第四讲从原证券构造阿罗证券的写法}，记 $\theta_i$ 为复制第 $i$ 只阿罗证券的持仓列向量，分量按 $A_\delta$ 的证券列顺序排列。每列满足 $A_\delta\theta_i=\mathbf e_i$。把这些持仓并排组成 $H=[\theta_1,\ldots,\theta_\Omega]$，得到
 \[
- C_0-2C_1+C_2=(C_0-C_1)-(C_1-C_2)
- =[\delta,\delta,\ldots,\delta]^{\mathsf T}
-  -[0,\delta,\ldots,\delta]^{\mathsf T}
- =\delta\mathbf e_1
+ A_\delta H=[A_\delta\theta_1,\ldots,A_\delta\theta_\Omega]
+ =[\mathbf e_1,\ldots,\mathbf e_\Omega]=I_\Omega.
 \]
-因此，持有该蝴蝶组合的 $1/\delta$ 份即可复制 $\mathbf e_1$。一般地，中心执行价为 $i\delta$ 的蝴蝶组合只在状态 $i$ 支付 $\delta$，故
+
+$A_\delta$ 是对角元均为 $\delta>0$ 的下三角矩阵，因此所求持仓矩阵为 $H=A_\delta^{-1}$。右乘 $H$ 后的单位矩阵就是由阿罗证券组成的等价市场的支付矩阵。
+
+为用蝴蝶组合直接构造 $H$ 的各列，先把 $C_0,C_1,C_2$ 按状态顺序展开，再用相邻执行价的看涨价差化简。各列向量均取前 $\Omega$ 个分量，有
+\[
+ C_0-2C_1+C_2
+ =\begin{bmatrix}\delta\\2\delta\\3\delta\\\vdots\end{bmatrix}
+ -2\begin{bmatrix}0\\\delta\\2\delta\\\vdots\end{bmatrix}
+ +\begin{bmatrix}0\\0\\\delta\\\vdots\end{bmatrix}
+ =(C_0-C_1)-(C_1-C_2)
+ =\begin{bmatrix}\delta\\\delta\\\vdots\\\delta\end{bmatrix}
+ -\begin{bmatrix}0\\\delta\\\vdots\\\delta\end{bmatrix}
+ =\begin{bmatrix}\delta\\0\\\vdots\\0\end{bmatrix}
+ =\delta\mathbf e_1.
+\]
+
+因此，持有该蝴蝶组合的 $1/\delta$ 份即可复制 $\mathbf e_1$。一般地，对 $1\le i<\Omega$，中心执行价为 $i\delta$ 的蝴蝶组合只在状态 $i$ 支付 $\delta$，故
 \[
  \underbrace{\frac{C_{i-1}-2C_i+C_{i+1}}\delta}_{\text{复制组合的到期支付}}
  =\mathbf e_i.
 \]
 
-执行价为 $(\Omega-1)\delta$ 的看涨期权只在最高状态支付 $\delta$，持有 $1/\delta$ 份即可复制该状态的单位支付。由此可将任意支付向量 $y$ 拆成 $\sum_i y_i\mathbf e_i$，逐项复制。
+式中的 $1/\delta$、$-2/\delta$、$1/\delta$ 是 $H$ 第 $i$ 列中对应执行价 $(i-1)\delta$、$i\delta$、$(i+1)\delta$ 的持仓。其余持仓为零，超出 $A_\delta$ 列范围的零支付期权项直接略去。执行价为 $(\Omega-1)\delta$ 的看涨期权只在最高状态支付 $\delta$，因此 $H$ 的最后一列只有最后一个分量为 $1/\delta$。对任意目标支付 $y=\sum_i y_i\mathbf e_i$，换回原证券的持仓就是 $Hy$，其支付为 $A_\delta Hy=y$。
 
 % 来源：教师 PPT 第 34 页。
 \begin{tcolorbox}[example,title=课堂例题：在三个状态中复制第二个状态]
@@ -624,15 +714,15 @@ $q\in(0,1)$。将 $\phi_u=q/R$、$\phi_d=(1-q)/R$ 代入股票的定价式，并
 标的支付为 $[10,20,30]^{\mathsf T}$，可交易看涨的执行价为 $0,10,20$。构造只在第二个状态支付 $1$ 的组合。
 \end{question}
 \begin{solution}
-三只期权的支付矩阵为
+按执行价 $0,10,20$ 排列，支付矩阵为
 \[
- \begin{bmatrix}10&0&0\\20&10&0\\30&20&10\end{bmatrix}.
+ A_{10}=\begin{bmatrix}10&0&0\\20&10&0\\30&20&10\end{bmatrix}.
 \]
 
-买入 $1/10$ 份执行价 $10$ 的看涨，卖出 $2/10$ 份执行价 $20$ 的看涨，得到
+复制第二个状态的持仓是 $H$ 的第二列，即买入 $1/10$ 份执行价 $10$ 的看涨，卖出 $2/10$ 份执行价 $20$ 的看涨。逐状态检验得
 \[
- \tfrac1{10}[0,10,20]^{\mathsf T}
- -\tfrac2{10}[0,0,10]^{\mathsf T}=[0,1,0]^{\mathsf T}.
+ A_{10}\begin{bmatrix}0\\1/10\\-2/10\end{bmatrix}
+ =\begin{bmatrix}0\\1\\0\end{bmatrix}=\mathbf e_2.
 \]
 
 这等价于中心执行价 $20$、间距 $10$ 的蝴蝶组合除以 $10$；执行价 $30$ 的看涨到期支付恒为零。
@@ -651,46 +741,43 @@ $q\in(0,1)$。将 $\phi_u=q/R$、$\phi_d=(1-q)/R$ 代入股票的定价式，并
 $\phi_i$ 是状态 $i$ 支付一单位消费品的价格。将它分摊到宽度 $\delta$ 的状态区间上，单位区间的价格密度为
 \[
  \frac{\phi_i}{\delta}
- =\frac{c(K_i-\delta)-2c(K_i)+c(K_i+\delta)}{\delta^2}.
+ =\frac{[c(K_{i+1})-c(K_i)]-[c(K_i)-c(K_{i-1})]}{\delta^2}.
 \]
 
-对在状态 $i$ 支付 $y_i$ 的证券，价格可写为
+这是 $c$ 在 $K_i$ 处的中心二阶差商，即左右两段斜率之差再除以间距 $\delta$。
+
+记待定价证券在状态 $i$ 的支付为 $x_i$，其当期价格 $S$ 为
 \[
- V(y)=\sum_i\phi_i y_i
- =\sum_i\underbrace{\frac{c(K_i-\delta)-2c(K_i)+c(K_i+\delta)}{\delta^2}}_{\phi_i/\delta\ \text{（单位区间的状态价格）}}\,y_i
+ S=\sum_i\phi_i x_i
+ =\sum_i\underbrace{\frac{c(K_i-\delta)-2c(K_i)+c(K_i+\delta)}{\delta^2}}_{\phi_i/\delta\ \text{（单位区间的状态价格）}}\,x_i
          \underbrace{\delta}_{\text{区间宽度}}.
 \]
 
-这就把状态价格定价写成了用期权报价计算的和式。连续情形下，对应的是状态价格密度乘以支付的积分。
-
 \subsubsection{连续状态价格密度}
-在等间距构造中，中心执行价 $K_i=i\delta$ 等于指数证券在状态 $i$ 的到期支付 $X_i$。因此可以用这个到期值标记状态。连续情形下，$y(K)$ 表示当指数证券的到期支付为 $K$ 时，待定价证券的支付。
+在等间距构造中，中心执行价 $K_i=i\delta$ 等于指数证券在状态 $i$ 的到期支付 $X_i$。因此可以用这个到期值标记状态。连续情形下，$x(K)$ 表示当指数证券的到期支付为 $K$ 时，待定价证券的支付。
 
 \begin{tcolorbox}[knowledge,title=连续模型的条件]
-设状态指数证券的到期支付 $x>0$ 连续分布，状态价格具有连续密度 $\varphi(x)$，以下价格积分均绝对收敛。固定到期日，考察看涨价格 $c(K)$ 随执行价的变化。
+设状态指数证券的到期支付取值为 $z>0$，并服从连续分布。状态价格具有连续密度 $\varphi(z)$，看涨价格 $c(K)$ 关于执行价二阶连续可导。以下价格积分均绝对收敛。
 \end{tcolorbox}
-把 $[x-K]_+$ 按状态价格积分，得到
+
+固定 $K>0$，让执行价间距 $\delta$ 趋于零。离散和式中的中心二阶差商趋于 $c$ 在 $K$ 处的二阶导数
 \[
- c(K)=\int_K^\infty(x-K)\varphi(x)\,\mathrm dx.
-\]
-\begin{tcolorbox}[knowledge,title=状态价格密度与 Breeden--Litzenberger 公式]
-提高执行价 $K$ 会缩小实值状态的范围，并降低这些状态的行权所得。对积分按 $K$ 求导时，移动下限产生的边界项在 $x=K$ 处为零，所以
-\[
- \begin{aligned}
- c'(K)&=-\underbrace{(K-K)\varphi(K)}_{\text{移动下限的边界项}}
-         -\int_K^\infty\varphi(x)\,\mathrm dx
-        =-\int_K^\infty\varphi(x)\,\mathrm dx,\\
- c''(K)&=-\frac{\mathrm d}{\mathrm dK}\int_K^\infty\varphi(x)\,\mathrm dx
-        =\varphi(K).
- \end{aligned}
+ \lim_{\delta\to 0}
+ \frac{[c(K+\delta)-c(K)]-[c(K)-c(K-\delta)]}{\delta^2}
+ =\lim_{\delta\to 0}
+ \frac{\dfrac{c(K+\delta)-c(K)}{\delta}
+       -\dfrac{c(K)-c(K-\delta)}{\delta}}{\delta}
+ =c''(K).
 \]
 
-$-c'(K)$ 是一笔只在标的到期值超过 $K$ 时支付一单位的合约的价格。再求一次导数，就得到阈值 $K$ 附近每单位区间的状态价格密度。因而，对依赖该状态指数的支付 $y(x)$，
+这个极限也给出状态价格密度。连续模型中，相同蝴蝶组合在指数证券到期值为 $z$ 时的支付为 $[\delta-|z-K|]_+$。它只在 $K$ 附近宽度为 $2\delta$ 的区间内为正，支付曲线下的面积为 $\delta^2$。因此组合价格除以 $\delta^2$，就是该区间内按三角形支付加权的平均状态价格密度。区间收缩到 $K$ 时，这个平均值趋于 $\varphi(K)$，所以 $c''(K)=\varphi(K)$。
+
+\begin{tcolorbox}[knowledge,title=状态价格密度与 Breeden--Litzenberger 公式]
+离散定价和式中的每一项是 $(\phi_i/\delta)x_i\delta$。过渡到连续状态时，$\phi_i/\delta$ 对应状态价格密度 $c''(K)$，$\delta$ 对应积分中的区间宽度 $\mathrm dK$。对依赖该状态指数的支付 $x(K)$，定价和式在连续模型中写为
 \begin{equation}
- V(y)=\int_0^\infty c''(K)y(K)\,\mathrm dK.
+ S=\int_0^\infty c''(K)x(K)\,\mathrm dK.
  \label{eq:wj-five-bl}
 \end{equation}
-这就是 \textbf{Breeden--Litzenberger 公式}。在离散近似中，$c''(K)$ 对应的是 $\phi_i/\delta$，与\WJEqRef{eq:wj-five-discrete-price}{离散状态定价式~}中的单位状态价格具有明确的区间宽度换算关系。
 \end{tcolorbox}
 % 教材第 81 页及 PPT 第 35—37 页；PPT 第 36 页将除以 delta 的离散状态价格直接取为密度，少了一次区间宽度换算。
 % 本段连续、严格正支付的假设排除零点原子；含原子情形需用状态价格测度处理。
@@ -706,17 +793,17 @@ $-c'(K)$ 是一笔只在标的到期值超过 $K$ 时支付一单位的合约的
  \underbrace{c''(K)}_{\text{状态价格密度}}
  =\underbrace{Bq(K)}_{\text{折现的风险中性密度}},\qquad
  q(K)=\frac{c''(K)}B=R c''(K),\qquad
- \frac{V(y)}B=\int_0^\infty q(K)y(K)\,\mathrm dK.
+ \frac SB=\int_0^\infty q(K)x(K)\,\mathrm dK.
  \label{eq:wj-five-density}
 \end{equation}
 \end{tcolorbox}
-上式右端是 $Q$ 下的期望支付 $\mathrm E^Q[y(\tilde X)]$。单位债券到期支付 $1$，所以它也是到期价值按债券计价的期望。左端 $V(y)/B$ 是 0 期的债券计价，这与第四讲的\WJEqRef{eq:wj-four-10}{债券计价鞅条件~} 的两期关系一致。
+上式右端是 $Q$ 下的期望支付 $\mathrm E^Q[x(\tilde X)]$。单位债券到期支付 $1$，所以它也是到期价值按债券计价的期望。左端 $S/B$ 是 0 期的债券计价，这与第四讲的\WJEqRef{eq:wj-four-10}{债券计价鞅条件~} 的两期关系一致。
 
 % 来源：教师 PPT 第 37 页。将隐含分布解释为风险中性分布，明确其与真实概率的口径。
 应用时，收集同一到期日、不同执行价的欧式看涨价格，拟合满足单调性和凸性的价格曲线，再求二阶导并乘以 $R$。所得 $q$ 描述价格隐含的风险中性权重，可用于比较尾部支付的估值以及为依赖该标的的支付定价。真实概率密度描述实际发生频率；定价密度还包含投资者对各状态消费的估值。
 
 \begin{samepage}
-例如，若 $q$ 在价格 $100$ 元附近出现峰值，这一带的小区间通常比其他同宽、密度较低的区间有更大的风险中性权重。要判断到期价格跌到 $80$ 元以下的情景有多少权重，就看 $80$ 元左侧的面积 $\int_0^{80}q(x)\,\mathrm dx$。若这个面积高于某个参照分布，就表示期权价格对这一低价区间赋予了更大的风险中性权重。\par
+例如，若 $q$ 在价格 $100$ 元附近出现峰值，这一带的小区间通常比其他同宽、密度较低的区间有更大的风险中性权重。要判断到期价格跌到 $80$ 元以下的情景有多少权重，就看 $80$ 元左侧的面积 $\int_0^{80}q(z)\,\mathrm dz$。若这个面积高于某个参照分布，就表示期权价格对这一低价区间赋予了更大的风险中性权重。\par
 \end{samepage}
 
 \Needspace{17\baselineskip}
