@@ -13,7 +13,6 @@
 \end{center}
 在随机占优的意义上，你能为它们排序吗？
 \end{problem}
-\Needspace{5\baselineskip}
 \begin{solution}[blank-type=manual,blank-vsep=8\baselineskip]
 记 $F_A(x)$ 和 $F_B(x)$ 为净收益率不超过 $x$ 的概率。四个状态等概率，同一收益值出现两次时，分布函数在该点跳升 $1/2$。
 \[
@@ -56,7 +55,6 @@
 由\ifdefined\WJHandoutKnowledge \WJRef{thm:wj-nine-3}{定理~}[（二阶随机占优的等价判据）]\else 二阶随机占优判据\fi（等均值下，分布函数之差的累计积分非正可判定二阶随机占优），$A\succeq_{\mathrm{SSD}}B$。
 \end{solution}
 
-\Needspace{18\baselineskip}
 \begin{problem}
 \WJNineExercise{exer:wj-nine-2}{} 两只风险资产的收益率分别为 $\tilde{r}_{A}$ 和 $\tilde{r}_{B}$。考虑一个投资者，他的初始财富为 $w=1$、效用函数为 $u(\cdot)$，其中 $u'(\cdot)>0$ 且 $u''(\cdot)<0$。他最大化期望效用 $E[u(\tilde{w})]$。令他的最优组合为 $[a,1-a]$。
 \begin{enumerate}[label=(\alph*)]
@@ -73,7 +71,6 @@
     \item 解释上面两种情形下结论之间的差异。
 \end{enumerate}
 \end{problem}
-\Needspace{5\baselineskip}
 \begin{solution}[show-qed=false,blank-type=manual,blank-vsep=11\baselineskip]
 沿用净收益率记号，期末财富为
 \[
@@ -144,7 +141,6 @@
 \begin{problem}
 \WJNineExercise{exer:wj-nine-3}{} 证券市场最初由 $N$ 只证券构成。证明：当把另外 $M$ 只证券添加到市场中去时，如果投资者的最优投资组合中包含新证券，那么他的福利（即他的期望效用）会增加（也就是说，更多选择总是好的）。
 \end{problem}
-\Needspace{5\baselineskip}
 \begin{solution}[label-content={证明},blank-type=manual,blank-vsep=6\baselineskip]
 设旧证券的价格和交易条件不变，且新旧市场均有最优解。给旧组合补上 $M$ 个零权重，所得组合在新市场仍可行，并实现同样的期末财富。记 $\mathcal W_0$ 和 $\mathcal W_1$ 分别为旧、新市场可实现的期末财富集合，则 $\mathcal W_0\subseteq\mathcal W_1$，因而
 \[
@@ -162,7 +158,6 @@
 \begin{problem}
 \WJNineExercise{exer:wj-nine-4}{} 假设有 $N$ 只证券，它们的供给都是无限的、收益率为 $\tilde{r}_{i}$，$i=1,\cdots,N$。经济中的参与者都是不满足的、风险中性的且具有正的禀赋。市场不允许卖空。在什么条件下 $K$ 基金分离成立（$K<N$）？
 \end{problem}
-\Needspace{5\baselineskip}
 \begin{solution}[blank-type=manual,blank-vsep=7\baselineskip]
 沿用本章的共同概率信念，记 $\bar r_{\max}=\max_i\mathrm E[\tilde r_i]$，并令
 \[
@@ -179,11 +174,9 @@
 若要表示全部最优组合，直接取 $m$ 只并列证券作为基金即可。由于最优权重集合是 $m-1$ 维单纯形，而 $K$ 只基金最多张成 $K-1$ 维的仿射空间，覆盖全部最优组合所需的最少基金数是 $m$。因此，至多用 $K$ 只基金覆盖的条件是 $m\le K$。
 \end{solution}
 
-\Needspace{7\baselineskip}
 \begin{problem}
 \WJNineExercise{exer:wj-nine-5}{} 假设在市场上有 $N$ 只证券，它们的收益率是独立同分布的。证明单基金分离成立。
 \end{problem}
-\Needspace{5\baselineskip}
 \begin{solution}[label-content={证明},blank-type=manual,blank-vsep=6\baselineskip]
 沿用本章的共同概率信念和凹效用设定，并假定可行权重集合对证券置换和取平均封闭。对任意可行权重 $z$，逐一交换证券之间的权重。因为收益率独立同分布，每种置换所得的组合收益与原组合收益同分布。
 
@@ -209,7 +202,6 @@
 \textbf{提示。}第 (b) 问需要分情形讨论。先判断共同风险方向是否为零。若方向非零，再按净投资额是否为零讨论能否将它归一化为一只纯风险基金，以及能得到哪种基金分离。
 \end{problem}
 \end{samepage}
-\Needspace{5\baselineskip}
 \begin{solution}[blank-type=manual,blank-vsep=9\baselineskip]
 原题的 $E[\tilde w]-aE[\tilde w^2]/2$ 表示期望效用，其财富效用为 $u(t)=t-at^2/2$。设 $w>0$、$a>0$，且 $\Sigma$ 正定；交易允许自由借贷和卖空。二次效用递增区间为 $t<1/a$，下式求解无额外财富约束的二次目标。
 \begin{enumerate}[label=(\alph*)]
@@ -252,7 +244,6 @@
 协方差矩阵奇异时。仍可取 $x^*=kd$，其中 $d$ 满足 $Hd=\mu$。若 $H$ 也奇异，其零空间中的方向既没有超额收益均值，也没有方差，所以 $\mu$ 与 $\ker H$ 正交。由 $H$ 对称可知 $Hd=\mu$ 有解。选取同一个解 $d$，即可沿用 (b) 的基金构造。不同最优权重之间相差的是不改变期末财富的零支付头寸。
 \end{solution}
 
-\Needspace{11\baselineskip}
 \begin{problem}
 \WJNineExercise{exer:wj-nine-7}{} 考虑\WJRef{exer:wj-nine-6}{练习~} 中描述的市场。另外，我们假设风险收益率是联合正态分布的且参与者的绝对风险厌恶系数恒为 $a$。
 \begin{enumerate}[label=(\alph*)]
@@ -262,7 +253,6 @@
 \par\smallskip
 \textbf{提示。}第 (b) 问需要分情形讨论。先判断共同风险方向是否为零。若方向非零，再按净投资额是否为零讨论能否将它归一化为一只纯风险基金，以及能得到哪种基金分离。
 \end{problem}
-\Needspace{5\baselineskip}
 \begin{solution}[blank-type=manual,blank-vsep=9\baselineskip]
 设 $w>0$、$a>0$，且 $\Sigma$ 正定；交易允许自由借贷和卖空。
 \begin{enumerate}[label=(\alph*)]
@@ -310,7 +300,6 @@
     \item 当引入新证券后，计算他的福利增加的确定性等价值。
 \end{enumerate}
 \end{problem}
-\Needspace{5\baselineskip}
 \begin{solution}[blank-type=manual,blank-vsep=11\baselineskip]
 沿用\WJRef{exer:wj-nine-7}{练习~} 的无约束交易设定，取 $w>0$、$a>0$，假设原有风险证券的协方差矩阵正定。记各风险证券的超额收益均值为 $\mu$。
 \begin{enumerate}[label=(\alph*)]
@@ -399,11 +388,9 @@
     \item 假设 $\bar{r}_{N+1}<\bar{r}_{n}$ 且 $\sigma_{N+1}>\sigma_{n}$，$\forall\,n=1,\ldots,N$。也就是说，其它所有证券在收益率和方差上都优于证券 $N+1$。这是否意味着 $z_{N+1}=0$ 即最优组合不应含有证券 $N+1$？给出解释。
 \end{enumerate}
 \end{problem}
-\Needspace{5\baselineskip}
 \begin{solution}[blank-type=manual,blank-vsep=9\baselineskip]
 沿用\WJRef{exer:wj-nine-7}{练习~} 的指数效用与联合正态收益模型，取\WJRef{exer:wj-nine-8}{练习~} 中 $M=1$ 的情形。记 $A$ 为原有风险证券的协方差矩阵，$c=\sigma_{\cdot,N+1}$ 为新证券与原有证券的协方差向量，$\mu_0$ 为原有证券的超额收益均值向量，$\mu_1=\bar r_{N+1}-r_F$。假设扩充后的协方差矩阵正定，$a,w>0$。
 
-\Needspace{10\baselineskip}
 \begin{enumerate}[label=(\alph*)]
  \item 由上一题 (b)，新证券权重每增加一单位，旧证券权重相应调整 $-A^{-1}c$。将上一题的 $C$ 换成 $c$、$B$ 换成 $\sigma_{N+1}^2$，得到
  \[

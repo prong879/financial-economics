@@ -1,0 +1,14 @@
+% !TeX root = ../../../金融经济学_王江_讲义及习题.tex
+\begin{tikzpicture}[x=.34cm,y=.34cm,font=\small,black]
+ \draw[->,>=Stealth,thick] (0,0)--(13.25,0) node[right] {$S_1$};
+ \draw[->,>=Stealth,thick] (0,0)--(0,10.25) node[above] {到期支付};
+ \draw[densely dashed,black!50] (0,1)--(8,1)--(8,0);
+ \draw[red!82!black,very thick] (0,9)--(9,0)--(12.85,0);
+ \fill[black] (8,1) circle (1.85pt) (12,0) circle (1.85pt);
+ \node[left] at (0,9) {$9$};
+ \node[left] at (0,1) {$1$};
+ \node[below left] at (0,0) {$0$};
+ \foreach \s in {8,9,12}
+  \draw (\s,0)--(\s,-.16) node[below] {$\s$};
+ \node[red!82!black,above right] at (3.6,6.5) {$p_1(S_1)=[9-S_1]_+$};
+\end{tikzpicture}

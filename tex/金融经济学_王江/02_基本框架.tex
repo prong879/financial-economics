@@ -143,7 +143,6 @@ c_k \equiv \begin{bmatrix}c_{k,0} \\ c_{k,1}\end{bmatrix}=
 \textbf{说明。} 让 $\alpha$ 从 $0$ 变到 $1$，混合点就从 $b$ 沿线段移到 $a$。凸性要求整条线段都留在集合内。
 \end{tcolorbox}
 
-\Needspace{7\baselineskip}
 \begin{tcolorbox}[knowledge]
 % 教材印刷第 12 页、课件第 2-13 页。“有极限”是对所取序列的条件。
 \WJTwoDefinition{def:wj-two-2}\textbf{（闭集）} 对于 $\mathrm R^n$ 中的集合 $A$，如果其中任意序列 $a_i$ 只要有极限 $a$，$a$ 就也在 $A$ 中，则称集合 $A$ 是闭的。
@@ -181,7 +180,7 @@ c_k \equiv \begin{bmatrix}c_{k,0} \\ c_{k,1}\end{bmatrix}=
 \end{tcolorbox}
 
 
-\begin{tcolorbox}[knowledge,unbreakable,title=偏好符号的读法]
+\begin{tcolorbox}[knowledge,title=偏好符号的读法]
 \begin{itemize}
     \item \textbf{严格偏好 $a\succ b$。} 读作“$a$ 严格偏好于 $b$”。此时 $a\succeq b$ 成立，$b\succeq a$ 不成立。
     \item \textbf{弱偏好（非严格偏好）$a\succeq b$。} 读作“$a$ 弱偏好于 $b$”或“$a$ 至少不差于 $b$”。
@@ -227,7 +226,7 @@ $a>b$ 比较的是各项消费量，意思是每一项都不少于 $b$，且至�
 \end{tcolorbox}
 
 % 教材印刷第 15 页、课件第 2-15 页的公理使用严格比较。
-\begin{tcolorbox}[knowledge,unbreakable]
+\begin{tcolorbox}[knowledge]
 \WJTwoAxiom{axiom:wj-two-3}\textbf{（凸性）} 对任意 $a,b\in C$ 及 $\alpha\in(0,1)$，如果 $a\succ b$，那么 $\alpha a+(1-\alpha)b\succ b$。
 
 \textbf{公理 3 的含义。} 固定基准计划 $b$，令 $A_b^+=\{c\in C:c\succ b\}$ 为它的\textbf{严格上等值集}。若 $a\in A_b^+$，从 $b$ 到 $a$ 的线段上，每个内部混合点都必须在 $A_b^+$ 内，也就是严格优于 $b$。
@@ -318,7 +317,6 @@ $f''(x)\le 0$ &
 下面的两个例子说明如何利用效用函数比较消费计划。
 
         % 为例 2.3 的完整题干、效用公式与三棵状态树预留空间。
-\Needspace{13\baselineskip}
 \begin{tcolorbox}[example]
 \begin{question}
             \WJTwoExample{ex:wj-two-3}\quad 在\WJRef{ex:wj-two-1}{例~} 中描述的 Lucas 树经济中，消费空间是 $\mathrm{R}^{3}_{+}$，表示在今年和明年的两个可能状态下的消费；状态 $a$ 对应于好天气，而状态 $b$ 则对应于坏天气。在各项消费为正的计划上，某个参与者的效用函数为
@@ -1290,7 +1288,7 @@ Pareto 最优配置也叫做\textbf{有效}（efficient）配置。若证券市�
 \end{tcolorbox}
 
 % Debreu（1959）《价值理论》第 7 章，印刷页 98--102。
-\begin{tcolorbox}[knowledge,breakable=false,title={参考文献与本章贡献}]
+\begin{tcolorbox}[knowledge,title={参考文献与本章贡献}]
 \begin{itemize}
  \item \textbf{Debreu（1959）}把交付日期和交付所依赖的事件纳入商品定义，使不确定条件下的消费计划可以进入一般均衡分析。本章用状态描述未来的消费、禀赋和证券支付，再由个人最优与市场出清定义均衡。
 \end{itemize}

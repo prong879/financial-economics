@@ -112,10 +112,10 @@
  \begin{aligned}
  U(c)-U(c')&=\underbrace{\sum_{\omega\in A}p_\omega
  \bigl[u_\omega(c_0,x_\omega)-u_\omega(c_0,x_\omega)\bigr]}_{\text{替换前，共同项相抵}}
- +\Delta,\\
+ +\Delta=\Delta,\\
  U(d)-U(d')&=\underbrace{\sum_{\omega\in A}p_\omega
  \bigl[u_\omega(c_0,y_\omega)-u_\omega(c_0,y_\omega)\bigr]}_{\text{替换后，共同项相抵}}
- +\Delta.
+ +\Delta=\Delta.
  \end{aligned}
 \]
 
@@ -155,58 +155,41 @@
 \end{solution}
 \end{tcolorbox}
 
-% 让节标题、导语和定理框出现在同一页。
-\Needspace{10\baselineskip}
 \subsection{可加表示定理及其适用范围}
-\WJRef{thm:wj-two-utility-existence}{定理~}[（连续效用表示的存在性）] 给出了连续效用表示的存在条件\footnote{第二讲在闭凸消费集上，假定偏好完备、传递、自反且连续，得到一个连续的序数效用函数：$a\succeq b$ 当且仅当 $U(a)\ge U(b)$。这里还要问，这个表示能否进一步拆成各状态效用之和。}。上一小节说明，期望效用表示满足独立性公理。反过来，满足这一公理的偏好，何时可以用按状态相加的效用来表示？
+上一小节说明，独立性公理是偏好具有期望效用表示的必要条件。反过来，它也是充分条件吗？
 
 \begin{tcolorbox}[knowledge]
-\WJSixTheorem{thm:wj-six-1}\textbf{（Debreu，可加表示）}
-
-\textbf{适用条件}\quad 固定当前消费 $c_0$。各状态的可选消费各为一个实区间，且可任意组合（即未来消费域为这些区间的笛卡尔积）。在这个消费域上，偏好完备、传递、连续，且至少有\textbf{三个本质状态}（固定其他状态的消费时，只改变该状态的消费，就能找到一对有严格偏好次序的计划）。
-
-\textbf{结论}\quad 在这些条件下，偏好可以表示为各状态的连续效用项之和，每一项只依赖该状态的未来消费，\textbf{当且仅当各状态组的偏好独立}（任取一组状态，同时替换两个计划在这组状态中的共同安排，两个计划的偏好排序总是保持原样）。
+\WJSixTheorem{thm:wj-six-1}（Debreu）在独立性公理假设下，\WJRef{thm:wj-two-utility-existence}{定理~} 给出的效用函数具有\WJEqRef{eq:wj-six-1}{}~式的期望效用形式。
 \end{tcolorbox}
 % 教材印刷第 91 页与 PPT 第 11 页从必要性引出充分性；PPT 第 8 页的两状态算例对应必要性。
 % Debreu, Topological Methods in Cardinal Utility Theory, Cowles DP 76 (1959), Section 3, pp. 9—15.
 % https://cowles.yale.edu/sites/default/files/2022-08/d0076.pdf
 \begin{solution}[label-content={证明},blank-type=none]
-\textbf{（必要性）}可加效用下，共同状态的效用项在两个计划的效用差中相抵。共同消费同时替换后，这些项仍然相抵，效用差和偏好排序都保持原样。计算见\WJRef{sec:wj-six-independence}{第~}[~节（状态间独立性与共同后果替换）]。
+\textbf{必要性：期望效用表示 $\Longrightarrow$ 独立性公理。}固定 $c_0$，两个计划在共同状态下的效用项相同，在期望效用之差中相抵。同时替换这些状态下的共同消费后，相应的效用项仍然相抵，因而两个计划的偏好排序不变。
 
-\textbf{（充分性）}固定 $c_0$。\WJRef{axiom:wj-six-independence}{公理~}[（状态间独立性）] 保证，对任一组状态内消费的排序，独立于其余状态的共同安排。在定理所列条件下，Debreu 的可加表示结果给出连续的状态效用项 $v_\omega(c_{1\omega};c_0)$，其和表示这一截面上的偏好。用模型给定的正概率 $p_\omega$，令 $u_\omega(c_0,c_{1\omega})=v_\omega(c_{1\omega};c_0)/p_\omega$，则
+\textbf{充分性：独立性公理 $\Longrightarrow$ 期望效用表示。}固定 $c_0$，由\WJRef{axiom:wj-six-independence}{公理~}，任一组状态内的消费排序都独立于其余状态的共同消费安排。由 Debreu 的可加表示定理，可用各状态的连续效用项 $v_\omega(c_{1\omega};c_0)$ 之和表示这一偏好。对给定的正概率 $p_\omega$，令 $u_\omega(c_0,c_{1\omega})=v_\omega(c_{1\omega};c_0)/p_\omega$，则
 \[
  \sum_{\omega=1}^{\Omega} v_\omega(c_{1\omega};c_0)
  =\sum_{\omega=1}^{\Omega}p_\omega u_\omega(c_0,c_{1\omega}).
 \]
 
-右端就是\WJEqRef{eq:wj-six-1}{式~} 的期望效用形式，即按各状态发生的概率对消费路径的效用取加权平均。
+右端即为\WJEqRef{eq:wj-six-1}{式~}。
 \end{solution}
 
-这一推导分三步。第二讲先保证存在一个给消费计划排序的连续效用表示；Debreu 定理再给出固定 $c_0$ 时的状态可加表示 $\sum_\omega v_\omega$；最后用外生给定的正概率 $p_\omega$ 将每一项写成 $p_\omega u_\omega$。\WJRef{ex:wj-six-1}{例~}的两个状态用于说明共同后果替换；上述充分性论证调用的是至少三个本质状态的定理。
+定理说明，我们可以这样比较两个消费计划：先分别算出每个计划在各状态下的消费路径所带来的效用，再按各状态发生的概率取加权平均。平均效用越高，消费者就越偏好该计划。\footnote{概率由模型给定。若各状态的效用函数可以不同，把正概率 $p_\omega$ 换成另一组正概率 $p_\omega^*$，同时把 $u_\omega$ 乘以 $p_\omega/p_\omega^*$，总效用不变。因此，仅凭偏好排序无法分别确定概率和各状态效用的尺度。}
 
-若改用另一组正概率 $p_\omega^*$，并将各状态效用改写为 $u_\omega^*=(p_\omega/p_\omega^*)u_\omega$，则每一项仍有 $p_\omega^*u_\omega^*=p_\omega u_\omega$。例如，等概率下的两个状态效用项可写成 $\tfrac12u_a+\tfrac12u_b$。若改用权重 $(1/4,3/4)$，同时将两项的效用改为 $2u_a$ 和 $\tfrac23u_b$，则
-\[
- \tfrac14\cdot 2u_a+\tfrac34\cdot\tfrac23u_b=\tfrac12u_a+\tfrac12u_b.
-\]
-
-两种写法给出相同的总效用。仅凭消费计划的这一排序，无法分别识别状态概率与各状态效用的尺度。定理给出的是同一 $c_0$ 下的排序。比较不同 $c_0$ 的计划需要统一的效用尺度，后文假定\WJEqRef{eq:wj-six-1}{式~} 在整个消费域上成立。
-
-这里固定各状态的概率，替换两个计划在共同状态下的后果。\WJRef{sec:wj-six-lottery}{第~}[~节（彩票混合独立性）]讨论的彩票混合独立性则比较另一种操作，即把两张彩票分别与同一张彩票按相同的比例混合。
-
+上述充分性论证固定了当前消费 $c_0$，假定各状态的可选消费分别构成实区间且能任意组合，偏好完备、传递、连续，并且至少有\textbf{三个本质状态}（只改变该状态的消费，就能使两个原本相同的计划有严格的偏好次序）。比较不同 $c_0$ 的计划时，后文进一步假定\WJEqRef{eq:wj-six-1}{式~} 在整个消费域上成立。
 
 \section{附加假设}\label{sec:wj-six-assumptions}
+% 教材印刷第 91 页，6.2 节导语。
+\WJEqRef{eq:wj-six-1}{式~} 允许不同状态下的消费路径用不同的效用函数评价，也允许今天的消费影响明天消费的边际效用。为了更具体地分析消费者怎样安排各期消费、选择投资组合，以及均衡中的证券价格如何决定，下面依次引入两个简化假设。状态独立限制了同一条消费路径在不同状态下的评价方式，时间可加性则限制了不同日期的消费如何共同决定效用。
+
 \subsection{状态独立}
-前面的状态间独立性讨论共同后果替换前后的排序，\WJEqRef{eq:wj-six-1}{式~} 在满足这一要求的同时允许各状态使用不同的 $u_\omega$。这里再问，同一条消费路径在不同状态下是否由同一个效用函数评价。
+上一节的独立性公理要求，同时替换两个计划在某些状态下的共同消费安排，不改变它们的偏好排序。这里要问的是另一个问题：\textbf{同一条消费路径在不同状态下，给消费者带来的效用是否相同？}在\WJEqRef{eq:wj-six-1}{式~} 中，效用函数 $u_\omega$ 带有状态下标。即使消费路径完全相同，消费者在不同状态下得到的效用也可能不同，这就叫作\textbf{状态依赖}。
 
-\begin{tcolorbox}[knowledge,title=状态独立的期望效用]
-若同一完整消费路径的效用与状态标签无关，即 $u_\omega(c_0,c_1)=u(c_0,c_1)$，则
-\begin{equation}
- U(c)=\sum_{\omega=1}^{\Omega}p_\omega u(c_0,c_{1\omega}).
- \label{eq:wj-six-2}
-\end{equation}
-\end{tcolorbox}
+是否需要用不同的效用函数，取决于模型怎样描述消费。假设气温相同，晴天和阴天各喝一升水，消费者得到的满足感可能不同。如果只记录喝水量，两天的消费完全一样，效用差异就只能归于天气。现在把享受阳光的时间也计入消费。假如阴天也能晒到一小时太阳，两天都喝一升水、晒一小时太阳，其他条件也相同，消费者还会在意这一天叫晴天还是阴天吗？如果不会，就可以用同一个效用函数评价这两天的消费。
 
-状态独立性与消费后果的描述有关。若后果只写“喝一升水”，天气可能直接影响效用；若将阳光、温度等一并写入消费篮子，同一个函数就可评价不同天气下的完整后果。
+对个人而言，给定同一个消费篮子，两种天气带来的效用相同。对整个市场而言，晴天和阴天可供享用的阳光总量仍有差别，日照条件还可能影响水的供给和价格。因此，即使偏好具有状态独立性，消费者在两种天气下能买到的消费篮子也可能不同。
 
 % 来源：PPT 第 12—13 页。
 \begin{tcolorbox}[example,title=课堂例题：把阳光纳入消费篮子]
@@ -214,76 +197,96 @@
 用 $(x,s)$ 表示冰淇淋数量和阳光数量。晴天的篮子为 $(1,1)$，阴天为 $(1,0)$。同一个效用函数满足 $v(1,1)=10$、$v(1,0)=5$。说明效用差异来自哪里。
 \end{question}
 \begin{solution}[blank-type=manual,blank-vsep=3\baselineskip]
-两种天气提供的完整消费篮子不同，效用差异由 $s$ 的变化解释。状态独立性要求同一完整篮子采用同一评价函数。天气仍会影响各状态的资源供给与市场价格，例如阳光条件可能影响水的供给，从而影响水价。
+冰淇淋的数量相同，阳光的数量却从 $0$ 增加到 $1$，所以用同一个函数 $v$ 评价，效用也会增加 $10-5=5$。若阴天也能得到 $(1,1)$，其效用同样是 $10$。
 \end{solution}
 \end{tcolorbox}
 
 % 教材印刷第 91—92 页：状态独立的建模动机；第 96 页：后续分析所用的基准形式。
-如果可以为每个状态任意指定效用函数，观察到某个状态的消费偏低时，总可以尝试用“参与者在该状态下对消费的评价较低”来解释。事后调整偏好的空间越大，就越难用观察到的行为检验模型。状态独立对同一消费路径采用共同的评价函数，给偏好施加了限制。再加上下面的时间可加等假设，就得到后续组合选择与均衡定价所用的两种基准形式，即\WJEqRef{eq:wj-six-3}{时间可加形式~}和\WJEqRef{eq:wj-six-4}{共用单期效用函数的形式~}。
+为什么要对状态依赖加以限制？假如观察到一个人在状态 $\omega$ 下消费很少，在状态 $\omega'$ 下消费很多，我们可以说，他在 $\omega'$ 下更看重额外一单位消费。这个解释可能成立，但如果没有关于偏好的独立证据，等看到消费选择后再为每个状态分别指定效用函数，那么即使观察到相反的选择，也可以把解释倒过来。这样一来，模型对消费选择和证券价格能作出的可检验预测就很有限。
 
-\subsection{时间可加与时间偏好}
-\subsubsection{可加形式与交叉边际效用}
-% 建模动机与跨期例子见教材印刷第 92 页，时间分离及其应用见 PPT 第 14—15 页。
-\WJEqRef{eq:wj-six-2}{式~} 对各状态的消费路径采用同一个函数 $u(c_0,c_1)$。这个函数仍允许一期消费影响另一期的边际效用。例如，今天多吃牛肉，明天再多吃一份牛肉带来的效用可能降低。吸烟成瘾则可能使今天吸得越多，明天再多吸一支带来的效用越高。本章主要研究财富或资源在各期的配置。为简化跨期选择的分析，以下假定各期消费可以分别评价。
-
-\begin{tcolorbox}[knowledge,title=时间可加性]
-若路径效用可写为 $u(c_0,c_1)=u_0(c_0)+u_1(c_1)$，则称其为\textbf{时间可加}（time additive），也称\textbf{时间分离}（time separable）。这里 $u_0$ 和 $u_1$ 分别评价两期消费。在\WJEqRef{eq:wj-six-2}{式~} 中，对每个状态 $\omega$ 代入 $u(c_0,c_{1\omega})=u_0(c_0)+u_1(c_{1\omega})$。当期消费 $c_0$ 在各状态相同，所以 $u_0(c_0)$ 可以提到求和号外。
+\begin{tcolorbox}[knowledge,title=状态独立的期望效用]
+除非特别说明，以下分析均假定效用具有\textbf{状态独立性}。各状态下的消费可以不同，但同一条消费路径在各状态下都用同一个效用函数评价，即
+\[
+ u_\omega(c_0,c_{1\omega})=u(c_0,c_{1\omega}).
+\]
+因此，\WJEqRef{eq:wj-six-1}{式~} 可写为
 \begin{equation}
- \begin{aligned}
- U(c)
- &=\sum_{\omega=1}^{\Omega}p_\omega
-    \bigl[u_0(c_0)+u_1(c_{1\omega})\bigr]\\
- &=u_0(c_0)\underbrace{\sum_{\omega=1}^{\Omega}p_\omega}_{=\,1}
-   +\sum_{\omega=1}^{\Omega}p_\omega u_1(c_{1\omega})\\
- &=u_0(c_0)+\sum_{\omega=1}^{\Omega}p_\omega u_1(c_{1\omega}).
- \end{aligned}
- \label{eq:wj-six-3}
+ U(c)=\sum_{\omega=1}^{\Omega}p_\omega u(c_0,c_{1\omega}).
+ \label{eq:wj-six-2}
 \end{equation}
 \end{tcolorbox}
-\begin{tcolorbox}[knowledge,title=时间可加与交叉边际效用]
-时间可加时，一期消费的边际效用只取决于该期消费。在矩形定义域上，若路径效用二阶连续可微，时间可加等价于交叉偏导 $\partial_{01}u=\frac{\partial}{\partial c_0}\bigl(\frac{\partial u}{\partial c_1}\bigr)=0$。这个交叉偏导衡量当期消费改变时，未来消费的边际效用如何变化。上面的牛肉和吸烟例子分别对应 $\partial_{01}u<0$ 和 $\partial_{01}u>0$。
+
+\subsection{时间可加性}
+% 建模动机与跨期例子见教材印刷第 92 页，时间分离及其应用见 PPT 第 14—15 页。
+\WJEqRef{eq:wj-six-2}{式~} 要求各状态用同一个函数 $u(c_0,c_1)$ 评价消费路径，却没有限定两期消费如何共同决定效用。今天已经消费了多少，会不会影响明天多消费一单位所带来的满足感？反过来，预期明天能消费多少，会不会影响今天多消费一单位的价值？
+
+以明天的消费为例，其边际效用为 $\partial u(c_0,c_1)/\partial c_1$。要看今天的消费怎样影响它，只需再对 $c_0$ 求导，得到交叉偏导数
+\[
+ \partial_{01}u(c_0,c_1)
+ =\frac{\partial}{\partial c_0}
+   \left(\frac{\partial u(c_0,c_1)}{\partial c_1}\right).
+\]
+
+如果今天吃了很多牛肉，明天对牛肉的胃口就会减弱。给定明天的消费量，今天吃得越多，明天再多吃一份牛肉带来的效用就越小，此时 $\partial_{01}u<0$。吸烟成瘾则可能产生相反的影响。今天吸烟越多，明天对香烟的需求越强，明天再多吸一支烟带来的效用就越大，此时 $\partial_{01}u>0$。
+
+本章关心的是消费者怎样把财富或资源分配到不同日期。某种商品引起的饱足感或成瘾性，未必也会出现在各期的总消费之间。为了简化分析，我们先假定 $\partial_{01}u=0$，即给定本期消费量，另一期的消费量不影响本期消费的边际效用。
+
+\begin{tcolorbox}[knowledge]
+若一条消费路径的效用等于各期消费效用之和，即
+\[
+ u(c_0,c_1)=u_0(c_0)+u_1(c_1),
+\]
+就称效用函数具有\textbf{时间可加性}（time additive），也称\textbf{时间分离性}（time separable）。在矩形消费域上，若 $u$ 二阶连续可微，时间可加性等价于 $\partial_{01}u=0$。
 \end{tcolorbox}
 
 \begin{solution}[label-content={证明},blank-type=none]
-\textbf{（可加形式 $\Rightarrow$ 交叉偏导为零）}未来消费的边际效用是 $\partial_1u(c_0,c_1)=u_1'(c_1)$。它只随 $c_1$ 变化，再对 $c_0$ 求导就得到 $\partial_{01}u=0$。
+若 $u(c_0,c_1)=u_0(c_0)+u_1(c_1)$，则未来消费的边际效用 $u_1'(c_1)$ 与 $c_0$ 无关，故 $\partial_{01}u=0$。
 
-\textbf{（交叉偏导为零 $\Rightarrow$ 可加形式）}二阶连续可微保证两种求导顺序给出同一交叉偏导。因此 $\partial_{01}u=0$ 也意味着 $\partial_0u(c_0,c_1)$ 不随 $c_1$ 变化，记为 $f(c_0)$。在当期消费区间内取一个固定点 $a$，沿当期消费从 $a$ 积分到 $c_0$，得到
+反过来，若 $\partial_{01}u=0$，则未来消费的边际效用只取决于 $c_1$，记为 $f(c_1)$。在未来消费区间内固定一个基准消费量 $a$。将未来消费从 $a$ 调整到 $c_1$ 所带来的效用变化与当前消费无关，因而
 \[
- u(c_0,c_1)=\underbrace{\int_a^{c_0} f(t)\,\mathrm dt}_{u_0(c_0)}
-            +\underbrace{u(a,c_1)}_{u_1(c_1)}.
+ u(c_0,c_1)=\underbrace{u(c_0,a)}_{u_0(c_0)}
+ +\underbrace{\int_a^{c_1} f(t)\,\mathrm dt}_{u_1(c_1)}.
 \]
 \end{solution}
 
-固定点 $a$ 把 $u(c_0,c_1)$ 分成两部分：从 $a$ 移到 $c_0$ 带来的效用增量只依赖当期消费，基准效用 $u(a,c_1)$ 只依赖未来消费。这个分解让各期的边际效用可以分别计算。交叉偏导判据针对所采用的路径效用表示。例如，$u(c_0,c_1)=c_0+c_1$ 的交叉偏导为零；对整条路径的效用取严格递增变换 $e^u$ 后，路径排序相同，但交叉偏导为 $e^{c_0+c_1}$。后文推导\WJEqRef{eq:wj-six-sdf}{随机折现因子~}时，就会用到当期与未来状态的边际效用之比。若跨期消费形成习惯，多期决策还需要记录过去的消费所形成的习惯水平。用动态规划求解时，这一水平可以作为额外的状态变量，随消费决策一起更新。
+% 教师 PPT 第 15 页：时间不可加对动态规划和资产定价的影响。
+时间可加性怎样简化消费决策？今天少消费一单位，消费者要权衡今天损失的效用和未来增加的效用。时间可加时，今天的边际效用 $u_0'(c_0)$ 只取决于今天的消费。若消费会形成习惯，今天多消费还可能提高明天的习惯水平，改变明天从同样消费中获得的效用。此时，求解多期消费问题往往还要逐期记录习惯水平。相应地，联系两期边际效用的欧拉方程和用于资产定价的随机折现因子也会更复杂，两期模型中折现因子的推导见\WJLink{sec:wj-six-pricing}{本章附录}。
 
+将时间可加的路径效用代入\WJEqRef{eq:wj-six-2}{式~}。由于当期效用 $u_0(c_0)$ 在各状态下相同，且 $\sum_{\omega=1}^{\Omega}p_\omega=1$，可得
+\begin{equation}
+ U(c)=u_0(c_0)+\sum_{\omega=1}^{\Omega}p_\omega u_1(c_{1\omega}).
+ \label{eq:wj-six-3}
+\end{equation}
 
-\subsubsection{共同单期效用与时间偏好系数}
 % 共同单期效用与时间偏好系数见教材印刷第 93 页、PPT 第 16 页。
-\WJEqRef{eq:wj-six-3}{式~} 允许两期使用不同的单期效用函数。若进一步假定两期共用一个函数 $u$，未来效用再乘以正的时间权重 $\rho$，即 $u_0=u$、$u_1=\rho u$，则路径效用为
+\WJEqRef{eq:wj-six-3}{式~} 允许两期用不同的函数 $u_0$ 和 $u_1$ 评价消费。如果要单独考察消费日期的影响，可以进一步假定，对于任意消费量 $x$，都有 $u_1(x)=\rho u_0(x)$，其中 $\rho>0$ 与消费量无关。把两期共用的单期效用函数 $u_0$ 简记为 $u$，就有
 \[
- u_0(c_0)+u_1(c_1)=u(c_0)+\rho u(c_1),\qquad \rho>0.
+ u_0(c_0)+u_1(c_1)=u(c_0)+\rho u(c_1).
 \]
 
-将 $u_0(c_0)=u(c_0)$ 和 $u_1(c_{1\omega})=\rho u(c_{1\omega})$ 代入\WJEqRef{eq:wj-six-3}{式~}。各状态的时间权重相同，因而可以将 $\rho$ 提到求和号外。
-\begin{tcolorbox}[knowledge,title=时间可加的标准形式]
+$\rho$ 称为\textbf{时间偏好系数}（time preference coefficient）。设 $x>y$，且 $u$ 严格递增。把较多的消费安排在今天或明天，两条消费路径的效用之差为
+\[
+ \bigl[u(x)+\rho u(y)\bigr]-\bigl[u(y)+\rho u(x)\bigr]
+ =(1-\rho)\bigl[u(x)-u(y)\bigr].
+\]
+
+当 $\rho=1$ 时，交换两期的消费量不影响效用。当 $0<\rho<1$ 时，消费者更愿意把较多的消费安排在今天。同样的效用增量推迟一期，对总效用的贡献就只有原来的 $\rho$ 倍，减少的比例为 $1-\rho$，因此 $\rho$ 也称为\textbf{时间折现系数}（time-discount coefficient）。若 $\rho>1$，消费者则更愿意把较多的消费留到明天。
+
+\begin{tcolorbox}[knowledge]
+两期共用同一个单期效用函数 $u$，且未来各状态的时间权重均为 $\rho$ 时，\WJEqRef{eq:wj-six-3}{式~} 可写为
 \begin{equation}
  U(c)=\underbrace{u(c_0)}_{\text{当期效用}}
      +\rho\underbrace{\sum_{\omega=1}^{\Omega}p_\omega u(c_{1\omega})}_{\text{未来单期效用的期望}}.
  \label{eq:wj-six-4}
 \end{equation}
-$\rho$ 是\textbf{时间偏好系数}或时间折扣系数。$\rho=1$ 时，两期的效用权重相同。$0<\rho<1$ 时，同样的单期效用增量推迟一期实现，对总效用的贡献只有当期的 $\rho$ 倍。
 \end{tcolorbox}
 % 按教材勘误 2021：原式 (6.4) 首项 u_0(c_0) 改为 u(c_0)，与 u_1=rho u 的假设一致。
 
-状态概率 $p_\omega$、时间权重 $\rho$ 与单期效用 $u$ 分别刻画事件发生的机会、消费时点与消费本身的评价。
+\WJEqRef{eq:wj-six-4}{式~} 把影响消费计划评价的三个因素分开了。概率 $p_\omega$ 描述未来各状态发生的可能性，$\rho$ 反映消费者对不同日期消费的相对重视程度，$u$ 则说明每一期消费本身带来多少效用。
 
-\subsection{总效用的序数性与单期效用的基数性}\label{sec:wj-six-cardinal}
 % 教材印刷第 93—94 页及 PPT 第 17—18 页从变换总效用与变换单期效用的差别解释序数性与基数性。
-\begin{tcolorbox}[knowledge,title=总效用与单期效用的变换范围]
-\textbf{总效用 $U$ 的序数性}\quad 总效用 $U(c)$ 是给整个消费计划 $c$ 的评分。作为\WJLink{def:wj-two-4}{偏好表示}，它的作用是给计划排序。若 $U(A)>U(B)$，对已经算出的总效用施加任意严格递增变换 $g$，仍有 $g(U(A))>g(U(B))$，所以选择保持原样。
-
-\textbf{单期效用 $u$ 的基数性}\quad 单期效用 $u(x)$ 是对某一期消费量 $x$ 的评价。在\WJEqRef{eq:wj-six-4}{式~} 中，先用 $u$ 给各个消费结果评分，再按概率和时间权重加总。不同结果之间的效用差会进入加权比较，效用差之间的相对大小会影响排序。若先用 $g$ 变换每个 $u(x)$ 再加总，即使单个消费结果的排序相同，计划的排序也可能改变。
-\end{tcolorbox}
+\phantomsection\label{sec:wj-six-cardinal}
+总效用 $U$ 和单期效用 $u$ 通常都简称为效用函数，但对它们作同一种变换，结果可能很不一样。第二讲讲过，作为\WJLink{def:wj-two-4}{偏好表示}，总效用 $U$ 具有\textbf{序数性}。若 $U(A)>U(B)$，对任意严格递增函数 $g$，都有 $g(U(A))>g(U(B))$。如果先把各期的 $u$ 换成 $g(u)$，再按概率和时间权重加总，两个计划的排序还会保持不变吗？
 
 % 教材例 6.3，印刷第 93—94 页；PPT 第 17 页引入同一例。
 \begin{tcolorbox}[example]
@@ -311,9 +314,11 @@ $\rho$ 是\textbf{时间偏好系数}或时间折扣系数。$\rho=1$ 时，两�
  V(B)=1+\tfrac12(\sqrt{3}+\sqrt{0})=1+\tfrac{\sqrt{3}}{2}<2.
 \]
 
-这时 $A\succ B$。平方根变换保留了对确定消费量 $0,1,3$ 的排序，却把从 $1$ 增至 $3$ 的效用增量从 $2$ 缩小到 $\sqrt{3}-1$，而从 $0$ 增至 $1$ 的增量仍为 $1$。两种状态权重相同，所以 $B$ 在好状态的效用增益变得小于它在坏状态的效用损失。
+这时 $A\succ B$。取平方根后，从 $1$ 增至 $3$ 的效用增量由 $2$ 降为 $\sqrt{3}-1<1$，从 $1$ 降至 $0$ 的效用损失仍为 $1$。
 \end{solution}
 \end{tcolorbox}
+
+在\WJRef{ex:wj-six-3}{例~}中，从计划 $A$ 换到计划 $B$，一个状态下的消费从 $1$ 增至 $3$，另一个状态下从 $1$ 降至 $0$。这两个状态等可能，选择哪个计划取决于 $u(3)-u(1)$ 能否抵偿 $u(1)-u(0)$。可见，除了消费量的排序，\textbf{效用差的相对大小}也会影响选择。这就是期望效用理论中单期效用 $u$ 的\textbf{基数性}（cardinal）。
 
 % 来源：PPT 第 18 页。
 \begin{tcolorbox}[example,title=课堂例题：相同期望财富的两个选择]
@@ -330,9 +335,7 @@ $C$ 确定得到 $1.5$；$D$ 以相同概率得到 $1$ 或 $2$。分别用线性
 \end{solution}
 \end{tcolorbox}
 
-\begin{tcolorbox}[knowledge,title=正仿射变换与基数性]
-在通常的非退化彩票域上，表示同一彩票偏好的伯努利效用相差一个\textbf{正仿射变换} $v=au+b$（$a>0$）。其中 $b$ 移动效用的零点，$a$ 把所有效用差按同一比例缩放，因此效用差之间的比值保持原样。这就是单期效用的基数性在数值尺度上的含义。对\WJEqRef{eq:wj-six-4}{式~} 的两期单期效用采用同一个正仿射变换，也保持计划的排序。
-\end{tcolorbox}
+那么，单期效用可以怎样变换？在通常的非退化彩票域上，表示同一彩票偏好的伯努利效用只相差一个\textbf{正仿射变换} $v=au+b$（$a>0$）。加上 $b$ 改变效用的零点，乘以 $a$ 则使所有效用差按同一比例缩放，效用差之间的比值保持不变。下面验证，在\WJEqRef{eq:wj-six-4}{式~} 中对两期的单期效用作同一个正仿射变换，消费计划的排序保持不变。
 
 \begin{solution}[label-content={证明},blank-type=none]
 对\WJEqRef{eq:wj-six-4}{式~} 的两期单期效用采用同一变换 $v=au+b$，代入得到
@@ -348,10 +351,540 @@ $C$ 确定得到 $1.5$；$D$ 以相同概率得到 $1$ 或 $2$。分别用线性
 因为 $a>0$，而且所有计划都加上同一个常数 $b\cdot(1+\rho)$，所以排序保持原样。
 \end{solution}
 
-此处的效用尺度是个人内部的评价尺度。为什么表示同一彩票偏好的两套伯努利效用只能相差正仿射变换？\WJRef{sec:wj-six-lottery}{第~}[~节（彩票混合独立性）]用二点彩票的无差异概率解释这一点。
+此处的效用尺度是个人内部的评价尺度。为什么表示同一彩票偏好的两个伯努利效用函数 $u$ 和 $v$ 只能相差一个正仿射变换？\WJLink{sec:wj-six-affine}{本章附录}用二点彩票的无差异概率解释这一点。
+
+\section{期望效用函数的拓展}\label{sec:wj-six-extensions}
+\WJEqRef{eq:wj-six-4}{式~} 用同一个单期效用函数评价各期、各状态的消费。这样的简化排除了哪些行为？例如，消费习惯会使今天的消费影响明天的边际效用，打破时间可加性。同样的消费在不同状态下也可能带来不同的效用，因而需要放宽状态独立假设。下面从这些情形出发，考察怎样拓展偏好模型，以及行为金融学如何解释实际选择与基准模型预测之间的差异。
+% 来源：教材印刷第 94 页，补回偏好拓展与行为金融学的联系。
+
+\subsection{习惯}
+\begin{tcolorbox}[knowledge]
+\textbf{习惯}（habit formation）使今天的消费成为明天评价生活水平的参照。同样一笔未来消费，如果过去习惯了较高的生活水平，可能就觉得不够。在这个两期模型中，$0$ 期消费 $c_0$ 形成习惯基准 $hc_0$，$h$ 衡量过去消费对基准的影响。第 $1$ 期按实际消费与这一基准的差 $c_1-hc_0$ 评价。
+\[
+ U(c_0,c_1)=u(c_0)+\rho u(c_1-hc_0),\qquad h\ge0.
+\]
+\end{tcolorbox}
+
+% 教材第 95 页和 PPT 第 19 页。教材容许以人均消费为社会参照，讲义沿用人均量，k 为无量纲比较系数。
+
+当 $h=0$ 时，两期消费可以分别评价。当 $h>0$ 时，今天多消费一单位，明天的习惯基准就提高 $h$ 个单位。若 $u$ 严格凹，给定明天的消费量，今天消费越多，明天再多消费一单位的边际效用就越高。这就打破了时间可加性。
+
+有不确定性时，上式给出每条消费路径的效用，按状态概率加权得到总效用。对数习惯效用要求 $c_0>0$、$c_1-hc_0>0$。特别地，$h=1$ 时，习惯基准就是当期消费，因而要求 $c_1>c_0$。未来消费从上方接近当期水平时，$\ln(c_1-c_0)$ 趋于 $-\infty$。因此，消费者在提高当前消费水平时，会顾虑未来能否维持这一水平。
+
+\subsection{攀比}
+\begin{tcolorbox}[knowledge]
+\textbf{攀比}（catching up with the Joneses）指个人用同一期他人的消费水平来衡量自己的消费。例如，自己的消费保持原样，周围人的消费普遍提高时，原来的消费可能显得不够。用第 $t$ 期人均消费 $C_t$ 来刻画他人的消费水平，$k$ 衡量个人对这个社会参照的重视程度。各期按差额 $c_t-kC_t$ 评价。
+\[
+ U(c_0,c_1)=u(c_0-kC_0)+\rho u(c_1-kC_1),\qquad 0\le k<1.
+\]
+\end{tcolorbox}
+
+例如，某人本期消费 $100$，上期消费 $80$，本期周围人的平均消费为 $120$。取 $h=k=0.5$，两种模型对同一笔消费采用的参照不同。
+\begin{center}
+\begin{tabular}{cccc}
+\hline
+模型 & 参照对象 & 参照水平 & 进入效用函数的消费量\\
+\hline
+习惯 & 自己上期的消费 & $0.5\times80=40$ & $100-40=60$\\
+攀比 & 同期人均消费 & $0.5\times120=60$ & $100-60=40$\\
+\hline
+\end{tabular}
+\end{center}
+
+类似的参照机制也可用来提出投资行为的解释。若投资者把过去的高收益当作评价当前表现的基准，可能更愿意追逐近期表现好的资产。若投资者把他人的收益或持仓当作参照，也可能更愿意跟随同伴的选择。要得到追涨或跟随交易的具体预测，还需要说明收益预期、参照点与交易决策之间的关系。
+
+如果人均消费随经济状态变化，即使个人的消费量相同，扣除社会参照后的消费量也会随状态变化。这样，攀比就可以表现为状态依赖。两种模型的边际效用计算见\WJLink{sec:wj-six-habit-extra}{本章附录}。
+
+\subsection{状态依赖}
+\begin{tcolorbox}[knowledge,title=状态依赖的效用]
+\textbf{状态依赖}（state dependence）指即使个人的消费路径相同，所处的状态也可能改变他对这条路径的评价，所以用带状态下标的函数 $u_\omega$ 表示路径效用。例如，个人的消费水平相同，但在经济景气和不景气时，再多一单位消费带来的边际效用可能不同。
+\end{tcolorbox}
+
+沿用\WJEqRef{eq:wj-six-4}{式~} 的时间权重 $\rho$，允许未来单期效用 $u_{1\omega}$ 随状态变化。消费计划的效用为
+\[
+ U(c)=u_0(c_0)+\rho\sum_\omega p_\omega u_{1\omega}(c_{1\omega}).
+\]
+
+例如，比较景气与不景气两种状态。若两者的消费量、状态概率和状态价格分别相同，而景气时消费的边际效用更高，将少量预算从不景气状态转向景气状态就能提高总效用。最终的配置由各状态的边际效用、概率、价格和预算共同决定。
+
+% 景气状态的配置动机见教材第 95 页和 PPT 第 20 页；教材第 95 页另给出乐观概率的解释。
+
+假设景气与不景气两种状态等可能，景气时同一消费量的效用为 $2u(c)$，不景气时为 $u(c)$。用 $c_a,c_b$ 分别表示这两种状态下的消费，则未来效用的期望为
+\[
+ \tfrac12\cdot 2u(c_a)+\tfrac12u(c_b)
+ =\tfrac32\left[\tfrac23u(c_a)+\tfrac13u(c_b)\right].
+\]
+
+固定当前消费后，右端括号外的正系数不影响排序。此时，消费者的选择看起来就像把景气的概率从 $1/2$ 高估到 $2/3$。仅凭这些选择，很难区分他是更看重景气时的消费，还是对经济前景过于乐观。一般情形和状态价格的推导见\WJLink{sec:wj-six-state-extra}{本章附录}。
+
+% 折点效用见教材印刷第 95 页及第 6 章 PPT 第 20 页。
+% 公平赌博与风险溢价见教材印刷第 102、107 页及第 7 章 PPT 第 28—30 页；第 107 页的溢价公式以 2021 年勘误为准。
+\subsection{一阶风险厌恶}
+第三讲用边际效用写出消费选择的一阶条件，这一步用到了效用函数的可微性。这里考虑一种连续但有折点的效用函数。例如，消费低于维持基本生活所需的水平时，多一单位消费可以补足基本开支，带来的效用可能比达到这个水平后更大（对应的斜率更高）。
+
+\begin{tcolorbox}[knowledge,title=参考点处的折点]
+用 $\bar c$ 作为判断消费增加或减少的基准，称为\textbf{参考点}。把各消费水平的效用都减去同一个常数，偏好排序保持不变，因此可以选参考点作为效用的零点，令 $u(\bar c)=0$。再假定参考点两侧的边际效用各为常数，得到
+\[
+ u(c)=\begin{cases}
+ a_+\cdot(c-\bar c),&c\ge\bar c,\\
+ a_-\cdot(c-\bar c),&c<\bar c,
+ \end{cases}
+ \qquad a_->a_+>0.
+\]
+
+两段直线在 $(\bar c,0)$ 相接。由于左侧斜率 $a_-$ 大于右侧斜率 $a_+$，$u$ 在 $\bar c$ 处不可微。
+\end{tcolorbox}
+
+设随机消费 $\tilde c$ 以相同的概率取 $\bar c+\varepsilon$ 和 $\bar c-\varepsilon$，其中 $\varepsilon>0$。等量增减在平均消费中恰好抵消，但效用的变化分别由折点两侧的斜率决定。多消费 $\varepsilon$ 增加的效用为 $a_+\varepsilon$，少消费 $\varepsilon$ 损失的效用为 $a_-\varepsilon$。因此
+\[
+ \mathrm E[u(\tilde c)]
+ =\tfrac12u(\bar c+\varepsilon)+\tfrac12u(\bar c-\varepsilon)
+ =-\tfrac12(a_--a_+)\varepsilon<0=u(\bar c).
+\]
+
+两个消费结果跨越折点，因而两点 Jensen 不等式严格成立，参与者更愿意确定地消费 $\bar c$。要衡量他愿意放弃多少消费来消除风险，先求这项随机消费的\textbf{确定性等值}（certainty equivalent），即满足 $u(CE)=\mathrm E[u(\tilde c)]$ 的确定消费量。由于期望效用低于 $u(\bar c)$，而 $u$ 严格递增，$CE$ 必在折点左侧。从 $\bar c$ 降到 $CE$ 的效用损失为
+\[
+ u(\bar c)-u(CE)=a_-\cdot(\bar c-CE)=\tfrac12(a_--a_+)\varepsilon.
+\]
+
+从 $\bar c$ 往下，每少消费一单位，效用下降 $a_-$。将效用损失除以 $a_-$，便得到为消除风险最多愿意放弃的消费量，即\textbf{风险溢价}
+\[
+ \pi(\varepsilon)=\bar c-CE=\frac{a_--a_+}{2a_-}\varepsilon.
+\]
 
 
-\subsection{期望效用与状态价格、随机折现因子的联系}
+\WJRef{fig:wj-six-kink-ce}{图~} 中，弦的两端对应两种消费结果。两种结果等概率，因而弦的中点横坐标为平均消费 $\bar c$，纵坐标为期望效用。过中点作水平线，与效用曲线交于 $c=CE$ 处。图上 $CE$ 到 $\bar c$ 的水平距离就是风险溢价。
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\WJFigureStart{fig:wj-six-kink-ce}%
+\centering
+\WJInputFigure{06_一阶风险厌恶与确定性等值}
+\WJFigureCaption{折点效用下的确定性等值与风险溢价（示例取 $a_-=2,\ a_+=1$）}
+\end{minipage}
+\end{center}
+
+取 $\bar c=100$、$a_-=2$、$a_+=1$。若消费等概率取 $96$ 或 $104$，期望效用为 $(-8+4)/2=-2$，相当于确定地消费 $99$。\WJRef{fig:wj-six-kink-two-risks}{图~} 的子图（b）把消费结果收窄到 $98$ 和 $102$。平均消费仍是 $100$，期望效用升至 $-1$，确定性等值升至 $99.5$。波动幅度从 $4$ 减到 $2$，风险溢价也从 $1$ 减到 $0.5$。
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\WJFigureStart{fig:wj-six-kink-two-risks}%
+\centering
+\WJInputFigure{06_两种风险幅度的比较}
+\WJFigureCaption{跨越折点与同侧波动的风险溢价}
+\end{minipage}
+\end{center}
+
+
+只要以折点为中心，波动再小，两个消费结果也分居斜率不同的两侧。将风险溢价等式两边同除以 $\varepsilon$，得到
+\[
+ \frac{\pi(\varepsilon)}{\varepsilon}
+ =\frac{a_--a_+}{2a_-}>0.
+\]
+
+\WJRef{fig:wj-six-kink-two-risks}{图~} 的前两幅子图取 $a_-=2$、$a_+=1$，红色区间与蓝色区间的长度之比均为 $1/4$。以波动幅度 $\varepsilon$ 为横轴、风险溢价 $\pi(\varepsilon)$ 为纵轴，子图（b）和（a）分别对应\WJRef{fig:wj-six-premium-slope}{图~} 中的点 $(2,0.5)$ 和 $(4,1)$。
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\WJFigureStart{fig:wj-six-premium-slope}%
+\centering
+\WJInputFigure{06_风险溢价与波动幅度}
+\WJFigureCaption{以折点为中心时，风险溢价与波动幅度成正比}
+\end{minipage}
+\end{center}
+
+沿直线从左下方的点移到右上方的点，波动幅度增加 $2$，风险溢价增加 $0.5$。直线的斜率为 $\Delta\pi/\Delta\varepsilon=1/4$。由于直线经过原点，这一斜率也等于 $\pi(\varepsilon)/\varepsilon$。即使波动幅度很小，风险溢价仍与它成正比，这就是本例中的\textbf{一阶风险厌恶}。
+
+若两个消费结果都在折点的同一侧，效用函数在两者之间的斜率恒定，两点 Jensen 不等式取等号。\WJRef{fig:wj-six-kink-two-risks}{图~} 的子图（c）中，等概率消费 $96$ 或 $98$，平均消费为 $97$。以 $97$ 为基准，少消费 $1$ 损失的效用和多消费 $1$ 增加的效用都是 $2$，取平均后正好抵消。因此，确定性等值为 $97$，风险溢价为零。
+
+光滑效用下，等量增减带来的效用变化在一阶上恰好抵消。为什么折点处没有这种抵消？\WJLink{sec:wj-six-smooth-extra}{本章附录}用图形和泰勒展开比较这两种情形。
+
+\subsection{不确定性厌恶}
+在概率已知时，人们可能不喜欢消费结果的波动。如果连概率也无法确定，人们还可能偏好概率明确的方案。这种对概率不明确的回避称为\textbf{不确定性厌恶}（uncertainty aversion），也称为\textbf{模糊性厌恶}。
+
+\begin{tcolorbox}[knowledge,title=风险与模糊性]
+\textbf{风险}\quad 结果尚未确定，但各结果的概率已知。给定概率分布后，可以用期望效用比较不同的选择。
+
+\textbf{模糊性}\quad 可能的结果已知，但现有信息不足以确定各结果的概率。
+\end{tcolorbox}
+
+% 两袋抽球例据 Ellsberg (1961), pp. 650--652。教材印刷第 96 页与教师 PPT 第 25 页讨论独立性问题。
+
+以两袋抽球为例。\WJRef{fig:wj-six-ellsberg-bags}{图~} 中，袋 A 有 50 个红球和 50 个黑球，袋 B 也有 100 个球，只知道每个球非红即黑。选定一袋后，从中随机抽一个球。两袋中奖的奖金相同，未中奖都得零。在抽球前分别回答两个问题。如果抽中红球才中奖，你会选哪一袋？如果抽中黑球才中奖，你又会选哪一袋？
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\WJFigureStart{fig:wj-six-ellsberg-bags}%
+\centering
+\WJInputFigure{06_两袋抽球}
+\WJFigureCaption{两袋抽球}
+\end{minipage}
+\end{center}
+
+如果两次都严格偏好袋 A，这种选择体现了\textbf{模糊性厌恶}。设决策者用同一个效用函数评价奖金，给定金额的效用与球的颜色和袋子无关。再设袋 B 抽到红球的主观概率为 $p$，则黑球的概率为 $1-p$。设中奖奖金为 $M>0$。红球中奖时，选袋 A 相对选袋 B 的效用差为 $(\tfrac12-p)[u(M)-u(0)]$。黑球中奖时，只需将 $p$ 换成 $1-p$。因为中奖的效用增量为正，效用差的符号由中奖概率之差决定。因此，红球中奖时严格偏好 A 要求 $p<\tfrac12$，黑球中奖时严格偏好 A 则要求 $1-p<\tfrac12$。两式相加会得到 $1<1$，所以一组主观概率无法同时解释这两次选择。
+
+上述拓展说明了基准模型对偏好的限制。后续分析资源配置和市场均衡时，除非特别说明，我们仍以\WJEqRef{eq:wj-six-3}{式~}或\WJEqRef{eq:wj-six-4}{式~}为出发点。
+
+\section{不确定下理性决策}\label{sec:wj-six-paradoxes}
+下面回到概率已知的彩票。圣彼得堡悖论说明，单看期望奖金很难解释人们愿意支付的价格。阿莱斯悖论进一步提出，即使用期望效用来评价彩票，能否解释人们的实际选择？
+
+\subsection{圣彼得堡悖论}
+
+% 来源：PPT 第 21—24 页。用几元的出价说明付费意愿与期望奖金的反差。
+有一种彩票，连续掷一枚公平硬币，首次出现正面时领取奖金。第一次就掷出正面，奖金为 1 元，此后每晚一次出现，奖金就翻一倍。按期望奖金给这张彩票定价，下面的计算会得到无穷大。可如果请你先交钱才能玩，你可能只愿意出两三元。为什么期望奖金无穷大，付费意愿却很有限？这就是\textbf{圣彼得堡悖论}。
+
+伯努利的思路是先用效用函数评价每种可能的最终财富，再按概率对效用取平均。要把这个期望效用换算成一个确定的金额，可以用前面介绍的确定性等值。
+
+\hypertarget{wj-six-certainty-equivalent}{}
+\begin{tcolorbox}[knowledge,title=确定性等值]
+如果决策者在确定获得金额 $CE$ 和接受随机财富 $X$ 之间无差异，就称 $CE$ 为 $X$ 的确定性等值。用期望效用表示，得到
+\[
+ u(CE)=\mathrm E[u(X)],\qquad CE=u^{-1}\!\bigl(\mathrm E[u(X)]\bigr).
+\]
+
+这里 $u$ 严格递增，且期望效用有限并属于 $u$ 的值域，因此 $CE$ 唯一。
+\end{tcolorbox}
+
+% 来源：PPT 第 21—24 页；金额表、级数、两种效用均已核对图片。
+\begin{tcolorbox}[example,title=课堂例题：圣彼得堡彩票]
+\begin{question}
+不断掷一枚公平硬币，直到首次正面出现。若首次正面在第 $i$ 次，奖金为 $X_i=2^{i-1}$，概率为 $2^{-i}$。求期望奖金；将奖金视为最终财富，分别用对数和平方根效用计算期望效用与确定性等值。
+\[
+\begin{array}{c|cccccc}
+ \text{路径}&H&TH&TTH&TTTH&TTTTH&\cdots\\\hline
+ \text{概率}&1/2&1/4&1/8&1/16&1/32&\cdots\\
+ \text{奖金}&1&2&4&8&16&\cdots
+\end{array}
+\]
+\end{question}
+\begin{solution}[blank-type=manual,blank-vsep=6\baselineskip]
+首次正面每推迟一次，奖金翻倍，概率减半。因此，每一项对期望奖金的贡献都是 $1/2$ 元，加总得到
+\[
+ \mathrm E[X]=\sum_{i\ge1}2^{-i}2^{i-1}=\tfrac12\sum_{i\ge1}1=\infty.
+\]
+
+下面分别用两种效用函数计算这张彩票的确定性等值。由几何级数及其导数，
+\[
+ \sum_{i=0}^{\infty}x^i=\frac1{1-x},\qquad
+ \sum_{i=1}^{\infty}ix^{i-1}=\frac1{(1-x)^2},\quad |x|<1.
+\]
+
+取 $x=1/2$，得 $\sum_{i\ge1}i2^{-i}=2$、$\sum_{i\ge1}2^{-i}=1$。
+
+对 $u(x)=\ln x$，
+\[
+ \mathrm E[\ln X]
+ =\ln 2\left(\sum_{i\ge1}i2^{-i}-\sum_{i\ge1}2^{-i}\right)
+ =\ln 2\,(2-1)=\ln 2,
+ \qquad CE_{\ln}=\exp(\ln 2)=2.
+\]
+
+对 $u(x)=\sqrt x$，
+\[
+ \mathrm E[\sqrt X]=\frac12\sum_{j=0}^{\infty}(1/\sqrt2)^j
+ =1+\frac1{\sqrt2},\qquad
+ CE_{\sqrt{\cdot}}=\left(1+\frac1{\sqrt2}\right)^2
+ =\frac32+\sqrt2\approx2.914214.
+\]
+
+同一张彩票在这两种效用下，分别相当于确定获得 2 元和约 2.91 元。虽然奖金随等待次数翻倍，对数和平方根效用增长得更慢，按概率加权后，两组效用的总和都有限。
+\end{solution}
+\end{tcolorbox}
+
+奖金的确定性等值与最高愿付入场费是两个不同的问题。若已有财富 $w$，参加游戏要付 $f$，就应当比较参加后的 $\mathrm E[u(w-f+X)]$ 与放弃时的 $u(w)$。具体计算及期望效用的收敛条件见\WJLink{sec:wj-six-fee}{本章附录}。
+
+% 来源：PPT 第 24 页。章末列出《博弈论与经济行为》的 1947 年版。
+伯努利用期望效用解释了为何可能只愿为圣彼得堡彩票支付有限的金额。1944 年，冯·诺依曼和摩根斯坦在《博弈论与经济行为》中进一步问，彩票偏好满足哪些条件时，才能用期望效用来表示？下面的彩票混合独立性就是其中一个条件。
+
+\subsection{彩票混合独立性}\label{sec:wj-six-lottery}
+这里比较的是彩票分布的混合。\WJRef{axiom:wj-six-independence}{公理~}[（状态间独立性）]比较固定状态概率下的共同后果替换；\WJEqRef{eq:wj-six-2}{式~}[（状态独立的期望效用）]则说明同一消费路径在各状态用同一个效用函数评价。
+
+\textbf{简单彩票}只有有限个可能结果，每个结果有给定的概率。设 $L,M,N$ 为三张简单彩票。$\alpha L+(1-\alpha)N$ 表示先以概率 $\alpha$ 选择 $L$，否则选择 $N$，再依所选彩票实现后果。混合后的可能结果仍然有限，因此全体简单彩票对这一混合操作封闭，构成混合集。
+\begin{tcolorbox}[knowledge,title=彩票混合独立性]
+比较彩票 $L$ 和 $M$。若把它们分别与同一张彩票 $N$ 混合，且两边选中 $N$ 的概率都为 $1-\alpha$，那么混合前后的排序应当相同。对任意 $0<\alpha<1$，
+\begin{equation*}
+ L\succeq M\quad\Longleftrightarrow\quad
+ \alpha L+(1-\alpha)N\succeq\alpha M+(1-\alpha)N.
+ \tag{6.III}\label{eq:wj-six-mixture}
+\end{equation*}
+\end{tcolorbox}
+期望效用表示满足混合独立性。
+
+\begin{solution}[label-content={证明},blank-type=none]
+若 $V(L)=\sum_i p_i u(x_i)$，则混合后两彩票的效用差为
+\[
+ V\bigl(\alpha L+(1-\alpha)N\bigr)
+ -V\bigl(\alpha M+(1-\alpha)N\bigr)
+ =\alpha[V(L)-V(M)].
+\]
+
+$\alpha>0$，所以差值的符号保持不变，证明了\WJEqRef{eq:wj-six-mixture}{彩票混合独立性~} 的双向关系。
+\end{solution}
+
+\textbf{混合连续性}要求，若 $L\succ M\succ N$，则存在 $0<\alpha<1$，使 $\alpha L+(1-\alpha)N\sim M$。逐步提高选中较好彩票 $L$ 的概率时，可以找到一个比例，使这张混合彩票与排在中间的 $M$ 恰好无差异。
+\begin{tcolorbox}[knowledge,title=期望效用表示定理：彩票形式]
+在简单彩票构成的混合集上，偏好若满足完备性、传递性、混合连续性与混合独立性，就具有 \textbf{von Neumann--Morgenstern 期望效用表示} $V(L)=\sum_i p_i u(x_i)$。伯努利效用 $u$ 在正仿射变换下唯一。
+\end{tcolorbox}
+
+为什么表示同一彩票偏好的两个伯努利效用函数 $u$ 和 $v$ 必定满足 $v(x)=au(x)+b$，其中 $a>0$？证明见\WJLink{sec:wj-six-affine}{本章附录}。
+
+\subsection{阿莱斯悖论}\label{sec:wj-six-allais}
+\textbf{阿莱斯悖论}（Allais paradox）指的是，比较两种彩票时，即使只改变两者共同的那部分结果，人们的偏好排序也可能反转。这与\WJEqRef{eq:wj-six-mixture}{式~} 的混合独立性相矛盾。
+
+例如，有些人宁愿稳拿 $100$ 万美元，也不愿为了争取 $500$ 万美元的大奖而承担 $1\%$ 的落空风险。可一旦两种彩票都不再保证中奖，他们却宁愿选有 $10\%$ 机会赢得 $500$ 万美元的彩票，放弃有 $11\%$ 机会赢得 $100$ 万美元的彩票。
+
+% 来源：PPT 第 25—27 页；P_3/P_4 编号按第 26 页图片。
+\begin{tcolorbox}[example,title=课堂例题：两对抽奖的选择]
+\begin{question}
+奖金单位为万美元，四种彩票为
+\[
+\begin{array}{c|ccc}
+ &0&100&500\\\hline
+ P_1&0&1&0\\
+ P_2&0.01&0.89&0.10\\
+ P_3&0.90&0&0.10\\
+ P_4&0.89&0.11&0
+\end{array}
+\]
+
+若参与者选择 $P_1\succ P_2$，同时 $P_3\succ P_4$，能否用同一个期望效用函数解释？说明共同后果如何替换。
+\end{question}
+\begin{solution}[blank-type=manual,blank-vsep=6\baselineskip]
+第一对排序要求
+\[
+ u(100)>0.01u(0)+0.89u(100)+0.10u(500)
+ \quad\Longleftrightarrow\quad
+ 0.11u(100)>0.01u(0)+0.10u(500).
+\]
+
+第二对排序却要求 $0.01u(0)+0.10u(500)>0.11u(100)$，两者矛盾。
+
+两对彩票都在 $11\%$ 的分支上比较确定得到 $100$ 和一项条件彩票。记这项条件彩票为 $L^\ast=(1/11)\delta_0+(10/11)\delta_{500}$，其中 $\delta_x$ 表示确定得到 $x$。两对比较中，共同的 $89\%$ 分支分别得到 $100$ 和 $0$，因此可写为
+\[
+\begin{aligned}
+ P_1&=0.11\delta_{100}+\underbrace{0.89\delta_{100}}_{\text{共同的 }89\%\text{ 后果}},&
+ P_2&=0.11L^\ast+0.89\delta_{100},\\
+ P_4&=0.11\delta_{100}+0.89\delta_0,&
+ P_3&=0.11L^\ast+0.89\delta_0.
+\end{aligned}
+\]
+
+\begin{center}
+\WJInputFigure{06_阿莱斯彩票的共同分支}
+\end{center}
+
+把两彩票共同的 $89\%$“得到 $100$”换成“得到 $0$”，混合独立性要求 $P_4\succ P_3$。题给选择违反这一要求，称为\textbf{共同后果效应}，也体现对确定结果的特殊评价。
+\end{solution}
+\end{tcolorbox}
+
+% 来源：教师 PPT 第 27 页，对阿莱斯悖论的四种回应。
+\begin{tcolorbox}[knowledge,title=对阿莱斯悖论的回应]
+\begin{enumerate}
+ \item \textbf{将偏好反转视为非理性选择。}如果把混合独立性作为理性选择的标准，那么接受 $P_1\succ P_2$ 就应当接受 $P_4\succ P_3$。按这一标准，例中的两次选择彼此矛盾。
+ \item \textbf{考察接近 $0$ 或 $1$ 的概率。}从保证中奖变为有 $1\%$ 的可能落空，可能比中奖概率从 $11\%$ 降到 $10\%$ 更让人在意。如果两组中奖概率都远离 $0$ 和 $1$，偏好反转是否仍然常见？
+ \item \textbf{引入后悔心理。}如果选择 $P_2$ 却一无所获，参与者可能会想，自己原本可以稳拿 $100$ 万美元。预想到这种后悔，就可能使他更愿意选择 $P_1$。
+ \item \textbf{放宽独立性公理。}例如，在秩依效用模型中，决策者对累计概率作非线性加权。这样，即使两种彩票的共同分支发生相同的变化，其余结果的决策权重也可能随之改变。
+\end{enumerate}
+\end{tcolorbox}
+
+尽管阿莱斯悖论揭示了期望效用理论在解释实际选择时的局限，它仍是不确定条件下研究理性决策的主流理论。下面先用秩依效用重新比较这四种彩票，再用前景理论分析参考点如何影响人们对收益和损失的评价。
+
+\subsection{秩依效用}\label{sec:wj-six-behavior}
+% 教师 PPT 第 28 页。沿用第 26 页的编号，按上尾累计概率定义决策权重。
+从 $P_1$ 换到 $P_2$，中奖概率从 $100\%$ 降到 $99\%$。从 $P_4$ 换到 $P_3$，中奖概率从 $11\%$ 降到 $10\%$。两次都少了一个百分点的中奖机会，也都多了 $10\%$ 的机会赢得 $500$ 万美元。为什么有人在第一组中不愿冒险，在第二组中却愿意？对他来说，中奖概率从 $11\%$ 降到 $10\%$，远没有从稳拿奖金变成可能落空那么令人介意。
+
+设一张彩票有 $n$ 种可能的结果，第 $i$ 种结果对应的最终财富为 $x_i$，发生的概率为 $p_i$。期望效用理论直接用各结果的客观概率对效用加权，得到
+\[
+ V=\sum_{i=1}^n \underbrace{p_i}_{\text{客观概率}}\,u(x_i).
+\]
+
+\textbf{秩依效用}（rank-dependent utility）仍用 $u(x_i)$ 评价最终财富，但决策者赋予各结果的权重 $\pi_i$ 可能与其客观概率 $p_i$ 不同。此时，彩票的价值为
+\[
+ V=\sum_{i=1}^n \underbrace{\pi_i}_{\text{决策权重}}\,u(x_i).
+\]
+
+例如，一个人明知飞机失事的概率很低，在决定是否乘坐飞机时，仍可能给失事这一结果赋予远高于其客观概率的决策权重。
+
+回到阿莱斯彩票。记中奖的客观概率为 $p$，决策者赋予中奖这件事的权重为 $g(p)$。如果 $g$ 是非线性的，同样减少一个百分点的中奖概率，权重的降幅就可能不同。
+
+\WJRef{fig:wj-six-rdu-weights}{图~} 左边的虚线表示直接按概率加权，中奖概率每减少一个百分点，权重就减少 $0.01$。若取实线所示的 $g(p)=p^2$，曲线越靠近 $1$ 越陡。右图把两次权重的降幅画在同一尺度上，前者约为后者的 $9.48$ 倍。
+\begin{center}
+\begin{minipage}{\linewidth}
+\WJFigureStart{fig:wj-six-rdu-weights}%
+\centering
+\WJInputFigure{06_阿莱斯彩票与概率加权}
+\WJFigureCaption{阿莱斯彩票中，中奖概率同降一个百分点时的权重变化}
+\end{minipage}
+\end{center}
+
+一张彩票有多档奖金时，怎样把中奖的总权重分给各档奖金？以 $P_2$ 为例，按奖金从低到高排列，结果为 $0$、$100$、$500$ 万美元。结果在这一排序中的位置就叫作\textbf{秩}。其中，$100$ 万美元居中，获得这笔奖金的概率为 $0.89$。若把各档概率分别平方，三个权重之和只有 $0.01^2+0.89^2+0.10^2=0.8022$。
+
+秩依效用先给\textbf{累计概率}加权。至少得到 $100$ 万美元的概率为 $0.99$，其中已经包含得到 $500$ 万美元的 $0.10$。因此，从中奖的总权重中扣除最高奖的权重，剩下的才是恰好得到 $100$ 万美元的权重：
+\[
+ \pi_{100}=\underbrace{g(0.99)}_{\text{至少得到 }100}
+           -\underbrace{g(0.10)}_{\text{超过 }100}=0.9701.
+\]
+这也解释了为什么要看结果的秩。同样是 $0.89$ 的概率，如果 $100$ 万美元是最高奖，它的权重就是 $g(0.89)=0.7921$。
+
+\begin{tcolorbox}[knowledge,title=秩依效用与累计概率权重]
+将相同的结果合并后，按 $x_1<\cdots<x_n$ 排列，记 $p_i=P(X=x_i)$。设概率加权函数 $g:[0,1]\to[0,1]$ 单调递增，且 $g(0)=0$、$g(1)=1$。彩票的秩依效用及各结果的决策权重为
+\[
+ V=\sum_{i=1}^n\pi_i u(x_i),\qquad
+ \pi_i=g\!\left(P(X\ge x_i)\right)
+       -g\!\left(P(X>x_i)\right).
+\]
+
+其中 $P(X\ge x_i)=\sum_{j=i}^n p_j$，$P(X>x_i)=\sum_{j=i+1}^n p_j$。由于 $g$ 递增，$\pi_i\ge0$，且由相邻项相消得 $\sum_i\pi_i=g(1)-g(0)=1$。$g(p)=p$ 时，$\pi_i=p_i$，退回期望效用。
+\end{tcolorbox}
+
+这里选择 $g(p)=p^2$ 是为了说明失去确定性对选择的影响。$P_2$ 中一无所获的概率为 $1\%$，决策权重却为 $1-g(0.99)=1.99\%$。这个函数会降低最高奖的权重。若要同时提高小概率的最好和最坏结果的权重，可以采用\WJLink{sec:wj-six-tails}{本章附录}中的加权函数。
+
+% 补充算例：用 PPT 第 25—26 页的四种彩票演示第 28 页的秩依效用。
+\begin{tcolorbox}[example,title=课堂例题：用秩依效用比较阿莱斯彩票]
+\begin{question}
+沿用\WJRef{sec:wj-six-allais}{第~}[~节（阿莱斯悖论）]的四种彩票，取 $g(p)=p^2$，并设 $u(0)=0$、$u(100)=1$、$u(500)=2$。计算四种彩票的秩依效用，比较两组选择。
+\end{question}
+\begin{solution}[blank-type=manual,blank-vsep=5\baselineskip]
+先看 $P_2$。至少得到 $100$ 的概率为 $0.99$，超过 $100$ 的概率为 $0.10$，所以结果 $100$ 的决策权重为 $g(0.99)-g(0.10)$，结果 $500$ 的决策权重为 $g(0.10)$。按同一方法计算四种彩票，得到
+\[
+\begin{aligned}
+ V(P_1)&=1, &
+ V(P_2)&=[g(0.99)-g(0.10)]\cdot 1+g(0.10)\cdot 2=0.9901,\\
+ V(P_3)&=g(0.10)\cdot 2=0.0200, &
+ V(P_4)&=g(0.11)\cdot 1=0.0121.
+\end{aligned}
+\]
+
+两次换票都多了 $10\%$ 的机会把奖金从 $100$ 提高到 $500$，这部分带来的效用增益均为 $g(0.10)[u(500)-u(100)]=0.01$。第一次换票，失去确定中奖带来的效用损失为 $0.0199$，超过了这笔增益，所以 $P_1\succ P_2$。第二次换票，中奖机会减少带来的效用损失只有 $0.0021$，小于这笔增益，所以 $P_3\succ P_4$。同一个加权函数就能解释阿莱斯悖论中的两次选择。
+\end{solution}
+\end{tcolorbox}
+
+\subsection{前景理论}
+% 来源：教师 PPT 第 29—31 页，王江教材第 94—95 页（视野理论与一阶风险厌恶）。
+小张刚开了一个空账户，小李的账户里刚有了 $100$ 元。假如两人明天的账户余额都确定为 $50$ 元，小张会觉得自己赚了 $50$ 元，小李却会觉得自己亏了 $50$ 元。同样的余额，为什么会给两人带来相反的感受？
+
+期望效用和秩依效用都用 $u(x)$ 评价最终财富 $x$，两者对各结果赋予的权重可以不同。前景理论（prospect theory）进一步追问，决策者心里拿什么同 $x$ 比较？这个比较的基准称为\textbf{参考点}，可以是当前财富，也可以是原先预期达到的财富水平。
+
+\begin{tcolorbox}[knowledge,title=参考点、收益与损失]
+记参考点为 $r$，最终财富为 $x$。前景理论用价值函数 $v$ 评价相对于参考点的变化 $y=x-r$。当 $y>0$ 时是收益，当 $y<0$ 时是损失。一种常用的价值函数为
+\[
+ v(y)=\begin{cases}y^\alpha,&y\ge0,\\-\lambda(-y)^\alpha,&y<0,\end{cases}
+ \qquad 0<\alpha<1,\quad\lambda>1.
+\]
+若各结果 $x_i$ 的决策权重为 $\omega_i$，则这项前景的价值为
+\[
+ V=\sum_i\omega_i v(x_i-r).
+\]
+\end{tcolorbox}
+
+把三种理论放在一起看，可以分别比较每个结果的权重和价值函数的自变量。
+\begin{center}
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\hline
+\textbf{理论} & \textbf{评价形式} & \textbf{核心思想}\\
+\hline
+期望效用理论 & $V=\sum_i p_i u(x_i)$ & 按客观概率评价最终财富的效用\\
+秩依效用 & $V=\sum_i \pi_i u(x_i)$ & 决策权重可能不同于客观概率\\
+前景理论 & $V=\sum_i \omega_i v(x_i-r)$ & 相对于参考点评价收益和损失\\
+\hline
+\end{tabular*}
+\endgroup
+\end{center}
+
+\WJRef{fig:wj-prospect-value}{图~} 中，从参考点出发，增加 $1$ 元带来的价值为 $1$，损失 $1$ 元带来的价值为 $-2$。一般地，对任意 $d>0$，有 $|v(-d)|=\lambda v(d)>v(d)$。同额损失带来的痛苦超过同额收益带来的快乐，称为\textbf{损失厌恶}。前面讨论一阶风险厌恶时，折点左侧的斜率 $a_-$ 大于右侧的斜率 $a_+$，也体现了这种不对称性。
+
+\WJInputFigure{06_前景价值函数}
+
+再看曲线的形状。赚到第一个 $100$ 元，往往比从已赚 $1000$ 元增加到赚 $1100$ 元更令人高兴。类似地，第一次亏损 $100$ 元，往往比已经亏损 $1000$ 元后再亏 $100$ 元更令人痛心。这种\textbf{敏感性递减}表现为收益域的曲线是凹的，损失域的曲线是凸的。它怎样影响两人的选择？
+
+% 统一为最终余额，避免把新增收入与最终财富混用。参数及参考点 50 为讲义补充。
+\begin{tcolorbox}[example,title=课堂例题：小张和小李面对同一个赌局]
+\begin{question}
+小张以 $0$ 元为参考点，小李以 $100$ 元为参考点。两人都可以选择 $A$，明天的账户余额确定为 $50$ 元，或选择 $B$，掷一枚公平硬币，正面余额为 $100$ 元，反面余额为 $0$ 元。取 $\alpha=1/2$、$\lambda=2$，为单独考察参考点的作用，令决策权重等于客观概率 $\omega_i=p_i$。两人各会怎样选择？
+\end{question}
+\begin{solution}[blank-type=manual,blank-vsep=5\baselineskip]
+两个方案的期望余额都是 $50$ 元。小张选 $A$ 能稳赚 $50$ 元，选 $B$ 则有一半机会赚 $100$ 元，也有一半可能一无所获。小李选 $A$ 就确定亏损 $50$ 元，选 $B$ 虽然可能亏掉全部 $100$ 元，却有一半机会保住原有的 $100$ 元。把各自的损益代入价值函数，得到
+\[
+\begin{array}{c|cc|c}
+ \text{参考点}&V(A)&V(B)&\text{排序}\\\hline
+ \text{小张 }r=0&\sqrt{50}\approx7.071&\tfrac12\sqrt{100}+\tfrac12\sqrt0=5&A\succ B\\
+ \text{小李 }r=100&-2\sqrt{50}\approx-14.142&\tfrac12v(0)+\tfrac12v(-100)=-10&B\succ A
+\end{array}
+\]
+小张面对收益，价值函数的凹性使他愿意稳拿 $50$ 元。小李面对损失，价值函数的凸性使他愿意冒险以求避免损失。两人面对的最终余额和概率完全相同，参考点却使他们在价值函数的不同区间作出选择。
+\end{solution}
+\end{tcolorbox}
+
+小李愿意冒险，能否说明他特别厌恶损失？在小李的比较中，$\lambda$ 是两项价值的共同倍数，改变它不会改变排序。要单独看出损失厌恶的作用，可以把参考点改为 $50$ 元。此时 $A$ 恰好保本，$B$ 则有相同的机会赚或亏 $50$ 元，因而
+\[
+ V(A)=0,\qquad V(B)=\tfrac12 v(50)+\tfrac12 v(-50)=\tfrac12(1-\lambda)\sqrt{50}.
+\]
+当 $\lambda=1$ 时，收益与损失的价值恰好抵消。当 $\lambda>1$ 时，损失一方的影响更大，决策者严格偏好 $A$。
+
+期望效用理论的规范性问题是，理性的选择应当满足哪些一致性要求？前景理论关注描述性问题，例如参考点如何影响人们实际承担风险的意愿。
+
+\subsection{心理账户}
+% 来源：教师 PPT 第 32—33 页。K 表示两张票的总价。
+有了参考点，还要决定哪些收支算在一起。比如，丢了票算不算看话剧的开销？
+
+\begin{tcolorbox}[example,title=课堂例题：丢了票和丢了钱]
+\begin{question}
+你和朋友去商场看话剧，两张票共需 $K$ 元。到了商场，若发现买好的两张票丢了，你会重新买票，还是改去逛商场？若还没买票，丢的是准备用来买票的 $K$ 元现金，你又会怎么选？假设两种情形下你都有足够的钱，也都能买到同样的票。若只考虑最终财富和能否看到演出，两次决定应当相同吗？
+\end{question}
+\begin{solution}[blank-type=manual,blank-vsep=4\baselineskip]
+设出门前、尚未购票时的财富为 $W$，忽略逛商场的其他支出。丢票时，原先支付的票款已经无法收回。丢现金时，损失的也是 $K$ 元。两种情形下再买票都要另付 $K$ 元。
+\[
+\begin{array}{c|cc}
+ &\text{买票看演出}&\text{放弃演出，逛商场}\\\hline
+ \text{丢票}&W-2K&W-K\\
+ \text{丢现金}&W-2K&W-K
+\end{array}
+\]
+无论丢了什么，眼下要决定的都是看这场演出是否值得再付 $K$ 元。若只考虑表中的财富和相应的活动，两种情形下对买票和逛商场的排序应当相同。
+\end{solution}
+\end{tcolorbox}
+
+卡尼曼和特沃斯基的调查却发现，丢失等额现金后仍愿意买票的人，比丢票后愿意重买的人更多。两种情形的经济损失相同，为什么丢票后更容易觉得这场演出太贵？
+
+\begin{tcolorbox}[knowledge,title=心理账户]
+\textbf{心理账户}（mental accounting）指人们按资金的用途或来源分别记账，给各个账户设定预算。即使金额相同，不同账户里的钱在心理上也未必能相互替代。
+\end{tcolorbox}
+
+假设两种情形下最终都买票看了演出。若把丢票的损失算在看话剧的开销里，把丢现金的损失另记一笔，心里的账就会有如下差别。
+\[
+\begin{array}{c|ccc}
+ &\text{观看演出账户}&\text{一般现金损失}&\text{合计}\\\hline
+ \text{丢票后重买}&K+K=2K&0&2K\\
+ \text{丢现金后买票}&K&K&2K
+\end{array}
+\]
+原本只打算花 $K$ 元看一场话剧的人，丢票后重买会觉得一场演出花了 $2K$ 元，超出了预算。丢现金后，演出账户里只记入一次票款，花 $K$ 元看戏仍然划算。前景理论提醒我们，评价损益要看以什么为基准。心理账户进一步说明，究竟把哪几笔钱合在一起与预算比较，也会影响选择。
+
+\WJChapterSummary
+\begin{tcolorbox}[summary]
+\begin{enumerate}
+ \item 期望效用对消费路径效用按真实概率线性加权，共同后果替换保持偏好排序。反过来，在\WJRef{thm:wj-six-1}{定理~}[（可加表示定理）] 的条件下，状态组独立性给出固定 $c_0$ 时的状态可加表示。
+ \item 状态独立与时间可加给出\WJEqRef{eq:wj-six-3}{式~}，即当期效用与未来期望效用相加。进一步令 $u_1=\rho u_0$，得到\WJEqRef{eq:wj-six-4}{式~} 的共同单期效用形式。
+ \item 总效用 $U$ 是序数表示；彩票偏好的伯努利效用在正仿射变换下等价。内点最优时，$m_\omega=\rho u'(c_{1\omega})/u'(c_0)$ 联系消费与定价。
+ \item 习惯和攀比把过去或他人的消费纳入评价，状态依赖允许不同状态采用不同的效用函数。参考点处的折点可以产生一阶风险厌恶；偏好概率明确的选择可以体现模糊性厌恶。
+ \item 圣彼得堡彩票区分期望奖金与期望效用；阿莱斯选择违反混合独立性。秩依效用、前景理论与心理账户分别突出累计概率、参考点与支出归类。
+\end{enumerate}
+\end{tcolorbox}
+
+% 教材印刷第 97—98 页的参考文献，选取与本讲概念直接对应的条目。
+\textbf{延伸阅读。}期望效用的表示可参阅 Debreu (1959), \emph{Topological Methods in Cardinal Utility Theory}，以及 von Neumann and Morgenstern (1947), \emph{Theory of Games and Economic Behavior}。主观概率见 Savage (1954), \emph{The Foundations of Statistics}。对独立性的讨论见 Allais (1953), \emph{Le comportement de l'homme rationnel devant le risque}。风险与模糊性见 Ellsberg (1961), \emph{Risk, Ambiguity, and the Savage Axioms}，以及 Gilboa and Schmeidler (1989), \emph{Maxmin Expected Utility with Non-Unique Prior}。
+
+进一步的选择理论可参阅 Fishburn (1970), \emph{Utility Theory for Decision Making}，以及 Kreps (1988), \emph{Notes on the Theory of Choice}。关于判断与决策中的行为现象，可参阅 Kahneman、Slovic 和 Tversky 编 (1982), \emph{Judgment Under Uncertainty: Heuristics and Biases}。关于非可加主观概率，可参阅 Schmeidler (1989), \emph{Subjective Probability and Expected Utility without Additivity}。
+
+\clearpage
+\section*{本章附录}\label{sec:wj-six-appendix}
+\addcontentsline{toc}{section}{本章附录}
+\subsection*{期望效用、状态价格与随机折现因子}\label{sec:wj-six-pricing}
+\addcontentsline{toc}{subsection}{期望效用、状态价格与随机折现因子}
+
 第四讲用状态价格给证券的各状态支付定价。这里把\WJEqRef{eq:wj-six-4}{式~} 的期望效用带入第三讲的消费选择问题，看看在最优消费处，状态价格如何反映时间偏好和各状态的边际效用。
 % 第六章教材印刷第 92—94 页给出效用形式，教师 PPT 第 5、15 页提示定价联系。以下联立教材式 (3.7)、(4.6)—(4.9) 与 (6.4)，对应第三讲 PPT 第 13—18 页和第四讲 PPT 第 25—31 页。
 
@@ -455,25 +988,10 @@ $\rho$ 给未来效用统一的时间权重，边际效用之比则可能随未�
 
 第八讲从个人持仓的一阶条件构造 $m$；第十讲用代表性参与者的边际效用比构造定价核 $\widetilde\pi$。两处都用各状态相对于当期的边际效用来折现支付，区别在于代入的是个人消费还是总消费。见\WJRef{chap:wj-eight}{第~}[讲（组合选择一）]及\WJEqRef{eq:wj-10-16}{式~}[（代表性参与者的消费定价）]。
 
-\section{期望效用函数的拓展}\label{sec:wj-six-extensions}
-行为金融学关注心理与行为特征对金融决策和市场结果的影响。下面从消费习惯、社会参照、状态权重和参考点等角度拓展偏好结构。
-% 来源：教材印刷第 94 页，补回偏好拓展与行为金融学的联系。
-\subsection{习惯与攀比}
-\begin{tcolorbox}[knowledge,title=习惯与社会参照]
-\textbf{习惯}\quad 自己过去的消费会形成对未来生活水平的期待。同样一笔未来消费，如果过去习惯了较高的生活水平，可能就觉得不够。在这个两期模型中，$0$ 期消费 $c_0$ 形成习惯基准 $hc_0$，$h$ 衡量过去消费对基准的影响。第 $1$ 期按实际消费与这一基准的差 $c_1-hc_0$ 评价。
-\[
- U(c_0,c_1)=u(c_0)+\rho u(c_1-hc_0),\qquad h\ge0.
-\]
+\subsection*{习惯与攀比模型中的边际效用}\label{sec:wj-six-habit-extra}
+\addcontentsline{toc}{subsection}{习惯与攀比模型中的边际效用}
 
-\textbf{攀比}\quad 个人用同一期他人的消费水平来衡量自己的消费。例如，自己的消费保持原样，周围人的消费普遍提高时，原来的消费可能显得不够。用第 $t$ 期人均消费 $C_t$ 来刻画他人的消费水平，$k$ 衡量个人对这个社会参照的重视程度。各期按差额 $c_t-kC_t$ 评价。
-\[
- U(c_0,c_1)=u(c_0-kC_0)+\rho u(c_1-kC_1),\qquad 0\le k<1.
-\]
-\end{tcolorbox}
-% 教材第 95 页和 PPT 第 19 页。教材容许以人均消费为社会参照，讲义沿用人均量，k 为无量纲比较系数。
-有不确定性时，以上为逐路径效用，按状态概率加权得到总效用。对数习惯效用要求 $c_0>0$、$c_1-hc_0>0$。特别地，$h=1$ 时，习惯基准就是当期消费，因而要求 $c_1>c_0$。未来消费从上方接近当期水平时，$\ln(c_1-c_0)$ 趋于 $-\infty$。
-
-习惯模型的两期边际效用为
+先看习惯。对给定的消费路径，记 $U(c_0,c_1)=u(c_0)+\rho u(c_1-hc_0)$。习惯模型的两期边际效用为
 \[
  \partial_0U=\underbrace{u'(c_0)}_{\text{当前直接边际效用}}
  -\underbrace{\rho h u'(c_1-hc_0)}_{\text{提高未来习惯基准的影响}},\qquad
@@ -489,12 +1007,8 @@ $\rho$ 给未来效用统一的时间权重，边际效用之比则可能随未�
 
 分母先按状态加总提高习惯基准的边际代价，再从当期直接边际效用中扣除。分母为正时，这个比值才给出正的折现权重。攀比模型中，在计算个人边际效用时把人均消费视为给定，边际效用为 $u'(c_t-kC_t)$，相应期别另乘时间权重。若人均消费 $C_{1\omega}$ 随状态变化，即使个人消费相同，也会面对不同的比较基准，由此产生下面讨论的状态依赖。
 
-类似的参照机制也可用来提出投资行为的解释。若投资者把过去的高收益当作评价当前表现的基准，可能更愿意追逐近期表现好的资产。若投资者把他人的收益或持仓当作参照，也可能更愿意跟随同伴的选择。要得到追涨或跟随交易的具体预测，还需要说明收益预期、参照点与交易决策之间的关系。
-
-\subsection{状态依赖}
-\begin{tcolorbox}[knowledge,title=状态依赖的效用]
-\textbf{状态依赖}（state dependence）指即使个人的消费路径相同，所处的状态也可能改变他对这条路径的评价，所以用带状态下标的函数 $u_\omega$ 表示路径效用。例如，个人的消费水平相同，但在经济景气和不景气时，再多一单位消费带来的边际效用可能不同。
-\end{tcolorbox}
+\subsection*{状态依赖下的消费选择与概率权重}\label{sec:wj-six-state-extra}
+\addcontentsline{toc}{subsection}{状态依赖下的消费选择与概率权重}
 
 沿用\WJEqRef{eq:wj-six-4}{式~} 的时间权重 $\rho$，允许未来单期效用 $u_{1\omega}$ 随状态变化。消费计划的效用为
 \[
@@ -506,8 +1020,6 @@ $\rho$ 给未来效用统一的时间权重，边际效用之比则可能随未�
  \phi_\omega=\frac{\rho p_\omega u_{1\omega}'(c_{1\omega}^*)}{u_0'(c_0^*)}.
 \]
 
-例如，比较景气与不景气两种状态。若两者的消费量、状态概率和状态价格分别相同，而景气时消费的边际效用更高，将少量预算从不景气状态转向景气状态就能提高总效用。最终的配置由各状态的边际效用、概率、价格和预算共同决定。
-
 若状态差异表现为 $u_{1\omega}(x)=a_\omega u(x)$，其中 $a_\omega>0$，则未来的期望效用可以改写为
 \[
  \sum_\omega p_\omega a_\omega u(c_{1\omega})
@@ -517,83 +1029,16 @@ $\rho$ 给未来效用统一的时间权重，边际效用之比则可能随未�
 \]
 
 固定当前消费时，因子 $A>0$ 对所有计划相同，可以用重新加权的概率 $\widehat p_\omega$ 比较未来消费。若同时比较不同的当前消费，总效用是 $u_0(c_0)+\rho A\sum_\omega\widehat p_\omega u(c_{1\omega})$，未来效用的权重变为 $\rho A$。例如，两状态等概率，取 $a_a=2$、$a_b=1$，则 $A=3/2$，$\widehat p_a=2/3$、$\widehat p_b=1/3$。固定 $c_0$ 时，可直接按这两个新权重比较未来消费。比较不同的 $c_0$ 时，未来项整体乘以 $3\rho/2$，这个系数决定未来效用相对于当期效用的权重。这里的 $\widehat p_\omega$ 用来改写状态依赖的效用；前文的 $q_\omega$ 来自状态价格的归一化，用来给支付定价。
-% 景气状态的配置动机见教材第 95 页和 PPT 第 20 页；教材第 95 页另给出乐观概率的解释。
 
-% 折点效用见教材印刷第 95 页及第 6 章 PPT 第 20 页。
-% 公平赌博与风险溢价见教材印刷第 102、107 页及第 7 章 PPT 第 28—30 页；第 107 页的溢价公式以 2021 年勘误为准。
-\subsection{参考点与一阶风险厌恶}
+\subsection*{折点与光滑效用下的小风险溢价}\label{sec:wj-six-smooth-extra}
+\addcontentsline{toc}{subsection}{折点与光滑效用下的小风险溢价}
+
 第三讲用边际效用写出了消费选择的一阶条件。内点最优时，各项消费 $c_i^*$ 都为正，由\WJEqRef{eq:wj-three-kkt-complementarity}{互补松弛条件~}[（$\mu_i c_i^*=0$）]可知，非负约束的乘子 $\mu_i$ 都为零。代入\WJEqRef{eq:wj-three-kkt-stationarity}{一阶条件~}，再除以相应的价格 $\phi_i$。这里 $i=0$ 对应当期消费，以当期商品为计价单位，故 $\phi_0=1$；$i=1,\ldots,\Omega$ 对应各未来状态。于是
 \[
  \frac{\partial_i U(c^*)}{\phi_i}=\lambda,\qquad i=0,\ldots,\Omega.
 \]
 
-也就是说，无论把一单位预算花在哪项消费上，增加的效用都相同。这个条件用到了效用函数的可微性。这里考虑一种连续但有折点的效用函数。例如，消费低于维持基本生活所需的水平时，多一单位消费可以补足基本开支，带来的效用可能比达到这个水平后更大（对应的斜率更高）。
-
-\begin{tcolorbox}[knowledge,title=参考点处的折点]
-用 $\bar c$ 作为判断消费增加或减少的基准，称为\textbf{参考点}。把各消费水平的效用都减去同一个常数，偏好排序保持不变，因此可以选参考点作为效用的零点，令 $u(\bar c)=0$。再假定参考点两侧的边际效用各为常数，得到
-\[
- u(c)=\begin{cases}
- a_+\cdot(c-\bar c),&c\ge\bar c,\\
- a_-\cdot(c-\bar c),&c<\bar c,
- \end{cases}
- \qquad a_->a_+>0.
-\]
-
-两段直线在 $(\bar c,0)$ 相接。由于左侧斜率 $a_-$ 大于右侧斜率 $a_+$，$u$ 在 $\bar c$ 处不可微。
-\end{tcolorbox}
-
-设随机消费 $\tilde c$ 以相同的概率取 $\bar c+\varepsilon$ 和 $\bar c-\varepsilon$，其中 $\varepsilon>0$。等量增减在平均消费中恰好抵消，但效用的变化分别由折点两侧的斜率决定。多消费 $\varepsilon$ 增加的效用为 $a_+\varepsilon$，少消费 $\varepsilon$ 损失的效用为 $a_-\varepsilon$。因此
-\[
- \mathrm E[u(\tilde c)]
- =\tfrac12u(\bar c+\varepsilon)+\tfrac12u(\bar c-\varepsilon)
- =-\tfrac12(a_--a_+)\varepsilon<0=u(\bar c).
-\]
-
-两个消费结果跨越折点，因而两点 Jensen 不等式严格成立，参与者更愿意确定地消费 $\bar c$。要衡量他愿意放弃多少消费来消除风险，先求这项随机消费的\textbf{确定性等值}（certainty equivalent），即满足 $u(CE)=\mathrm E[u(\tilde c)]$ 的确定消费量。由于期望效用低于 $u(\bar c)$，而 $u$ 严格递增，$CE$ 必在折点左侧。从 $\bar c$ 降到 $CE$ 的效用损失为
-\[
- u(\bar c)-u(CE)=a_-\cdot(\bar c-CE)=\tfrac12(a_--a_+)\varepsilon.
-\]
-
-从 $\bar c$ 往下，每少消费一单位，效用下降 $a_-$。将效用损失除以 $a_-$，便得到为消除风险最多愿意放弃的消费量，即\textbf{风险溢价}
-\[
- \pi(\varepsilon)=\bar c-CE=\frac{a_--a_+}{2a_-}\varepsilon.
-\]
-
-
-\WJRef{fig:wj-six-kink-ce}{图~} 中，弦的两端对应两种消费结果。两种结果等概率，因而弦的中点横坐标为平均消费 $\bar c$，纵坐标为期望效用。过中点作水平线，与效用曲线交于 $c=CE$ 处。图上 $CE$ 到 $\bar c$ 的水平距离就是风险溢价。
-
-\begin{center}
-\begin{minipage}{\linewidth}
-\WJFigureStart{fig:wj-six-kink-ce}%
-\centering
-\WJInputFigure{06_一阶风险厌恶与确定性等值}
-\WJFigureCaption{折点效用下的确定性等值与风险溢价（示例取 $a_-=2,\ a_+=1$）}
-\end{minipage}
-\end{center}
-
-取 $\bar c=100$、$a_-=2$、$a_+=1$。若消费等概率取 $96$ 或 $104$，期望效用为 $(-8+4)/2=-2$，相当于确定地消费 $99$。\WJRef{fig:wj-six-kink-two-risks}{图~} 的子图（b）把消费结果收窄到 $98$ 和 $102$。平均消费仍是 $100$，期望效用升至 $-1$，确定性等值升至 $99.5$。波动幅度从 $4$ 减到 $2$，风险溢价也从 $1$ 减到 $0.5$。
-
-\begin{center}
-\begin{minipage}{\linewidth}
-\WJFigureStart{fig:wj-six-kink-two-risks}%
-\centering
-\WJInputFigure{06_两种风险幅度的比较}
-\WJFigureCaption{跨越折点与同侧波动的风险溢价}
-\end{minipage}
-\end{center}
-
-
-只要以折点为中心，波动再小，两个消费结果也分居斜率不同的两侧。将风险溢价等式两边同除以 $\varepsilon$，得到
-\[
- \frac{\pi(\varepsilon)}{\varepsilon}
- =\frac{a_--a_+}{2a_-}>0.
-\]
-
-\WJRef{fig:wj-six-kink-two-risks}{图~} 的前两幅子图取 $a_-=2$、$a_+=1$，这个比值为 $\frac{(2-1)}{(2\cdot 2)}=1/4$，对应图中红色区间（风险溢价）与蓝色区间（单侧波动幅度）的长度之比。若以 $\varepsilon$ 为横轴、$\pi$ 为纵轴，它就是风险溢价函数 $\pi(\varepsilon)$ 的斜率。在本例中，波动幅度每增加一单位，风险溢价增加 $1/4$ 单位。溢价与波动幅度成正比，因而称为 \textbf{ 一阶风险厌恶}。
-
-若两个消费结果都在折点的同一侧，效用函数在两者之间的斜率恒定，两点 Jensen 不等式取等号。\WJRef{fig:wj-six-kink-two-risks}{图~} 的子图（c）中，等概率消费 $96$ 或 $98$，平均消费为 $97$。以 $97$ 为基准，少消费 $1$ 损失的效用和多消费 $1$ 增加的效用都是 $2$，取平均后正好抵消。因此，确定性等值为 $97$，风险溢价为零。
-
-
+也就是说，无论把一单位预算花在哪项消费上，增加的效用都相同。这个条件用到了效用函数的可微性。在折点处，左右边际效用不同，不能直接套用这一等式。下面以等概率的 $\bar c\pm\varepsilon$ 为例，比较折点与光滑曲线。记确定性等值为 $CE$，风险溢价为 $\pi(\varepsilon)=\bar c-CE$。
 
 与\WJRef{fig:wj-six-kink-ce}{图~}[（折点效用）]对照，\WJRef{fig:wj-six-smooth-ce}{图~}[（光滑效用）] 把折点换成光滑的凹效用曲线。沿 $\bar c$ 处的切线看，左右等量变动的一阶项分别为 $-u'(\bar c)\varepsilon$ 和 $+u'(\bar c)\varepsilon$，取平均后恰好抵消。实际的两个效用点都在切线下方，弦中点的纵坐标是期望效用，低于 $u(\bar c)$。这两个效用值之差是承担风险的效用损失。效用曲线上达到该期望效用的消费量是 $CE$，它比平均消费 $\bar c$ 少的数量就是风险溢价。
 
@@ -690,97 +1135,11 @@ $\rho$ 给未来效用统一的时间权重，边际效用之比则可能随未�
 
 当 $u''(\bar c)=0$ 时，二阶项消失。若二阶项非零，波动幅度减半时，光滑情形的二阶近似减为原来的四分之一，折点模型的溢价则恰好减半。\WJRef{sec:wj-seven-small-risk}{第~}[~节（小风险展开与绝对风险厌恶系数）]将这个推导推广到一般的公平小风险，见\WJEqRef{eq:wj-seven-2}{式~}[（小风险溢价的二阶近似）]，\WJRef{fig:wj-seven-smooth-two-risks}{图~} 比较了光滑效用下的两种波动幅度。\WJRef{sec:wj-seven-6}{第~}[~节（一阶风险厌恶）]再比较两种溢价的阶数。
 
-\subsection{风险与模糊性}
-\begin{tcolorbox}[knowledge,title=风险与模糊性]
-\textbf{风险}\quad 结果尚未确定，但各结果的概率已知。给定概率分布后，可以用期望效用比较不同的选择。
+\subsection*{圣彼得堡彩票的期望效用与最高入场费}\label{sec:wj-six-fee}
+\addcontentsline{toc}{subsection}{圣彼得堡彩票的期望效用与最高入场费}
 
-\textbf{模糊性}\quad 可能的结果已知，但现有信息不足以确定各结果的概率。
-\end{tcolorbox}
+圣彼得堡彩票的奖金 $X$ 以概率 $2^{-i}$ 取值 $2^{i-1}$，其中 $i=1,2,\ldots$。严格凹性本身仍不足以保证收敛。例如，$u(x)=x+\sqrt{x}$ 也是严格凹的，其中线性项的期望为 $\mathrm E[X]=+\infty$，所以期望效用仍为无穷大。
 
-% 两袋抽球例据 Ellsberg (1961), pp. 650--652。教材印刷第 96 页与教师 PPT 第 25 页讨论独立性问题。
-
-
-
-\textbf{两袋抽球。}\WJRef{fig:wj-six-ellsberg-bags}{图~} 中，袋 A 有 50 个红球和 50 个黑球，袋 B 也有 100 个球，只知道每个球非红即黑。选定一袋后，从中随机抽一个球。两袋中奖的奖金相同，未中奖都得零。在抽球前分别回答两个问题。如果抽中红球才中奖，你会选哪一袋？如果抽中黑球才中奖，你又会选哪一袋？
-
-\begin{center}
-\begin{minipage}{\linewidth}
-\WJFigureStart{fig:wj-six-ellsberg-bags}%
-\centering
-\WJInputFigure{06_两袋抽球}
-\WJFigureCaption{两袋抽球}
-\end{minipage}
-\end{center}
-
-如果两次都严格偏好袋 A，这种选择体现了\textbf{模糊性厌恶}。设决策者用同一个效用函数评价奖金，给定金额的效用与球的颜色和袋子无关。再设袋 B 抽到红球的主观概率为 $p$，则黑球的概率为 $1-p$。设中奖奖金为 $M>0$。红球中奖时，选袋 A 相对选袋 B 的效用差为 $(\tfrac12-p)[u(M)-u(0)]$。黑球中奖时，只需将 $p$ 换成 $1-p$。因为中奖的效用增量为正，效用差的符号由中奖概率之差决定。因此，红球中奖时严格偏好 A 要求 $p<\tfrac12$，黑球中奖时严格偏好 A 则要求 $1-p<\tfrac12$。两式相加会得到 $1<1$，所以一组主观概率无法同时解释这两次选择。
-
-接下来的\WJRef{sec:wj-six-paradoxes}{第~}[~节（悖论与独立性）]回到概率已知的彩票。阿莱斯悖论考察的是，两张彩票的共同后果同时改变后，原来的偏好排序是否保持不变。
-
-\section{悖论与独立性}\label{sec:wj-six-paradoxes}
-\subsection{圣彼得堡悖论}
-\subsubsection{彩票与期望奖金}
-% 来源：PPT 第 21—24 页。用几元的出价说明付费意愿与期望奖金的反差。
-有一种彩票，连续掷一枚公平硬币，首次出现正面时领取奖金。第一次就掷出正面，奖金为 1 元，此后每晚一次出现，奖金就翻一倍。按期望奖金给这张彩票定价，下面的计算会得到无穷大。可如果请你先交钱才能玩，你可能只愿意出两三元。为什么期望奖金无穷大，付费意愿却很有限？这就是\textbf{圣彼得堡悖论}。
-
-伯努利的思路是先用效用函数评价每种可能的最终财富，再按概率对效用取平均。要把这个期望效用换算成一个确定的金额，可以用前面介绍的确定性等值。
-
-\hypertarget{wj-six-certainty-equivalent}{}
-\begin{tcolorbox}[knowledge,title=确定性等值]
-如果决策者在确定获得金额 $CE$ 和接受随机财富 $X$ 之间无差异，就称 $CE$ 为 $X$ 的确定性等值。用期望效用表示，得到
-\[
- u(CE)=\mathrm E[u(X)],\qquad CE=u^{-1}\!\bigl(\mathrm E[u(X)]\bigr).
-\]
-
-这里 $u$ 严格递增，且期望效用有限并属于 $u$ 的值域，因此 $CE$ 唯一。
-\end{tcolorbox}
-
-% 来源：PPT 第 21—24 页；金额表、级数、两种效用均已核对图片。
-\begin{tcolorbox}[example,title=课堂例题：圣彼得堡彩票]
-\begin{question}
-不断掷一枚公平硬币，直到首次正面出现。若首次正面在第 $i$ 次，奖金为 $X_i=2^{i-1}$，概率为 $2^{-i}$。求期望奖金；将奖金视为最终财富，分别用对数和平方根效用计算期望效用与确定性等值。
-\[
-\begin{array}{c|cccccc}
- \text{路径}&H&TH&TTH&TTTH&TTTTH&\cdots\\\hline
- \text{概率}&1/2&1/4&1/8&1/16&1/32&\cdots\\
- \text{奖金}&1&2&4&8&16&\cdots
-\end{array}
-\]
-\end{question}
-\begin{solution}[blank-type=manual,blank-vsep=6\baselineskip]
-首次正面每推迟一次，奖金翻倍，概率减半。因此，每一项对期望奖金的贡献都是 $1/2$ 元，加总得到
-\[
- \mathrm E[X]=\sum_{i\ge1}2^{-i}2^{i-1}=\tfrac12\sum_{i\ge1}1=\infty.
-\]
-
-下面分别用两种效用函数计算这张彩票的确定性等值。由几何级数及其导数，
-\[
- \sum_{i=0}^{\infty}x^i=\frac1{1-x},\qquad
- \sum_{i=1}^{\infty}ix^{i-1}=\frac1{(1-x)^2},\quad |x|<1.
-\]
-
-取 $x=1/2$，得 $\sum_{i\ge1}i2^{-i}=2$、$\sum_{i\ge1}2^{-i}=1$。
-
-对 $u(x)=\ln x$，
-\[
- \mathrm E[\ln X]
- =\ln 2\left(\sum_{i\ge1}i2^{-i}-\sum_{i\ge1}2^{-i}\right)
- =\ln 2\,(2-1)=\ln 2,
- \qquad CE_{\ln}=\exp(\ln 2)=2.
-\]
-
-对 $u(x)=\sqrt x$，
-\[
- \mathrm E[\sqrt X]=\frac12\sum_{j=0}^{\infty}(1/\sqrt2)^j
- =1+\frac1{\sqrt2},\qquad
- CE_{\sqrt{\cdot}}=\left(1+\frac1{\sqrt2}\right)^2
- =\frac32+\sqrt2\approx2.914214.
-\]
-
-同一张彩票在这两种效用下，分别相当于确定获得 2 元和约 2.91 元。虽然奖金随等待次数翻倍，对数和平方根效用增长得更慢，按概率加权后，两组效用的总和都有限。严格凹性本身仍不足以保证收敛。例如，$u(x)=x+\sqrt{x}$ 也是严格凹的，其中线性项的期望为 $\mathrm E[X]=+\infty$，所以期望效用仍为无穷大。
-\end{solution}
-\end{tcolorbox}
-
-\subsubsection{初始财富与最高入场费}
 若初始财富为 $w$、参加游戏需付费 $f$，则参加后的最终财富为 $w-f+X$，放弃游戏则保有 $w$。只要 $f$ 可支付、各结果都在效用定义域内，且 $\mathrm E[u(w-f+X)]\ge u(w)$，参与者就愿意付这笔费用。参加与放弃的无差异条件为
 \[
  \mathrm E[u(w-f+X)]=u(w).
@@ -801,39 +1160,10 @@ $\rho$ 给未来效用统一的时间权重，边际效用之比则可能随未�
 \end{solution}
 \end{tcolorbox}
 
-% 来源：PPT 第 24 页。章末列出《博弈论与经济行为》的 1947 年版。
-伯努利用期望效用解释了为何可能只愿为圣彼得堡彩票支付有限的金额。1944 年，冯·诺依曼和摩根斯坦在《博弈论与经济行为》中进一步问，彩票偏好满足哪些条件时，才能用期望效用来表示？下面的彩票混合独立性就是其中一个条件。
+\subsection*{伯努利效用的正仿射唯一性}\label{sec:wj-six-affine}
+\addcontentsline{toc}{subsection}{伯努利效用的正仿射唯一性}
 
-\subsection{彩票混合独立性}\label{sec:wj-six-lottery}
-这里比较的是彩票分布的混合。\WJRef{axiom:wj-six-independence}{公理~}[（状态间独立性）]比较固定状态概率下的共同后果替换；\WJEqRef{eq:wj-six-2}{式~}[（状态独立的期望效用）]则说明同一消费路径在各状态用同一个效用函数评价。
-
-\textbf{简单彩票}只有有限个可能结果，每个结果有给定的概率。设 $L,M,N$ 为三张简单彩票。$\alpha L+(1-\alpha)N$ 表示先以概率 $\alpha$ 选择 $L$，否则选择 $N$，再依所选彩票实现后果。混合后的可能结果仍然有限，因此全体简单彩票对这一混合操作封闭，构成混合集。
-\begin{tcolorbox}[knowledge,title=彩票混合独立性]
-比较彩票 $L$ 和 $M$。若把它们分别与同一张彩票 $N$ 混合，且两边选中 $N$ 的概率都为 $1-\alpha$，那么混合前后的排序应当相同。对任意 $0<\alpha<1$，
-\begin{equation*}
- L\succeq M\quad\Longleftrightarrow\quad
- \alpha L+(1-\alpha)N\succeq\alpha M+(1-\alpha)N.
- \tag{6.III}\label{eq:wj-six-mixture}
-\end{equation*}
-\end{tcolorbox}
-期望效用表示满足混合独立性。
-
-\begin{solution}[label-content={证明},blank-type=none]
-若 $V(L)=\sum_i p_i u(x_i)$，则混合后两彩票的效用差为
-\[
- V\bigl(\alpha L+(1-\alpha)N\bigr)
- -V\bigl(\alpha M+(1-\alpha)N\bigr)
- =\alpha[V(L)-V(M)].
-\]
-
-$\alpha>0$，所以差值的符号保持不变，证明了\WJEqRef{eq:wj-six-mixture}{彩票混合独立性~} 的双向关系。
-\end{solution}
-
-\textbf{混合连续性}要求，若 $L\succ M\succ N$，则存在 $0<\alpha<1$，使 $\alpha L+(1-\alpha)N\sim M$。逐步提高选中较好彩票 $L$ 的概率时，可以找到一个比例，使这张混合彩票与排在中间的 $M$ 恰好无差异。
-\begin{tcolorbox}[knowledge,title=期望效用表示定理：彩票形式]
-在简单彩票构成的混合集上，偏好若满足完备性、传递性、混合连续性与混合独立性，就具有 \textbf{von Neumann--Morgenstern 期望效用表示} $V(L)=\sum_i p_i u(x_i)$。伯努利效用 $u$ 在正仿射变换下唯一。
-\end{tcolorbox}
-
+设 $u$ 和 $v$ 是同一非退化彩票偏好的两种期望效用表示中的伯努利效用。由\WJRef{sec:wj-six-lottery}{第~}[~节（彩票混合独立性）]的表示定理，两者的关系可写成 $v=au+b$，其中 $a>0$。下面直接从无差异概率推出这一关系。
 
 \begin{solution}[label-content={证明（伯努利效用的正仿射唯一性）},blank-type=none]
 取两个严格排序的确定结果 $x_L\prec x_H$。对夹在两者之间的确定结果 $x$，混合连续性允许用一张二点彩票与它配成无差异：以概率 $p$ 得到 $x_H$，否则得到 $x_L$。若 $u$ 和 $v$ 表示同一彩票偏好，同一个无差异关系给出
@@ -846,74 +1176,12 @@ $\alpha>0$，所以差值的符号保持不变，证明了\WJEqRef{eq:wj-six-mix
 
 两个锚点确定效用的零点和尺度。无差异概率确定其余结果的相对效用差，因此同一彩票偏好下，这些比值随效用刻度的改变保持原样。
 
-\subsection{阿莱斯悖论}\label{sec:wj-six-allais}
-第一对彩票中有一张保证中奖，第二对彩票则都可能一无所获。比较这两组选择，可以检验\WJEqRef{eq:wj-six-mixture}{式~} 的混合独立性。
+\subsection*{秩依效用中两端小概率结果的权重}\label{sec:wj-six-tails}
+\addcontentsline{toc}{subsection}{秩依效用中两端小概率结果的权重}
 
-% 来源：PPT 第 25—27 页；P_3/P_4 编号按第 26 页图片。
-\Needspace{13\baselineskip}
-\begin{tcolorbox}[example,title=课堂例题：两对抽奖的选择]
-\begin{question}
-奖金单位为万美元，四种彩票为
-\[
-\begin{array}{c|ccc}
- &0&100&500\\\hline
- P_1&0&1&0\\
- P_2&0.01&0.89&0.10\\
- P_3&0.90&0&0.10\\
- P_4&0.89&0.11&0
-\end{array}
-\]
+沿用\WJRef{sec:wj-six-behavior}{第~}[~节（秩依效用）]的记号，最低奖金的权重为 $1-g(1-p_{\min})$，最高奖金的权重为 $g(p_{\max})$，其中 $p_{\min}$ 和 $p_{\max}$ 分别表示获得最低和最高奖金的概率。
 
-若参与者选择 $P_1\succ P_2$，同时 $P_3\succ P_4$，能否用同一个期望效用函数解释？说明共同后果如何替换。
-\end{question}
-\begin{solution}[blank-type=manual,blank-vsep=6\baselineskip]
-第一对排序要求
-\[
- u(100)>0.01u(0)+0.89u(100)+0.10u(500)
- \quad\Longleftrightarrow\quad
- 0.11u(100)>0.01u(0)+0.10u(500).
-\]
-
-第二对排序却要求 $0.01u(0)+0.10u(500)>0.11u(100)$，两者矛盾。
-
-两对彩票都在 $11\%$ 的分支上比较确定得到 $100$ 和一项条件彩票。记这项条件彩票为 $L^\ast=(1/11)\delta_0+(10/11)\delta_{500}$，其中 $\delta_x$ 表示确定得到 $x$。两对比较中，共同的 $89\%$ 分支分别得到 $100$ 和 $0$，因此可写为
-\[
-\begin{aligned}
- P_1&=0.11\delta_{100}+\underbrace{0.89\delta_{100}}_{\text{共同的 }89\%\text{ 后果}},&
- P_2&=0.11L^\ast+0.89\delta_{100},\\
- P_4&=0.11\delta_{100}+0.89\delta_0,&
- P_3&=0.11L^\ast+0.89\delta_0.
-\end{aligned}
-\]
-
-\begin{center}
-\WJInputFigure{06_阿莱斯彩票的共同分支}
-\end{center}
-
-把两彩票共同的 $89\%$“得到 $100$”换成“得到 $0$”，混合独立性要求 $P_4\succ P_3$。题给选择违反这一要求，称为\textbf{共同后果效应}，也体现对确定结果的特殊评价。
-\end{solution}
-\end{tcolorbox}
-
-两对阿莱斯彩票固定同一个 $11\%$ 的待比较部分，只把 $89\%$ 的共同奖金从 $100$ 换成 $0$。下面的秩依效用会用到这一分解，观察共同奖金改变后，各结果的累计概率权重怎样变化。
-
-可以继续把独立性当作评价选择是否一致的规范标准，并把例中的选择视为偏离这一标准。也可以把它当作一个经验问题，考察这种偏离是否主要出现在涉及确定结果或概率接近 $0$、$1$ 的选择中。
-
-如果目的是解释观察到的选择，就需要考虑怎样修改模型。引入后悔时，评价一个结果还会考虑同一情形下未选方案本来能带来什么。放宽独立性则容许概率以非线性方式进入评价。下面的秩依效用修改了概率的加权方式，前景理论还把结果相对参考点的收益或损失纳入评价。
-
-\section{非期望效用与行为模型}\label{sec:wj-six-behavior}
-\subsection{秩依效用}
-将相同的结果合并后，按 $x_1<\cdots<x_n$ 排列，记随机结果为 $X$，各结果的概率为 $p_i$。取递增函数 $g:[0,1]\to[0,1]$，$g(0)=0,g(1)=1$，\textbf{秩依效用}（rank-dependent utility）可写为
-\begin{tcolorbox}[knowledge,title=秩依效用与累计概率权重]
-这里的\textbf{秩}指结果由低到高的名次。结果 $x_i$ 的决策权重 $\pi_i$ 取决于它在这列结果中的位置。具体做法是把「至少得到 $x_i$」和「严格超过 $x_i$」的累计概率分别代入 $g$，再取两者之差。
-\[
- V=\sum_{i=1}^n\pi_i u(x_i),\qquad
- \pi_i=g\!\left(\underbrace{\sum_{j=i}^np_j}_{P(X\ge x_i)}\right)
-       -g\!\left(\underbrace{\sum_{j=i+1}^np_j}_{P(X>x_i)}\right).
-\]
-
-$\pi_i\ge0$，且由相邻项相消得 $\sum_i\pi_i=g(1)-g(0)=1$。$g(p)=p$ 时，$\pi_i=p_i$，退回期望效用。
-\end{tcolorbox}
-概率加权可以让小概率的极好或极坏结果在决策中更受重视。按这里从好到坏累加概率的约定，若最好结果的概率为 $p$，它的权重为 $g(p)$；若最坏结果的概率为 $p$，它的权重为 $1-g(1-p)$。因此，提高最好结果的权重需要 $g(p)>p$，提高最坏结果的权重需要 $g(1-p)<1-p$。
+对于概率为 $p$ 的结果，提高最好结果的权重需要 $g(p)>p$，提高最坏结果的权重需要 $g(1-p)<1-p$。
 
 例如，设一张彩票以 $1\%$ 的概率得到最低奖金、$98\%$ 的概率得到中间奖金、$1\%$ 的概率得到最高奖金。取一个递增的概率加权函数，使 $g(0.01)=0.03$、$g(0.99)=0.97$。按奖金从低到高，三项决策权重依次为
 \[
@@ -924,104 +1192,6 @@ $\pi_i\ge0$，且由相邻项相消得 $\sum_i\pi_i=g(1)-g(0)=1$。$g(p)=p$ 时�
 最高与最低奖金的决策权重都从 $1\%$ 升至 $3\%$。三项权重仍合计为 $1$。若某个结果的概率恰为零，对应的两个累计概率相同，其权重也为零。
 % PPT 第 28 页把对“概率为零的损失”赋予过高权重作为解释；此处按其累计概率定义修正为尾部事件的非线性加权。
 
-下面用另一种加权函数来比较阿莱斯彩票，看看共同分支改变时，非线性加权怎样改变两组比较。
-
-% 补充算例：用 PPT 第 25—26 页的四种彩票演示第 28 页的秩依效用。
-\begin{tcolorbox}[example,title=课堂例题：用秩依效用比较阿莱斯彩票]
-\begin{question}
-沿用\WJRef{sec:wj-six-allais}{第~}[~节（阿莱斯悖论）]的四种彩票，取 $g(p)=p^2$，并设 $u(0)=0$、$u(100)=1$、$u(500)=2$。计算四种彩票的秩依效用，比较两组选择。
-\end{question}
-\begin{solution}[blank-type=manual,blank-vsep=5\baselineskip]
-先看 $P_2$。至少得到 $100$ 的概率为 $0.99$，超过 $100$ 的概率为 $0.10$，所以结果 $100$ 的决策权重为 $g(0.99)-g(0.10)$，结果 $500$ 的决策权重为 $g(0.10)$。按同一方法计算四种彩票，得到
-\[
-\begin{aligned}
- V(P_1)&=1, &
- V(P_2)&=[g(0.99)-g(0.10)]\cdot 1+g(0.10)\cdot 2=0.9901,\\
- V(P_3)&=g(0.10)\cdot 2=0.0200, &
- V(P_4)&=g(0.11)\cdot 1=0.0121.
-\end{aligned}
-\]
-
-因此 $P_1\succ P_2$ 且 $P_3\succ P_4$。在这组参数下，$P_2$ 得到正奖金的累计概率从 $0.99$ 加权为 $0.9801$，而 $P_1$ 的确定奖金仍取权重 $1$。在第二组比较中，两个正奖金的概率很接近，$P_3$ 的较高奖金使它的评价超过 $P_4$。
-\end{solution}
-\end{tcolorbox}
-
-\subsection{前景理论与参考点}
-\begin{tcolorbox}[knowledge,title=收益、损失与损失厌恶]
-\textbf{前景理论}先把每个可能结果与一个参考点比较，再用决策权重加总各结果的价值。记最终结果为 $x$，参考点为 $r$，价值函数评价的是相对于参考点的变化 $y=x-r$。一种常见形式为
-\[
- v(y)=\begin{cases}y^\alpha,&y\ge0,\\-\lambda\cdot(-y)^\alpha,&y<0,\end{cases}
- \qquad0<\alpha<1,\quad\lambda>1.
-\]
-
-价值函数在收益域凹，在损失域凸。$\lambda>1$ 使同额损失的价值下降超过同额收益的价值上升，称为\textbf{损失厌恶}。一项前景有若干可能结果 $x_i$，若各结果的决策权重为 $\omega_i$，则其评价为
-\[
- V=\sum_i\omega_i v(x_i-r).
-\]
-\end{tcolorbox}
-
-参考点决定收益与损失的划分。价值函数在各域的曲率影响该域内的风险态度，损失厌恶比较同额收益与损失的价值变化。决策权重 $\omega_i$ 由所采用的概率加权规则给定，下面的算例取 $\omega_i=p_i$，用结果的原概率作权重。
-
-期望效用的公理可以用来检查一组选择是否一致。前景理论则着重解释实际观察到的选择，例如同样的最终财富用收益或损失来表述时，为什么会引起不同的风险态度。
-
-价值函数在参考点两侧的形状见\WJRef{fig:wj-prospect-value}{图~}。
-
-\WJInputFigure{06_前景价值函数}
-
-% 来源：PPT 第 30—31 页。“得到 50”与“最终财富 50”混用；将选项统一为最终财富，保留 0/50/100 数据。
-\begin{tcolorbox}[example,title=课堂例题：同样财富与不同参考点]
-\begin{question}
-$A$ 的最终财富确定为 $50$ 元，$B$ 的最终财富等概率为 $100$ 或 $0$ 元。设 $\alpha=1/2$、$\lambda=2$，本例取决策权重 $\omega_i=p_i$，即各结果的原概率。分别以 $r=0$、$r=100$ 为参考点比较两选择。
-\end{question}
-\begin{solution}[blank-type=manual,blank-vsep=4\baselineskip]
-\[
-\begin{array}{c|cc|c}
- \text{参考点}&V(A)&V(B)&\text{排序}\\\hline
- 0&\sqrt{50}\approx7.071&\tfrac12\sqrt{100}+\tfrac12\sqrt0=5&A\succ B\\
- 100&-2\sqrt{50}\approx-14.142&\tfrac12v(0)+\tfrac12v(-100)=-10&B\succ A
-\end{array}
-\]
-
-参考点为 $0$ 时，两方案的结果都在收益域，凹的价值函数使参与者偏好确定收益 $A$。参考点为 $100$ 时，各结果都在损失域或参考点，凸的价值函数使参与者偏好有风险的 $B$。后一次比较中，$\lambda$ 是两个方案价值的共同倍数。这个算例用原概率加权，展示了参考点如何改变用于比较的曲率区间。
-\end{solution}
-\end{tcolorbox}
-
-再看跨越参考点的情形。以 $50$ 元为参考点，确定得到 $50$ 元的价值为零，等概率得到 $0$ 或 $100$ 元的两种变化为 $-50$、$+50$。仍按原概率加权，后者的评价为 $\tfrac12(1-\lambda)\sqrt{50}$。当 $\lambda=1$ 时两者无差异；当 $\lambda>1$ 时，确定结果更受偏好。此处只有损失项乘以 $\lambda$，因此可以直接看出损失厌恶怎样影响比较。
-
-\subsection{心理账户与丢票、丢钱}
-\begin{tcolorbox}[knowledge,title=心理账户]
-\textbf{心理账户}（mental accounting）指参与者按资金的用途或来源划分账户，并分别评价其中的收入、支出和损失。支出的账户归属会影响其可接受程度。
-\end{tcolorbox}
-
-% 来源：PPT 第 32—33 页。
-\begin{tcolorbox}[example,title=课堂例题：演出票与现金的损失]
-\begin{question}
-两个人到商场看话剧，两张票总价为 $K$，也可以放弃演出、改去逛商场。比较两种情形：已买好的票丢失后是否重买；准备买票前丢失 $K$ 元现金后是否仍买。两种情形都还有足够现金，也能买到同样的票。若只按最终财富与演出体验评价，应如何选择？心理账户会怎样影响判断？
-\end{question}
-
-\begin{solution}[blank-type=manual,blank-vsep=3\baselineskip]
-两情形的经济损失均为 $K$，再次购票均需支付 $K$，可获得的后续结果相同，因此按最终财富与演出体验评价时，购票决定相同。
-
-卡尼曼和特沃斯基的问卷比较了这两类情形。丢了等额现金后仍愿意买票的人，比丢票后愿意重买的人更多。心理账户可以解释这种差异。丢票后重买可能使“观看演出”账户累计记入 $2K$，参与者因超出该账户预算而放弃；丢现金被记入一般现金损失，演出账户仍只记 $K$，参与者可能继续购买。差异来自对同一损失与支出的归类方式。
-\end{solution}
-\end{tcolorbox}
-
-\Needspace{23\baselineskip}
-\WJChapterSummary
-\begin{tcolorbox}[summary]
-\begin{enumerate}
- \item 期望效用对消费路径效用按真实概率线性加权，共同后果替换保持偏好排序。反过来，在\WJRef{thm:wj-six-1}{定理~}[（可加表示定理）] 的条件下，状态组独立性给出固定 $c_0$ 时的状态可加表示。
- \item 状态独立与时间可加给出\WJEqRef{eq:wj-six-3}{式~}，即当期效用与未来期望效用相加。进一步令 $u_1=\rho u_0$，得到\WJEqRef{eq:wj-six-4}{式~} 的共同单期效用形式。
- \item 总效用 $U$ 是序数表示；彩票偏好的伯努利效用在正仿射变换下等价。内点最优时，$m_\omega=\rho u'(c_{1\omega})/u'(c_0)$ 联系消费与定价。
- \item 习惯和攀比把过去或他人的消费纳入评价，状态依赖允许不同状态采用不同的效用函数。参考点处的折点可以产生一阶风险厌恶；偏好概率明确的选择可以体现模糊性厌恶。
- \item 圣彼得堡彩票区分期望奖金与期望效用；阿莱斯选择违反混合独立性。秩依效用、前景理论与心理账户分别突出累计概率、参考点与支出归类。
-\end{enumerate}
-\end{tcolorbox}
-
-% 教材印刷第 97—98 页的参考文献，选取与本讲概念直接对应的条目。
-\textbf{延伸阅读。}期望效用的表示可参阅 Debreu (1959), \emph{Topological Methods in Cardinal Utility Theory}，以及 von Neumann and Morgenstern (1947), \emph{Theory of Games and Economic Behavior}。主观概率见 Savage (1954), \emph{The Foundations of Statistics}。对独立性的讨论见 Allais (1953), \emph{Le comportement de l'homme rationnel devant le risque}。风险与模糊性见 Ellsberg (1961), \emph{Risk, Ambiguity, and the Savage Axioms}，以及 Gilboa and Schmeidler (1989), \emph{Maxmin Expected Utility with Non-Unique Prior}。
-
-进一步的选择理论可参阅 Fishburn (1970), \emph{Utility Theory for Decision Making}，以及 Kreps (1988), \emph{Notes on the Theory of Choice}。关于判断与决策中的行为现象，可参阅 Kahneman、Slovic 和 Tversky 编 (1982), \emph{Judgment Under Uncertainty: Heuristics and Biases}。关于非可加主观概率，可参阅 Schmeidler (1989), \emph{Subjective Probability and Expected Utility without Additivity}。
 \fi
 
 \WJChapterExercises

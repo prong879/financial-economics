@@ -3,7 +3,6 @@
 % 12.2原命题的严格改善及卖空口径以反例和条件说明；12.8(b)恢复原书“证明凸性”，解答给反例。
 % 12.4 区分 MVF 与 MVE；12.5 的零均值情形和 12.12 末句漏“超额”均在解答中说明。
 
-\Needspace{8\baselineskip}
 \par\noindent\begin{minipage}{\linewidth}
 \begin{problem}
 \WJTwelveExercise{exer:wj-twelve-1}{} 令交易证券的价格列向量为 $p$、总收益率列向量为 $\tilde{x}=\begin{bmatrix}\tilde{x}_{1} \\ \dots \\ \tilde{x}_{N}\end{bmatrix}$。记 $\iota$ 为 $N$ 维全 $1$ 列向量，$\tilde r$ 为证券净收益率列向量，$\bar r$ 为其均值向量。假设 $\tilde{x}=\iota+\tilde{r}$ 服从均值为 $\iota+\bar{r}$、协方差阵为 $\Sigma$ 的正态分布。对于初始财富为 $w$ 的参与者，他的 1 期财富是 $\tilde{w}=wz^{\top}\tilde{x}$，其中 $z$ 是组合的权重列向量，各项权重满足 $\iota^{\top}z=1$。假设参与者的绝对风险厌恶系数恒为 $a$。
@@ -18,7 +17,6 @@
 \end{enumerate}
 \end{problem}
 \end{minipage}\par
-\Needspace{5\baselineskip}
 \begin{solution}
 \begin{enumerate}[label=(\alph*)]
 \item \textbf{计算期望效用。}先给定组合权重 $z$。这里的 $v$ 是该组合带来的期望效用，计算它之后才可以比较不同的组合。按严格风险厌恶取 $a>0$。由 $-u''(t)/u'(t)=a$ 解得 $u(t)=A-Be^{-at}$（$B>0$），可归一化为 $u(t)=-e^{-at}$。将 $\tilde x=\iota+\tilde r$ 和 $\iota^{\mathsf T}z=1$ 代入期末财富式，得到均值和方差
@@ -53,7 +51,6 @@
 \end{enumerate}
 \end{solution}
 
-\Needspace{8\baselineskip}
 \par\noindent\begin{minipage}{\linewidth}
 \begin{problem}
 \WJTwelveExercise{exer:wj-twelve-2}{} 考虑证券 1 和 2，它们的收益率分别是 $\tilde{r}_{1}$ 和 $\tilde{r}_{2}$。它们的波动率分别是 $\sigma_{1}$ 和 $\sigma_{2}$，并且它们的相关系数是 $\rho$。
@@ -66,7 +63,6 @@
 \par\textit{提示}\quad 第 (a) 问先检验「严格低于两只证券各自的波动率」是否总成立。第 (a)、(c) 问可分别考虑允许卖空与禁止卖空的情形。
 \end{problem}
 \end{minipage}\par
-\Needspace{5\baselineskip}
 \begin{solution}
 设 $\sigma_1,\sigma_2>0$，令 $z$ 为证券1的权重，证券2权重为 $1-z$。记 $k=\rho\sigma_1\sigma_2$，则
 \[
@@ -117,7 +113,6 @@
 \end{enumerate}
 \end{solution}
 
-\Needspace{8\baselineskip}
 \par\noindent\begin{minipage}{\linewidth}
 \begin{problem}
 \WJTwelveExercise{exer:wj-twelve-3}{} 假设市场上有 $N$ 只证券，它们收益率波动率均为 $\sigma$，而协方差为 $c=\mathrm{Cov}[\tilde{r}_{i},\tilde{r}_{j}]$，$\forall\, i,j=1,\dots,N$ 且 $i\ne j$。
@@ -128,7 +123,6 @@
 \end{enumerate}
 \end{problem}
 \end{minipage}\par
-\Needspace{5\baselineskip}
 \begin{solution}
 \begin{enumerate}[label=(\alph*)]
 \item \textbf{证明}\quad 记 $z=[z_1,\ldots,z_N]^{\mathsf T}$ 为组合的权重列向量，满足 $\sum_i z_i=1$。用 $\sum_{i\ne j}z_i z_j=(\sum_i z_i)^2-\sum_i z_i^2=1-\sum_i z_i^2$ 合并协方差项，组合方差为
@@ -152,7 +146,6 @@
 \end{enumerate}
 \end{solution}
 
-\Needspace{8\baselineskip}
 \par\noindent\begin{minipage}{\linewidth}
 \begin{problem}
 \WJTwelveExercise{exer:wj-twelve-4}{} 考虑风险证券 1 和 2，它们的收益率为 $\tilde{r}_{1}$ 和 $\tilde{r}_{2}$。它们的期望收益率和协方差阵分别为 $\bar{r}_{1}$，$\bar{r}_{2}$，以及 $\Sigma=\begin{bmatrix}\sigma_{1}^{2} & \sigma_{12} \\ \sigma_{12} & \sigma_{2}^{2}\end{bmatrix}$。
@@ -164,7 +157,7 @@
 \par\textit{提示}\quad 第 (b) 问的前沿指 MVF，先考虑两只证券期望收益率不同的情形。
 \end{problem}
 \end{minipage}\par
-\Needspace{5\baselineskip}
+\Needspace{3\baselineskip}
 \begin{solution}[blank-type=manual,blank-vsep=7\baselineskip]
 \begin{enumerate}[label=(\alph*)]
 \item \textbf{解答}\quad 按本章允许卖空的设定，先求给定均值的最小方差前沿（MVF），再从中找有效前沿（MVE）。本题用标量 $z$ 表示第一只证券的权重，因此组合权重列向量为 $[z,1-z]^{\mathsf T}$。先设 $\bar r_1\ne\bar r_2$。由 $z\bar r_1+(1-z)\bar r_2=\bar r_p$，得到
@@ -218,14 +211,12 @@
 \end{enumerate}
 \end{solution}
 
-\Needspace{8\baselineskip}
 \par\noindent\begin{minipage}{\linewidth}
 \begin{problem}
 \WJTwelveExercise{exer:wj-twelve-5}{} 令市场上风险证券的收益率向量为 $\tilde{r}$，它的均值为 $\bar{r}$，它的协方差阵为 $\Sigma$，$\Sigma$ 是正定的，而 $\iota$ 为同阶的元素全为 1 的向量。另外，令 $a=\iota^{\top}\Sigma^{-1}\bar{r}$，$b=\bar{r}^{\top}\Sigma^{-1}\bar{r}$，$c=\iota^{\top}\Sigma^{-1}\iota$ 且 $d=bc-a^{2}$。证明 $d=0$ 等价于 $\bar{r}=(b/a)\iota$，即所有风险证券具有相同的期望收益 $(b/a)$。
 \par\textit{提示}\quad 原题写法 $b/a$ 要求 $a\ne0$。也可直接从 $\bar r=k\iota$（$k$ 为共同期望收益率）出发，把 $k=0$ 的情形一并考虑。
 \end{problem}
 \end{minipage}\par
-\Needspace{5\baselineskip}
 \begin{solution}[label-content={证明}]
 在内积 $\langle x,y\rangle=x^{\mathsf T}\Sigma^{-1}y$ 下，$a=\langle\iota,\bar r\rangle$、$b=\langle\bar r,\bar r\rangle$、$c=\langle\iota,\iota\rangle>0$。
 
@@ -239,13 +230,11 @@
 共同期望收益总可写为 $a/c$。原题的 $b/a$ 只在 $a\ne0$ 时有定义；若 $d=0$ 且 $a=0$，共同期望收益为零。
 \end{solution}
 
-\Needspace{8\baselineskip}
 \par\noindent\begin{minipage}{\linewidth}
 \begin{problem}
 \WJTwelveExercise{exer:wj-twelve-6}{} 证明最小方差组合（MVP）的期望收益率为 $a/c$，这里的 $a$ 和 $c$ 由\WJRef{exer:wj-twelve-5}{练习~} 给定。
 \end{problem}
 \end{minipage}\par
-\Needspace{5\baselineskip}
 \begin{solution}[label-content={证明}]
 把投资总额归一为 $1$，组合各项权重之和便等于 $1$。最小方差组合在满足这一预算条件的组合中选取方差最小者。
 \[
@@ -272,14 +261,12 @@
 \]
 \end{solution}
 
-\Needspace{8\baselineskip}
 \par\noindent\begin{minipage}{\linewidth}
 \begin{problem}
 \WJTwelveExercise{exer:wj-twelve-7}{} 考虑 $\bar{r}=(b/a)\iota$ 的特殊情形。导出均值--方差前沿。在 $\bar{r}$--$\sigma$ 平面上画出这个组合前沿。
 \par\textit{提示}\quad 沿用\WJRef{exer:wj-twelve-5}{练习~}，包括共同期望收益率为零的情形。
 \end{problem}
 \end{minipage}\par
-\Needspace{5\baselineskip}
 \begin{solution}
 沿用允许卖空和 $\Sigma$ 正定的设定。由\WJRef{exer:wj-twelve-5}{练习~}，写 $\bar r=k\iota$，其中 $k=a/c$，$a\ne0$ 时也可写为 $b/a$。完全投资要求 $z^{\mathsf T}\iota=1$，所以每个组合的均值都是 $k$。于是只需在这个均值下找方差最小的组合。由\WJRef{exer:wj-twelve-6}{练习~}，
 \[
@@ -304,7 +291,6 @@
 \end{center}
 \end{solution}
 
-\Needspace{8\baselineskip}
 \par\noindent\begin{minipage}{\linewidth}
 \begin{problem}
 \WJTwelveExercise{exer:wj-twelve-8}{} 令证券收益率向量为 $\tilde{r}$，它的均值为 $\bar{r}$、协方差阵为 $\Sigma$。在 $\bar{r}$--$\sigma$ 平面上，任一组合 $p$ 由一点 $(\bar{r}_{p},\sigma_{p})$ 给定。令所有可能组合的集合为 $A=\{(\bar{r}_{p},\sigma_{p}),\forall\, p\}$。
@@ -315,7 +301,6 @@
 \par\textit{提示}\quad 第 (b) 问可先检验两只风险证券的情形。比较两个可行点的几何中点与按相同权重混合两个组合后实际得到的点。
 \end{problem}
 \end{minipage}\par
-\Needspace{5\baselineskip}
 \begin{solution}
 组合的权重列向量为 $z\in\mathbb R^N$，预算约束为 $\iota^{\mathsf T}z=1$，允许卖空。
 \begin{enumerate}[label=(\alph*)]
@@ -340,7 +325,6 @@ $L$ 的像是有限维线性子空间，因而是闭集。所以存在 $z$ 使 $
 \end{enumerate}
 \end{solution}
 
-\Needspace{8\baselineskip}
 \par\noindent\begin{minipage}{\linewidth}
 \begin{problem}
 \WJTwelveExercise{exer:wj-twelve-9}{} 令 $p$ 为 MVF 组合，$zcp$ 是与 $p$ 的协方差为零的 MVF。
@@ -355,7 +339,6 @@ $L$ 的像是有限维线性子空间，因而是闭集。所以存在 $z$ 使 $
 \end{enumerate}
 \end{problem}
 \end{minipage}\par
-\Needspace{5\baselineskip}
 \begin{solution}[label-content={证明}]
 沿用 $\Sigma$ 正定、只含风险证券的设定。任一完全投资组合与 MVP 的协方差均为 $1/c>0$\ifdefined\WJHandoutKnowledge（\WJRef{thm:wj-twelve-8}{定理~}）\fi。题设中 $p$ 和 $zcp$ 的协方差为零，所以两者都不是 MVP。若 $d=0$，由\WJRef{exer:wj-twelve-7}{练习~}，前沿只有 MVP，故这里有 $d>0$。正定性保证两个组合的方差均为正。
 \begin{enumerate}[label=(\alph*)]
@@ -390,13 +373,11 @@ $L$ 的像是有限维线性子空间，因而是闭集。所以存在 $z$ 使 $
 \end{enumerate}
 \end{solution}
 
-\Needspace{8\baselineskip}
 \par\noindent\begin{minipage}{\linewidth}
 \begin{problem}
 \WJTwelveExercise{exer:wj-twelve-10}{} 证明 MVE 组合的凸组合（即权重非负的组合）仍然是 MVE 组合。
 \end{problem}
 \end{minipage}\par
-\Needspace{5\baselineskip}
 \begin{solution}[label-content={证明}]
 沿用本章 $\Sigma$ 正定、允许自由交易的设定。这里取凸组合的是证券权重向量，即把资金按比例投入两个有效组合。仅有风险证券时，若 $d=0$，前沿只包含 MVP。若 $d>0$，给定目标均值 $m$ 的前沿权重为 $z(m)=z_0+m(z_1-z_0)$\ifdefined\WJHandoutKnowledge（\WJEqRef{eq:wj-12-4}{前沿权重表示~}）\fi。若 $z_A,z_B$ 均为 MVE，则 $m_A,m_B\ge a/c$。对 $0\le t\le1$，
 \[
@@ -409,13 +390,11 @@ $L$ 的像是有限维线性子空间，因而是闭集。所以存在 $z$ 使 $
 存在无风险证券时，令 $\bar\eta=\bar r-r_F\iota$，$K=\bar\eta^{\mathsf T}\Sigma^{-1}\bar\eta$。若 $K=0$，前沿只包含无风险组合。若 $K>0$，MVE 组合的风险权重为 $\lambda\Sigma^{-1}\bar\eta$，其中 $\lambda\ge0$。凸组合对应的系数 $t\lambda_A+(1-t)\lambda_B$ 仍非负，故仍为 MVE。
 \end{solution}
 
-\Needspace{8\baselineskip}
 \par\noindent\begin{minipage}{\linewidth}
 \begin{problem}
 \WJTwelveExercise{exer:wj-twelve-11}{} 当存在一只收益率为 $r_{F}$ 的无风险债券时，记 $\bar{\bar\eta}=\bar{r}-r_{F}\iota$ 是风险证券的超额收益向量。证明 $\bar{\bar\eta}^{\top}\Sigma^{-1}\bar{\bar\eta}=0$ 等价于 $\bar{r}=r_{F}\iota$。
 \end{problem}
 \end{minipage}\par
-\Needspace{5\baselineskip}
 \begin{solution}[label-content={证明}]
 这里 $\Sigma$ 是风险证券收益率的协方差矩阵。沿用 $\Sigma$ 正定的条件，正定矩阵 $\Sigma^{-1}$ 的二次型仅在零向量处取零，因此
 \[
@@ -426,14 +405,12 @@ $L$ 的像是有限维线性子空间，因而是闭集。所以存在 $z$ 使 $
 此时所有组合的预期超额收益均为零；有无风险证券的最小方差前沿退化为无风险点。
 \end{solution}
 
-\Needspace{8\baselineskip}
 \par\noindent\begin{minipage}{\linewidth}
 \begin{problem}
 \WJTwelveExercise{exer:wj-twelve-12}{} 当存在无风险证券时，切点组合的期望超额收益为正等价于 $\bar{r}_{\mathrm{mvp}}-r_{F}>0$，即最小方差组合的期望收益为正。
 \par\textit{提示}\quad 题末的「期望收益为正」指 MVP 相对于 $r_F$ 的期望超额收益为正。
 \end{problem}
 \end{minipage}\par
-\Needspace{5\baselineskip}
 \begin{solution}[label-content={证明}]
 题末的“期望收益为正”指只由风险证券构成的 MVP 的期望超额收益为正。沿用 $\Sigma$ 正定的设定，先考虑 $K=\bar\eta^{\mathsf T}\Sigma^{-1}\bar\eta>0$ 的情形。此时前沿组合的风险权重为 $z_p=(\bar\eta_p/K)\Sigma^{-1}\bar\eta$\ifdefined\WJHandoutKnowledge（\WJEqRef{eq:wj-12-7}{含无风险证券时的前沿权重~}）\fi，都沿同一个风险权重方向。用 $H=\iota^{\mathsf T}\Sigma^{-1}\bar\eta$ 表示这个向量的分量之和。若 $H\ne0$，将该向量除以 $H$，就得到风险权重之和为 $1$ 的切点组合，其期望超额收益率为
 \[
@@ -457,14 +434,12 @@ $L$ 的像是有限维线性子空间，因而是闭集。所以存在 $z$ 使 $
 若 $K=0$，由上一题，风险证券均无期望超额收益。若 $K>0$ 但 $H=0$，沿前沿方向放大或缩小头寸，风险权重之和仍为零，因而不存在权重和为 $1$ 的纯风险切点组合。
 \end{solution}
 
-\Needspace{8\baselineskip}
 \par\noindent\begin{minipage}{\linewidth}
 \begin{problem}
 \WJTwelveExercise{exer:wj-twelve-13}{} 当存在无风险证券时，证明切点组合的 Sharpe 比最大。
 \par\textit{提示}\quad 先沿用 $r_F<\bar r_{\mathrm{MVP}}$ 的情形，再考虑切点权重的归一化系数为零或为负时，哪个方向能达到最大值。
 \end{problem}
 \end{minipage}\par
-\Needspace{5\baselineskip}
 \begin{solution}[label-content={证明},blank-type=manual,blank-vsep=7\baselineskip]
 沿用 $K=\bar\eta^{\mathsf T}\Sigma^{-1}\bar\eta$ 和 $H=\iota^{\mathsf T}\Sigma^{-1}\bar\eta$。先取 $r_F<\bar r_{\mathrm{MVP}}$，则 $H=c(\bar r_{\mathrm{MVP}}-r_F)>0$。允许按 $r_F$ 自由借贷和卖空，风险权重 $z$ 之外的余额 $1-\iota^{\mathsf T}z$ 由无风险证券承接。只要 $z\ne0$，组合标准差就为正，Sharpe 比满足
 \[

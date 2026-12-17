@@ -1387,7 +1387,6 @@ MVF（均值--方差前沿）组合强调在给定均值下方差最小，MVE（
 图上的最左点对应 MVP。下面先沿前沿分别对展开的二次型、配方后的方差式求导，再用拉格朗日法在预算约束下直接求权重。前两种方法都利用同一个事实：在 $d>0$ 且允许卖空时，每个目标收益率下的前沿组合方差最小，所以只需在前沿上寻找全局最小方差。
 
 % 方法一沿用王江教材印刷页185—186的求导顺序。第186页首行已对方差导数乘1/2，二次项不再带系数2。
-\Needspace{6\baselineskip}
 \begin{solution}[label-content={方法一（沿前沿对展开的二次型求导）},blank-type=none]
 沿 $z_p=z_0+\bar r_p h$ 变化时，$z_0$、$h$ 和 $\Sigma$ 固定，只有目标收益率 $\bar r_p$ 变化。对\WJEqRef{eq:wj-12-5}{前沿方差式~}展开后的三项逐项求导，有
 \[
@@ -1466,7 +1465,6 @@ MVF（均值--方差前沿）组合强调在给定均值下方差最小，MVE（
 其中两个含 $\bar r$ 的项相消，最后一步用到 $d=bc-a^2$。
 \end{solution}
 
-\Needspace{6\baselineskip}
 \begin{solution}[label-content={方法二（沿前沿对配方后的方差式求导）},blank-type=none]
 由\WJEqRef{eq:wj-12-frontier-centered-variance}{前沿方差的配方结果~}，对目标收益率 $\bar r_p$ 求导，得到
 \[
@@ -1570,7 +1568,6 @@ MVF（均值--方差前沿）组合强调在给定均值下方差最小，MVE（
 
 直接对权重求解时，即使 $d=0$ 也能用上述权重公式求出 MVP。
 
-\Needspace{8\baselineskip}
 \subsection{零协方差组合与零贝塔关系}
 上一小节求出了 MVP 的权重。利用这一权重，可以先算出 MVP 与任意完全投资组合的协方差，再考察非 MVP 的前沿组合是否有与它协方差为零的组合。
 
@@ -1730,7 +1727,6 @@ $\alpha=0$ 时，混合组合就是全局最小方差组合，因此 $V(\alpha)$
  h=\frac1d\Sigma^{-1}(c\bar r-a\iota).
 \]
 
-\Needspace{8\baselineskip}
 取 $q=zcp$，在 $z_{zcp}=z_0+\bar r_{zcp}h$ 中代入 $z_0$、$h$ 和刚求出的 $\bar r_{zcp}$。再提出公共因子 $\Sigma^{-1}/d$ 并通分，得到
 \[
  \begin{aligned}
@@ -1814,7 +1810,7 @@ $\alpha=0$ 时，混合组合就是全局最小方差组合，因此 $V(\alpha)$
 取 $q=p$ 时，分子就是 $\sigma_p^2$，所以 $\beta_{p,p}=1$。取 $q=zcp$ 时，分子为零，所以 $\beta_{zcp,p}=0$。下面的收益关系以 $\bar r_{zcp}$ 为贝塔等于零时的收益基准，并用 $\bar r_p-\bar r_{zcp}$ 表示贝塔每增加一单位对应的收益差。
 
 % 教材印刷第187页先陈述收益关系，再定义贝塔和零协方差组合。讲义沿用下标顺序 q,p。
-\begin{tcolorbox}[knowledge,breakable=false]
+\begin{tcolorbox}[knowledge]
 \WJTwelveTheorem{thm:wj-twelve-10} 令 $p$ 为一个 MVF 组合。在下述条件下，对任意完全投资组合 $q$，有
 \begin{equation}
  \bar r_q-\bar r_{zcp}=\beta_{q,p}(\bar r_p-\bar r_{zcp}).
@@ -2112,7 +2108,7 @@ $K$ 是 $\bar\eta$ 与 $\Sigma^{-1}\bar\eta$ 的内积，$H$ 是 $\Sigma^{-1}\ba
     =\frac{\bar\eta_p}{\bar\eta_T}.
 \]
 
-\begin{tcolorbox}[knowledge,unbreakable]
+\begin{tcolorbox}[knowledge]
 \WJTwelveTheorem{thm:wj-twelve-11} 当切点组合存在时，有无风险证券的 MVF（均值--方差前沿）组合均由无风险证券和切点组合生成。前沿组合 $p$ 的风险净权重 $a_p=\iota^{\mathsf T}z_p=\bar\eta_p/\bar\eta_T$ 就是它在切点组合上的配置比例，完整的配置为
 \begin{equation}
  z_p=a_pz_T,\qquad
@@ -2428,7 +2424,6 @@ $z_p$ 和 $z_T$ 都是 $\Sigma^{-1}\bar\eta$ 的倍数。由于 $z_T$ 的权重�
 
 切点组合自身的贝塔为 $\beta_{T,T}=\sigma_T^2/\sigma_T^2=1$，所以 $\bar r_T-r_F$ 就是每单位切点贝塔对应的风险溢价。与纯风险零贝塔关系的比较、向其他前沿组合的推广及贝塔风险贡献的进一步推导，见本章补充阅读中的\WJLink{supp:wj-twelve-beta}{贝塔关系的补充说明}。
 
-\Needspace{8\baselineskip}
 \WJChapterSummary
 \begin{tcolorbox}[summary]
 \begin{enumerate}
@@ -2439,7 +2434,6 @@ $z_p$ 和 $z_T$ 都是 $\Sigma^{-1}\bar\eta$ 的倍数。由于 $z_T$ 的权重�
 \end{enumerate}
 \end{tcolorbox}
 
-\Needspace{6\baselineskip}
 \section*{本章补充阅读}
 \addcontentsline{toc}{section}{本章补充阅读}
 
@@ -2760,7 +2754,7 @@ $z_p$ 和 $z_T$ 都是 $\Sigma^{-1}\bar\eta$ 的倍数。由于 $z_T$ 的权重�
 \end{center}
 
 % 来源：教材印刷页194—195及该章所列四篇论文原文。
-\begin{tcolorbox}[knowledge,breakable=false,title={参考文献与本章贡献}]
+\begin{tcolorbox}[knowledge,title={参考文献与本章贡献}]
 \begin{itemize}
  \item \textbf{Markowitz（1952）}建立均值--方差组合选择框架，用证券间的协方差解释分散化。本章沿用其风险度量，在允许卖空的设定下求解前沿。
  \item \textbf{Chamberlain（1983）}刻画何时组合的均值和方差足以确定其分布。在存在无风险资产且允许自由交易的设定下，这等价于风险收益经中心化和可逆线性变换后具有球对称性，因而推广了本章的联合正态情形。

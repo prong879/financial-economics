@@ -1,0 +1,14 @@
+% !TeX root = ../../../金融经济学_王江_讲义及习题.tex
+\begin{tikzpicture}[scale=1,font=\small,black]
+ \draw[->,>=Stealth,thick] (0,0)--(8,0) node[right] {执行价 $K$};
+ \draw[->,>=Stealth,thick] (0,0)--(0,3.05) node[above] {看涨价格 $c$};
+ \draw[densely dashed,black!50] (2.65,0)--(2.65,1.16);
+ \draw[blue!70!black,very thick] (0,2.75)--(2.65,1.16)--(5.55,0)--(7.65,0);
+ \fill[black] (2.65,1.16) circle (1.5pt) (5.55,0) circle (1.5pt);
+ \node[below left] at (0,0) {$0$};
+ \draw (2.65,0)--(2.65,-.08) node[below] {$dS$};
+ \draw (5.55,0)--(5.55,-.08) node[below] {$uS$};
+ \node[above right] at (.9,2.25) {斜率 $-(\phi_a+\phi_b)$};
+ \node[above right] at (3.2,.91) {斜率 $-\phi_a$};
+ \node[above] at (6.75,.1) {斜率 $0$};
+\end{tikzpicture}

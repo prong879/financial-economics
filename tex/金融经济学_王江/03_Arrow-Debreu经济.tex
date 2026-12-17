@@ -133,7 +133,6 @@
 这里的秩等于能从 $X$ 的列中选出的最多线性无关支付向量的个数。每多一个独立的支付方向，就多一种可以单独调节未来消费的方式。因为 $\operatorname{rank}(X)\le N$，所以至少要有 $\Omega$ 只证券。能否分别调节所有 $\Omega$ 个状态，还要看这些证券的支付是否提供了足够多的独立方向。
 
 % 来源：教师 PPT 第 9 页的三组支付矩阵。
-\Needspace{12\baselineskip}
 \begin{tcolorbox}[example,title=课堂例题：三组支付矩阵的完全性]
 \begin{question}
 判断下列三个市场是否完全：
@@ -267,7 +266,6 @@
 \end{equation}
 \end{tcolorbox}
 
-\Needspace{18\baselineskip}
 \subsection{最优消费的存在性}
 \begin{tcolorbox}[knowledge]
 \WJThreeTheorem{thm:wj-three-existence}设 $\hat\phi\gg0$、$0\le w<\infty$，且 $U$ 在 $\mathrm R_+^{1+\Omega}$ 上连续，则\WJEqRef{eq:wj-three-optimization}{问题~}[（预算约束下的效用最大化）]有最优解。也就是说，在所有买得起的消费计划中，至少有一个计划能达到最高效用。
@@ -435,7 +433,6 @@
  \end{aligned}
 \]
 
-\Needspace{6\baselineskip}
 \textbf{（三个条件 $+$ 效用凹性 $\Rightarrow$ 最优解）}设可行计划 $c^*$ 满足三个条件。要证明它全局最优，任取一个可行计划 $a$，证明 $U(a)-U(c^*)\le0$。连接 $c^*$ 和 $a$ 的线段都可行。沿这条线段，凹性保证在 $c^*$ 处用边际效用算出的一阶增量，是实际效用增量的上界。将\WJEqRef{eq:wj-three-kkt-stationarity}{一阶条件~}代入这个上界，再用 $c^*$ 的总支出等于 $w$，得到
 \[
  \begin{aligned}
@@ -548,7 +545,6 @@
 右式用单位支出来比较。今天少消费一单位，可用省下的支出买入 $1/\phi_\omega$ 份状态证券，在状态 $\omega$ 得到 $1/\phi_\omega$ 单位未来消费。内点最优时，由此带来的边际效用恰好抵消减少当期消费的边际效用。
 \end{tcolorbox}
 
-\Needspace{6\baselineskip}
 由\WJEqRef{eq:wj-three-kkt-budget}{预算用尽条件~}[（$\hat\phi^{\mathsf T}(e-c^*)=0$）]，当期消费和未来各状态消费按当期价格计值，其总支出等于财富。固定价格、财富和其他状态的消费，只在当期消费 $c_0$ 与状态 $\omega$ 的未来消费 $c_{1\omega}$ 之间调配支出。要留在预算线上，两项支出的变化量必须相抵：
 \[
  \mathrm dc_0+\phi_\omega\mathrm dc_{1\omega}=0
@@ -675,7 +671,6 @@
 
 在加权对数形式中，\textbf{每项消费的效用权重，就是展开后该项对数前的完整系数}。当期的 $\log c_0$ 前省略了系数 $1$，未来状态的 $\log c_{1\omega}$ 前的系数为 $\rho\pi_\omega$，即未来效用权重与该状态概率的乘积。\WJRef{ex:wj-two-3}{例~}和本章\WJRef{ex:wj-three-3}{例~}都取 $\rho=1$、$\pi_a=\pi_b=1/2$。
 
-\Needspace{5\baselineskip}
 \textbf{1. 按效用权重求个人最优消费。}将效用统一写为 $U(c)=\sum_i\alpha_i\log c_i$，其中 $\alpha_i>0$ 是 $\log c_i$ 前的系数。给定当期价格 $\phi_i>0$ 和财富 $w>0$，在预算约束 $\sum_i\phi_i c_i\le w$ 下，唯一的最优消费及其支出份额为
 \[
  \boxed{
@@ -708,7 +703,6 @@
 \]
 再用债券和股票的支付关系反推持仓。若题目只给几项候选计划，如\WJRef{ex:wj-two-3}{例~}，则逐项计算效用并排序。若每项效用改为 $-1/c$，如本章\WJRef{prob:wj-three-4}{练习~}，则用对应的边际效用条件求消费。
 
-\Needspace{5\baselineskip}
 \textbf{2. 用个人支出写出市场出清条件。}给定候选价格，参与者 $k$ 的财富是禀赋市值 $w_k=\sum_j\phi_j e_{k,j}$。记他对第 $i$ 项商品的支出份额为 $s_{k,i}$，该商品的总禀赋为 $E_i=\sum_k e_{k,i}$。市场出清要求总消费等于总禀赋，按当期价格计值就是
 \[
  \underbrace{\phi_i E_i}_{\text{总禀赋的当期价值}}
@@ -729,7 +723,6 @@
 
 \textbf{双状态，给债券和股票定价。}\WJRef{exer:wj-ten-3}{练习~} (c) 的总资源是 $(C,uC,dC)$。当期出清给出 $W^*=(1+\rho)C$，所以两种未来消费的总支出为 $\rho\pi C$ 和 $\rho(1-\pi)C$。分别除以 $uC$ 和 $dC$，得 $\phi_a^*=\rho\pi/u$、$\phi_b^*=\rho(1-\pi)/d$。再用各证券在两个状态的支付乘以相应状态价格后加总，得到债券价格 $B^*=\phi_a^*+\phi_b^*$ 和股票价格 $S_0^*=\rho C$。
 
-\Needspace{5\baselineskip}
 \textbf{3. 偏好相同时，按财富份额分享各期、各状态的总消费。}若所有参与者拥有相同的归一化权重 $s_i$，在同一组均衡价格下，第 $k$ 人在第 $i$ 项的消费为 $c_{k,i}^*=s_iw_k^*/\phi_i^*$。将个人消费除以该项总消费，公共因子 $s_i/\phi_i^*$ 约掉，得到
 \[
  \frac{c_{k,i}^*}{\sum_\ell c_{\ell,i}^*}
@@ -744,7 +737,6 @@
 
 \textbf{从个人份额构造代表性参与者。}\WJRef{exer:wj-ten-4}{练习~}延续上一题。为重现份额 $s_k$，取归一化的规划权重 $\mu_k=s_k$。若某期或状态的总消费为 $x$，就给第 $k$ 人分配 $s_kx$。代回 $\sum_k s_k\log(s_kx)$，得到 $\log x+\sum_k s_k\log s_k$。后一项是常数，所以代表性参与者仍用相同形式评价各期、各状态的总消费。由未来与当期的边际效用之比得到 $\phi_\omega^*=\rho\pi_\omega C_0^*/C_{1\omega}^*$。本题代入 $(C_0^*,C_{1a}^*,C_{1b}^*)=(C,uC,dC)$，正好复现上一题的两个状态价格。
 
-\Needspace{4\baselineskip}
 \textbf{4. 根据可交易证券和生产机会写出消费约束。}先用当期禀赋扣除证券净买入支出和生产投入，再把未来禀赋、证券净支付和产出加到对应状态的消费上。完全市场允许用状态价格把这些约束合成一个现值预算。不完全市场还须保留证券支付对可达消费的限制。
 
 \textbf{一只证券同时决定两个状态的消费。}\WJRef{ex:wj-eight-1}{例~}的证券价格为 $S$，两状态的支付是 $(x,1)$，未来禀赋为零。持有 $\theta$ 份时，$(c_0,c_{1a},c_{1b})=(w_0-S\theta,x\theta,\theta)$。代入效用后，两项未来对数合成 $\rho\log\theta$ 加常数，于是可在 $c_0+S\theta=w_0$ 下按权重 $(1,\rho)$ 分配支出。得到 $c_0^*=w_0/(1+\rho)$、$\theta^*=\rho w_0/[(1+\rho)S]$，再由 $(x\theta^*,\theta^*)$ 得到两状态的消费。
@@ -787,7 +779,7 @@ Arrow-Debreu 均衡由一组状态价格 $\phi$ 和相应的消费配置 $\{c_k(
 我们首先要问，这样的解是否存在：能否找到一组状态价格，使每个人在这组价格下选到的最优消费加总后，恰好满足市场出清条件？在前面对经济的原生变量作出假设之后（两期、有限状态与共同的状态概率，单一不可储存商品，给定个人禀赋以及连续、凸且满足不满足性的偏好，存在无摩擦的 Arrow-Debreu 证券市场），下面的定理给出了肯定的答案。
 
 % 教材印刷第 42 页，定理 3.3。定理框明确下方证明所用的严格正禀赋条件。
-\begin{tcolorbox}[knowledge,breakable=false]
+\begin{tcolorbox}[knowledge]
 \WJThreeTheorem{thm:wj-three-equilibrium-existence}考虑\WJRef{def:wj-two-5}{定义~}中的经济。若存在 Arrow-Debreu 证券市场，且每位参与者的禀赋在当期及未来各状态都严格为正，则存在均衡。
 
 这里的存在性是说，至少可以找到一组共同的状态价格，使每个人按这组价格选出的最优消费加总后，恰好用完当期及未来各状态的资源。
@@ -1000,7 +992,6 @@ Arrow-Debreu 均衡由一组状态价格 $\phi$ 和相应的消费配置 $\{c_k(
 \end{enumerate}
 \end{tcolorbox}
 
-\Needspace{6\baselineskip}
 \section*{本章补充阅读}
 \addcontentsline{toc}{section}{本章补充阅读}
 
@@ -1081,7 +1072,7 @@ Arrow-Debreu 均衡由一组状态价格 $\phi$ 和相应的消费配置 $\{c_k(
 \end{tcolorbox}
 
 % Arrow（1964），印刷页 91--96；Debreu（1959）《价值理论》第 7 章。
-\begin{tcolorbox}[knowledge,breakable=false,title={参考文献与本章贡献}]
+\begin{tcolorbox}[knowledge,title={参考文献与本章贡献}]
 \begin{itemize}
  \item \textbf{Arrow（1964）}说明投资者可以先通过状态证券安排各状态下的购买力，待状态实现后再交易商品。在论文的条件下，这种安排可以实现最优风险分担。本章用只在指定状态支付的证券，把这一机制写成状态价格、预算约束和市场出清条件。
  \item \textbf{Debreu（1959）}把交付日期与交付所依赖的事件纳入商品定义。本章的价值预算将当期消费品与各未来状态的消费品按各自价格计值，延续了\WJLink{chap:wj-two}{第二章}对状态商品的描述。

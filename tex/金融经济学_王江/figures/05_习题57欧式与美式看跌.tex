@@ -1,0 +1,25 @@
+% !TeX root = ../../../金融经济学_王江_讲义及习题.tex
+\begin{tikzpicture}[WJ binomial compact,x=2.55cm,black]
+ \node[WJ binomial node] (start) at (0,0) {$S_0=10$ \\ $p_0=\tfrac{425}{242}$ \\ $P_0=4$};
+ \node[WJ binomial node] (up) at (1,1.45) {$S_u=12$ \\ $p_{1,u}=1$ \\ $P_{1,u}=2$};
+ \node[WJ binomial node] (down) at (1,-1.45) {$S_d=8$ \\ $p_{1,d}=\tfrac{52}{11}$ \\ $P_{1,d}=6$};
+ \node[WJ binomial node] (high) at (2,2.25) {$S_{uu}=14.4$ \\ $p_{uu}=0$ \\ $P_{uu}=0$};
+ \node[WJ binomial node] (middle) at (2,0) {$S_{ud}=9.6$ \\ $p_{ud}=4.4$ \\ $P_{ud}=4.4$};
+ \node[WJ binomial node] (low) at (2,-2.25) {$S_{dd}=6.4$ \\ $p_{dd}=7.6$ \\ $P_{dd}=7.6$};
+ \foreach \src/\dst in {start/up,start/down,up/high,up/middle,down/middle,down/low}
+  \draw[WJ binomial edge] (\src.east)--(\dst.west);
+ \foreach \t in {0,1,2}
+  \node[WJ binomial time] at (\t,-3.45) {$t=\t$};
+ \begin{scope}[xshift=7.1cm,yshift=-2.2cm,x=.29cm,y=.29cm]
+  \draw[->,>=Stealth,thick] (0,0)--(17.6,0) node[right] {$S_2$};
+  \draw[->,>=Stealth,thick] (0,0)--(0,15.3) node[above] {到期支付};
+  \draw[red!82!black,very thick] (0,14)--(14,0)--(16.7,0);
+  \fill[black] (6.4,7.6) circle (1.4pt) (9.6,4.4) circle (1.4pt) (14.4,0) circle (1.4pt);
+  \node[left] at (0,14) {$14$};
+  \node[above right] at (6.4,7.6) {$(6.4,7.6)$};
+  \node[above right] at (9.6,4.4) {$(9.6,4.4)$};
+  \node[below left] at (14,0) {$14$};
+  \node[above right,inner sep=2pt] at (14.4,0) {$14.4$};
+  \node[red!82!black] at (11.5,13.2) {$[14-S_2]_+$};
+ \end{scope}
+\end{tikzpicture}

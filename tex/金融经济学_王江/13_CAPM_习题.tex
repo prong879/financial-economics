@@ -5,7 +5,6 @@
 % 原书称两国市场组合等权，收益率应按市场市值加权；13.4补齐单向开放的一般矩阵解。
 % 13.5原题“凸组合”改由解答限定其范围；13.6原题全局二次必要性只在连续区间刻画下成立。
 
-\Needspace{8\baselineskip}
 \par\noindent\begin{minipage}{\linewidth}
 \begin{problem}
 \WJThirteenExercise{exer:wj-thirteen-1}{} 如下的经济有两个时期，0 和 1：
@@ -27,7 +26,6 @@
 \end{enumerate}
 \end{problem}
 \end{minipage}\par
-\Needspace{5\baselineskip}
 \begin{solution}[blank-type=manual,blank-vsep=9\baselineskip]
 以下补设 $(\widetilde v,\widetilde\varepsilon)$ 联合正态，使任意股票头寸对应的期末财富都是正态的。题中给出的边际正态和不相关性不足以推出联合正态。
 
@@ -92,7 +90,6 @@
 \end{enumerate}
 \end{solution}
 
-\Needspace{8\baselineskip}
 \par\noindent\begin{minipage}{\linewidth}
 \begin{problem}
 \WJThirteenExercise{exer:wj-thirteen-2}{} 在\WJRef{exer:wj-thirteen-1}{练习~}定义的经济中，现在假设 $\tilde{\varepsilon}$ 与 $\tilde{v}$ 相关。令 $\operatorname{Cov}[\tilde{v},\tilde{\varepsilon}]=c$，这里 $c$ 是一 $(N\times 1)$ 维向量。
@@ -104,7 +101,6 @@
 \end{enumerate}
 \end{problem}
 \end{minipage}\par
-\Needspace{5\baselineskip}
 \begin{solution}[blank-type=manual,blank-vsep=9\baselineskip]
 沿用上一题在解答中补设的联合正态条件，现将协方差改为 $c$。记 $Y=\sum_ky_k$、$V=\iota^{\mathsf T}\Sigma\iota$。
 \begin{enumerate}[label=(\alph*)]
@@ -202,7 +198,6 @@ $\tau^2=0$ 表示劳动收入冲击可由股票支付与常数完全复制。回
 \end{enumerate}
 \end{solution}
 
-\Needspace{8\baselineskip}
 \par\noindent\begin{minipage}{\linewidth}
 \begin{problem}
 \WJThirteenExercise{exer:wj-thirteen-3}{} 考虑一个由两个国家（$a$ 和 $b$）组成的、两个时期（0 和 1）的经济。这两个国家使用相同的货币。
@@ -225,7 +220,6 @@ $\tau^2=0$ 表示劳动收入冲击可由股票支付与常数完全复制。回
 \end{enumerate}
 \end{problem}
 \end{minipage}\par
-\Needspace{5\baselineskip}
 \begin{solution}[blank-type=manual,blank-vsep=9\baselineskip]
 先区分题面中世界市场组合的两种口径。按总供给持有两国每只股票各一单位时，两国收益率按市场市值加权。若按两国各投入一半资金，则要先把各国持仓除以各自市值。下文 (d) 分别核对这两种口径。
 
@@ -296,7 +290,6 @@ $\tau^2=0$ 表示劳动收入冲击可由股票支付与常数完全复制。回
 \end{enumerate}
 \end{solution}
 
-\Needspace{8\baselineskip}
 \par\noindent\begin{minipage}{\linewidth}
 \begin{problem}
 \WJThirteenExercise{exer:wj-thirteen-4}{} 继续考虑\WJRef{exer:wj-thirteen-3}{练习~}所描述的经济。假设国家 $a$ 中的投资者可以持有国家 $b$ 的资产而国家 $b$ 中的投资者不能持有国家 $a$ 的资产。
@@ -310,7 +303,6 @@ $\tau^2=0$ 表示劳动收入冲击可由股票支付与常数完全复制。回
 \end{enumerate}
 \end{problem}
 \end{minipage}\par
-\Needspace{5\baselineskip}
 \begin{solution}[blank-type=manual,blank-vsep=9\baselineskip]
 沿用上一题的协方差记号 $A,B,C$，令 $n=K_a>0$、$m=K_b>0$、$L=n+m$、$R=1+r_F$。如\WJRef{exer:wj-nine-8}{练习~}，用 $b$ 国股票对冲 $a$ 国股票的风险\footnote{练习 9.8 用旧证券对冲新增证券，做法是从新增收益中减去一个旧证券组合，使剩余部分与旧证券零协方差。本题改用 $b$ 国股票作对冲工具。若减去的支付为 $D\widetilde v_b$，零协方差条件是 $C-DB=0$。由于 $B$ 正定可逆，得到 $D=CB^{-1}$。}。对冲后的支付向量为 $\widetilde v_a-CB^{-1}\widetilde v_b$，与 $\widetilde v_b$ 的协方差为 $C-CB^{-1}B=0$。用支付向量的协方差展开对冲后风险：
 \[
@@ -388,7 +380,6 @@ $\Gamma$ 正定保证任何非零的 $a$ 国头寸在对冲后仍有正方差，
 \end{enumerate}
 \end{solution}
 
-\Needspace{8\baselineskip}
 \par\noindent\begin{minipage}{\linewidth}
 \begin{problem}
 \WJThirteenExercise{exer:wj-thirteen-5}{} 考虑如下的具有两个时期 0 和 1 的 Arrow--Debreu 经济：
@@ -418,7 +409,6 @@ $\Gamma$ 正定保证任何非零的 $a$ 国头寸在对冲后仍有正方差，
 \end{enumerate}
 \end{problem}
 \end{minipage}\par
-\Needspace{5\baselineskip}
 \begin{solution}[blank-type=manual,blank-vsep=9\baselineskip]
 \begin{enumerate}[label=(\alph*)]
 \item 无套利当且仅当每个 $\phi_\omega>0$。若某个状态价格非正，买入该状态证券即可套利。反之，任一非负且至少一项为正的支付向量，在正状态价格下必有严格正的成本。令 $B=\sum_\omega\phi_\omega$，则单位无风险支付的价格为 $B>0$，总无风险收益率为 $1/B$。相应净无风险利率为 $r_F=1/B-1$，当 $B>1$ 时为负。
@@ -495,7 +485,6 @@ $\Gamma$ 正定保证任何非零的 $a$ 国头寸在对冲后仍有正方差，
 \end{enumerate}
 \end{solution}
 
-\Needspace{8\baselineskip}
 \par\noindent\begin{minipage}{\linewidth}
 \begin{problem}
 \WJThirteenExercise{exer:wj-thirteen-6}{} 继续考虑\WJRef{exer:wj-thirteen-5}{练习~}中的经济。
@@ -509,7 +498,6 @@ $\Gamma$ 正定保证任何非零的 $a$ 国头寸在对冲后仍有正方差，
 \end{enumerate}
 \end{problem}
 \end{minipage}\par
-\Needspace{5\baselineskip}
 \begin{solution}[label-content={证明},blank-type=manual,blank-vsep=9\baselineskip]
 设总禀赋非退化，使市场贝塔有定义。记 $\sigma_e^2=\operatorname{Var}(\widetilde e)>0$、$B=\sum_\omega\phi_\omega$、$R=1/B$、$P_e=\sum_\omega\phi_\omega e_\omega>0$。市场完备，任意支付的价格为 $p_x=\sum_\omega\phi_\omega x_\omega=\mathrm E[m\widetilde x]$，其中 $m_\omega=\phi_\omega/\pi_\omega$。代表性参与者的两期效用为 $u_0(c_0)+\mathrm E[u(\widetilde c_1)]$。假定代表性参与者的消费选择为内点，且 $u'_0(e_0)>0$。购买一单位状态 $\omega$ 的证券耗用 $\phi_\omega$ 单位当期消费，并在该状态增加一单位未来消费。一阶条件 $\phi_\omega u'_0(e_0)=\pi_\omega u'(e_\omega)$ 给出 $m_\omega=u'(e_\omega)/u'_0(e_0)$。
 \begin{enumerate}[label=(\alph*)]
@@ -561,7 +549,6 @@ $\alpha$ 由无风险债券价格决定，$\beta$ 由总禀赋的均值、方差
 \end{enumerate}
 \end{solution}
 
-\Needspace{8\baselineskip}
 \par\noindent\begin{minipage}{\linewidth}
 \begin{problem}
 \WJThirteenExercise{exer:wj-thirteen-7}{} 考虑\WJRef{exer:wj-thirteen-5}{练习~}中的经济。假设只有两个可能状态 $a$ 和 $b$，$e_{b}>e_{a}$。称支付总禀赋的证券为股票。考虑一份以股票为标的资产、执行价格为 $K\in(e_{a},e_{b})$ 的看涨期权。
@@ -571,7 +558,6 @@ $\alpha$ 由无风险债券价格决定，$\beta$ 由总禀赋的均值、方差
 \end{enumerate}
 \end{problem}
 \end{minipage}\par
-\Needspace{5\baselineskip}
 \begin{solution}[blank-type=manual,blank-vsep=9\baselineskip]
 \begin{enumerate}[label=(\alph*)]
 \item \textbf{复制法。}两状态下，总禀赋取值不同，债券支付 $(1,1)$ 与股票支付 $(e_a,e_b)$ 线性独立，可复制任意状态支付。对执行价 $K\in(e_a,e_b)$ 的看涨期权，支付为 $(0,e_b-K)$，复制头寸为

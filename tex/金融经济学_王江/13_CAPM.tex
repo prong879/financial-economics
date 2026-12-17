@@ -145,7 +145,6 @@
  =\underbrace{\beta_{q,T}}_{\text{切点贝塔}}\,\underbrace{(\bar r_T-r_F)}_{\text{每单位贝塔的风险溢价}}$）。下一节据此说明证券的风险溢价如何由市场贝塔决定。
 \end{enumerate}
 
-\Needspace{12\baselineskip}
 \section{CAPM给出的资产定价关系}\label{sec:wj-thirteen-3}
 \subsection{市场贝塔与证券市场线}
 % 来源：教材 13.3，印刷页 200—203。
@@ -608,7 +607,6 @@ $\bar c_k$ 是边际效用为零的\textbf{饱和点}。如\WJRef{fig:wj-thirtee
  \end{aligned}
 \]
 
-\Needspace{8\baselineskip}
 用 $\mathrm E[XY]=\mathrm E[X]\mathrm E[Y]+\operatorname{Cov}(X,Y)$ 展开。减去常数 $\bar C$ 和 $r_F$ 会改变均值，协方差仍为 $\operatorname{Cov}(\widetilde C_1,\widetilde r_q)$。于是
 \[
  \begin{aligned}
@@ -665,7 +663,6 @@ $\bar c_k$ 是边际效用为零的\textbf{饱和点}。如\WJRef{fig:wj-thirtee
  \end{aligned}
 \]
 
-\Needspace{7\baselineskip}
 \subsection{正态分布的支付}
 % 来源：教材 13.5 B，印刷页 205—207。价格符号按教材勘误统一为 S。
 首先，市场上有一只无风险证券和 $N$ 只风险证券。每单位无风险证券在第 $1$ 期支付 $1$，每单位风险证券 $n$ 在第 $1$ 期的随机支付为 $\widetilde v_n$（$n=1,\ldots,N$）。将这些风险证券的支付组成列向量，假定它服从联合正态分布
@@ -723,7 +720,7 @@ $w_k$ 是参与者 $k$ 在第 $0$ 期投入整个证券组合的净金额。
 
 利用一期财富的正态分布，可以把跨期期望效用最大化中的证券持仓选择化为均值--方差问题。给定当期消费，第 $0$ 期效用固定，因此先用概率密度计算第 $1$ 期的期望效用。
 
-\begin{tcolorbox}[knowledge,breakable=false,title={按概率密度计算期望与正态分布的矩母函数}]
+\begin{tcolorbox}[knowledge,title={按概率密度计算期望与正态分布的矩母函数}]
 若连续型随机变量 $X$ 的密度为 $f_X$，则其期望是将可能的取值按密度加权积分。若要求另一个连续型随机变量 $Z$ 的函数 $g(Z)$ 的期望，就将各取值 $z$ 对应的函数值 $g(z)$ 按 $Z$ 的密度加权。只要相应的期望存在，就有
 \[
  \mathrm E[X]=\int_{\mathbb R} x f_X(x)\,\mathrm dx,\qquad
@@ -778,7 +775,6 @@ $w_k$ 是参与者 $k$ 在第 $0$ 期投入整个证券组合的净金额。
 \end{minipage}
 \end{center}
 
-\Needspace{7\baselineskip}
 由\WJRef{fig:wj-thirteen-exponential-reflections}{图~}可见，$y=-e^{-x}$ 严格递增。由于 $a_k>0$，将横坐标换为 $a_kx$ 保持这一单调性，所以方括号里的量越大，第 $1$ 期的期望效用就越高。因此，给定当期消费，跨期期望效用最大化中的持仓选择等价于均值--方差优化
 \[
  \max_{\theta_k\in\mathbb R^N}\ \mathrm E[-e^{-a_k\widetilde w_k}]
@@ -795,7 +791,6 @@ $w_k$ 是参与者 $k$ 在第 $0$ 期投入整个证券组合的净金额。
  -\frac{a_k}{2}\theta_k^{\mathsf T}\Sigma\theta_k
  \right\}.
 \]
-\Needspace{7\baselineskip}
 记大括号中的目标函数为 $J_k(\theta_k)$。对第 $n$ 只风险证券的持有量 $(\theta_k)_n$ 求偏导时，固定其余证券的持有量。把这 $N$ 个偏导数按证券顺序排成一列，就得到目标函数关于持仓向量的梯度
 \[
  \nabla_{\theta_k}J_k(\theta_k)
@@ -855,7 +850,6 @@ $w_k$ 是参与者 $k$ 在第 $0$ 期投入整个证券组合的净金额。
 \]
 这样，每个人的最优组合都可以由同一只风险基金和无风险证券实现，各人的差别在于投在两者上的金额。这就是第九讲\WJRef{def:wj-nine-5}{定义~}[（基金货币分离）]所说的两基金货币分离。
 
-\Needspace{8\baselineskip}
 给定无风险利率 $r_F$，均衡价格 $S$ 使各人的最优风险证券持仓 $\theta_k^*$ 加总后等于各人初始持仓 $\bar\theta_k$ 构成的市场总供给 $\theta_M$。换言之，各人的净交易量 $\theta_k^*-\bar\theta_k$ 在市场上加总为零。记总风险容忍度为 $1/a=\sum_k1/a_k$，将\WJEqRef{eq:wj-13-normal-demand}{个人需求式~}代入市场出清条件，得到
 \[
  \sum_{k=1}^K\bar\theta_k=\theta_M
@@ -864,7 +858,6 @@ $w_k$ 是参与者 $k$ 在第 $0$ 期投入整个证券组合的净金额。
  =\frac1a\,\Sigma^{-1}\bigl[\bar v-(1+r_F)S\bigr].
 \]
 
-\Needspace{8\baselineskip}
 将出清式两边左乘 $a\Sigma$，再移项并除以 $1+r_F$，得到风险证券的均衡价格向量。
 
 \begin{tcolorbox}[knowledge,title={CARA--正态均衡价格}]
@@ -876,7 +869,6 @@ $w_k$ 是参与者 $k$ 在第 $0$ 期投入整个证券组合的净金额。
 
 \WJEqRef{eq:wj-13-normal-price}{式~}给出各证券的期望超额支付。以证券 $n$ 为例，$\bar v_n-(1+r_F)S_n$ 是每单位证券的期望到期支付，减去把同样的期初金额 $S_n$ 投入无风险证券所得到的到期支付。\WJEqRef{eq:wj-13-normal-equilibrium-price}{式~}则给出期初均衡价格向量 $S$。从期望支付 $\bar v$ 中扣除风险补偿 $a\Sigma\theta_M$，再用无风险总收益率 $1+r_F$ 折现。
 
-\Needspace{7\baselineskip}
 由均衡价格可确定前面两基金分离中的共同风险基金。将\WJEqRef{eq:wj-13-normal-price}{式~}代入\WJEqRef{eq:wj-13-normal-demand}{个人需求式~}，用 $\Sigma^{-1}\Sigma=I$ 和 $1/a=\sum_{j=1}^K 1/a_j$ 化简，得到
 \[
  \theta_k^*
@@ -1008,7 +1000,6 @@ $\operatorname{Var}(\widetilde X_M)=\operatorname{Var}(\theta_M^{\mathsf T}\wide
 \end{align}
 
 
-\Needspace{14\baselineskip}
 接着求市场风险溢价 $\bar r_M-r_F$。用市场持仓行向量 $\theta_M^{\mathsf T}$ 左乘\WJEqRef{eq:wj-13-normal-price}{均衡下期望超额支付式~}两边，把各证券的单位期望超额支付按持仓加总。展开左边，用 $\theta_M^{\mathsf T}\bar v=\mathrm E[\widetilde X_M]$ 和 $\theta_M^{\mathsf T}S=v_M$ 替换，再将两边同除以期初市值 $v_M$。把左边拆成两项，下括号标出市场净收益率 $\widetilde r_M=\widetilde X_M/v_M-1$ 的期望，其余一项是 $-r_F$。
 \begin{equation*}
  \begin{aligned}
@@ -1029,7 +1020,6 @@ $\operatorname{Var}(\widetilde X_M)=\operatorname{Var}(\theta_M^{\mathsf T}\wide
  \tag{13.VII}\label{eq:wj-13-normal-market-premium}
 \end{equation*}
 
-\Needspace{9\baselineskip}
 最后求证券 $n$ 的期望超额收益率 $\bar r_n-r_F$。取\WJEqRef{eq:wj-13-normal-price}{式~}的第 $n$ 个分量，两边同除以期初价格 $S_n$。把左边拆成两项，下括号标出期望净收益率 $\bar r_n=\bar v_n/S_n-1$，再减去 $r_F$ 就得到该证券的风险溢价。
 \begin{equation*}
  \begin{aligned}
@@ -1061,7 +1051,6 @@ $\operatorname{Var}(\widetilde X_M)=\operatorname{Var}(\theta_M^{\mathsf T}\wide
 
 本节从两组假设出发得到同一个 CAPM 定价式。二次型效用使个人的 Euler 方程可以按消费加总，CARA 效用与联合正态支付使个人的最优证券需求可以按持仓加总。两种推导都用市场出清把个人选择与市场组合联系起来，说明 CAPM 如何在特定的偏好或支付分布条件下成为第十讲和第十一讲所述的一般均衡定价关系。与第十讲消费定价的具体对照见\WJLink{supp:wj-thirteen-consumption-pricing}{本章补充阅读}。
 
-\Needspace{6\baselineskip}
 \WJChapterSummary
 % 对照教材 13.6（印刷第 207--208 页）。零贝塔式的贝塔下标沿用正文式 (13.5)。
 \begin{tcolorbox}[summary]
@@ -1094,7 +1083,6 @@ $\operatorname{Var}(\widetilde X_M)=\operatorname{Var}(\theta_M^{\mathsf T}\wide
 \end{tabular}
 \end{center}
 
-\Needspace{6\baselineskip}
 \section*{本章补充阅读}
 \addcontentsline{toc}{section}{本章补充阅读}
 
@@ -1129,7 +1117,6 @@ $\operatorname{Var}(\widetilde X_M)=\operatorname{Var}(\theta_M^{\mathsf T}\wide
 
 加总后的 Euler 方程使 $\mathrm E[\widetilde\pi_Q(\widetilde r_q-r_F)]=0$，而归一化给出 $\mathrm E[\widetilde\pi_Q](1+r_F)=1$。将两式相加得到 $\mathrm E[\widetilde\pi_Q(1+\widetilde r_q)]=1$，说明它按每元投资的到期支付定价。
 
-\Needspace{9\baselineskip}
 \subsection*{CARA 效用下正态财富的确定性等值}
 \addcontentsline{toc}{subsection}{CARA 效用下正态财富的确定性等值}
 按第六讲的\hyperlink{wj-six-certainty-equivalent}{\textcolor{WJReferenceColor}{确定性等值定义}}，确定财富 $\mathrm{CE}_k$ 带来的效用等于随机财富 $\widetilde w_k$ 的期望效用，即
@@ -1151,7 +1138,6 @@ $\operatorname{Var}(\widetilde X_M)=\operatorname{Var}(\theta_M^{\mathsf T}\wide
 \]
 其中第 $(i,j)$ 项是在支付协方差的基础上除以 $S_iS_j$。计算市场组合的收益率方差时，用的是市场总支付和市场总市值 $v_M$。
 
-\Needspace{18\baselineskip}
 \begin{tcolorbox}[example,title={从均衡价格验证 CAPM}]
 沿用本节的 CARA 效用与联合正态支付设定。两只风险证券的支付均值和协方差为
 \[
@@ -1194,7 +1180,7 @@ $\operatorname{Var}(\widetilde X_M)=\operatorname{Var}(\theta_M^{\mathsf T}\wide
 与\WJRef{sec:wj-ten-5}{第~}[~节（基于消费的资本资产定价模型）]的消费定价关系相比，CAPM用市场收益的贝塔概括资产的风险溢价\footnote{第十讲先用总消费的边际效用比作为定价核，以 $S_n=\mathrm E[\widetilde\pi\,\widetilde X_n]$ 对证券定价。若总消费可由收益方差为正的组合复制，且定价核是总消费的仿射函数，资产和该组合的风险溢价都等于各自与该组合收益的协方差乘以同一个系数。这个系数等于该组合的风险溢价除以其收益方差。代回便得到精确的贝塔关系。}。二次效用下，\WJEqRef{eq:wj-13-quadratic-kernel}{定价核~}直接具有这一仿射形式。第十讲的一阶展开给出消费风险的近似价格。\WJRef{sec:wj-fourteen-5}{第~}[~节]进一步考察当定价核由多个共同因子决定时，哪些协方差项会进入资产的风险溢价。
 
 % 来源：教材印刷页211及该章所列三篇论文原文。
-\begin{tcolorbox}[knowledge,breakable=false,title={参考文献与本章贡献}]
+\begin{tcolorbox}[knowledge,title={参考文献与本章贡献}]
 \begin{itemize}
  \item \textbf{Sharpe（1964）}用共同预期和同利率无风险借贷下的市场出清说明，均衡中的风险资产供给如何成为投资者愿意持有的有效组合。这给出了本章由市场均衡推向贝塔定价的直觉。
  \item \textbf{Lintner（1965）}从最优风险证券权重推到均衡估值，用个别资产与市场总支付的协方差度量风险补偿。按价格换算为收益率后，可与本章的市场贝塔公式对照。原文还把这一估值思路用于企业资本预算。

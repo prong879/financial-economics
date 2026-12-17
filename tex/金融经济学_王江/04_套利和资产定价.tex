@@ -103,7 +103,6 @@
 
 其中 $S_{\setminus j}$ 是其余证券的价格向量。替换前后的当期成本和未来各状态的支付相同，所以由\WJEqRef{eq:wj-2-6}{第二讲个人选择问题~}的预算关系（$c_0=e_0-S^{\mathsf T}\theta$、$c_1=e_1+X\theta$），两套证券可以实现相同的消费计划。初始证券持仓也按相同规则换算。\textbf{就资源配置而言，$X$ 与 $X_{\setminus j}$ 提供了等价的市场结构}。
 
-\Needspace{5\baselineskip}
 \textbf{有摩擦时，支付冗余的证券仍可能有用。}直接买一份证券可能比逐笔买卖其余证券来复制它更便宜。若复制需要卖空，而市场限制卖空，这个组合甚至可能无法建立。因此，保留这只证券可能让参与者以更低的成本、或在交易限制下获得原本难以取得的支付。此时，判断这只证券在经济上是否冗余，要看有它和没有它时的均衡配置是否相同。
 
 % 来源：教师 PPT 第 4—5 页。
@@ -311,7 +310,6 @@
 
 沿用第二讲的向量不等式约定，$z\ge0$ 表示所有分量非负，$z>0$ 表示所有分量非负且至少一项为正，$z\gg0$ 表示每一项均严格为正。
 
-\Needspace{6\baselineskip}
 \begin{tcolorbox}[knowledge]
 \WJFourDefinition{def:wj-four-1}满足下列条件的证券组合 $\theta$ 称为\textbf{套利}（arbitrage）或\textbf{套利机会}（arbitrage opportunity）：
 \begin{enumerate}
@@ -339,7 +337,6 @@
 
 下面的例子用同一组报价说明前两类套利如何产生。买入与卖空可以使未来支付完全抵消，也可以在当期收支相抵的同时留下正的未来支付。
 
-\Needspace{10\baselineskip}
 \begin{tcolorbox}[example,breakable]
 \begin{question}
 \WJFourExample{ex:wj-four-1}市场有 $A,B,C$ 三只证券。各树的根节点标出当期价格，三条枝依次标出状态 $1,2,3$ 的支付。
@@ -578,7 +575,6 @@ $x$ 是按未来状态排列的支付向量，$s$ 是这笔支付的当期价格
 % 原书第 57 页从表示式直接过渡到正权重；严格正表示的存在性由定理 4.7 保证。
 这个加权和与\WJEqRef{eq:wj-three-wealth}{第三讲的禀赋财富式~}中未来禀赋的市值 $\phi^{\mathsf T}e_1$ 形式相同。在 Arrow--Debreu 市场，阿罗证券直接交易，代入单位支付 $\mathbf1_\omega$ 就得到 $\phi_\omega=V(\mathbf1_\omega)>0$。一般市场上，若某个单位支付无法复制，前面的正性定理只能约束可达支付的价格，解基支付的方程也只保证得到一组权重。接下来要问的是，在无套利市场中，能否选到一组每个分量都严格为正的权重？
 
-\Needspace{9\baselineskip}
 \subsection{无套利与严格正状态价格}
 % 教材印刷第 57—58 页及手写批注、教师 PPT 第 22—23 页：强调同一组状态价格为所有交易证券定价。
 \begin{tcolorbox}[knowledge]
@@ -629,7 +625,6 @@ $x$ 是按未来状态排列的支付向量，$s$ 是这笔支付的当期价格
 
 定理给出的是严格正状态价格的存在性。计算时，每增加一只交易证券，就多出一条必须同时满足的定价等式。下面沿用\WJRef{ex:wj-four-1}{例~}的价格与支付，看看加入证券怎样改变严格正解的集合。
 
-\Needspace{5\baselineskip}
 \begin{tcolorbox}[example,breakable]
 \begin{question}
 \WJFourExample{ex:wj-four-2}市场依次加入\WJRef{ex:wj-four-1}{本讲的例~}[（三只证券的套利）]中的证券 $A,B,C$。三只证券的价格和三个状态下的支付如下。
@@ -804,7 +799,6 @@ $\phi_\omega$ 是只在状态 $\omega$ 收到一单位的现值，$S_1$ 是在 1
 真实概率测度 $P$ 描述状态发生的可能性，$Q$ 的权重来自市场价格。在共同的折现因子之外，风险如何反映在价格里，要看证券在哪些状态支付，以及这些状态在 $Q$ 下各占多大权重。对当期价格为正的证券，净收益率为 $\tilde r_n=\tilde x_n/S_n-1$。由式（4.9）可得 $\mathrm E^Q[\tilde r_n]=\mathrm E^Q[\tilde x_n]/S_n-1=r_F$。这里相等的是按 $Q$ 算出的期望净收益率，具体到每个状态，风险证券的收益率仍可不同。
 
 % 教材印刷第 61 页例 4.3、教师 PPT 第 29 页：比较真实期望支付与风险中性定价。
-\Needspace{8\baselineskip}
 \begin{tcolorbox}[example]
 \begin{question}
 \WJFourExample{ex:wj-four-3}1 期有两个状态 $a$、$b$，在真实测度 $P$ 下等可能。树的根节点标出当期价格，两条枝依次标出状态 $a$、$b$ 的到期支付。
@@ -898,7 +892,7 @@ $\phi_\omega$ 是只在状态 $\omega$ 收到一单位的现值，$S_1$ 是在 1
 % 教材印刷第 61—62 页、教师 PPT 第 32—33 页：债券计价与鞅条件。
 以无风险债券计价，就是把证券在各期的价值写成相当于同期几份债券。0 期用证券的买入价格 $S_n$ 除以一份债券的价格 $S_1$。1 期用证券的到期支付 $\tilde x_n$ 除以一份债券的到期支付 $\tilde x_1=1$。虽然到期除以 $1$ 不改变数值，但这个比值表明 1 期的价值也以债券为单位。
 
-\begin{tcolorbox}[knowledge,unbreakable,title=债券计价下的两期定价关系]
+\begin{tcolorbox}[knowledge,title=债券计价下的两期定价关系]
 记 $S_{n,t}$ 为证券 $n$ 在 $t$ 期以消费品计的价值，$\hat S_{n,t}=S_{n,t}/S_{1,t}$ 为同一期以债券计的价值。由\WJEqRef{eq:wj-four-9}{风险中性定价式~}有 $S_n=S_1\mathrm E^Q[\tilde x_n]$。两边除以 $S_1$，再用 $\tilde x_1=1$，得到
 \[
  \underbrace{\frac{S_n}{S_1}}_{\hat S_{n,0}}
@@ -979,7 +973,6 @@ $\phi_\omega$ 是只在状态 $\omega$ 收到一单位的现值，$S_1$ 是在 1
 \end{enumerate}
 \end{tcolorbox}
 
-\Needspace{6\baselineskip}
 \section*{本章附录：Stiemke 引理的证明}\label{sec:wj-four-stiemke-proof}
 \addcontentsline{toc}{section}{本章附录：Stiemke 引理的证明}
 先给出\WJRef{lem:wj-four-stiemke}{引理~}[（Stiemke 引理）]的一般矩阵形式。对任意一个 $m$ 行、$n$ 列的实矩阵 $A$，以下两种情形恰有一种成立。

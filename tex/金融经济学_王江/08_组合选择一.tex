@@ -73,7 +73,6 @@
 \tag*{\WJEqRef{eq:wj-2-6}{}}
 \end{equation*}
 
-\Needspace{4\baselineskip}
 将 $U_k(c_k)$ 取为\WJEqRef{eq:wj-six-3}{第六讲的时间可加期望效用~}（$u_0(c_0)+\sum_{\omega=1}^\Omega p_\omega u_1(c_{1\omega})$），并省略参与者下标，就得到式（8.1）。两式的预算约束和可行组合完全相同。
 
 \begin{tcolorbox}[knowledge]
@@ -196,7 +195,6 @@ Euler 方程刻画内点的边际平衡。要确认该点是最大值，还要�
 
 可行头寸集合由线性消费约束给出，是凸集。凹的单期效用经仿射代入和加权求和后，$F$ 在可行集上也是凹函数。从满足 Euler 方程的头寸 $\theta^*$ 朝任一可行头寸 $\theta$ 移动，起点的方向导数为 $\nabla F(\theta^*)^{\mathsf T}(\theta-\theta^*)=0$。凹性保证此后沿线段的斜率不会提高，因此 $F(\theta)\le F(\theta^*)$，该内点是全局最优。若最优点有某项消费为零，须把相应的消费约束计入最优条件。
 
-\Needspace{10\baselineskip}
 \subsection{两状态下的对数效用}
 \begin{tcolorbox}[example,breakable]
 \begin{question}
@@ -315,7 +313,6 @@ Euler 方程刻画内点的边际平衡。要确认该点是最大值，还要�
 
 在本节的联合选择中，$\theta$ 同时决定当期留下多少消费和未来各状态获得多少支付。下一节用净交易支出 $w$ 把这两项选择分开，先求给定 $w$ 时的最优组合，再决定最优投资总额。
 
-\Needspace{13\baselineskip}
 \section{投资组合的选择}\label{sec:wj-eight-2}
 % 教材第 114—116 页、教师课件第 12—16 页。保留式 (8.5)—(8.13) 的次序。
 \subsection{给定储蓄怎样投资，再决定储蓄多少}
@@ -471,7 +468,7 @@ $\theta_n$ 以证券份数计，$a_n$ 以当期货币金额计。$w\ne0$ 时，$
 \end{aligned}
 \]
 
-\begin{tcolorbox}[knowledge,breakable=false]
+\begin{tcolorbox}[knowledge]
 \WJEightTheorem{thm:wj-eight-2} 在上述条件下，最优风险投资额 $a^*$ 与风险溢价同号。表中每列上下两项互为充要条件。
 \[
  \begin{array}{c|ccc}
@@ -574,7 +571,6 @@ $e$ 是点弹性。若初始财富在当前水平附近增加 $1\%$，最优风�
 
 在正风险溢价下，$a^*>0$，所以投资比例的变化方向由 $e(w)-1$ 决定。例如 $e(w)>1$ 时，初始财富增加约 $1\%$，最优风险投资金额增加超过 $1\%$，其占财富的比例也随之上升。
 
-\Needspace{11\baselineskip}
 \begin{tcolorbox}[knowledge]
 \WJEightTheorem{thm:wj-eight-4} 沿用\WJRef{thm:wj-eight-3}{本讲的定理~}[（绝对风险厌恶与投资金额）]的财富区间与内点条件。记第七讲的\hyperlink{wj-relative-risk-aversion}{\textcolor{WJReferenceColor}{相对风险厌恶系数}} $R(t)=tA(t)$。若 $R$ 在 $I$ 上严格递减（DRRA）、恒定（CRRA）或严格递增（IRRA），则分别有
 \[
@@ -608,7 +604,6 @@ $e$ 是点弹性。若初始财富在当前水平附近增加 $1\%$，最优风�
 
 在单只风险证券的模型中，风险溢价决定头寸方向，绝对风险厌恶随财富的变化决定金额怎样调整，相对风险厌恶随财富的变化决定比例怎样调整。对于多只风险证券，还要考虑各头寸合在一起带来的风险。
 
-\Needspace{6\baselineskip}
 \subsection{多只风险证券}\label{sec:wj-eight-multiple}
 回到\WJEqRef{eq:wj-8-12}{本讲的多证券组合选择问题~}。最优风险投资金额为 $a^*$，其期末财富是 $\tilde w^*=w(1+r_F)+(a^*)^{\mathsf T}(\tilde r-r_F\iota)$。以下沿用 $w>0$、效用可微且凹、$u'>0$ 与自由交易条件，假定最优解存在，并且全投无风险证券时允许对风险头寸作双向的局部调整。
 \begin{tcolorbox}[knowledge]
@@ -724,7 +719,6 @@ $\Delta a^*/a^*\approx e(w)\,\Delta w/w$ 估算。金额和比例按下表变化
 可行头寸还取决于财富约束。例如，若最差状态的超额收益率为 $-d<0$，逐状态的非负财富要求 $w(1+r_F)-ad\ge0$，因此多头至多能买入 $w(1+r_F)/d$，即使模型允许按无风险利率借款。若取消这类限制且允许头寸沿提高期望收益的方向无限扩大，非零溢价下期望效用无上界，没有有限最优头寸。风险中性者愿意借款持有更多风险证券，风险厌恶者则可以通过持有其发行的无风险债权来减少风险敞口。实际能转移多少风险，还取决于可行头寸和市场出清。
 
 \subsubsection{正风险溢价证券的卖空对冲}
-\Needspace{8\baselineskip}
 \begin{tcolorbox}[example,title=两只正溢价证券的最优多空组合]
 \begin{question}
 设初始财富为 $10$，无风险净收益率为零，效用为 $u(t)=\log t$。两只风险证券的超额收益率分别为 $Y+Z$ 和 $Y+2Z$。$Y$ 取 $0.10$ 或 $-0.10$，概率分别为 $0.6$ 和 $0.4$；$Z$ 独立于 $Y$，以相同概率取 $0.05$ 或 $-0.05$。允许借贷和卖空，要求每个状态的期末财富为正。求最优投资金额。
@@ -775,7 +769,6 @@ $\Delta a^*/a^*\approx e(w)\,\Delta w/w$ 估算。金额和比例按下表变化
 由\WJEqRef{eq:wj-eight-amount-derivative}{本讲的最优风险投资金额的财富导数~}，前式与 $(a^*)'(w)$ 同号；由\WJRef{thm:wj-eight-4}{本讲的定理~}[（相对风险厌恶与投资比例）]的证明，后式与 $e-1$ 异号。因此，若所有这样的模型都有 $da^*/dw\ge0$，就有任意 $t_-<t_+$ 下 $A(t_-)\ge A(t_+)$，即 $A$ 非递增；反向符号给出 $A$ 非递减。若所有模型的财富导数均为零，则 $A$ 恒定。同样，若所有符合条件的投资机会均有 $e-1\ge0$，对这两个财富点构造的模型就有 $R(t_-)\ge R(t_+)$。反向符号和恒等情形分别给出 $R$ 非递减和恒定。$I$ 若包含端点，由 $A$ 和 $R$ 的连续性延伸到端点。若要求所有这类投资机会都满足严格不等式，同一两状态构造也给出 $A$ 或 $R$ 的严格单调性。
 \end{solution}
 
-\Needspace{13\baselineskip}
 \WJChapterSummary
 \begin{tcolorbox}[summary]
 \begin{enumerate}
@@ -789,7 +782,7 @@ $\Delta a^*/a^*\approx e(w)\,\Delta w/w$ 估算。金额和比例按下表变化
 \end{tcolorbox}
 
 % Pratt（1964）的风险厌恶度量见第 7 章，本条对应本章单风险证券的比较静态。
-\begin{tcolorbox}[knowledge,breakable=false,title={参考文献与本章贡献}]
+\begin{tcolorbox}[knowledge,title={参考文献与本章贡献}]
 \begin{itemize}
  \item \textbf{Pratt（1964）}的风险厌恶度量可以用来分析财富变化如何影响投资。在本章风险溢价为正的单风险证券模型中，绝对风险厌恶随财富的变化决定风险投资金额怎样变化，相对风险厌恶随财富的变化决定风险投资比例怎样变化。
 \end{itemize}

@@ -1,0 +1,29 @@
+% !TeX root = ../../../金融经济学_王江_讲义及习题.tex
+% 同一加权函数下比较两组中奖概率的变化。右图两条长度均按每单位 320 cm 绘制。
+\begin{tikzpicture}[>=Stealth,font=\small,high/.style={red!70!black},low/.style={blue!70!black}]
+ \begin{scope}[x=4.55cm,y=3.7cm]
+  \draw[->] (0,0)--(1.12,0) node[right] {$p$};
+  \draw[->] (0,0)--(0,1.12) node[above] {$g(p)$};
+  \node[below left] at (0,0) {$0$};
+  \draw[gray,densely dashed] (0,0)--(1,1) node[pos=.51,above left,black] {$g(p)=p$};
+  \draw[black!85,thick,domain=0:1,samples=80] plot (\x,{\x*\x});
+  \node[right] at (.71,.36) {$g(p)=p^2$};
+  \draw[densely dotted,gray] (0,1) node[left,black] {$1$}--(1,1)--(1,0) node[below,black] {$1$};
+  \draw[low,line width=2pt] (.10,.01)--(.11,.0121);
+  \draw[high,line width=2pt] (.99,.9801)--(1,1);
+  \draw[low,<-] (.105,.036)--(.25,.26) node[above,fill=white,inner sep=1.2pt] {$0.10$ 至 $0.11$};
+  \draw[high,<-] (.98,.976)--(.75,1.1) node[left] {$0.99$ 至 $1$};
+ \end{scope}
+ \begin{scope}[xshift=7.05cm,x=1cm,y=1cm]
+  \node[anchor=west] at (0,4.07) {中奖概率下降一个百分点时的权重降幅};
+  \foreach \h/\col/\pair/\expr/\v in {2.37/high/{P_1\to P_2}/{1^2-0.99^2}/0.0199,
+      .65/low/{P_4\to P_3}/{0.11^2-0.10^2}/0.0021}{
+    \node[anchor=west,\col] at (0,\h+.52) {$\pair\qquad \expr=\v$};
+    \fill[\col] (0,\h-.13) rectangle ({320*\v},\h+.13);
+  }
+  \draw[->] (0,0)--(6.85,0);
+  \draw (0,0)--(0,2.7);
+  \foreach \x/\t in {0/0,1.6/0.005,3.2/0.010,4.8/0.015,6.4/0.020}
+    \draw (\x,0)--++(0,-.08) node[below] {$\t$};
+ \end{scope}
+\end{tikzpicture}

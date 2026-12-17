@@ -1,0 +1,21 @@
+% !TeX root = ../../../金融经济学_王江_讲义及习题.tex
+\begin{tikzpicture}[WJ binomial compact,x=2.65cm,black]
+ \node[WJ binomial node] (start) at (0,0) {$S_0=S$ \\ $p_0$};
+ \node[WJ binomial node] (up) at (1,1.35) {$S_u=uS$ \\ $p_{1,u}$};
+ \node[WJ binomial node] (down) at (1,-1.35) {$S_d=dS$ \\ $p_{1,d}$};
+ \node[WJ binomial node] (high) at (2,2.13) {$S_{uu}=u^2S$ \\ $p_{uu}=[K-u^2S]_+$};
+ \node[WJ binomial node] (middle) at (2,0) {$S_{ud}=udS$ \\ $p_{ud}=[K-udS]_+$};
+ \node[WJ binomial node] (low) at (2,-2.13) {$S_{dd}=d^2S$ \\ $p_{dd}=[K-d^2S]_+$};
+ \foreach \src/\dst/\weight in {start/up/q,start/down/{1-q},up/high/q,up/middle/{1-q},down/middle/q,down/low/{1-q}}
+  \draw[WJ binomial edge] (\src.east)--node[midway,sloped,above,font=\scriptsize] {$\weight$} (\dst.west);
+ \foreach \t in {0,1,2}
+  \node[WJ binomial time] at (\t,-2.95) {$t=\t$};
+ \begin{scope}[xshift=8.25cm,yshift=-1.52cm,x=.84cm,y=.84cm]
+  \draw[->,>=Stealth,thick] (0,0)--(5.2,0) node[right] {$S_2$};
+  \draw[->,>=Stealth,thick] (0,0)--(0,3.5) node[above] {到期支付};
+  \draw[red!82!black,very thick] (0,3)--(3,0)--(4.92,0);
+  \node[left] at (0,3) {$K$};
+  \node[below] at (3,0) {$K$};
+  \node[red!82!black,above right] at (1.55,1.93) {$[K-S_2]_+$};
+ \end{scope}
+\end{tikzpicture}

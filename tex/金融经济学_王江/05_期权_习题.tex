@@ -22,35 +22,49 @@
 \end{problem}
 \begin{solution}[blank-type=manual,blank-vsep=9\baselineskip]
 
-令 $R=1+r_F>0$，取 $S>0$。先讨论两状态股价不同的情形，将股价较高的状态记为 $a$，于是 $u>d$。持有一股到 1 期会收到股利 $\delta S$，并持有除息后价值为 $uS$ 或 $dS$ 的股票。因此，给股票定价用总支付 $(u+\delta)S$、$(d+\delta)S$。期权在股利支付后按除息价结算，计算行权所得时用 $uS$、$dS$。美式期权还可在 0 期执行。
+令 $R=1+r_F>0$，取 $S>0$。当两种除息价不同时，不妨设 $u>d$。若 $u<d$，交换两个状态及其对应的股价和概率。
+
 \begin{enumerate}[label=(\alph*)]
- \item 两个状态都可能发生，所以设 $0<\pi<1$。比较投入同样的 $S$ 买股票或存入债券账户，股票的两种总收益率必须分别位于 $R$ 的两侧。无套利的充要条件为
- \[
- d+\delta<R<u+\delta.
- \]
+ \item 两个状态都可能发生，因此 $0<\pi<1$。持有一股至 1 期，除息股价为 $uS$ 或 $dS$，另收到股利 $\delta S$。所以二叉树中应比较股票的含股利总收益率 $u+\delta$、$d+\delta$ 与债券的总收益率 $R$。
 
- 若 $d+\delta\ge R$，借入 $S$ 买入一股。到期还款 $RS$，即使在低股价状态也能还清，在高股价状态还有剩余。若 $u+\delta\le R$，则卖空一股并将所得存入债券账户。到期存款本息足以买回股票并补付股利，在低股价状态还有剩余。
+ 沿用\ifdefined\WJHandoutKnowledge\WJLink{sec:wj-five-binomial}{正文的二叉树无套利证明}\else 二叉树无套利证明\fi。若 $R\le d+\delta$，借入 $S$ 买入一股，两个状态的到期净支付为 $S(u+\delta-R)$、$S(d+\delta-R)$。若 $R\ge u+\delta$，卖空一股，把所得存入债券账户，到期买回股票并补付股利，净支付为 $S(R-u-\delta)$、$S(R-d-\delta)$。两种组合的当期成本均为零，到期净支付均非负且至少一项严格为正，因此无套利要求 $d+\delta<R<u+\delta$。
 
- 反过来，若上述严格不等式成立，可用严格正的状态价格为股票和债券定价。到期支付 $1$ 的债券现价为 $1/R$，所以两个定价方程为
+ 反过来，设 $d+\delta<R<u+\delta$。为单位债券和股票同时定价的状态价格满足
  \[
  \phi_a+\phi_b=\frac1R,\qquad
  (u+\delta)S\phi_a+(d+\delta)S\phi_b=S.
  \]
 
- 从股票的定价方程中减去 $(d+\delta)S$ 乘以债券的定价方程，即可解出 $\phi_a$，再用债券的定价方程求 $\phi_b$。
+ 解得
  \[
  \phi_a=\frac{R-d-\delta}{R(u-d)},\qquad
  \phi_b=\frac{u+\delta-R}{R(u-d)}.
  \]
 
- 两个分量都严格为正，由资产定价基本定理\ifdefined\WJHandoutKnowledge（\WJRef{thm:wj-four-7}{定理~}[（资产定价基本定理）]）\fi，市场无套利\footnote{第四章在允许无摩擦交易的有限状态市场中，把无套利等价地写成存在严格正的状态价格向量 $\phi$，且能用同一 $\phi$ 为所有交易证券定价，即 $X^{\mathsf T}\phi=S$。本题上面两式分别核对了债券和含股利股票的报价。}。只要两个状态都可能发生，真实概率 $\pi$ 的具体数值就不影响这个条件或求出的状态价格。
+ 在上述严格不等式下，两个分子都为正，分母 $R(u-d)>0$，因此 $\phi_a,\phi_b$ 均严格为正。这组状态价格同时复现债券和股票的当期价格，由\ifdefined\WJHandoutKnowledge\WJRef{thm:wj-four-7}{定理~}[（资产定价基本定理）]\else 资产定价基本定理\fi，市场无套利。综上，充要条件为
+ \[
+ d+\delta<R<u+\delta
+ \quad\Longleftrightarrow\quad
+ d<1+r_F-\delta<u.
+ \]
 
- \item 欧式看涨在除息后结算，分别计算两个状态的行权支付，再用 (a) 求出的状态价格加权，得到
+ 只要 $0<\pi<1$，$\pi$ 的具体数值就不影响这个条件。若 $u=d$，股票的总支付确定，两个资产的总收益率必须相等，即 $u+\delta=1+r_F$。
+
+ \item 欧式看涨在除息后结算，两种支付为 $[uS-K]_+$ 和 $[dS-K]_+$。以下先考虑 $u>d$。
+
+ 解法一（风险中性概率法）。持有股票还能收到股利 $\delta S$，故风险中性上涨概率 $q$ 满足 $qu+(1-q)d+\delta=R$。解得 $q=(R-d-\delta)/(u-d)$，从而
+ \[
+ c=\frac{q[uS-K]_++(1-q)[dS-K]_+}{R}.
+ \]
+
+ 解法二（状态价格法）。用 (a) 求得的状态价格直接给两种支付加权，得到
  \[
  c=\phi_a[uS-K]_++\phi_b[dS-K]_+.
  \]
 
- 具体为
+ 由于 $\phi_a=q/R$、$\phi_b=(1-q)/R$，状态价格已经包含贴现因子，两种算法给出相同的价格。若 $u=d$ 且市场无套利，两种状态的支付相同，直接将该支付除以 $R$ 即可，看跌期权也一样。
+
+ 按执行价分段，看涨期权的价格为
  \[
  c=\begin{cases}
  0,&K\ge uS,\\
@@ -58,6 +72,8 @@
  \phi_a(uS-K)+\phi_b(dS-K),&K<dS.
  \end{cases}
  \]
+
+ 看涨与看跌的价格曲线在 (d) 中并排比较。
 
  记同到期日、同执行价的欧式看跌价格为 $p$。比较看涨加到期支付 $K$ 的债券与看跌加股票。后者还会收到股利 $\delta S$，所以在前者加上同样的到期支付后，两边的价格相等。
  \[
@@ -69,7 +85,7 @@
  C=\max\{[S-K]_+,c\}\ge c.
  \]
 
- 当 $S-K>c$ 时，立即执行严格更优。若 $S-K=c>0$，立即执行与等待等价。用 (b) 的平价代入，上述严格条件还可写成
+ 当 $S-K\ge c$ 时，立即执行是最优选择之一。严格大于时应立即执行，等于时执行与等待等价。用 (b) 的平价代入，严格提前执行的条件还可写成
  \[
  S-K>c
  \quad\Longleftrightarrow\quad
@@ -78,20 +94,42 @@
 
  左边是行权后取得的股利现值，右边是放弃的看跌保护价值与执行价早付一期的现值差 $K-K/R$ 之和。固定 $S,u,d,R$ 时，增大 $\delta$ 会使 $\phi_a$ 下降、$\phi_b$ 等量上升。看涨在状态 $a$ 的支付较高或相同，所以继续持有价值 $c$ 不会上升，提前执行相对更有吸引力。
 
- \item 欧式看跌为
+ \item 看跌期权也在除息后结算。沿用 (b) 的风险中性概率和状态价格，两种算法分别给出
  \[
- p=\phi_a[K-uS]_++\phi_b[K-dS]_+
- =\begin{cases}
+ \begin{aligned}
+ \text{风险中性概率法}\quad &p=\frac{q[K-uS]_++(1-q)[K-dS]_+}{R},\\
+ \text{状态价格法}\quad &p=\phi_a[K-uS]_++\phi_b[K-dS]_+.
+ \end{aligned}
+ \]
+
+ \begin{samepage}
+ 按执行价分段，欧式看跌价格为
+ \[
+ p =\begin{cases}
  0,&K\le dS,\\
  \phi_b(K-dS),&dS<K\le uS,\\
  \phi_a(K-uS)+\phi_b(K-dS),&K>uS.
  \end{cases}
  \]
 
- 美式看跌为 $P=\max\{[K-S]_+,p\}\ge p$。当 $K>S$ 且 $K-S>p$ 时，立即执行严格更优。若 $K-S=p>0$，立即执行与等待等价。看跌在 $b$ 的支付不低于在 $a$ 的支付，故在上述固定参数比较中，增加 $\delta$ 使继续持有价值 $p$ 非减，从而减弱提前执行动机。
+ 下图以 $0<dS<uS$ 为例。执行价上升并越过 $dS$、$uS$ 时，相应状态的看涨支付降为零，看跌支付开始为正。
+ \begin{center}
+ \resizebox{.48\linewidth}{!}{\WJInputFigure{05_习题51看涨价格与执行价}}\hfill
+ \resizebox{.48\linewidth}{!}{\WJInputFigure{05_习题51看跌价格与执行价}}
+ \end{center}
+ \end{samepage}
+
+ 美式看跌为 $P=\max\{[K-S]_+,p\}\ge p$。当 $K-S\ge p$ 时，立即执行是最优选择之一。严格大于时应立即执行，等于时执行与等待等价。由 (b) 的平价，严格提前执行的条件也可写成
+ \[
+ K-S>p
+ \quad\Longleftrightarrow\quad
+ \frac{r_F K}{R}>c+\frac{\delta S}{R}.
+ \]
+
+ 看跌在 $b$ 的支付不低于在 $a$ 的支付，故在上述固定参数比较中，增加 $\delta$ 使继续持有价值 $p$ 非减，从而减弱提前执行动机。
 \end{enumerate}
 
-若两状态除息价相同，即 $u=d$，股票的总支付确定。无套利要求 $u+\delta=R$。此时看涨和看跌的到期支付也确定，欧式价格分别为 $[uS-K]_+/R$ 和 $[K-uS]_+/R$，美式价格仍取立即行权价值和欧式价格中的较大者。
+当 $u\ne d$ 时，两个终点的除息股价不同，股价树分别保留两支。在上述 $u=d$ 的无套利情形下，两支的股价、股利和期权支付均相同，本题定价可以合并为一个确定终点。看涨和看跌的欧式价格分别为 $[uS-K]_+/R$ 和 $[K-uS]_+/R$，美式价格仍取立即行权价值和欧式价格中的较大者。
 \end{solution}
 
 \begin{problem}
@@ -127,7 +165,14 @@
 
  在 $K-\delta<x<K+\delta$ 内，支付等于峰值 $\delta$ 减去 $x$ 到 $K$ 的距离。到了区间端点和外部，支付为零\ifdefined\WJHandoutKnowledge（见\WJRef{fig:wj-five-butterfly}{图~}）\fi。
 
-若 $\delta_1>\delta_0>0$，逐状态均有 $h_{\delta_1}(x)\ge h_{\delta_0}(x)$。由\ifdefined\WJHandoutKnowledge \WJRef{thm:wj-four-5}{定理~}[（价格的单调性）]\else 价格的单调性\fi（逐状态支付不低则价格不低），较宽组合的价格不低。
+\begin{samepage}
+下图取相同的 $K$ 和 $\delta_1>\delta_0>0$。较宽组合在 $K$ 处的峰值更高，支付为正的区间也更宽。
+\begin{center}
+\WJInputFigure{05_习题53蝴蝶支付比较}
+\end{center}
+
+逐状态均有 $h_{\delta_1}(x)\ge h_{\delta_0}(x)$。由\ifdefined\WJHandoutKnowledge \WJRef{thm:wj-four-5}{定理~}[（价格的单调性）]\else 价格的单调性\fi（逐状态支付不低则价格不低），较宽组合的价格不低。
+\end{samepage}
 
 当存在正概率状态满足 $|\tilde X-K|<\delta_1$ 时，较宽组合在该状态的支付严格更高，由\ifdefined\WJHandoutKnowledge \WJRef{thm:wj-four-4}{定理~}[（价格的正性）]\else 价格的正性\fi（非负、非零支付具有严格正价格）得到严格价格比较。若全部状态均落在较宽组合的支付区间之外或端点，两组合支付都为零，价格相等。
 \end{solution}
@@ -137,21 +182,39 @@
 \end{problem}
 \begin{solution}[blank-type=manual,blank-vsep=9\baselineskip]
 
-设 $\delta>0$、$K\ge\delta$，相关期权与债券均可交易。由\WJRef{prob:wj-five-3}{练习~}，蝴蝶组合的到期支付介于 $0$ 与 $\delta$ 之间。单位债券到期支付 $1$，价格为 $1/R$，其中 $R=1+r_F$。买入 $\delta$ 份债券的当期成本为 $\delta/R$，到期所得 $\delta$ 在每个状态都足以覆盖组合的支付。由无套利下的价格单调性，得到
+设 $K\ge\delta>0$，无风险总收益率为 $R=1+r_F$，相关期权与债券均可交易。
+
+解法一（比较到期支付）。由\WJRef{prob:wj-five-3}{练习~}，蝴蝶头寸的到期支付为 $h_\delta(\tilde X)=[\delta-|\tilde X-K|]_+$，最小可能支付为零，最大可能支付为 $\delta$。因此，持有 $\delta$ 份单位债券就能在每个状态下覆盖蝴蝶头寸的支付。由无套利下的价格单调性，
 \[
- 0\le V(h_\delta)\le\frac\delta R.
+ 0\le V(h_\delta)\le\frac{\delta}{R}.
 \]
 
-还可以用执行价为 $K-\delta$ 和 $K$ 的看涨价差给出上界。蝴蝶组合等于这个价差减去执行价为 $K$ 和 $K+\delta$ 的看涨价差，后者的到期支付非负，因此
+解法二（比较期权价格）。\ifdefined\WJHandoutKnowledge 由\WJRef{thm:wj-five-3}{定理~}，\fi 看涨期权价格是执行价格的凸函数。对两端执行价 $K-\delta$ 和 $K+\delta$ 各取一半的权重，得到
 \[
- h_\delta(\tilde X)\le[\tilde X-(K-\delta)]_+-[\tilde X-K]_+
+ K=\frac12(K-\delta)+\frac12(K+\delta)
+ \quad\Longrightarrow\quad
+ c(S,K)\le \frac12 c(S,K-\delta)+\frac12 c(S,K+\delta).
 \]
-给出可交易看涨价差的上界：
+
+两边同乘以 $2$ 并移项，得到蝴蝶头寸的价格下界
 \[
- V(h_\delta)\le c(S,K-\delta)-c(S,K).
+ V(h_\delta)=c(S,K-\delta)-2c(S,K)+c(S,K+\delta)\ge 0.
 \]
+
+为求上界，将蝴蝶头寸拆成两个看涨价差。由\ifdefined\WJHandoutKnowledge\WJRef{thm:wj-five-2}{定理~}[（执行价格的单调性）]\else 期权价格对执行价格的单调性\fi，看涨期权价格随执行价升高而非增，故减去第二个价差后，组合价格不会超过第一个价差的价格，即
+\[
+ V(h_\delta)=[c(S,K-\delta)-c(S,K)]-[c(S,K)-c(S,K+\delta)]\le c(S,K-\delta)-c(S,K).
+\]
+
+对执行价 $K-\delta$ 和 $K$ 分别应用\ifdefined\WJHandoutKnowledge\WJRef{thm:wj-five-7}{定理~}[（看涨—看跌平价）]\else 看涨—看跌平价\fi，将两式相减。由于看跌期权价格随执行价升高而非减，得到
+\[
+ c(S,K-\delta)-c(S,K)=\frac{\delta}{R}+p(S,K-\delta)-p(S,K)\le\frac{\delta}{R}.
+\]
+
+因此，蝴蝶头寸的价格同样满足 $0\le V(h_\delta)\le\delta/R$。
 \end{solution}
 
+\Needspace{3\baselineskip}
 \begin{problem}
 \WJFiveProblem{} 股票价格具有如下形式的二叉树结构：
 \begin{center}
@@ -166,18 +229,70 @@
 \begin{solution}[blank-type=manual,blank-vsep=9\baselineskip]
 
 \begin{enumerate}[label=(\alph*)]
- \item 按题给股价树，设股票无股利。用风险中性概率 $q$ 计算下一期股价的期望，再按 $R=11/10$ 贴现，应得到当前股价。因此 $10R=12q+8(1-q)$，解得 $q=3/4$。把风险中性概率除以 $R$，得到两种状态的单位支付在 0 期的价格
+ \item 设股票无股利，$R=11/10$。股价涨到 $12$ 时看跌期权支付 $0$，跌到 $8$ 时支付 $9-8=1$。
+
+ 解法一（风险中性概率法）。由股价树可知，上涨倍数为 $u=12/10=1.2$，下跌倍数为 $d=8/10=0.8$。代入\ifdefined\WJHandoutKnowledge\WJEqRef{eq:wj-five-q}{风险中性概率公式~}\else 风险中性概率公式\fi，得到
  \[
- \phi_u=\frac qR=\frac{15}{22},\qquad
- \phi_d=\frac{1-q}R=\frac5{22}.
+ q=\frac{R-d}{u-d}=\frac{1.1-0.8}{1.2-0.8}=\frac34,\qquad 1-q=\frac14.
  \]
 
- 看跌到期支付为 $[[9-12]_+,[9-8]_+]^{\mathsf T}=[0,1]^{\mathsf T}$，所以 $p_0=\phi_d\times1=5/22$。
- \item 真实上涨概率 $\pi$ 增加时，看跌的实际期望支付 $1-\pi$ 下降。只要两个状态仍可能发生，(a) 中决定 $q$ 的等式就仍然适用。等式中的股价和利率都没有变，所以 $q$ 仍为 $3/4$，看跌的无套利市场价格仍为 $5/22$。若问个人愿意支付的最高价格，则还需知道其偏好和已有持仓。
+ 将看跌支付的风险中性期望贴现，得到
+ \[
+ p_0=\frac{q\cdot0+(1-q)\cdot1}{R}=\frac{1/4}{11/10}=\frac5{22}.
+ \]
+
+ 解法二（状态价格法）。单位债券在两种状态下都支付 $1$，股票分别支付 $12$ 和 $8$。由它们的当期价格可解出
+ \[
+ \begin{cases}
+ \phi_u+\phi_d=10/11,\\
+ 12\phi_u+8\phi_d=10
+ \end{cases}
+ \quad\Longrightarrow\quad
+ \phi_u=\frac{15}{22},\qquad \phi_d=\frac5{22}.
+ \]
+
+ 看跌期权恰好只在下跌状态支付一个单位，所以
+\[
+p_0=\phi_u\cdot0+\phi_d\cdot1=\phi_d=5/22
+\]
+
+这里 $\phi_d=(1-q)/R$，即下跌状态的价格等于其风险中性概率的现值。
+
+ \begin{samepage}
+ 左图每个节点的上行是股价，下行是看跌期权价值。右图标出两种到期股价对应的支付，分别为 $(8,1)$ 和 $(12,0)$。
+ \begin{center}
+ \begin{minipage}[c]{.45\linewidth}
+  \centering
+  \small\color{black}
+  \WJEventTree[left={$\begin{array}{@{}c@{}} S_0=10\\ p_0=5/22\end{array}$},row sep=6em]{\begin{array}{@{}c@{}} S_u=12\\ p_u=0\end{array},\begin{array}{@{}c@{}} S_d=8\\ p_d=1\end{array}}
+ \end{minipage}\hfill
+ \begin{minipage}[c]{.53\linewidth}
+  \centering
+  \WJInputFigure{05_习题55看跌到期支付}
+ \end{minipage}
+ \end{center}
+ \end{samepage}
+
+ \item 按上涨、下跌的顺序，利好信息使真实概率测度由 $P=(1/2,1/2)$ 变为 $P'=(\pi,1-\pi)$。先设 $1/2<\pi<1$。看跌期权只在下跌时支付 $1$，所以它的实际期望支付从 $1/2$ 降到 $1-\pi$。
+
+ 题目给定消息公布后的股价仍为 $10$。在无套利条件下，风险中性测度 $Q$ 必须使下一期股价的贴现期望等于这个报价。由于两种到期股价和利率也未变，定价方程仍为
+ \[
+ 10=\frac{12q+8(1-q)}{1.1}\quad\Longrightarrow\quad q=\frac34,\qquad Q=\left(\frac34,\frac14\right).
+ \]
+
+ 两个测度等价，要求它们对哪些事件的概率为零有相同的判断。此时上涨和下跌在 $P'$ 与 $Q$ 下的概率都为正，故 $Q$ 仍与 $P'$ 等价。用同一个 $Q$ 给股票和看跌期权定价，得到
+ \[
+ S_0=\frac{\tfrac34\times12+\tfrac14\times8}{1.1}=10,\qquad
+ p_0=\frac{\tfrac34\times0+\tfrac14\times1}{1.1}=\frac5{22}.
+ \]
+
+ 因此，虽然看跌期权的实际期望支付下降了，但它的无套利价格不变。
+
+ 若 $\pi=1$，则 $P'=(1,0)$。下跌在 $P'$ 下的概率为零，在上述 $Q$ 下的概率却为 $1/4$，两者不再等价。任何与 $P'$ 等价的测度都只能给上涨赋予概率 $1$，此时股票的贴现期望为 $12/1.1>10$。因此，原报价下不存在等价鞅测度。借入 $10$ 买一股股票，到期必得 $12$，偿还 $11$ 后净赚 $1$，构成套利。
 \end{enumerate}
 \end{solution}
 
-\Needspace{10\baselineskip}
+\Needspace{7\baselineskip}
 \begin{problem}
 \WJFiveProblem{} 二叉树模型可以拓展到多于两个时期的情形。考虑拓展到三个时期 0，1，2 的情况。股票价格服从如下的二叉树过程：
 \begin{center}
@@ -205,21 +320,52 @@
 \end{problem}
 \begin{solution}[blank-type=manual,blank-vsep=9\baselineskip]
 
-假设股票无股利。每个节点的上涨倍数、下跌倍数和无风险总收益率仍分别为 $1.2$、$0.8$ 和 $1.1$，所以沿用\WJRef{prob:wj-five-5}{练习~} 的单期状态价格 $\phi_u=15/22$、$\phi_d=5/22$。按逐节点倒推的定价关系\ifdefined\WJHandoutKnowledge（\WJEqRef{eq:wj-five-backward}{式~}[（二叉树倒推）]）\fi，每到一个节点，用这两个状态价格给下一期的两种期权价值加权，得到当前节点的继续持有价值。
+假设股票无股利。各节点均有 $u=1.2$、$d=0.8$、$R=1.1$。与\WJRef{prob:wj-five-5}{练习~} 相同，各节点的单期风险中性上涨概率和状态价格为
+\[
+ q=\frac{R-d}{u-d}=\frac{1.1-0.8}{1.2-0.8}=\frac34,\qquad
+ \phi_u=\frac qR=\frac{15}{22},\qquad \phi_d=\frac{1-q}R=\frac5{22}.
+\]
+
+倒推时\ifdefined\WJHandoutKnowledge（见\WJEqRef{eq:wj-five-backward}{式~}）\fi，风险中性概率法每期对期望值贴现一次，状态价格法直接加权。
 \begin{enumerate}[label=(\alph*)]
- \item 将四条路径的终点股价代入 $[S_2-9]_+$，按 $uu,ud,du,dd$ 排列得到 $[27/5,3/5,3/5,0]^{\mathsf T}$。
- \item 股价为 $12$ 时，下一步对应 $uu,ud$，到期支付分别为 $27/5,3/5$。股价为 $8$ 时，下一步对应 $du,dd$，支付分别为 $3/5,0$。用各节点的单期状态价格加权，得到
+ \item 将四条路径的终点股价代入 $[S_2-9]_+$，按 $uu,ud,du,dd$ 排列得到 $[27/5,3/5,3/5,0]^{\mathsf T}$。其中 $ud$、$du$ 到期股价同为 $9.6$，看涨支付只取决于到期股价，所以这两条路径可合并为同一个 2 期节点。
+ \item 股价为 $12$ 时，下一步对应 $uu,ud$，支付分别为 $27/5,3/5$。股价为 $8$ 时，下一步对应 $du,dd$，支付分别为 $3/5,0$。逐节点计算得到
  \[
- c_{1,u}=\frac{15}{22}\frac{27}{5}+\frac5{22}\frac35=\frac{42}{11}\approx3.8182,
- \qquad
- c_{1,d}=\frac{15}{22}\frac35=\frac9{22}\approx0.4091.
+ \begin{aligned}
+ \text{风险中性概率法}\quad
+ &c_{1,u}=\frac{q\cdot27/5+(1-q)\cdot3/5}{R}=\frac{42}{11},&
+ c_{1,d}&=\frac{q\cdot3/5}{R}=\frac9{22},\\
+ \text{状态价格法}\quad
+ &c_{1,u}=\frac{15}{22}\frac{27}{5}+\frac5{22}\frac35=\frac{42}{11},&
+ c_{1,d}&=\frac{15}{22}\frac35=\frac9{22}.
+ \end{aligned}
  \]
- \item 把 (b) 求出的两个 1 期价格作为下一期节点价值，再倒推一期，得到
+
+ \item 将 (b) 中两个节点的价值再倒推一期，得到
  \[
- c_0=\frac{15}{22}\frac{42}{11}+\frac5{22}\frac9{22}
- =\frac{1305}{484}\approx2.6963.
+ \begin{aligned}
+ \text{风险中性概率法}\quad &c_0=\frac{q c_{1,u}+(1-q)c_{1,d}}{R}
+ =\frac{\tfrac34\cdot\tfrac{42}{11}+\tfrac14\cdot\tfrac9{22}}{11/10}=\frac{1305}{484},\\
+ \text{状态价格法}\quad &c_0=\phi_u c_{1,u}+\phi_d c_{1,d}
+ =\frac{15}{22}\frac{42}{11}+\frac5{22}\frac9{22}=\frac{1305}{484}\approx2.6963.
+ \end{aligned}
  \]
+
+ 也可以直接用两期风险中性概率定价。路径 $ud$ 和 $du$ 的支付相同，合并后，三个终点的概率依次为 $q^2=9/16$、$2q(1-q)=6/16$ 和 $(1-q)^2=1/16$。因此
+ \[
+ c_0=\frac{q^2c_{uu}+2q(1-q)c_{ud}+(1-q)^2c_{dd}}{R^2}
+ =\frac{\tfrac9{16}\cdot5.4+\tfrac6{16}\cdot0.6+\tfrac1{16}\cdot0}{1.1^2}=\frac{1305}{484}.
+ \]
+
  \item 在 1 期，股价为 $12$ 和 $8$ 时立即执行分别得到 $3$ 和 $0$，均低于 (b) 求出的继续持有价值。因此两个 1 期节点的美式价值都等于对应的欧式价值。用这两个节点价值倒推，0 期继续持有价值仍为 $1305/484$，高于立即执行所得 $10-9=1$。所以美式看涨的 0 期价格也是 $1305/484\approx2.70$。
+
+ \begin{samepage}
+ 左图每个节点依次列出股价 $S$、欧式看涨价值 $c$ 和美式看涨价值 $C$。路径 $ud$、$du$ 共用中间的到期节点，图中用下标 $ud$ 表示。右图标出三个到期股价对应的支付。
+ \begin{center}
+ \WJInputFigure{05_习题56股价与看涨价值}
+ \end{center}
+ \end{samepage}
+
 \end{enumerate}
 \end{solution}
 
@@ -232,33 +378,62 @@
 \end{problem}
 \begin{solution}[blank-type=manual,blank-vsep=9\baselineskip]
 
-沿用\WJRef{prob:wj-five-6}{练习~} 的单期状态价格 $\phi_u=15/22$、$\phi_d=5/22$，并使用逐节点定价与执行的递推式\ifdefined\WJHandoutKnowledge（\WJEqRef{eq:wj-five-backward}{式~}[（二叉树倒推）]）\fi，从 2 期倒推。
+沿用\WJRef{prob:wj-five-6}{练习~} 的股价树和利率。每期 $R=1.1$，风险中性上涨概率 $q=\frac{R-d}{u-d}=\frac{1.1-0.8}{1.2-0.8}=\frac34$，状态价格为 $\phi_u=15/22$、$\phi_d=5/22$。从到期日逐期倒推\ifdefined\WJHandoutKnowledge（见\WJEqRef{eq:wj-five-backward}{式~}）\fi。
 \begin{enumerate}[label=(\alph*)]
- \item 按 $uu,ud,du,dd$ 排列，到期支付 $[14-S_2]_+$ 为 $[0,22/5,22/5,38/5]^{\mathsf T}$。在 1 期两节点，
+ \item 按 $uu,ud,du,dd$ 排列，到期支付 $[14-S_2]_+$ 为 $[0,22/5,22/5,38/5]^{\mathsf T}$。路径 $ud$ 和 $du$ 的终点股价同为 $9.6$，看跌支付同为 $4.4$，可以共用一个到期节点。
+
+ 先求 1 期的两个节点价值。风险中性概率法对下一期支付取条件期望并贴现，状态价格法直接给两种支付加权。
  \[
- p_{1,u}=\frac5{22}\frac{22}{5}=1,\qquad
- p_{1,d}=\frac{15}{22}\frac{22}{5}+\frac5{22}\frac{38}{5}
- =\frac{52}{11}.
+ \begin{aligned}
+ \text{风险中性概率法}\quad
+ &p_{1,u}=\frac{(1-q)\cdot22/5}{R}=1,&
+ p_{1,d}&=\frac{q\cdot22/5+(1-q)\cdot38/5}{R}=\frac{52}{11},\\
+ \text{状态价格法}\quad
+ &p_{1,u}=\frac5{22}\frac{22}{5}=1,&
+ p_{1,d}&=\frac{15}{22}\frac{22}{5}+\frac5{22}\frac{38}{5}=\frac{52}{11}.
+ \end{aligned}
  \]
 
- 因而欧式价格为
+ 将这两个节点的价值再倒推一期，得到
  \[
- p_0=\frac{15}{22}\times1+\frac5{22}\frac{52}{11}
- =\frac{425}{242}\approx1.7562.
+ \begin{aligned}
+ \text{风险中性概率法}\quad &p_0=\frac{q p_{1,u}+(1-q)p_{1,d}}{R}
+ =\frac{\tfrac34\times1+\tfrac14\cdot\tfrac{52}{11}}{11/10}=\frac{425}{242},\\
+ \text{状态价格法}\quad &p_0=\phi_u p_{1,u}+\phi_d p_{1,d}
+ =\frac{15}{22}\times1+\frac5{22}\frac{52}{11}=\frac{425}{242}\approx1.7562.
+ \end{aligned}
  \]
+
+ 直接用两期风险中性概率对欧式看跌的到期支付加权，也得到
+ \[
+ p_0=\frac{q^2p_{uu}+2q(1-q)p_{ud}+(1-q)^2p_{dd}}{R^2}
+ =\frac{\tfrac9{16}\cdot0+\tfrac6{16}\cdot4.4+\tfrac1{16}\cdot7.6}{1.1^2}=\frac{425}{242}.
+ \]
+
  \item 在 1 期，若决定继续持有，美式看跌只能等到 2 期才行权，因此继续持有价值就是 (a) 的 $p_{1,u}$ 和 $p_{1,d}$。分别与立即行权所得比较，得到
  \[
  P_{1,u}=\max\{14-12,1\}=2,\qquad
  P_{1,d}=\max\{14-8,52/11\}=6.
  \]
 
- 两个节点均应立即执行。若在 0 期决定等待，到了 1 期仍可行权，所以应将 1 期的美式节点价值 $P_{1,u}=2$ 和 $P_{1,d}=6$ 代入。于是
+ 两个节点均应立即执行。因此，若在 0 期等待，下一期可取得 $2$ 或 $6$。记 0 期继续持有价值为 $H_0$，则
  \[
- \text{0 期继续持有价值}
- =\frac{15}{22}\times 2+\frac5{22}\times 6=\frac{30}{11}.
+ \begin{aligned}
+ \text{风险中性概率法}\quad &H_0=\frac{qP_{1,u}+(1-q)P_{1,d}}{R}
+ =\frac{\tfrac34\times2+\tfrac14\times6}{11/10}=\frac{30}{11},\\
+ \text{状态价格法}\quad &H_0=\phi_u P_{1,u}+\phi_d P_{1,d}
+ =\frac{15}{22}\times2+\frac5{22}\times6=\frac{30}{11}.
+ \end{aligned}
  \]
 
  0 期立即执行可得 $14-10=4>30/11$，因此应立即执行，美式看跌价格为 $P_0=4$。
+
+ \begin{samepage}
+ 左图每个节点从上到下依次列出股价、欧式看跌价值和美式看跌价值。两类期权在到期日的支付相同，见右图。
+ \begin{center}
+ \WJInputFigure{05_习题57欧式与美式看跌}
+ \end{center}
+ \end{samepage}
 \end{enumerate}
 \end{solution}
 
@@ -290,20 +465,49 @@
 
 令 $R=1+r_F$，沿用\WJRef{prob:wj-five-6}{练习~} 的无股利设定。
 \begin{enumerate}[label=(\alph*)]
- \item 在任一 0 期或 1 期节点，记当前股价为 $S_t$、下一期风险中性上涨概率为 $q$。股票的定价关系为 $S_t=[q uS_t+(1-q)dS_t]/R$。约去 $S_t>0$，得到 $qu+(1-q)d=R$，所以
-\[
- q=\frac{R-d}{u-d},\qquad1-q=\frac{u-R}{u-d}.
-\]
- 由 $0<d<R<u$，两种概率均严格为正，且各节点的概率相同。
- \item 记执行价为 $K$。路径 $ud$ 先走上涨分支，概率为 $q$，再从该节点走下跌分支，条件概率为 $1-q$，所以整条路径的风险中性概率为 $q(1-q)$。路径 $du$ 的概率为 $(1-q)q$，到期股价也同为 $udS$，故可以合并两条路径的权重。对四条路径的看跌支付取风险中性期望，再贴现两期，得到
+ \item 在任一 0 期或 1 期节点，记当前股价为 $S_t$，下一期风险中性上涨概率为 $q$。
+
+ 解法一（风险中性概率法）。由 $S_t=[quS_t+(1-q)dS_t]/R$，约去 $S_t>0$，得到
  \[
- p_0=\frac1{R^2}\left\{
- q^2[K-u^2S]_++2q(1-q)[K-udS]_++(1-q)^2[K-d^2S]_+
- \right\}.
+ qu+(1-q)d=R\quad\Longrightarrow\quad q=\frac{R-d}{u-d},\qquad 1-q=\frac{u-R}{u-d}.
  \]
+
+ 解法二（状态价格法）。先用单位债券和股票的价格求出单期状态价格，再除以单位债券价格 $1/R$，得到风险中性概率。
+ \[
+ \begin{cases}
+ \phi_u+\phi_d=1/R,\\
+ u\phi_u+d\phi_d=1
+ \end{cases}
+ \quad\Longrightarrow\quad
+ \phi_u=\frac{R-d}{R(u-d)},\qquad \phi_d=\frac{u-R}{R(u-d)}.
+ \]
+
+ 因此 $q=R\phi_u$、$1-q=R\phi_d$，与解法一相同。由 $0<d<R<u$，两种概率均严格为正，且各节点的概率相同。
+
+ \item 记执行价为 $K$。路径 $ud$ 和 $du$ 的到期股价同为 $udS$，欧式看跌的到期支付相同，可以合并这两条路径的权重。
+
+ 解法一（风险中性概率法）。两条中间路径各有概率 $q(1-q)$。对三个到期节点的支付取风险中性期望，再贴现两期，得到
+ \[
+ p_0=\frac{q^2[K-u^2S]_++2q(1-q)[K-udS]_++(1-q)^2[K-d^2S]_+}{R^2}.
+ \]
+
+ 解法二（状态价格法）。沿每条路径将两期的单期状态价格相乘。中间节点的状态价格为 $\phi_u\phi_d+\phi_d\phi_u=2\phi_u\phi_d$，所以
+ \[
+ p_0=\phi_u^2[K-u^2S]_++2\phi_u\phi_d[K-udS]_++\phi_d^2[K-d^2S]_+.
+ \]
+
+ 代入 (a) 中的 $\phi_u=q/R$ 和 $\phi_d=(1-q)/R$，每一项都含有两期贴现因子 $1/R^2$。
+
+ \begin{samepage}
+ 左图节点上行是股价，下行是欧式看跌价值。分支上的 $q$ 与 $1-q$ 是单期风险中性概率，右图给出到期支付函数。
+ \begin{center}
+ \WJInputFigure{05_习题58一般二叉树与看跌支付}
+ \end{center}
+ \end{samepage}
+
  \item \textbf{证明。}1 期到期的合约可在 0、1 期执行。持有 2 期到期的合约时，仍可以在同一时点按同一执行价行权，取得同样的支付。较长合约还可以等到 2 期，所以在相同执行价下，其 0 期价值至少等于较短合约的价值。
 
- 新增执行机会可能带来严格增益。例如 $S=10,u=1.2,d=0.8,R=1.1,K=13$ 时，1 期到期的看涨在两状态均为零，而 2 期到期的看涨在 $uu$ 路径有正支付，因此后者价格严格更高。若把 $K$ 改为 $20$，所有执行时点都为虚值，两种期限的价格均为零。
+ 新增执行机会可能带来严格增益。例如 $S=10,u=1.2,d=0.8,R=1.1,K=13$ 时，1 期到期的看涨在两个可行权时点都没有正支付，而 2 期到期的看涨在 $uu$ 路径有正支付，因此后者价格严格更高。若把 $K$ 改为 $20$，所有执行时点都为虚值，两种期限的价格均为零。
 \end{enumerate}
 \end{solution}
 
@@ -327,9 +531,9 @@
  \end{aligned}
  \]
 
- 若 $u>1>d$ 且 $ud<1$，四条路径的最高价依次是 $u^2S,uS,S,S$。例如，\WJRef{prob:wj-five-6}{练习~} 中两条路径 $ud$ 和 $du$ 都收在 $9.6$，但 $ud$ 先经过 $12$，历史最高价为 $12$，$du$ 的历史最高价为初始股价 $10$。因此同一个终点股价可以对应不同的回望支付。
+ $ud$ 和 $du$ 的终点股价同为 $udS$，回望支付还取决于历史最高价。当 $d<1<u$ 时，先涨后跌的最高价是 $uS$，先跌后涨的最高价是 $\max\{S,udS\}<uS$，所以回望证券的树必须保留这两个终点。以\WJRef{prob:wj-five-6}{练习~} 的股价树为例，两条路径都收在 $9.6$，回望支付分别是 $12$ 和 $10$。若 $u\le1$，两条路径的最高价均为 $S$；若 $d\ge1$，均为 $udS$。这两种情形下，两条路径的到期支付相同，计算期初价格时可合并它们的权重。
 
- \item 1 期的两个节点价值与 0 期价值分别为
+ \item 解法一（风险中性概率法）。按各节点的条件概率逐期求期望并贴现，得到
  \[
  V_{1,u}=\frac{qh_{uu}+(1-q)h_{ud}}R,\qquad
  V_{1,d}=\frac{qh_{du}+(1-q)h_{dd}}R,
@@ -339,7 +543,19 @@
  =\frac{q^2h_{uu}+q(1-q)(h_{ud}+h_{du})+(1-q)^2h_{dd}}{R^2}.
  \]
 
- 四条路径分别赋予风险中性权重；相同终点股价的路径按各自的历史最高价计价。
+ 解法二（状态价格法）。沿用\WJRef{prob:wj-five-8}{练习~} 的 $\phi_u=(R-d)/[R(u-d)]$ 和 $\phi_d=(u-R)/[R(u-d)]$。将每条路径的两期状态价格相乘，直接给四条路径的支付定价，得到
+ \[
+ V_0=\phi_u^2h_{uu}+\phi_u\phi_d h_{ud}+\phi_d\phi_u h_{du}+\phi_d^2h_{dd}.
+ \]
+
+ 两条中间路径的状态价格同为 $\phi_u\phi_d=q(1-q)/R^2$，但支付可能不同。因此它们对期初价格的贡献为 $\phi_u\phi_d(h_{ud}+h_{du})$，不能一般地写成 $2\phi_u\phi_d h_{ud}$。
+
+ \begin{samepage}
+ 左图节点上行是股价，下行是回望证券价值。给定截至 1 期的最高股价 $M_1$，到期支付是 $\max\{M_1,S_2\}$。右图以 $u>1>d$ 为例，上涨后 $M_1=uS$，下跌后 $M_1=S$。
+ \begin{center}
+ \WJInputFigure{05_习题59回望价格树与支付}
+ \end{center}
+ \end{samepage}
 
  \item \textbf{证明。}以 2 期支付一单位的债券为计价单位，其价格为
  \[
@@ -380,16 +596,31 @@
 \end{problem}
 \begin{solution}[blank-type=manual,blank-vsep=9\baselineskip]
 
-依次以 $X_0,X_1,X_2$ 表示指数证券和执行价为 $1,2$ 的两只看涨期权的支付列向量。$X_0$ 的第 $i$ 个分量 $(X_0)_i$ 是指数证券在状态 $i$ 的支付。在该状态，执行价为 $K$ 的期权支付 $[(X_0)_i-K]_+$。把各状态的支付按列排好，得到三只证券的支付矩阵
+依次以 $X_0,X_1,X_2$ 表示指数证券和执行价为 $1,2$ 的两只看涨期权的支付列向量。$X_0$ 的第 $i$ 个分量 $(X_0)_i$ 是指数证券在状态 $i$ 的支付。在该状态，执行价为 $K$ 的期权支付 $[(X_0)_i-K]_+$。把三只证券的支付向量并排，每行对应一个状态，得到支付矩阵
 \[
- [X_0,X_1,X_2]=\begin{bmatrix}1&0&0\\2&1&0\\3&2&1\end{bmatrix}.
+ X=[X_0\;X_1\;X_2]=\begin{bmatrix}1&0&0\\2&1&0\\3&2&1\end{bmatrix}.
 \]
 
-要复制支付 $[y_1,y_2,y_3]^{\mathsf T}$，按支付矩阵的列序记持仓列向量为 $[a_0,a_1,a_2]^{\mathsf T}$。状态 1 只有指数证券支付，先由 $a_0=y_1$ 确定指数持仓。再到状态 2，用第一只期权补足差额 $a_1=y_2-2a_0$。最后到状态 3，用第二只期权补足差额 $a_2=y_3-3a_0-2a_1$。依次代入三个目标，得到
+要复制目标支付 $y$，按支付矩阵的列序记持仓为 $\theta$。组合的逐状态支付必须等于目标支付，即
 \[
-    X_{0}-X_{1}=\begin{bmatrix}1\\1\\1\end{bmatrix},\quad
-    3X_{0}-4X_{1}=\begin{bmatrix}3\\2\\1\end{bmatrix},\quad
-    X_{0}-2X_{1}+X_{2}=\begin{bmatrix}1\\0\\0\end{bmatrix}.
+ X\theta=y
+ \quad\Longleftrightarrow\quad
+ \begin{bmatrix}1&0&0\\2&1&0\\3&2&1\end{bmatrix}
+ \begin{bmatrix}a_0\\a_1\\a_2\end{bmatrix}
+ =\begin{bmatrix}y_1\\y_2\\y_3\end{bmatrix}.
 \]
+
+$X$ 是对角元均为 $1$ 的下三角矩阵，从第一行开始依次解得
+\[
+ a_0=y_1,\qquad a_1=y_2-2a_0,\qquad a_2=y_3-3a_0-2a_1.
+\]
+
+沿用\ifdefined\WJHandoutKnowledge\WJLink{sec:wj-four-complete}{第四讲把复制持仓按列排列的写法}\else 复制持仓按列排列的写法\fi，将三个目标支付并成矩阵 $Y$，将对应的三个持仓并成矩阵 $H$。三个复制问题就合在一个矩阵方程 $XH=Y$ 中，解得
+\[
+ Y=\begin{bmatrix}1&3&1\\1&2&0\\1&1&0\end{bmatrix},\qquad
+ H=X^{-1}Y=\begin{bmatrix}1&3&1\\-1&-4&-2\\0&0&1\end{bmatrix}.
+\]
+
+依次读出 $H$ 的三列，复制组合的支付分别为 $X_0-X_1$、$3X_0-4X_1$ 和 $X_0-2X_1+X_2$。
 \end{solution}
 
