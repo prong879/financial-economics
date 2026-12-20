@@ -73,8 +73,8 @@
 标准差 $\sigma_w$ 是方差的非负平方根，与财富使用相同的计量单位。计算方差时，也可以先展开平方，再用 $\mathrm E[\widetilde w]=\bar w$ 合并各项：
 \begin{align*}
  \sigma_w^2
- &=\mathrm E[\widetilde w^2]-2\bar w\,\mathrm E[\widetilde w]+\bar w^2\\
- &=\mathrm E[\widetilde w^2]-\bar w^2.
+ &=\mathrm E[\widetilde w^2]-2\bar w\,\mathrm E[\widetilde w]+\bar w^2
+ =\mathrm E[\widetilde w^2]-\bar w^2.
 \end{align*}
 
 因此，期末财富的二阶矩等于均值的平方加上方差，即 $\mathrm E[\widetilde w^2]=\bar w^2+\sigma_w^2$。
@@ -126,8 +126,8 @@
 把二次效用写成 $u(y)=A+By+Cy^2$，其中 $y$ 是期末财富的实现值，$A,B,C$ 是常数。对二次效用逐项取期望，代入前面得到的 $\mathrm E[\widetilde w^2]=\bar w^2+\sigma_w^2$，得到只依赖于均值 $\bar w$ 和标准差 $\sigma_w$ 的表达式
 \begin{align*}
  \mathrm E[u(\widetilde w)]
- &= A+B\,\mathrm E[\widetilde w]+C\,\mathrm E[\widetilde w^2]\\
- &= A+B\bar w+C(\bar w^2+\sigma_w^2)
+ &= A+B\,\mathrm E[\widetilde w]+C\,\mathrm E[\widetilde w^2]
+ = A+B\bar w+C(\bar w^2+\sigma_w^2)
  \equiv v(\bar w,\sigma_w).\qedhere
 \end{align*}
 \end{solution}
@@ -136,8 +136,8 @@
 \[
  \begin{aligned}
  \mathrm E[u(\widetilde w)]
- &=\mathrm E[\widetilde w]-\frac a2\mathrm E[\widetilde w^2]\\
- &=\bar w-\frac a2\underbrace{(\bar w^2+\sigma_w^2)}_{\mathrm E[\widetilde w^2]}\\
+ &=\mathrm E[\widetilde w]-\frac a2\mathrm E[\widetilde w^2]
+ =\bar w-\frac a2\underbrace{(\bar w^2+\sigma_w^2)}_{\mathrm E[\widetilde w^2]}\\
  &=\left(1-\frac a2\bar w\right)\bar w-\frac a2\sigma_w^2
  \equiv v(\bar w,\sigma_w).
  \end{aligned}
@@ -334,16 +334,14 @@
 \begin{solution}[label-content={证明},blank-type=none]
 任取满足 $\mathrm E[|u(\widetilde Xq)|]<\infty$ 的可行持仓 $q$。由假设 $\widetilde X^{\mathsf T}\sim N_N(\mu,\Gamma)$，期末财富 $\widetilde w=\widetilde Xq$ 作为联合正态支付的线性组合，服从正态分布（允许退化）。接下来确定这个分布的均值和方差。这里 $\mu$ 是支付的均值向量，$\Gamma$ 是支付的协方差矩阵。由于 $q$ 固定，取期望得 $\bar w=q^{\mathsf T}\mu$，所以财富偏差为 $\widetilde w-\bar w=q^{\mathsf T}(\widetilde X^{\mathsf T}-\mu)$。将这一偏差平方并取期望，把 $q$ 提到期望号外，得到
 \[
- \begin{aligned}
  \sigma_w^2
- &=\mathrm E[(\widetilde w-\bar w)^2]\\
- &=q^{\mathsf T}
+ =\mathrm E[(\widetilde w-\bar w)^2]
+ =q^{\mathsf T}
    \underbrace{\mathrm E\!\left[
    (\widetilde X^{\mathsf T}-\mu)(\widetilde X^{\mathsf T}-\mu)^{\mathsf T}
    \right]}_{\text{支付的协方差矩阵 }\Gamma}
    q
  =q^{\mathsf T}\Gamma q.
- \end{aligned}
 \]
 
 当 $\sigma_w>0$ 时，$\widetilde w\sim N(\bar w,\sigma_w^2)$。将组合 $q$ 的期末财富标准化，再解回 $\widetilde w$，得到
@@ -490,13 +488,11 @@ $u(y)$ 中的 $y$ 表示任意一个确定的期末财富水平，$u'(y)$ 是在
 
 期末财富减去它的均值时，常数项 $w$ 抵消，得到 $\widetilde w-\bar w=w(\widetilde r_p-\bar r_p)$。将财富偏差平方并取期望，得到
 \[
- \begin{aligned}
  \operatorname{Var}(\widetilde w)
- &=\mathrm E[(\widetilde w-\bar w)^2]\\
- &=w^2\mathrm E[(\widetilde r_p-\bar r_p)^2]
+ =\mathrm E[(\widetilde w-\bar w)^2]
+ =w^2\mathrm E[(\widetilde r_p-\bar r_p)^2]
  =w^2\operatorname{Var}(\widetilde r_p)
  =w^2\sigma_p^2.
- \end{aligned}
 \]
 取平方根，并用 $w>0$，得 $\sigma_w=w\sigma_p$。
 
@@ -549,11 +545,11 @@ $u(y)$ 中的 $y$ 表示任意一个确定的期末财富水平，$u'(y)$ 是在
  \begin{aligned}
  \sigma_p^2
  &=\mathrm E\bigl[(\widetilde r_p-\bar r_p)^2\bigr]
- =\mathrm E\bigl[(z^{\mathsf T}(\widetilde r-\bar r))^2\bigr]\\
- &=\mathrm E\bigl[z^{\mathsf T}(\widetilde r-\bar r)(\widetilde r-\bar r)^{\mathsf T}z\bigr]\\
+ =\mathrm E\bigl[(z^{\mathsf T}(\widetilde r-\bar r))^2\bigr]
+ =\mathrm E\bigl[z^{\mathsf T}(\widetilde r-\bar r)(\widetilde r-\bar r)^{\mathsf T}z\bigr]\\
  &=z^{\mathsf T}\mathrm E\bigl[(\widetilde r-\bar r)(\widetilde r-\bar r)^{\mathsf T}\bigr]z
- =z^{\mathsf T}\Sigma z\\
- &=\sum_{i=1}^N z_i^2\Sigma_{ii}
+ =z^{\mathsf T}\Sigma z
+ =\sum_{i=1}^N z_i^2\Sigma_{ii}
  +2\sum_{1\le i<j\le N}z_i z_j\Sigma_{ij}.
  \end{aligned}
  \tag{12.II}\label{eq:wj-12-portfolio-variance}
@@ -648,12 +644,10 @@ $u(y)$ 中的 $y$ 表示任意一个确定的期末财富水平，$u'(y)$ 是在
 
 换回原坐标时，利用 $Q^{\mathsf T}Q=I$，把两个对角因子分别放回原基底下，得到
 \[
- \begin{aligned}
  \Sigma^{-1}
- &=Q\Lambda^{-1/2}(Q^{\mathsf T}Q)\Lambda^{-1/2}Q^{\mathsf T}\\
- &=(Q\Lambda^{-1/2}Q^{\mathsf T})(Q\Lambda^{-1/2}Q^{\mathsf T})
+ =Q\Lambda^{-1/2}(Q^{\mathsf T}Q)\Lambda^{-1/2}Q^{\mathsf T}
+ =(Q\Lambda^{-1/2}Q^{\mathsf T})(Q\Lambda^{-1/2}Q^{\mathsf T})
  =\Sigma^{-1/2}\Sigma^{-1/2}.
- \end{aligned}
 \]
 
 其中 $\Sigma^{-1/2}=Q\Lambda^{-1/2}Q^{\mathsf T}$ 对称且可逆。由对称性，左侧的因子可以并入左边向量的转置。对任意两个向量 $u,v$，都有
@@ -759,13 +753,11 @@ $u(y)$ 中的 $y$ 表示任意一个确定的期末财富水平，$u'(y)$ 是在
 \begin{tcolorbox}[knowledge]
 \textbf{纯风险证券的最小方差前沿解}\quad 若 $\Sigma$ 正定、允许卖空且 $d>0$，则对任意目标均值 $\bar r_p$，固定目标均值时的方差最小化问题有唯一解
 \begin{equation}
- \begin{aligned}
  z_p
- &=\frac{c\bar r_p-a}{d}\Sigma^{-1}\bar r
-   +\frac{b-a\bar r_p}{d}\Sigma^{-1}\iota\\
- &=\frac1d\Sigma^{-1}
+ =\frac{c\bar r_p-a}{d}\Sigma^{-1}\bar r
+   +\frac{b-a\bar r_p}{d}\Sigma^{-1}\iota
+ =\frac1d\Sigma^{-1}
    [(c\bar r_p-a)\bar r+(b-a\bar r_p)\iota].
- \end{aligned}
  \label{eq:wj-12-3}
 \end{equation}
 
@@ -923,13 +915,11 @@ $u(y)$ 中的 $y$ 表示任意一个确定的期末财富水平，$u'(y)$ 是在
 
 将刚求得的两个乘数代入上面的权重表达式，再提取公因子，得到\WJEqRef{eq:wj-12-3}{给定目标收益率的候选权重~}
 \[
- \begin{aligned}
  z_p
- &=\frac{c\bar r_p-a}{d}\Sigma^{-1}\bar r
-   +\frac{b-a\bar r_p}{d}\Sigma^{-1}\iota\\
- &=\frac1d\Sigma^{-1}
+ =\frac{c\bar r_p-a}{d}\Sigma^{-1}\bar r
+   +\frac{b-a\bar r_p}{d}\Sigma^{-1}\iota
+ =\frac1d\Sigma^{-1}
    [(c\bar r_p-a)\bar r+(b-a\bar r_p)\iota].
- \end{aligned}
 \]
 
 乘数方程是把权重表达式代入收益率和预算约束得到的，所以求出的 $z_p$ 满足这两条约束。再验证 $z_p$ 满足关于权重的一阶条件。把候选权重写回 $z_p=\lambda_r\Sigma^{-1}\bar r+\lambda_1\Sigma^{-1}\iota$，两边左乘 $\Sigma$。由 $\Sigma\Sigma^{-1}=I$，得到
@@ -1021,11 +1011,9 @@ $u(y)$ 中的 $y$ 表示任意一个确定的期末财富水平，$u'(y)$ 是在
 \begin{solution}[label-content={证明},blank-type=none]
 任取目标均值为 $\bar r_p$ 的 MVF 组合 $z_p$。给两个基准组合 $z_0,z_1$ 分别配置 $\alpha$ 和 $1-\alpha$，其中取 $\alpha=1-\bar r_p$。由\WJEqRef{eq:wj-12-4}{前沿权重表示~}，合成组合的证券权重为
 \[
- \begin{aligned}
  \alpha z_0+(1-\alpha)z_1
- &=(1-\bar r_p)z_0+\bar r_pz_1\\
- &=z_0+\bar r_p(z_1-z_0)=z_p.
- \end{aligned}
+ =(1-\bar r_p)z_0+\bar r_pz_1
+ =z_0+\bar r_p(z_1-z_0)=z_p.
 \]
 
 两个配置权重之和为 $1$。目标均值在 $0$ 与 $1$ 之外时，其中一个权重为负，允许卖空使这一配置同样可行。因此，任意 MVF 组合均可由 $z_0,z_1$ 两个 MVF 组合形成。
@@ -1104,8 +1092,8 @@ $u(y)$ 中的 $y$ 表示任意一个确定的期末财富水平，$u'(y)$ 是在
  \begin{aligned}
  (1-t)z_A+tz_B
  &=(1-t)(z_0+\bar r_A h)+t(z_0+\bar r_B h)\\
- &=z_0+[(1-t)\bar r_A+t\bar r_B]h\\
- &=z_0+\bar r_p h.
+ &=z_0+[(1-t)\bar r_A+t\bar r_B]h
+ =z_0+\bar r_p h.
  \end{aligned}
 \]
 
@@ -1253,14 +1241,12 @@ $u(y)$ 中的 $y$ 表示任意一个确定的期末财富水平，$u'(y)$ 是在
 
 令 $h=z_1-z_0$。目标均值 $\bar r_p$ 是标量，展开\WJEqRef{eq:wj-12-5}{代入权重后的方差式~}（$\sigma_p^2=(z_0+\bar r_p h)^{\mathsf T}\Sigma(z_0+\bar r_p h)$）时可以把它提到各项的矩阵乘积前，得到
 \[
- \begin{aligned}
  \sigma_p^2
- &=(z_0^{\mathsf T}+\bar r_p h^{\mathsf T})\Sigma(z_0+\bar r_p h)\\
- &=z_0^{\mathsf T}\Sigma z_0
+ =(z_0^{\mathsf T}+\bar r_p h^{\mathsf T})\Sigma(z_0+\bar r_p h)
+ =z_0^{\mathsf T}\Sigma z_0
    +\bar r_p z_0^{\mathsf T}\Sigma h
    +\bar r_p h^{\mathsf T}\Sigma z_0
    +\bar r_p^2 h^{\mathsf T}\Sigma h.
- \end{aligned}
 \]
 
 最后一项从左右各提取一个 $\bar r_p$，系数就是 $\bar r_p^2$。由于 $z_0^{\mathsf T}\Sigma h$ 是标量，转置后保持原值。又因为 $\Sigma^{\mathsf T}=\Sigma$，所以
@@ -1320,11 +1306,9 @@ $z_0^{\mathsf T}\Sigma h=(z_0^{\mathsf T}\Sigma h)^{\mathsf T}=h^{\mathsf T}\Sig
 
 对方差中的 $\bar r_p$ 配方，用 $d=bc-a^2$ 化简常数项，得到
 \begin{equation*}
- \begin{aligned}
  \sigma_p^2
- &=\frac cd\left(\bar r_p-\frac ac\right)^2+\frac{bc-a^2}{cd}\\
- &=\frac1c+\frac cd\left(\bar r_p-\frac ac\right)^2.
- \end{aligned}
+ =\frac cd\left(\bar r_p-\frac ac\right)^2+\frac{bc-a^2}{cd}
+ =\frac1c+\frac cd\left(\bar r_p-\frac ac\right)^2.
  \tag{12.VII}\label{eq:wj-12-frontier-centered-variance}
 \end{equation*}
 
@@ -1454,12 +1438,10 @@ MVF（均值--方差前沿）组合强调在给定均值下方差最小，MVE（
 
 将 $\bar r_{\mathrm{MVP}}=a/c$ 代入\WJEqRef{eq:wj-12-4}{前沿权重表示~}（$z_p=z_0+\bar r_p h$），再代入\WJEqRef{eq:wj-12-frontier-basis}{基准权重与方向向量~}（$z_0=d^{-1}\Sigma^{-1}(b\iota-a\bar r),\ h=d^{-1}\Sigma^{-1}(c\bar r-a\iota)$），得到
 \[
- \begin{aligned}
  z_{\mathrm{MVP}}
- &=z_0+\frac ac h\\
- &=\frac1d\Sigma^{-1}\left[b\iota-a\bar r+\frac ac(c\bar r-a\iota)\right]=\frac{bc-a^2}{cd}\Sigma^{-1}\iota
+ =z_0+\frac ac h
+ =\frac1d\Sigma^{-1}\left[b\iota-a\bar r+\frac ac(c\bar r-a\iota)\right]=\frac{bc-a^2}{cd}\Sigma^{-1}\iota
  =\frac{\Sigma^{-1}\iota}{c}.
- \end{aligned}
 \]
 
 其中两个含 $\bar r$ 的项相消，最后一步用到 $d=bc-a^2$。
@@ -1639,8 +1621,8 @@ $\alpha=0$ 时，混合组合就是全局最小方差组合，因此 $V(\alpha)$
 \begin{equation*}
  \begin{aligned}
  \operatorname{Cov}(\widetilde r_q,\widetilde r_p)
- &=\mathrm E\!\left[(\widetilde r_q-\bar r_q)(\widetilde r_p-\bar r_p)\right]\\
- &=\mathrm E\!\left[
+ &=\mathrm E\!\left[(\widetilde r_q-\bar r_q)(\widetilde r_p-\bar r_p)\right]
+ =\mathrm E\!\left[
  \underbrace{z_q^{\mathsf T}(\widetilde r-\bar r)}_{\widetilde r_q-\bar r_q}
  \underbrace{(\widetilde r-\bar r)^{\mathsf T}z_p}_{\widetilde r_p-\bar r_p}
  \right]\\
@@ -1713,8 +1695,8 @@ $\alpha=0$ 时，混合组合就是全局最小方差组合，因此 $V(\alpha)$
  \bar r_{zcp}
  &=\frac{ac\bar r_p-bc}{c(c\bar r_p-a)}
  =\frac{(ac\bar r_p-a^2)+(a^2-bc)}
-        {c(c\bar r_p-a)}\\
- &=\frac{a(c\bar r_p-a)+(a^2-bc)}{c(c\bar r_p-a)}\\
+        {c(c\bar r_p-a)}
+ =\frac{a(c\bar r_p-a)+(a^2-bc)}{c(c\bar r_p-a)}\\
  &=\frac ac+\frac{a^2-bc}{c(c\bar r_p-a)}
  =\frac ac-\frac{d}{c^2(\bar r_p-a/c)}=\bar{r}_{MVP}-\frac{d}{c^2(\bar r_p-a/c)}.
  \end{aligned}
@@ -1904,14 +1886,14 @@ $\alpha=0$ 时，混合组合就是全局最小方差组合，因此 $V(\alpha)$
 \[
  \begin{aligned}
  \widetilde w
- &=wz_F(1+r_F)+\sum_{i=1}^N wz_i(1+\widetilde r_i)\\
- &=w\bigl[z_F+\iota^{\mathsf T}z+z_F r_F+z^{\mathsf T}\widetilde r\bigr]\\
+ &=wz_F(1+r_F)+\sum_{i=1}^N wz_i(1+\widetilde r_i)
+ =w\bigl[z_F+\iota^{\mathsf T}z+z_F r_F+z^{\mathsf T}\widetilde r\bigr]\\
  &=w\bigl[1+r_F+z^{\mathsf T}(\widetilde r-r_F\iota)\bigr]
  =w\bigl[(1+r_F)+z^{\mathsf T}\widetilde\eta\bigr].
  \end{aligned}
 \]
 
-第二行到第三行用到 $z_F+\iota^{\mathsf T}z=1$ 和 $z_F=1-\iota^{\mathsf T}z$。前一项 $w(1+r_F)$ 是全投无风险证券时的期末财富，后一项 $wz^{\mathsf T}\widetilde\eta$ 是风险头寸相对于这一基准带来的净损益。于是组合 $p$ 的随机净收益率为
+合并无风险收益项时用到 $z_F+\iota^{\mathsf T}z=1$ 和 $z_F=1-\iota^{\mathsf T}z$。前一项 $w(1+r_F)$ 是全投无风险证券时的期末财富，后一项 $wz^{\mathsf T}\widetilde\eta$ 是风险头寸相对于这一基准带来的净损益。于是组合 $p$ 的随机净收益率为
 \[
  \widetilde r_p=\frac{\widetilde w-w}{w}
  =\underbrace{r_F}_{\text{无风险基准}}
@@ -1926,12 +1908,10 @@ $\alpha=0$ 时，混合组合就是全局最小方差组合，因此 $V(\alpha)$
 
 再用组合净收益率减去其均值，考察收益率的波动
 \[
- \begin{aligned}
  \widetilde r_p-\bar r_p
- &=(r_F+z^{\mathsf T}\widetilde\eta)-(r_F+z^{\mathsf T}\bar\eta)\\
- &=z^{\mathsf T}(\widetilde\eta-\bar\eta)
+ =(r_F+z^{\mathsf T}\widetilde\eta)-(r_F+z^{\mathsf T}\bar\eta)
+ =z^{\mathsf T}(\widetilde\eta-\bar\eta)
  =z^{\mathsf T}(\widetilde r-\bar r).
- \end{aligned}
 \]
 
 第一步化简中，确定的无风险利率 $r_F$ 在相减时抵消。最后一步是因为 $\widetilde\eta$ 和 $\bar\eta$ 都减去了同一个常向量 $r_F\iota$。因此组合收益率的波动来自风险头寸。沿用\WJEqRef{eq:wj-12-portfolio-variance}{组合收益率的方差公式~}，对收益率偏差平方取期望，得到
@@ -2271,12 +2251,10 @@ $z_p$ 和 $z_T$ 都是 $\Sigma^{-1}\bar\eta$ 的倍数。由于 $z_T$ 的权重�
 \begin{solution}[label-content={证明},blank-type=none]
 切点权重的分母记为 $H=\iota^{\mathsf T}\Sigma^{-1}\bar\eta$。将 $\bar\eta=\bar r-r_F\iota$ 代入并展开，再利用前面定义的系数 $a,c$，得到\WJEqRef{eq:wj-12-tangency-normalizer}{式~}中的等式
 \[
- \begin{aligned}
- H&=\iota^{\mathsf T}\Sigma^{-1}(\bar r-r_F\iota)\\
-  &=\underbrace{\iota^{\mathsf T}\Sigma^{-1}\bar r}_{a}
+ H=\iota^{\mathsf T}\Sigma^{-1}(\bar r-r_F\iota)
+ =\underbrace{\iota^{\mathsf T}\Sigma^{-1}\bar r}_{a}
     -r_F\underbrace{\iota^{\mathsf T}\Sigma^{-1}\iota}_{c}
     =a-r_Fc.
- \end{aligned}
 \]
 
 当 $d>0$ 时，$z_T$ 的权重和为 $1$，期望收益率为 $\bar r_T$。将切点权重公式 $z_T=\Sigma^{-1}(\bar r-r_F\iota)/H$ 两边左乘 $\Sigma$，利用 $\Sigma\Sigma^{-1}=I$，得到
@@ -2290,24 +2268,20 @@ $z_p$ 和 $z_T$ 都是 $\Sigma^{-1}\bar\eta$ 的倍数。由于 $z_T$ 的权重�
 
 要判断 $T$ 位于风险证券前沿的哪一支，先计算它的期望收益率，再与 MVP 的期望收益率比较。由\WJEqRef{eq:wj-12-portfolio-mean}{组合期望收益率公式~}，将权重取为 $z_T$，有 $\bar r_T=z_T^{\mathsf T}\bar r=\bar r^{\mathsf T}z_T$，其中最后一个等号利用了内积是标量、转置后数值不变。代入切点权重并展开分子，利用 $\Sigma^{-1}$ 的对称性及前面定义的系数 $a,b$，得到
 \[
- \begin{aligned}
- \bar r_T&=\frac{\bar r^{\mathsf T}\Sigma^{-1}(\bar r-r_F\iota)}{H}\\
- &=\frac{\underbrace{\bar r^{\mathsf T}\Sigma^{-1}\bar r}_{b}
+ \bar r_T=\frac{\bar r^{\mathsf T}\Sigma^{-1}(\bar r-r_F\iota)}{H}
+ =\frac{\underbrace{\bar r^{\mathsf T}\Sigma^{-1}\bar r}_{b}
        -r_F\underbrace{\bar r^{\mathsf T}\Sigma^{-1}\iota
               }_{\,\iota^{\mathsf T}\Sigma^{-1}\bar r=a}}{H}
  =\frac{b-r_Fa}{H}.
- \end{aligned}
 \]
 
 
 再减去 $\bar r_{\mathrm{MVP}}=a/c$。将两个分式通分并展开分子，含 $r_F$ 的两项 $-cr_Fa$ 与 $ar_Fc$ 抵消，再利用 $d=bc-a^2$ 和 $H=a-r_Fc$，得到
 \[
- \begin{aligned}
  \bar r_T-\bar r_{\mathrm{MVP}}
- &=\frac{b-r_Fa}{a-r_Fc}-\frac ac
- =\frac{c(b-r_Fa)-a(a-r_Fc)}{c(a-r_Fc)}\\
- &=\frac{bc-a^2}{c(a-r_Fc)}=\frac{d}{cH}.
- \end{aligned}
+ =\frac{b-r_Fa}{a-r_Fc}-\frac ac
+ =\frac{c(b-r_Fa)-a(a-r_Fc)}{c(a-r_Fc)}
+ =\frac{bc-a^2}{c(a-r_Fc)}=\frac{d}{cH}.
 \]
 
 由于 $r_F<\bar r_{\mathrm{MVP}}=a/c$，分母为正。又因 $d>0$，所以 $\bar r_T>\bar r_{\mathrm{MVP}}$，$T$ 位于有效上半支。
@@ -2450,8 +2424,8 @@ $z_p$ 和 $z_T$ 都是 $\Sigma^{-1}\bar\eta$ 的倍数。由于 $z_T$ 的权重�
  \mathrm E[(g_1-g_2)(Z_1-Z_2)]
  &=\mathrm E[g_1Z_1]-\mathrm E[g_1Z_2]
    -\mathrm E[g_2Z_1]+\mathrm E[g_2Z_2]\\
- &=2\mathrm E[g(Z)Z]-2\mathrm E[g(Z)]\mathrm E[Z]\\
- &=2\operatorname{Cov}(g(Z),Z).
+ &=2\mathrm E[g(Z)Z]-2\mathrm E[g(Z)]\mathrm E[Z]
+ =2\operatorname{Cov}(g(Z),Z).
  \end{aligned}
 \]
 
@@ -2473,8 +2447,8 @@ $z_p$ 和 $z_T$ 都是 $\Sigma^{-1}\bar\eta$ 的倍数。由于 $z_T$ 的权重�
  \begin{aligned}
  v(tx_1+(1-t)x_2)
  &=\mathrm E[u(t\widetilde w_1+(1-t)\widetilde w_2)]\\
- &\ge\mathrm E[t u(\widetilde w_1)+(1-t)u(\widetilde w_2)]\\
- &=t v(x_1)+(1-t)v(x_2).
+ &\ge\mathrm E[t u(\widetilde w_1)+(1-t)u(\widetilde w_2)]
+ =t v(x_1)+(1-t)v(x_2).
  \end{aligned}
 \]
 

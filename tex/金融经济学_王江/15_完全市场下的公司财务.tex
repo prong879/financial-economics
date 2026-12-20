@@ -72,11 +72,9 @@
 
 第一项是未来产出的现值，第二项是当期投入。若某一投入规模的成本超过产出现值，该规模下的净值为负。零投入是可行选择，且净值为零，因此最优投入若存在，其净值至少为零。生产把当期可用资源减去投入、把未来各状态的可用资源加上产出。按状态价格折算，个人财富为
 \begin{equation}
- \begin{aligned}
- w_k&=(e_{k,0}-y_{k,0})+\phi^{\mathsf T}\bigl[e_{k,1}+y_{k,1}(y_{k,0})\bigr]\\
- &=\underbrace{e_{k,0}+\phi^{\mathsf T}e_{k,1}}_{\text{原有禀赋的市场价值}}
+ w_k=(e_{k,0}-y_{k,0})+\phi^{\mathsf T}\bigl[e_{k,1}+y_{k,1}(y_{k,0})\bigr]
+ =\underbrace{e_{k,0}+\phi^{\mathsf T}e_{k,1}}_{\text{原有禀赋的市场价值}}
  +\underbrace{v_k(y_{k,0})}_{\text{生产创造的净值}}.
- \end{aligned}
  \label{eq:wj-15-3}
 \end{equation}
 
@@ -244,8 +242,8 @@
  \sum_k c_{k,0}
  &=\sum_k w_k-\phi^{\mathsf T}\sum_k c_{k,1}\\
  &=\sum_k(e_{k,0}-y_{k,0})
- +\phi^{\mathsf T}\left[\sum_k\bigl(e_{k,1}+y_{k,1}(y_{k,0})\bigr)-\sum_k c_{k,1}\right]\\
- &=\sum_k(e_{k,0}-y_{k,0}).
+ +\phi^{\mathsf T}\left[\sum_k\bigl(e_{k,1}+y_{k,1}(y_{k,0})\bigr)-\sum_k c_{k,1}\right]
+ =\sum_k(e_{k,0}-y_{k,0}).
  \end{aligned}
 \]
 

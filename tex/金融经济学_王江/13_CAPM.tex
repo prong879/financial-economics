@@ -447,12 +447,10 @@ $C$ 的贝塔为负，市场表现较好时，它的市场拟合成分较低，�
 
 各投资者及市场组合的权重之和均为 $1$，即 $\iota^{\mathsf T}z_k=\iota^{\mathsf T}z_M=1$。对出清式两边左乘 $\iota^{\mathsf T}$，就是把各只证券的金额相加，从而得到 $\sum_k w_k=v_M$。再将出清式两边除以 $v_M$，把共同的 $z_0$ 和 $z_1-z_0$ 分别提出，得到
 \[
- \begin{aligned}
  z_M
- &=\underbrace{\left(\sum_k\frac{w_k}{v_M}\right)}_{=1}z_0
-   +\left(\sum_k\frac{w_k}{v_M}\bar r_k\right)(z_1-z_0)\\
- &=z_0+\left(\sum_k\frac{w_k}{v_M}\bar r_k\right)(z_1-z_0).
- \end{aligned}
+ =\underbrace{\left(\sum_k\frac{w_k}{v_M}\right)}_{=1}z_0
+   +\left(\sum_k\frac{w_k}{v_M}\bar r_k\right)(z_1-z_0)
+ =z_0+\left(\sum_k\frac{w_k}{v_M}\bar r_k\right)(z_1-z_0).
 \]
 
 接下来确定 $z_1-z_0$ 前面的系数。将各只证券的期望收益率排成列向量 $\bar r$。任何组合的期望收益率都是各只证券期望收益率的加权和，因此市场组合的期望收益率为 $\bar r^{\mathsf T}z_M$，投资者 $k$ 的组合期望收益率为 $\bar r^{\mathsf T}z_k$。把出清式 $z_M=\sum_k(w_k/v_M)z_k$ 代入，得到
@@ -583,10 +581,10 @@ $\bar c_k$ 是边际效用为零的\textbf{饱和点}。如\WJRef{fig:wj-thirtee
 \[
  \begin{aligned}
  0=u'_{k,0}(c_{k,0})S_n
- &=\mathrm E\!\left[u'_{k,1}(\widetilde c_{k,1})\widetilde X_n\right]\\
- &=\mathrm E\!\left[u'_{k,1}(\widetilde c_{k,1})(\widetilde r_q-r_F)\right]\\
- &=\mathrm E\!\left[a_k(\bar c_k-\widetilde c_{k,1})(\widetilde r_q-r_F)\right]\\
- &=-a_k\mathrm E\!\left[(\widetilde c_{k,1}-\bar c_k)(\widetilde r_q-r_F)\right].
+ &=\mathrm E\!\left[u'_{k,1}(\widetilde c_{k,1})\widetilde X_n\right]
+ =\mathrm E\!\left[u'_{k,1}(\widetilde c_{k,1})(\widetilde r_q-r_F)\right]\\
+ &=\mathrm E\!\left[a_k(\bar c_k-\widetilde c_{k,1})(\widetilde r_q-r_F)\right]
+ =-a_k\mathrm E\!\left[(\widetilde c_{k,1}-\bar c_k)(\widetilde r_q-r_F)\right].
  \end{aligned}
 \]
 
@@ -600,8 +598,8 @@ $\bar c_k$ 是边际效用为零的\textbf{饱和点}。如\WJRef{fig:wj-thirtee
 \[
  \begin{aligned}
  0
- &=\sum_{k=1}^K\mathrm E\!\left[(\widetilde c_{k,1}-\bar c_k)(\widetilde r_q-r_F)\right]\\
- &=\mathrm E\!\left[\left(\sum_{k=1}^K(\widetilde c_{k,1}-\bar c_k)\right)
+ &=\sum_{k=1}^K\mathrm E\!\left[(\widetilde c_{k,1}-\bar c_k)(\widetilde r_q-r_F)\right]
+ =\mathrm E\!\left[\left(\sum_{k=1}^K(\widetilde c_{k,1}-\bar c_k)\right)
                          (\widetilde r_q-r_F)\right]\\
  &=\mathrm E\!\left[(\widetilde C_1-\bar C)(\widetilde r_q-r_F)\right].
  \end{aligned}
@@ -632,19 +630,17 @@ $\bar c_k$ 是边际效用为零的\textbf{饱和点}。如\WJRef{fig:wj-thirtee
  \operatorname{Cov}(\widetilde C_1,\widetilde r_q)
  &=\operatorname{Cov}\!\left(v_M(1+\widetilde r_M),\widetilde r_q\right)\\
  &=\operatorname{Cov}(v_M,\widetilde r_q)
-   +v_M\operatorname{Cov}(\widetilde r_M,\widetilde r_q)\\
- &=v_M\operatorname{Cov}(\widetilde r_M,\widetilde r_q).
+   +v_M\operatorname{Cov}(\widetilde r_M,\widetilde r_q)
+ =v_M\operatorname{Cov}(\widetilde r_M,\widetilde r_q).
  \end{aligned}
 \]
 
 各人的未来消费都低于其饱和点（即在每个未来状态下，每人的消费都低于使其边际效用为零的水平 $\bar c_k$），故 $\bar C-\mathrm E[\widetilde C_1]=\sum_k\mathrm E[\bar c_k-\widetilde c_{k,1}]>0$。将市场协方差代入上面的总消费定价关系，并除以这一差额，得到
 \[
- \begin{aligned}
  \bar r_q-r_F
- &=\frac{\operatorname{Cov}(\widetilde C_1,\widetilde r_q)}{\bar C-\mathrm E[\widetilde C_1]}\\
- &=\frac{v_M}{\bar C-\mathrm E[\widetilde C_1]}
+ =\frac{\operatorname{Cov}(\widetilde C_1,\widetilde r_q)}{\bar C-\mathrm E[\widetilde C_1]}
+ =\frac{v_M}{\bar C-\mathrm E[\widetilde C_1]}
      \operatorname{Cov}(\widetilde r_M,\widetilde r_q).
- \end{aligned}
 \]
 
 协方差前的系数对所有组合都相同。取 $q=M$，协方差变为市场收益的方差 $\sigma_M^2$。当 $\sigma_M^2>0$ 时，用市场自身的风险溢价求出这个共同系数
@@ -656,11 +652,9 @@ $\bar c_k$ 是边际效用为零的\textbf{饱和点}。如\WJRef{fig:wj-thirtee
 
 把共同系数代回任意组合 $q$ 的定价关系，并用\WJRef{thm:wj-thirteen-2}{定理~}中的市场贝塔定义，得到标准 CAPM 的\WJEqRef{eq:wj-13-3}{定价式~}
 \[
- \begin{aligned}
  \bar r_q-r_F
- &=\frac{\bar r_M-r_F}{\sigma_M^2}\operatorname{Cov}(\widetilde r_q,\widetilde r_M)\\
- &=\beta_{q,M}(\bar r_M-r_F).
- \end{aligned}
+ =\frac{\bar r_M-r_F}{\sigma_M^2}\operatorname{Cov}(\widetilde r_q,\widetilde r_M)
+ =\beta_{q,M}(\bar r_M-r_F).
 \]
 
 \subsection{正态分布的支付}
@@ -737,8 +731,8 @@ $w_k$ 是参与者 $k$ 在第 $0$ 期投入整个证券组合的净金额。
  &=e^{t\mu}\int_{\mathbb R}e^{tsz}f_Z(z)\,\mathrm dz
  =e^{t\mu}\int_{\mathbb R}e^{tsz}\frac{1}{\sqrt{2\pi}}e^{-z^2/2}\,\mathrm dz\\
  &=e^{t\mu}\int_{\mathbb R}\frac{1}{\sqrt{2\pi}}
-     e^{tsz-z^2/2}\,\mathrm dz\\
- &=e^{t\mu}\int_{\mathbb R}\frac{1}{\sqrt{2\pi}}
+     e^{tsz-z^2/2}\,\mathrm dz
+ =e^{t\mu}\int_{\mathbb R}\frac{1}{\sqrt{2\pi}}
      e^{-(z-ts)^2/2+t^2s^2/2}\,\mathrm dz\\
  &=e^{t\mu+t^2s^2/2}
    \underbrace{\int_{\mathbb R}\frac{1}{\sqrt{2\pi}}

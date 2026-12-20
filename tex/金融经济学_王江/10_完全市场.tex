@@ -288,12 +288,10 @@ $\phi_\omega/p_\omega$ 称为\textbf{状态价格密度}，即每单位概率对
 \begin{solution}[label-content={证明},blank-type=none]
 固定一人，暂略去下标 $k$。个人一阶条件给出 $c_s=I_s(\lambda\pi_s)$，代入预算后有 $\sum_s\pi_s I_s(\lambda\pi_s)=\sum_s\pi_s e_s$。提高商品 $r$ 的价格，保持其余价格不变。对预算求导，移项得到
 \[
- \begin{aligned}
  \frac{\partial\lambda}{\partial\pi_r}
        \underbrace{\sum_s\pi_s^2 I'_s(\lambda\pi_s)}_{\text{严格为负}}
- &=e_r-I_r(\lambda\pi_r)-\lambda\pi_r I'_r(\lambda\pi_r)\\
- &=e_r+c_r\bigl[\eta_r(\lambda\pi_r)-1\bigr]>0.
- \end{aligned}
+ =e_r-I_r(\lambda\pi_r)-\lambda\pi_r I'_r(\lambda\pi_r)
+ =e_r+c_r\bigl[\eta_r(\lambda\pi_r)-1\bigr]>0.
 \]
 
 最后一步使用了正禀赋和弹性条件。因此 $\partial\lambda/\partial\pi_r<0$。对 $s\ne r$，价格 $\pi_s$ 固定，$I_s$ 又严格递减，所以 $c_s=I_s(\lambda\pi_s)$ 随 $\pi_r$ 上升而严格增加。
@@ -759,8 +757,8 @@ $\phi_\omega/p_\omega$ 称为\textbf{状态价格密度}，即每单位概率对
     \underbrace{f_{k,0}'(C_0)}_{\text{新增资源的份额}}
     =\phi'_0\sum_k f_{k,0}'(C_0),\\
  p_\omega u_1'(C_{1\omega})
- &=\sum_k\mu_kp_\omega u_{k,1}'(f_{k,1}(C_{1\omega}))f_{k,1}'(C_{1\omega})\\
- &=\phi'_\omega\sum_k f_{k,1}'(C_{1\omega}).
+ &=\sum_k\mu_kp_\omega u_{k,1}'(f_{k,1}(C_{1\omega}))f_{k,1}'(C_{1\omega})
+ =\phi'_\omega\sum_k f_{k,1}'(C_{1\omega}).
  \end{aligned}\label{eq:wj-10-14a}
 \end{equation}
 
@@ -988,18 +986,18 @@ $\phi_\omega/p_\omega$ 称为\textbf{状态价格密度}，即每单位概率对
 \[
  \begin{aligned}
  u(C)
- &=\sum_k\mu_k\frac{[s_k(C+d)]^{1-\gamma}}{1-\gamma}\\
- &=\frac{(C+d)^{1-\gamma}}{1-\gamma}
+ &=\sum_k\mu_k\frac{[s_k(C+d)]^{1-\gamma}}{1-\gamma}
+ =\frac{(C+d)^{1-\gamma}}{1-\gamma}
    \sum_k\mu_k\left(\frac{\mu_k^{1/\gamma}}{L}\right)^{1-\gamma}\\
  &=\frac{(C+d)^{1-\gamma}}{1-\gamma}
-   L^{\gamma-1}\sum_k\mu_k^{\,1+(1-\gamma)/\gamma}\\
- &=\frac{(C+d)^{1-\gamma}}{1-\gamma}
+   L^{\gamma-1}\sum_k\mu_k^{\,1+(1-\gamma)/\gamma}
+ =\frac{(C+d)^{1-\gamma}}{1-\gamma}
    L^{\gamma-1}L
  =\mu\frac{(C+d)^{1-\gamma}}{1-\gamma}.
  \end{aligned}
 \]
 
-第三行把 $L$ 的幂从求和中提了出来。第四行用到 $1+(1-\gamma)/\gamma=1/\gamma$，所以求和恰好等于 $L$。这里沿用聚合尺度的记号 $\mu=L^\gamma=(\sum_k\mu_k^{1/\gamma})^\gamma$。
+从求和号中提出 $L^{\gamma-1}$ 后，由于 $1+(1-\gamma)/\gamma=1/\gamma$，剩下的和恰好等于 $L$。这里沿用聚合尺度的记号 $\mu=L^\gamma=(\sum_k\mu_k^{1/\gamma})^\gamma$。
 
 各人的规划权重同时除以 $\mu$，规划目标也整体除以这个正常数。权重之比和最优分配保持不变，而新权重的聚合尺度为
 \[
@@ -1022,8 +1020,8 @@ $\phi_\omega/p_\omega$ 称为\textbf{状态价格密度}，即每单位概率对
 \[
  \begin{aligned}
  u(C)
- &=\sum_k\mu_k\log\left[\frac{\mu_k}{M}(C+d)\right]\\
- &=\sum_k\mu_k\bigl[\log(C+d)+\log(\mu_k/M)\bigr]\\
+ &=\sum_k\mu_k\log\left[\frac{\mu_k}{M}(C+d)\right]
+ =\sum_k\mu_k\bigl[\log(C+d)+\log(\mu_k/M)\bigr]\\
  &=M\log(C+d)+
    \underbrace{\sum_k\mu_k\log(\mu_k/M)}_{\text{与总消费无关}}.
  \end{aligned}
@@ -1046,14 +1044,12 @@ $\phi_\omega/p_\omega$ 称为\textbf{状态价格密度}，即每单位概率对
 
 在内点范围内，沿用上节归一化前的聚合边际效用 $u_0'(C)=\mu(d+C)^{-\gamma}$。按\WJEqRef{eq:wj-10-15}{式~}，用状态 $\omega$ 的聚合边际效用除以当期的聚合边际效用，再乘以状态概率，得到
 \[
- \begin{aligned}
  \phi_\omega
- &=p_\omega\frac{u_1'(C_{1\omega})}{u_0'(C_0)}
- =p_\omega\frac{\rho u_0'(C_{1\omega})}{u_0'(C_0)}\\
- &=p_\omega\frac{\rho\mu(d+C_{1\omega})^{-\gamma}}
+ =p_\omega\frac{u_1'(C_{1\omega})}{u_0'(C_0)}
+ =p_\omega\frac{\rho u_0'(C_{1\omega})}{u_0'(C_0)}
+ =p_\omega\frac{\rho\mu(d+C_{1\omega})^{-\gamma}}
                    {\mu(d+C_0)^{-\gamma}}
  =\rho p_\omega\left(\frac{d+C_0}{d+C_{1\omega}}\right)^\gamma.
- \end{aligned}
 \]
 
 同一个聚合尺度 $\mu$ 同时出现在分子和分母中，因而约掉。若一开始就按定理取 $\mu=1$，也得到同一个状态价格。$\rho$ 只乘在未来的边际效用上，所以仍出现在状态价格中。在当期和未来各状态的最优分配均为内点时，给定各日期和状态的总资源、状态概率和偏好参数，个人禀赋份额只影响消费分配。
@@ -1076,15 +1072,13 @@ $\phi_\omega/p_\omega$ 称为\textbf{状态价格密度}，即每单位概率对
 \subsubsection{随机贴现因子与风险调整}
 一单位证券在状态 $\omega$ 支付 $X_{\omega,n}$，这笔支付的现值为 $\phi_\omega X_{\omega,n}$。先由\WJEqRef{eq:wj-10-3}{式~} 代入任一参与者的边际效用比，再用\WJEqRef{eq:wj-10-15}{式~} 换成聚合边际效用比，得到
 \[
- \begin{aligned}
- S_n&=\sum_\omega \phi_\omega X_{\omega,n}\\
- &=\sum_\omega
+ S_n=\sum_\omega \phi_\omega X_{\omega,n}
+ =\sum_\omega
    \underbrace{p_\omega\frac{u'_{k,1}(c_{k,1\omega})}{u'_{k,0}(c_{k,0})}}_{\phi_\omega\;\text{（欧拉方程）}}
-   X_{\omega,n}\\
- &=\sum_\omega p_\omega
+   X_{\omega,n}
+ =\sum_\omega p_\omega
    \underbrace{\frac{u_1'(C_{1\omega})}{u_0'(C_0)}}_{\pi_\omega}
    X_{\omega,n}.
- \end{aligned}
 \]
 
 \WJEqRef{eq:wj-10-3}{式~} 的第一个等式是状态证券的欧拉方程。在内点最优时，买入一单位状态 $\omega$ 的消费所增加的期望边际效用，恰好等于为此减少当期消费所损失的边际效用。用\WJEqRef{eq:wj-10-15}{式~} 换成代表性参与者的边际效用比后，$\pi_\omega$ 衡量该状态下一单位未来消费相对于一单位当期消费的边际价值，证券价格便是按实际概率计算的贴现支付期望。
@@ -1121,8 +1115,8 @@ $\widetilde\pi$ 为随机贴现因子，也称定价核。其状态取值 $\pi_\
 % 教材印刷第 157 页。式 (10.18) 按勘误用支付 X_n，而非总收益率 x_n。
 \begin{equation}
  \begin{aligned}
- S_n&=\mathrm E[\widetilde\pi\,\widetilde X_n]\\
- &=\mathrm E[\widetilde\pi]\,\mathrm E[\widetilde X_n]
+ S_n&=\mathrm E[\widetilde\pi\,\widetilde X_n]
+ =\mathrm E[\widetilde\pi]\,\mathrm E[\widetilde X_n]
    +\operatorname{Cov}(\widetilde\pi,\widetilde X_n)\\
  &=\underbrace{\frac{\mathrm E[\widetilde X_n]}{1+r_F}}_{\text{期望支付的无风险现值}}
    +\underbrace{\operatorname{Cov}(\widetilde\pi,\widetilde X_n)}_{\text{风险调整}}.
@@ -1327,8 +1321,8 @@ $\widetilde\pi$ 为随机贴现因子，也称定价核。其状态取值 $\pi_\
 \[
  \begin{aligned}
  \bar r_n-r_F&=-(1+r_F)\operatorname{Cov}(\widetilde\pi,\tilde r_n)\\
- &\approx -(1+r_F)\operatorname{Cov}(\rho-\rho R\tilde g,\tilde r_n)\\
- &=(1+r_F)\rho R\operatorname{Cov}(\tilde g,\tilde r_n).
+ &\approx -(1+r_F)\operatorname{Cov}(\rho-\rho R\tilde g,\tilde r_n)
+ =(1+r_F)\rho R\operatorname{Cov}(\tilde g,\tilde r_n).
  \end{aligned}
 \]
 
@@ -1415,10 +1409,8 @@ $\widetilde\pi$ 为随机贴现因子，也称定价核。其状态取值 $\pi_\
 
 将 $\widetilde\pi=v_q(1+\tilde r_q)$ 代入\WJEqRef{eq:wj-10-21}{式~} 的协方差。常数项 $v_q$ 的贡献为零，乘数 $v_q$ 可提出协方差，得到
 \[
- \begin{aligned}
- \bar r_n-r_F&=-(1+r_F)\operatorname{Cov}\bigl(v_q(1+\tilde r_q),\tilde r_n\bigr)\\
- & =-(1+r_F)v_q\underbrace{\operatorname{Cov}(\tilde r_n,\tilde r_q)}_{\sigma_{n,q}}.
- \end{aligned}
+ \bar r_n-r_F=-(1+r_F)\operatorname{Cov}\bigl(v_q(1+\tilde r_q),\tilde r_n\bigr)
+  =-(1+r_F)v_q\underbrace{\operatorname{Cov}(\tilde r_n,\tilde r_q)}_{\sigma_{n,q}}.
 \]
 
 令 $n=q$，协方差变为 $\sigma_q^2=\operatorname{Var}(\tilde r_q)$，所以 $\bar r_q-r_F=-(1+r_F)v_q\sigma_q^2$。当 $\sigma_q^2>0$ 时，在任意资产的溢价式中写成 $\sigma_{n,q}=\beta_{n,q}\sigma_q^2$，再把 $-(1+r_F)v_q\sigma_q^2$ 换成组合 $q$ 的风险溢价，得到

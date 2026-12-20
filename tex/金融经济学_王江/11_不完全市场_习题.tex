@@ -192,8 +192,8 @@
  \begin{aligned}
  F'(0)&=\mathrm E[u'(R(\widetilde p))(f-\widetilde p)]\\
  &=\mathrm E[u'(R(\widetilde p))]\mathrm E[\widetilde p]
-   -\mathrm E[u'(R(\widetilde p))\widetilde p]\\
- &=-\operatorname{Cov}(u'(R(\widetilde p)),\widetilde p).
+   -\mathrm E[u'(R(\widetilde p))\widetilde p]
+ =-\operatorname{Cov}(u'(R(\widetilde p)),\widetilde p).
  \end{aligned}
 \]
 
@@ -214,8 +214,8 @@
 \[
  \begin{aligned}
  F(h_F)&=-e^{-a[s_0d+k+h_F(f-d)]}
-     \int_0^\infty e^{-[1+a(s_0-h_F)]z}\,\mathrm dz\\
- &=-\frac{e^{-a[s_0d+k+h_F(f-d)]}}{1+a(s_0-h_F)},\\
+     \int_0^\infty e^{-[1+a(s_0-h_F)]z}\,\mathrm dz
+ =-\frac{e^{-a[s_0d+k+h_F(f-d)]}}{1+a(s_0-h_F)},\\
  V(h_I)&=-e^{ah_I(f-d)}
      \int_0^\infty e^{-(1+ah_I)z}\,\mathrm dz
  =-\frac{e^{ah_I(f-d)}}{1+ah_I}.
@@ -461,11 +461,9 @@
 
 因此
 \[
- \begin{aligned}
  \mathrm E^Q[(\widetilde x-\bar x)^+]
- &=\int_{-d}^{\infty}(q-\bar x+\sigma z)\varphi(z)\,dz\\
- &=(q-\bar x)\Phi(d)+\sigma\varphi(d).
- \end{aligned}
+ =\int_{-d}^{\infty}(q-\bar x+\sigma z)\varphi(z)\,dz
+ =(q-\bar x)\Phi(d)+\sigma\varphi(d).
 \]
 
 故期权均衡价格为

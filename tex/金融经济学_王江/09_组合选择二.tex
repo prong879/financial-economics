@@ -176,11 +176,9 @@ F_B(x) & 1/3 & 1/3 & 2/3 & 2/3 & 1 & 1
 
 \textbf{第二步，重新优化。}允许调整 $A$ 的投资额，能达到的效用至少与沿用 $a_B^*$ 时一样高。把两步合在一起，
 \[
-\begin{aligned}
  \max_a\mathrm E[u(b+a(\tilde r_A-r_F))]
- &\ge\underbrace{\mathrm E[u(b+a_B^*(\tilde r_A-r_F))]}_{\text{沿用 }B\text{ 的最优投资额买 }A}\\
- &\ge\mathrm E[u(b+a_B^*(\tilde r_B-r_F))].
-\end{aligned}
+ \ge\underbrace{\mathrm E[u(b+a_B^*(\tilde r_A-r_F))]}_{\text{沿用 }B\text{ 的最优投资额买 }A}
+ \ge\mathrm E[u(b+a_B^*(\tilde r_B-r_F))].
 \]
 
 最后一项就是只交易 $B$ 与无风险证券时的最优效用。
@@ -255,12 +253,10 @@ $S\le0$、$u''\le0$ 时右端非负，故 2 推出 1。反向，除利用线性�
 
 \textbf{3 推出 1。}给定原收益 $\tilde x_A$，只按附加风险 $\tilde e$ 的条件分布取平均。对凹函数 $u$ 应用条件 Jensen 不等式，先取条件均值再算效用，所得效用至少与先算效用再取条件均值一样高。再对原收益取期望，并用 $\mathrm E[\tilde e\mid\tilde x_A]=0$，得到
 \[
-\begin{aligned}
  \mathrm E[u(\tilde x_B)]
- &=\mathrm E\{\mathrm E[u(\tilde x_A+\tilde e)\mid\tilde x_A]\}\\
- &\le\mathrm E\{u(\tilde x_A+\mathrm E[\tilde e\mid\tilde x_A])\}
+ =\mathrm E\{\mathrm E[u(\tilde x_A+\tilde e)\mid\tilde x_A]\}
+ \le\mathrm E\{u(\tilde x_A+\mathrm E[\tilde e\mid\tilde x_A])\}
  =\mathrm E[u(\tilde x_A)].
-\end{aligned}
 \]
 
 \textbf{构造均值保持扩散。}从效用排序推出同分布构造，用到 \href{https://doi.org/10.1016/0022-0531(70)90038-4}{Rothschild--Stiglitz（1970）} 的均值保持扩散表示定理。它保证可以把两个收益率的分布放到同一个联合分布中，使 $\tilde x_A+\tilde e$ 与 $\tilde x_B$ 同分布，且 $\mathrm E[\tilde e\mid\tilde x_A]=0$。对于可积而支撑无界的收益，等均值与累计积分条件也可以直接用凸序的鞅耦合定理推出这一构造\footnote{见 \href{https://doi.org/10.1214/aoms/1177700153}{Strassen（1965）}。这里的鞅条件是：给定配对后的第一个收益，第二个收益的条件均值等于第一个收益。}，从而可用上面的条件 Jensen 不等式得到效用排序。
@@ -411,11 +407,9 @@ $z_{f_i}$ 的各分量是基金 $i$ 投在原证券上的权重，$\lambda_{ki}$
 \subsubsection{条件均值、协方差与因子载荷}
 设随机变量 $X,Y$ 的二阶矩有限，且 $\mathrm E[Y\mid X]=0$（几乎处处）。先用迭代期望法则求 $Y$ 的无条件均值：
 \[
-\begin{aligned}
  \mathrm E[Y]
- &=\mathrm E\!\left[\mathrm E[Y\mid X]\right]\\
- &=\mathrm E[0]=0.
-\end{aligned}
+ =\mathrm E\!\left[\mathrm E[Y\mid X]\right]
+ =\mathrm E[0]=0.
 \]
 
 协方差可展开为：
@@ -424,18 +418,16 @@ $z_{f_i}$ 的各分量是基金 $i$ 投在原证券上的权重，$\lambda_{ki}$
  \operatorname{Cov}(X,Y)
  &=\mathrm E\!\left[(X-\mathrm E[X])(Y-\mathrm E[Y])\right]\\
  &=\mathrm E[XY]-\mathrm E[X]\mathrm E[Y]
-   -\mathrm E[Y]\mathrm E[X]+\mathrm E[X]\mathrm E[Y]\\
- &=\mathrm E[XY]-\mathrm E[X]\mathrm E[Y].
+   -\mathrm E[Y]\mathrm E[X]+\mathrm E[X]\mathrm E[Y]
+ =\mathrm E[XY]-\mathrm E[X]\mathrm E[Y].
 \end{aligned}
 \]
 其中乘积项也可用迭代期望计算。由于给定 $X$ 后，$X$ 本身已知，可以提出条件期望：
 \[
-\begin{aligned}
  \mathrm E[XY]
- &=\mathrm E\!\left[\mathrm E[XY\mid X]\right]\\
- &=\mathrm E\!\left[X\,\mathrm E[Y\mid X]\right]\\
- &=\mathrm E[X\cdot0]=0.
-\end{aligned}
+ =\mathrm E\!\left[\mathrm E[XY\mid X]\right]
+ =\mathrm E\!\left[X\,\mathrm E[Y\mid X]\right]
+ =\mathrm E[X\cdot0]=0.
 \]
 
 将两项代回，便得到
@@ -513,12 +505,10 @@ $z_{f_i}$ 的各分量是基金 $i$ 投在原证券上的权重，$\lambda_{ki}$
 \textbf{第二步：构造只有共同风险的基金 $w$。}
 由\WJLink{item:wj-nine-ross-zero-fund-residual}{定理~\ref*{thm:wj-nine-4}~第~\ref*{item:wj-nine-ross-zero-fund-residual}~条（风险基金权重之和为 $1$，且组合残差为零）}，$w^{\mathsf T}\iota=1$、$w^{\mathsf T}\tilde e=0$。定义 $\beta_w=w^{\mathsf T}\beta$，于是
 \[
-\begin{aligned}
  \tilde x_w:=w^{\mathsf T}\tilde x
- &=x_Fw^{\mathsf T}\iota+w^{\mathsf T}\beta\tilde y
-   +w^{\mathsf T}\tilde e\\
- &=x_F+\beta_w\tilde y.
-\end{aligned}
+ =x_Fw^{\mathsf T}\iota+w^{\mathsf T}\beta\tilde y
+   +w^{\mathsf T}\tilde e
+ =x_F+\beta_w\tilde y.
 \]
 基金 $w$ 的收益只包含共同风险。若初始财富为 $W>0$，全部投资于该基金后的期末财富为
 \[
@@ -542,13 +532,11 @@ $z_{f_i}$ 的各分量是基金 $i$ 投在原证券上的权重，$\lambda_{ki}$
 \]
 这里 $\lambda$ 可为任意实数。由于 $w^{\mathsf T}\iota=F^{\mathsf T}\iota=1$，
 \[
-\begin{aligned}
  1=z^{\mathsf T}\iota
- &=\lambda w^{\mathsf T}\iota+(1-\lambda)F^{\mathsf T}\iota
-   +\eta^{\mathsf T}\iota\\
- &=1+\eta^{\mathsf T}\iota,
+ =\lambda w^{\mathsf T}\iota+(1-\lambda)F^{\mathsf T}\iota
+   +\eta^{\mathsf T}\iota
+ =1+\eta^{\mathsf T}\iota,
  \qquad\Longrightarrow\qquad \eta^{\mathsf T}\iota=0.
-\end{aligned}
 \]
 
 又因 $F^{\mathsf T}\beta=0$，所以上述分解两边乘以 $\beta$ 得
@@ -556,8 +544,8 @@ $z_{f_i}$ 的各分量是基金 $i$ 投在原证券上的权重，$\lambda_{ki}$
 \begin{aligned}
  z^{\mathsf T}\beta
  &=\lambda w^{\mathsf T}\beta+(1-\lambda)F^{\mathsf T}\beta
-   +\eta^{\mathsf T}\beta\\
- &=\frac{\beta_z}{\beta_w}\beta_w+0+\eta^{\mathsf T}\beta\\
+   +\eta^{\mathsf T}\beta
+ =\frac{\beta_z}{\beta_w}\beta_w+0+\eta^{\mathsf T}\beta\\
  &=z^{\mathsf T}\beta+\eta^{\mathsf T}\beta,
  \qquad\Longrightarrow\qquad \eta^{\mathsf T}\beta=0.
 \end{aligned}
@@ -568,12 +556,10 @@ $z_{f_i}$ 的各分量是基金 $i$ 投在原证券上的权重，$\lambda_{ki}$
 \textbf{第四步：展开组合收益，识别剩余风险。}
 无风险基金有 $F^{\mathsf T}\tilde x=x_F$；而剩余头寸满足
 \[
-\begin{aligned}
  \eta^{\mathsf T}\tilde x
- &=x_F\eta^{\mathsf T}\iota+\eta^{\mathsf T}\beta\tilde y
-   +\eta^{\mathsf T}\tilde e\\
- &=\eta^{\mathsf T}\tilde e.
-\end{aligned}
+ =x_F\eta^{\mathsf T}\iota+\eta^{\mathsf T}\beta\tilde y
+   +\eta^{\mathsf T}\tilde e
+ =\eta^{\mathsf T}\tilde e.
 \]
 
 因此，组合收益可写为
@@ -583,8 +569,8 @@ $z_{f_i}$ 的各分量是基金 $i$ 投在原证券上的权重，$\lambda_{ki}$
  &=\lambda w^{\mathsf T}\tilde x+(1-\lambda)F^{\mathsf T}\tilde x
    +\eta^{\mathsf T}\tilde x\\
  &=\lambda(x_F+\beta_w\tilde y)+(1-\lambda)x_F
-   +\eta^{\mathsf T}\tilde e\\
- &=\underbrace{x_F+\beta_z\tilde y}_{\tilde x_{z_0}}
+   +\eta^{\mathsf T}\tilde e
+ =\underbrace{x_F+\beta_z\tilde y}_{\tilde x_{z_0}}
    +\eta^{\mathsf T}\tilde e.
 \end{aligned}
 \]

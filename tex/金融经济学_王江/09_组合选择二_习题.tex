@@ -83,11 +83,9 @@
 
  \item \textbf{求最优权重。}代入期末财富式，得到 $\tilde w=1+\tilde x+(1-a)\tilde e$，给定 $\tilde x$ 时的条件均值为 $1+\tilde x$。对任意可行的 $a$，条件 Jensen 不等式给出
  \[
- \begin{aligned}
  \mathrm E[u(\tilde w)]
- &=\mathrm E\{\mathrm E[u(1+\tilde x+(1-a)\tilde e)\mid\tilde x]\}\\
- &\le\mathrm E[u(1+\tilde x)].
- \end{aligned}
+ =\mathrm E\{\mathrm E[u(1+\tilde x+(1-a)\tilde e)\mid\tilde x]\}
+ \le\mathrm E[u(1+\tilde x)].
  \]
 
  全部投资于 $A$（$a=1$）达到上界。若 $\tilde e$ 非退化，严格凹性使 $a\ne1$ 时不等式严格，故 $a^*=1$ 唯一；若 $\tilde e=0$，两资产收益相同，任意可行配置均最优。
@@ -111,12 +109,10 @@
 
  令 $S=\tilde x+\tilde y$。在 $a=1/2$ 时，财富 $1+S/2+\tilde e/2$ 只取决于 $S$ 和 $\tilde e$。交换 $\tilde x$ 和 $\tilde y$，两者的联合分布不变，$S$ 和 $\tilde e$ 也不变，因此 $\mathrm E[\tilde x-\tilde y\mid S,\tilde e]=0$。又因 $\tilde e$ 独立于 $S$ 且均值为零，$\mathrm E[\tilde e\mid S]=0$，故
  \[
- \begin{aligned}
  V'(\tfrac12)
- &=-\mathrm E[u'(1+S/2+\tilde e/2)\tilde e]\\
- &=-\mathrm E\!\left[\operatorname{Cov}
+ =-\mathrm E[u'(1+S/2+\tilde e/2)\tilde e]
+ =-\mathrm E\!\left[\operatorname{Cov}
    \bigl(u'(1+S/2+\tilde e/2),\tilde e\mid S\bigr)\right].
- \end{aligned}
  \]
 
  固定 $S$ 后，记 $f(e)=u'(1+S/2+e/2)$，并取噪声的独立同分布副本 $\tilde e'$。将两份独立抽样的差相乘，可以写出
@@ -224,10 +220,8 @@
 
     预算已通过债券权重代入，且允许借贷与卖空，所以可直接对风险权重列向量 $x\in\mathbb R^N$ 求导。对第 $i$ 个权重，$(R_F+x^{\mathsf T}\mu)^2$ 的偏导为 $2(R_F+x^{\mathsf T}\mu)\mu_i$。协方差矩阵对称，故 $x^{\mathsf T}\Sigma x$ 的偏导为 $2(\Sigma x)_i$。将各分量排成列向量，记 $H=\Sigma+\mu\mu^{\mathsf T}$，得到目标梯度
     \[
-    \begin{aligned}
-        \nabla J(x)&=w\mu-aw^2\bigl[(R_F+x^{\mathsf T}\mu)\mu+\Sigma x\bigr]\\
-        &=w(1-awR_F)\mu-aw^2Hx.
-    \end{aligned}
+    \nabla J(x)=w\mu-aw^2\bigl[(R_F+x^{\mathsf T}\mu)\mu+\Sigma x\bigr]
+ =w(1-awR_F)\mu-aw^2Hx.
     \]
 
     对任何非零方向 $b$，$b^{\mathsf T}Hb=b^{\mathsf T}\Sigma b+(b^{\mathsf T}\mu)^2>0$。所以海塞矩阵 $-aw^2H$ 负定，目标严格凹。令 $\nabla J(x^*)=0$，再解这个线性方程，得到唯一的最优风险资产权重
@@ -335,11 +329,9 @@
 
  令 $L=C^{\mathsf T}A^{-1}$。括号内的向量是对冲后的新证券超额收益 $\tilde r_1^e-L\tilde r_0^e$。它与旧证券的交叉协方差为 $C-AL^{\mathsf T}=0$。计算自身的协方差时，新证券与对冲头寸各贡献一项方差，还需扣除两个方向的交叉项：
  \[
- \begin{aligned}
  \operatorname{Var}(\tilde r_1^e-L\tilde r_0^e)
- &=B-LC-C^{\mathsf T}L^{\mathsf T}+LAL^{\mathsf T}\\
- &=B-C^{\mathsf T}A^{-1}C.
- \end{aligned}
+ =B-LC-C^{\mathsf T}L^{\mathsf T}+LAL^{\mathsf T}
+ =B-C^{\mathsf T}A^{-1}C.
  \]
  因此，对冲后的均值和协方差分别为
  \[

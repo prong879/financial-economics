@@ -152,12 +152,10 @@ CAPM 用市场贝塔解释证券的期望收益。本章也要建立一个定价
 \begin{solution}[label-content={证明（零载荷组合）},blank-type=none]
 将\WJEqRef{eq:wj-14-3}{两只资产的收益率~}代入组合收益率：
 \[
- \begin{aligned}
  \widetilde r_p
- &=\omega\widetilde r_i+(1-\omega)\widetilde r_j\\
- &=[\omega\bar r_i+(1-\omega)\bar r_j]
+ =\omega\widetilde r_i+(1-\omega)\widetilde r_j
+ =[\omega\bar r_i+(1-\omega)\bar r_j]
    +\underbrace{[\omega b_i+(1-\omega)b_j]}_{\text{组合载荷}}\widetilde f.
- \end{aligned}
 \]
 
 令 $\omega b_i+(1-\omega)b_j=0$，解得 $\omega_0=b_j/(b_j-b_i)$，从而 $1-\omega_0=-b_i/(b_j-b_i)$。
@@ -576,10 +574,8 @@ $\eta^{(n)}$ 是确定的期望收益误差，$\widetilde\varepsilon^{(n)}$ 是�
 
 记收益率的因子载荷为 $b_n^{\mathsf T}=B_{x,n}/S_n$。将因子项代入协方差，再逐项提出固定的载荷，得到
 \begin{equation}
- \begin{aligned}
- \bar r_n-r_F&=-\operatorname{Cov}(m_k^*,b_n^{\mathsf T}\widetilde f)\\
- &=b_n^{\mathsf T}\underbrace{\bigl[-\operatorname{Cov}(m_k^*,\widetilde f)\bigr]}_{\lambda}.
- \end{aligned}
+ \bar r_n-r_F=-\operatorname{Cov}(m_k^*,b_n^{\mathsf T}\widetilde f)
+ =b_n^{\mathsf T}\underbrace{\bigl[-\operatorname{Cov}(m_k^*,\widetilde f)\bigr]}_{\lambda}.
  \label{eq:wj-14-8}
 \end{equation}
 
