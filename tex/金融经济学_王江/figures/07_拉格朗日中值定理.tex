@@ -1,0 +1,18 @@
+% !TeX root = ../../../金融经济学_王江_讲义及习题.tex
+% f(x)=0.5+1.2x-0.1x^2，区间 [1,5] 上的割线和 x=3 处的切线斜率均为 0.6。
+\begin{tikzpicture}[>=Stealth,font=\small,x=1.38cm,y=.85cm]
+ \draw[->] (-.15,0)--(6.35,0) node[right] {$x$};
+ \draw[->] (0,-.12)--(0,4.65) node[above] {$y$};
+ \coordinate (A) at (1,1.6);
+ \coordinate (B) at (5,4);
+ \coordinate (T) at (3,3.2);
+ \draw[gray,densely dashed] (A)--(1,0) (B)--(5,0) (T)--(3,0);
+ \foreach \x/\t in {1/a,3/\xi,5/b}
+   \node[below] at (\x,0) {$\t$};
+ \draw[blue!70!black,very thick,domain=.25:5.85,samples=64] plot (\x,{.5+1.2*\x-.1*\x*\x}) node[right] {$f(x)$};
+ \draw[red!70!black,thick] (A)--(B) node[pos=.65,below right] {割线 $AB$};
+ \draw[teal!75!black,thick] (.7,1.82)--(5.15,4.49) node[pos=.25,above left] {切线};
+ \fill (A) circle(1.6pt) node[below right] {$A$}
+       (B) circle(1.6pt) node[below right] {$B$}
+       (T) circle(1.6pt) node[above left] {$(\xi,f(\xi))$};
+\end{tikzpicture}

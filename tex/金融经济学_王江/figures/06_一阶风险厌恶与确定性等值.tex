@@ -22,22 +22,23 @@
  \draw[gray,thick,dashed] (loss)--(gain);
  \draw[blue!70!black,very thick] (-1.21,-2.42)--(kink)--(1.38,1.38);
  \draw[ce,thick] (kink)--(mean);
- \draw[ce,thin] (0,-.25)--(.18,-.72)--(.23,-.72) node[right] {效用损失};
+ \draw[ce,thin] (0,-.25)--(.18,-.72)--(.23,-.72) node[right,align=left] {效用损失\\$u(\bar c)-\mathrm E[u(\tilde c)]$};
  \draw[ce,thick,->] (mean)--(equivalent);
+ \node[below left,ce,inner sep=1.5pt,yshift=-6pt] at (mean) {$P$};
  \draw[ce,dashed,->] (equivalent)--(-.25,-2.65);
  \draw[blue!70!black,semithick,|-|] (-1,-2.37)--node[midway,above] {$-\varepsilon$} (0,-2.37);
  \draw[blue!70!black,semithick,|-|] (0,-2.37)--node[midway,above] {$+\varepsilon$} (1,-2.37);
 
  \fill[blue!70!black] (loss) circle(1.65pt) (gain) circle(1.65pt) (kink) circle(1.65pt);
  \fill[ce] (mean) circle(1.65pt) (equivalent) circle(1.65pt);
- \node[left] at (-1.55,0) {$0$};
- \node[left,ce] at (-1.55,-.5) {期望效用 $\mathrm E[u(\bar c\pm\varepsilon)]$};
- \node[above left,blue!70!black] at (kink) {折点};
+ \node[left] at (-1.55,0) {$u(\bar c)=0$};
+ \node[left,ce] at (-1.55,-.5) {$u(CE)=\mathrm E[u(\tilde c)]$};
+ \node[above left,blue!70!black] at (kink) {$Q$（折点）};
  \node[above left,blue!70!black] at (-.61,-1.22) {斜率 $a_-$};
- \node[above,blue!70!black] at (.88,.95) {斜率 $a_+$};
+ \node[above,blue!70!black] at (.86,1.08) {斜率 $a_+$};
  \node[below] at (-1,-2.65) {$\bar c-\varepsilon$};
  \node[below,ce] at (-.25,-2.65) {$CE$};
  \node[below] at (0,-2.65) {$\bar c$};
  \node[below] at (1,-2.65) {$\bar c+\varepsilon$};
- \draw[ce,semithick,|-|] (-.25,-3.18)--node[midway,below] {风险溢价 $\bar c-CE$} (0,-3.18);
+ \draw[ce,semithick,|-|] (-.25,-3.18)--node[midway,below] {风险溢价 $\pi=\bar c-CE$} (0,-3.18);
 \end{tikzpicture}

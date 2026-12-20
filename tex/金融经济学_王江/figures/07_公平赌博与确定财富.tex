@@ -1,0 +1,25 @@
+% !TeX root = ../../../金融经济学_王江_讲义及习题.tex
+% 等概率取 1 和 9，效用为 ln(x)+0.6，弦中点的纵坐标为 ln(3)+0.6。
+\begin{tikzpicture}[x=1.05cm,y=1.42cm,>=Stealth,font=\small,
+ guide/.style={densely dotted,gray},loss/.style={red!65!black}]
+ \coordinate (P) at (5,{ln(3)+.6});
+ \coordinate (Q) at (5,{ln(5)+.6});
+ \coordinate (L) at (1,.6);
+ \coordinate (H) at (9,{ln(9)+.6});
+ \draw[->] (0,0)--(10.2,0) node[right] {财富};
+ \draw[->] (0,0)--(0,3.15) node[above] {效用};
+ \draw[guide] (1,0)--(L)--(0,.6) node[left] {$u(w-\varepsilon)$}
+   (9,0)--(H)--(0,{ln(9)+.6}) node[left] {$u(w+\varepsilon)$}
+   (5,0)--(P)--(0,{ln(3)+.6}) node[left,loss] {$\mathrm E[u(\widetilde W)]$}
+   (Q)--(0,{ln(5)+.6}) node[left,blue!70!black] {$u(w)$};
+ \draw[gray,thick,dashed] (L)--(H);
+ \draw[blue!70!black,very thick,domain=.68:9.65,samples=90] plot (\x,{ln(\x)+.6});
+ \draw[loss,thick] (P)--(Q);
+ \fill[blue!70!black] (L) circle(1.65pt) (H) circle(1.65pt)
+    (Q) circle(1.65pt) node[above left,inner sep=2pt] {$Q$};
+ \fill[loss] (P) circle(1.65pt) node[below left,inner sep=2pt,yshift=-4pt] {$P$};
+ \draw[loss,thin] (5,{.6+ln(15)/2})--(5.95,1.17) node[right,align=left] {效用损失\\$u(w)-\mathrm E[u(\widetilde W)]$};
+ \node[below] at (1,0) {$w-\varepsilon$};
+ \node[below] at (5,0) {$w=\mathrm E[\widetilde W]$};
+ \node[below] at (9,0) {$w+\varepsilon$};
+\end{tikzpicture}

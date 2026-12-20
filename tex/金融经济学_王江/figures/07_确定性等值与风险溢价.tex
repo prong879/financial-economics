@@ -1,22 +1,29 @@
 % !TeX root = ../../../金融经济学_王江_讲义及习题.tex
-% 教学补图：沿用正文中的平方根效用和等概率财富 1、5。
-\begin{tikzpicture}[x=1.35cm,y=1.35cm,>=stealth,font=\small]
- \draw[->] (0,0)--(5.7,0) node[right]{财富};
- \draw[->] (0,0)--(0,2.65) node[above]{效用};
- \draw[thick,blue,domain=.25:5.3,samples=70] plot (\x,{sqrt(\x)});
- \node[blue] at (5.25,2.52) {$u$};
- \draw (1,1)--(5,2.2361);
- \draw[dashed] (1,0)--(1,1) (5,0)--(5,2.2361);
- \draw[dashed] (0,1.618)--(3,1.618) (2.618,0)--(2.618,1.618);
- \draw[dashed] (3,0)--(3,1.7321)--(0,1.7321);
- \fill (1,1) circle (1.4pt) (5,2.2361) circle (1.4pt)
-       (3,1.618) circle (1.4pt) (2.618,1.618) circle (1.4pt);
- \node[left] at (0,1.618) {$\mathrm E[u(\widetilde W)]$};
- \node[above left] at (0,1.7321) {$u(w)$};
- \fill[blue] (3,1.7321) circle(1.4pt);
- \node[below] at (1,0) {$w-\delta$};
- \node[below left] at (2.618,0) {$CE$};
- \node[below right] at (3,0) {$w$};
- \node[below] at (5,0) {$w+\delta$};
- \draw[<->] (2.618,-.55)--(3,-.55) node[midway,below] {$\pi$};
+% 平方根效用，财富等概率取 1 或 9，w=5、CE=4；P 为弦中点，Q 为基准点。
+\begin{tikzpicture}[x=.91cm,y=1.65cm,>=Stealth,font=\small,
+    guide/.style={densely dotted,gray},ce/.style={red!65!black}]
+ \coordinate (mean) at (5,2);
+ \coordinate (base) at (5,{sqrt(5)});
+ \coordinate (equivalent) at (4,2);
+ \draw[->] (0,0)--(10.2,0) node[right] {财富};
+ \draw[->] (0,0)--(0,3.4) node[above] {效用};
+ \draw[guide] (1,0)--(1,1)--(0,1) node[left] {$u(w-\varepsilon)$}
+   (9,0)--(9,3)--(0,3) node[left] {$u(w+\varepsilon)$}
+   (5,0)--(mean) (base)--(0,{sqrt(5)}) node[left,inner sep=1.5pt] {$u(w)$}
+   (equivalent)--(0,2) node[left,ce,inner sep=1.5pt] {$u(CE)=\mathrm E[u(\widetilde W)]$};
+ \draw[gray,thick,dashed] (1,1)--(9,3);
+ \draw[blue!70!black,very thick,domain=.35:9.65,samples=80] plot (\x,{sqrt(\x)});
+ \fill[blue!70!black] (1,1) circle(1.65pt) (9,3) circle(1.65pt)
+   (base) circle(1.65pt) node[above left] {$Q$};
+ \draw[ce,thick] (base)--(mean);
+ \draw[ce,thin] (5,2.118)--(5.85,1.6) node[right,align=left] {效用损失\\$u(w)-\mathrm E[u(\widetilde W)]$};
+ \draw[ce,thick,->] (mean)--(equivalent);
+ \draw[ce,dashed,->] (equivalent)--(4,0);
+ \fill[ce] (mean) circle(1.65pt) node[below left,inner sep=1.5pt,yshift=-6pt] {$P$}
+    (equivalent) circle(1.65pt);
+ \node[below] at (1,0) {$w-\varepsilon$};
+ \node[below,ce] at (4,0) {$CE$};
+ \node[below] at (5,0) {$w$};
+ \node[below] at (9,0) {$w+\varepsilon$};
+ \draw[ce,semithick,|-|] (4,-.33)--node[midway,below] {风险溢价 $\pi=w-CE$} (5,-.33);
 \end{tikzpicture}

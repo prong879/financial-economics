@@ -1,0 +1,29 @@
+% !TeX root = ../../../金融经济学_王江_讲义及习题.tex
+% 沿用公平赌博与确定财富图的对数曲线，绕弦中点旋转 180 度得到凸曲线。
+\begin{tikzpicture}[x=1.05cm,y=1.85cm,>=Stealth,font=\small,
+ guide/.style={densely dotted,gray},averse/.style={blue!70!black},
+ neutral/.style={black!70},seeking/.style={teal!80!black},mid/.style={red!65!black}]
+ \coordinate (L) at (1,.6);
+ \coordinate (H) at (9,{ln(9)+.6});
+ \coordinate (P) at (5,{ln(3)+.6});
+ \coordinate (A) at (5,{ln(5)+.6});
+ \coordinate (B) at (5,{ln(9/5)+.6});
+ \draw[->] (0,0)--(10.2,0) node[right] {财富};
+ \draw[->] (0,0)--(0,3.22) node[above] {效用};
+ \draw[guide] (1,0)--(L)--(0,.6) node[left] {$u(w-\varepsilon)$}
+   (9,0)--(H)--(0,{ln(9)+.6}) node[left] {$u(w+\varepsilon)$}
+   (5,0)--(A)--(0,{ln(5)+.6}) node[left,averse] {风险厌恶（拒绝）}
+   (P)--(0,{ln(3)+.6}) node[left,neutral] {风险中性（无差异）}
+   (B)--(0,{ln(9/5)+.6}) node[left,seeking] {风险喜好（接受）};
+ \draw[averse,very thick,domain=.72:9.28,samples=90] plot (\x,{ln(\x)+.6});
+ \draw[neutral,thick,dashed] (.72,{.6-.28*ln(9)/8})--(9.28,{.6+8.28*ln(9)/8});
+ \draw[seeking,very thick,domain=.72:9.28,samples=90] plot (\x,{.6+ln(9/(10-\x))});
+ \draw[mid,thick] (A)--(B);
+ \fill (L) circle(1.65pt) (H) circle(1.65pt);
+ \fill[averse] (A) circle(1.8pt) node[above left,inner sep=2pt] {$Q_1$};
+ \fill[mid] (P) circle(1.8pt) node[below right,inner sep=3pt] {$P=Q_2$};
+ \fill[seeking] (B) circle(1.8pt) node[below right,inner sep=2pt] {$Q_3$};
+ \node[below] at (1,0) {$w-\varepsilon$};
+ \node[below] at (5,0) {$w=\mathrm E[\widetilde W]$};
+ \node[below] at (9,0) {$w+\varepsilon$};
+\end{tikzpicture}

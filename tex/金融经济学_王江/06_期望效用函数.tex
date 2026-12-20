@@ -120,6 +120,8 @@
 \]
 
 两次效用差都等于 $\Delta$，所以 $c\succeq c'$ 当且仅当 $d\succeq d'$。若 $\Delta>0$，两次都严格偏好前一个计划。若 $\Delta=0$，两次都无差异。若 $\Delta<0$，两次都严格偏好后一个计划。
+
+因此，凡是能用\WJEqRef{eq:wj-six-1}{式~}表示的偏好，都满足\WJRef{axiom:wj-six-independence}{公理~}[（状态间独立性）]。换言之，独立性公理是偏好具有期望效用表示的\textbf{必要条件}。
 \end{solution}
 
 共同消费的替换可以改变两个计划各自的效用水平，两个计划之间的效用差保持相同。
@@ -420,7 +422,14 @@ $C$ 确定得到 $1.5$；$D$ 以相同概率得到 $1$ 或 $2$。分别用线性
 % 折点效用见教材印刷第 95 页及第 6 章 PPT 第 20 页。
 % 公平赌博与风险溢价见教材印刷第 102、107 页及第 7 章 PPT 第 28—30 页；第 107 页的溢价公式以 2021 年勘误为准。
 \subsection{一阶风险厌恶}
-第三讲用边际效用写出消费选择的一阶条件，这一步用到了效用函数的可微性。这里考虑一种连续但有折点的效用函数。例如，消费低于维持基本生活所需的水平时，多一单位消费可以补足基本开支，带来的效用可能比达到这个水平后更大（对应的斜率更高）。
+第三讲用边际效用写出了消费选择的一阶条件。内点最优时，各项消费 $c_i^*$ 都为正，由\WJEqRef{eq:wj-three-kkt-complementarity}{互补松弛条件~}[（$\mu_i c_i^*=0$）]可知，非负约束的乘子 $\mu_i$ 都为零。代入\WJEqRef{eq:wj-three-kkt-stationarity}{一阶条件~}，再除以相应的价格 $\phi_i$。这里 $i=0$ 对应当期消费，以当期商品为计价单位，故 $\phi_0=1$；$i=1,\ldots,\Omega$ 对应各未来状态。于是
+\[
+ \frac{\partial_i U(c^*)}{\phi_i}=\lambda,\qquad i=0,\ldots,\Omega.
+\]
+
+也就是说，无论把一单位预算花在哪项消费上，增加的效用都相同。这个条件用到了效用函数的可微性。在折点处，左右边际效用不同，不能直接套用这一等式。
+
+这里考虑一种连续但有折点的效用函数。例如，消费低于维持基本生活所需的水平时，多一单位消费可以补足基本开支，带来的效用可能比达到这个水平后更大（对应的斜率更高）。
 
 \begin{tcolorbox}[knowledge,title=参考点处的折点]
 用 $\bar c$ 作为判断消费增加或减少的基准，称为\textbf{参考点}。把各消费水平的效用都减去同一个常数，偏好排序保持不变，因此可以选参考点作为效用的零点，令 $u(\bar c)=0$。再假定参考点两侧的边际效用各为常数，得到
@@ -435,25 +444,33 @@ $C$ 确定得到 $1.5$；$D$ 以相同概率得到 $1$ 或 $2$。分别用线性
 两段直线在 $(\bar c,0)$ 相接。由于左侧斜率 $a_-$ 大于右侧斜率 $a_+$，$u$ 在 $\bar c$ 处不可微。
 \end{tcolorbox}
 
-设随机消费 $\tilde c$ 以相同的概率取 $\bar c+\varepsilon$ 和 $\bar c-\varepsilon$，其中 $\varepsilon>0$。等量增减在平均消费中恰好抵消，但效用的变化分别由折点两侧的斜率决定。多消费 $\varepsilon$ 增加的效用为 $a_+\varepsilon$，少消费 $\varepsilon$ 损失的效用为 $a_-\varepsilon$。因此
+以确定的消费量 $\bar c$ 为基准，相应的效用为 $u(\bar c)=0$。现在让消费量在这个基准上下波动，随机消费 $\tilde c$ 以相同的概率取 $\bar c-\varepsilon$ 和 $\bar c+\varepsilon$，其中 $\varepsilon>0$。两种方案的平均消费量相同，因为
 \[
- \mathrm E[u(\tilde c)]
- =\tfrac12u(\bar c+\varepsilon)+\tfrac12u(\bar c-\varepsilon)
+ \mathrm E[\tilde c]=\tfrac12(\bar c-\varepsilon)+\tfrac12(\bar c+\varepsilon)=\bar c.
+\]
+
+少消费 $\varepsilon$ 会损失 $a_-\varepsilon$ 的效用，多消费 $\varepsilon$ 却只能增加 $a_+\varepsilon$ 的效用。由于 $a_->a_+$，随机消费的期望效用低于基准效用，即
+\[
+ \mathrm E[u(\tilde c)]=\tfrac12u(\bar c-\varepsilon)+\tfrac12u(\bar c+\varepsilon)
  =-\tfrac12(a_--a_+)\varepsilon<0=u(\bar c).
 \]
 
-两个消费结果跨越折点，因而两点 Jensen 不等式严格成立，参与者更愿意确定地消费 $\bar c$。要衡量他愿意放弃多少消费来消除风险，先求这项随机消费的\textbf{确定性等值}（certainty equivalent），即满足 $u(CE)=\mathrm E[u(\tilde c)]$ 的确定消费量。由于期望效用低于 $u(\bar c)$，而 $u$ 严格递增，$CE$ 必在折点左侧。从 $\bar c$ 降到 $CE$ 的效用损失为
+在\WJRef{fig:wj-six-kink-ce}{图~}中，连接效用曲线上对应两种消费结果的点。由于两种结果等概率，弦的中点 $P$ 的横坐标为平均消费 $\bar c$，纵坐标为期望效用 $\mathrm E[u(\tilde c)]$。确定消费对应的折点 $Q$ 与 $P$ 横坐标相同，却在 $P$ 上方。这正是两点\WJLink{sec:wj-seven-jensen}{詹森不等式}在跨越折点时严格成立的情形。两点之间的竖直距离就是不确定性带来的效用损失
 \[
- u(\bar c)-u(CE)=a_-\cdot(\bar c-CE)=\tfrac12(a_--a_+)\varepsilon.
+ u(\bar c)-\mathrm E[u(\tilde c)]=\tfrac12(a_--a_+)\varepsilon.
 \]
 
-从 $\bar c$ 往下，每少消费一单位，效用下降 $a_-$。将效用损失除以 $a_-$，便得到为消除风险最多愿意放弃的消费量，即\textbf{风险溢价}
+这部分效用损失相当于少消费多少？从 $P$ 向左作水平线，与效用曲线相交。交点的横坐标就是随机消费的\textbf{确定性等值}（certainty equivalent），记为 $CE$。参与者在确定地消费 $CE$ 与接受随机消费 $\tilde c$ 之间无差异，即
 \[
- \pi(\varepsilon)=\bar c-CE=\frac{a_--a_+}{2a_-}\varepsilon.
+ u(CE)=\mathrm E[u(\tilde c)].
 \]
 
-
-\WJRef{fig:wj-six-kink-ce}{图~} 中，弦的两端对应两种消费结果。两种结果等概率，因而弦的中点横坐标为平均消费 $\bar c$，纵坐标为期望效用。过中点作水平线，与效用曲线交于 $c=CE$ 处。图上 $CE$ 到 $\bar c$ 的水平距离就是风险溢价。
+由于 $u$ 严格递增，$CE<\bar c$。从 $\bar c$ 减少到 $CE$ 的过程中，每少消费一单位，效用就下降 $a_-$，因此 $u(\bar c)-u(CE)=a_-(\bar c-CE)$。将效用损失除以左侧斜率 $a_-$，就得到参与者为消除风险最多愿意放弃的消费量，即\textbf{风险溢价}
+\[
+ \pi(\varepsilon)=\bar c-CE=\frac{u(\bar c)-\mathrm E[u(\tilde c)]}{a_-}
+ =\frac{a_--a_+}{2a_-}\varepsilon.
+\]
+图中 $CE$ 与 $\bar c$ 之间的水平距离就是这笔风险溢价。
 
 \begin{center}
 \begin{minipage}{\linewidth}
@@ -493,11 +510,11 @@ $C$ 确定得到 $1.5$；$D$ 以相同概率得到 $1$ 或 $2$。分别用线性
 \end{minipage}
 \end{center}
 
-沿直线从左下方的点移到右上方的点，波动幅度增加 $2$，风险溢价增加 $0.5$。直线的斜率为 $\Delta\pi/\Delta\varepsilon=1/4$。由于直线经过原点，这一斜率也等于 $\pi(\varepsilon)/\varepsilon$。即使波动幅度很小，风险溢价仍与它成正比，这就是本例中的\textbf{一阶风险厌恶}。
+沿直线从左下方的点移到右上方的点，波动幅度增加 $2$，风险溢价增加 $0.5$。直线的斜率为 $\Delta\pi/\Delta\varepsilon=1/4$。由于直线经过原点，这一斜率也等于 $\pi(\varepsilon)/\varepsilon$。即使波动幅度很小，风险溢价仍与它成正比，这就是本例中的\textbf{一阶风险厌恶}，因为我们可以看到此时风险溢价与波动幅度是一阶线性关系，$\pi (\varepsilon)=\frac{a_- -a_+}{2a_-}\varepsilon$ 形如 $y=kx$，一阶风险溢价 $frac{\pi(\varepsilon)}{\varepsilon}=\frac{a_--a_+}{2a_-}$形如 $\frac{y}{x}=k$。
 
 若两个消费结果都在折点的同一侧，效用函数在两者之间的斜率恒定，两点 Jensen 不等式取等号。\WJRef{fig:wj-six-kink-two-risks}{图~} 的子图（c）中，等概率消费 $96$ 或 $98$，平均消费为 $97$。以 $97$ 为基准，少消费 $1$ 损失的效用和多消费 $1$ 增加的效用都是 $2$，取平均后正好抵消。因此，确定性等值为 $97$，风险溢价为零。
 
-光滑效用下，等量增减带来的效用变化在一阶上恰好抵消。为什么折点处没有这种抵消？\WJLink{sec:wj-six-smooth-extra}{本章附录}用图形和泰勒展开比较这两种情形。
+以折点为中心时，左右斜率不同，等量增减带来的效用变化不能完全抵消，风险溢价与波动幅度成正比。若效用函数光滑，一阶项就会抵消。当边际效用为正、二阶导数为负时，波动幅度减半，小风险溢价约减至原来的四分之一。\WJLink{sec:wj-seven-small-risk}{第七讲的小风险展开}将推导这一结果，\WJRef{sec:wj-seven-6}{第~}[~节（一阶风险厌恶）]再比较两种溢价的阶数。
 
 \subsection{不确定性厌恶}
 在概率已知时，人们可能不喜欢消费结果的波动。如果连概率也无法确定，人们还可能偏好概率明确的方案。这种对概率不明确的回避称为\textbf{不确定性厌恶}（uncertainty aversion），也称为\textbf{模糊性厌恶}。
@@ -605,7 +622,7 @@ $C$ 确定得到 $1.5$；$D$ 以相同概率得到 $1$ 或 $2$。分别用线性
 \begin{equation*}
  L\succeq M\quad\Longleftrightarrow\quad
  \alpha L+(1-\alpha)N\succeq\alpha M+(1-\alpha)N.
- \tag{6.III}\label{eq:wj-six-mixture}
+ \tag{6.II}\label{eq:wj-six-mixture}
 \end{equation*}
 \end{tcolorbox}
 期望效用表示满足混合独立性。
@@ -1029,111 +1046,6 @@ $\rho$ 给未来效用统一的时间权重，边际效用之比则可能随未�
 \]
 
 固定当前消费时，因子 $A>0$ 对所有计划相同，可以用重新加权的概率 $\widehat p_\omega$ 比较未来消费。若同时比较不同的当前消费，总效用是 $u_0(c_0)+\rho A\sum_\omega\widehat p_\omega u(c_{1\omega})$，未来效用的权重变为 $\rho A$。例如，两状态等概率，取 $a_a=2$、$a_b=1$，则 $A=3/2$，$\widehat p_a=2/3$、$\widehat p_b=1/3$。固定 $c_0$ 时，可直接按这两个新权重比较未来消费。比较不同的 $c_0$ 时，未来项整体乘以 $3\rho/2$，这个系数决定未来效用相对于当期效用的权重。这里的 $\widehat p_\omega$ 用来改写状态依赖的效用；前文的 $q_\omega$ 来自状态价格的归一化，用来给支付定价。
-
-\subsection*{折点与光滑效用下的小风险溢价}\label{sec:wj-six-smooth-extra}
-\addcontentsline{toc}{subsection}{折点与光滑效用下的小风险溢价}
-
-第三讲用边际效用写出了消费选择的一阶条件。内点最优时，各项消费 $c_i^*$ 都为正，由\WJEqRef{eq:wj-three-kkt-complementarity}{互补松弛条件~}[（$\mu_i c_i^*=0$）]可知，非负约束的乘子 $\mu_i$ 都为零。代入\WJEqRef{eq:wj-three-kkt-stationarity}{一阶条件~}，再除以相应的价格 $\phi_i$。这里 $i=0$ 对应当期消费，以当期商品为计价单位，故 $\phi_0=1$；$i=1,\ldots,\Omega$ 对应各未来状态。于是
-\[
- \frac{\partial_i U(c^*)}{\phi_i}=\lambda,\qquad i=0,\ldots,\Omega.
-\]
-
-也就是说，无论把一单位预算花在哪项消费上，增加的效用都相同。这个条件用到了效用函数的可微性。在折点处，左右边际效用不同，不能直接套用这一等式。下面以等概率的 $\bar c\pm\varepsilon$ 为例，比较折点与光滑曲线。记确定性等值为 $CE$，风险溢价为 $\pi(\varepsilon)=\bar c-CE$。
-
-与\WJRef{fig:wj-six-kink-ce}{图~}[（折点效用）]对照，\WJRef{fig:wj-six-smooth-ce}{图~}[（光滑效用）] 把折点换成光滑的凹效用曲线。沿 $\bar c$ 处的切线看，左右等量变动的一阶项分别为 $-u'(\bar c)\varepsilon$ 和 $+u'(\bar c)\varepsilon$，取平均后恰好抵消。实际的两个效用点都在切线下方，弦中点的纵坐标是期望效用，低于 $u(\bar c)$。这两个效用值之差是承担风险的效用损失。效用曲线上达到该期望效用的消费量是 $CE$，它比平均消费 $\bar c$ 少的数量就是风险溢价。
-
-\begin{center}
-\begin{minipage}{\linewidth}
-\WJFigureStart{fig:wj-six-smooth-ce}%
-\centering
-\WJInputFigure{06_光滑效用与确定性等值}
-\WJFigureCaption{光滑效用下的一阶项抵消与风险溢价}
-\end{minipage}
-\end{center}
-
-仍设 $\tilde c$ 等概率取 $\bar c+\varepsilon$ 和 $\bar c-\varepsilon$。假定 $u$ 在 $\bar c$ 附近二阶连续可微，且 $u'(\bar c)>0$、$u''(\bar c)<0$。当 $\varepsilon$ 较小时，将两种结果的效用在 $\bar c$ 处作泰勒展开，得
-\[
- \begin{aligned}
- u(\bar c+\varepsilon)
- &=u(\bar c)+u'(\bar c)\varepsilon
-   +\tfrac12 u''(\bar c)\varepsilon^2+o(\varepsilon^2),\\
- u(\bar c-\varepsilon)
- &=u(\bar c)-u'(\bar c)\varepsilon
-   +\tfrac12 u''(\bar c)\varepsilon^2+o(\varepsilon^2).
- \end{aligned}
-\]
-
-这里 $o(\varepsilon^2)$ 表示比 $\varepsilon^2$ 更快趋于零的余项。两种消费结果各以 $1/2$ 的概率发生，所以期望效用是把各自的效用乘以 $1/2$ 再相加。代入上面的泰勒展开，得
-\[
- \begin{aligned}
- \mathrm E[u(\tilde c)]
- =\tfrac12u(\bar c+\varepsilon)+\tfrac12u(\bar c-\varepsilon)
- \xlongequal{\text{分别泰勒展开}}u(\bar c)
-   +\underbrace{\tfrac12u'(\bar c)\varepsilon-\tfrac12u'(\bar c)\varepsilon}_{=\,0}
-   +\tfrac12u''(\bar c)\varepsilon^2+o(\varepsilon^2).
- \end{aligned}
-\]
-
-一阶项一正一负，按相同的概率加权后恰好抵消。两种结果的二阶项相同，因为 $(+\varepsilon)^2=(-\varepsilon)^2$，加权平均后仍保留这一项。从确定消费的效用 $u(\bar c)$ 中减去上面展开的期望效用，就得到效用损失的二阶展开：
-\begin{equation*}
- \begin{aligned}
- u(\bar c)-\mathrm E[u(\tilde c)]
- &=u(\bar c)-\bigl[u(\bar c)+\tfrac12 u''(\bar c)\varepsilon^2+o(\varepsilon^2)\bigr]\\
- &=-\tfrac12 u''(\bar c)\varepsilon^2+o(\varepsilon^2).
- \end{aligned}
- \tag{6.II}\label{eq:wj-six-smooth-utility-loss}
-\end{equation*}
-
-和折点情形一样，确定性等值满足 $u(CE)=\mathrm E[u(\tilde c)]$，而风险溢价为 $\pi(\varepsilon)=\bar c-CE$。对足够小的 $\varepsilon>0$，$u$ 在两个消费结果之间严格递增且严格凹。严格递增意味着两种效用的平均值高于较低的效用 $u(\bar c-\varepsilon)$；严格凹意味着这个平均值低于 $u(\bar c)$。由 $u(CE)$ 夹在这两个效用值之间可知 $\bar c-\varepsilon<CE<\bar c$。
-
-\textbf{拉格朗日中值定理。}设 $a<b$，$f$ 在 $[a,b]$ 上连续、在 $(a,b)$ 内可微，则存在 $\xi\in(a,b)$ 使
-\[
- \frac{f(b)-f(a)}{b-a}=f'(\xi).
-\]
-
-在这里，$u$ 在 $[CE,\bar c]$ 上连续、在 $(CE,\bar c)$ 内可微。取 $f=u$、$a=CE$、$b=\bar c$，由\textbf{中值定理}可知，存在 $\xi\in(CE,\bar c)$，使
-\[
- \frac{u(\bar c)-u(CE)}{\bar c-CE}=u'(\xi).
-\]
-
-这个差商衡量从 $CE$ 到 $\bar c$ 每增加一单位消费带来的平均效用增量。用 $u(CE)=\mathrm E[u(\tilde c)]$ 代入，再移项，得到
-\[
- \pi(\varepsilon)=\bar c-CE
- =\frac{u(\bar c)-\mathrm E[u(\tilde c)]}{u'(\xi)}.
-\]
-
-这样，效用损失除以每单位消费的平均效用增量，就得到参与者为消除风险愿意放弃的消费量。由 $\bar c-\varepsilon<CE<\xi<\bar c$ 可知，
-\[
- 0<\bar c-\xi<\bar c-CE<\varepsilon,
-\]
-当 $\varepsilon\to0^+$ 时，上下界 $\varepsilon$ 和 $0$ 都趋于零。由夹逼定理，$\bar c-\xi$ 和 $\bar c-CE$ 都趋于零，即 $\xi$ 与 $CE$ 都趋于 $\bar c$（见\WJRef{fig:wj-six-squeeze}{图~}）。再由 $u'$ 在 $\bar c$ 处连续，得到
-\[
- u'(\xi)\to u'(\bar c)>0.
-\]
-
-\begin{center}
-\begin{minipage}{\linewidth}
-\WJFigureStart{fig:wj-six-squeeze}%
-\centering
-\WJInputFigure{06_夹逼定理}
-\WJFigureCaption{函数极限与夹逼定理示意}
-\end{minipage}
-\end{center}
-
-将\WJEqRef{eq:wj-six-smooth-utility-loss}{式~}[的效用损失二阶展开]代入上面的风险溢价公式，再除以 $\varepsilon^2$，得到
-\[
- \frac{\pi(\varepsilon)}{\varepsilon^2}
- =\frac{-\tfrac12 u''(\bar c)+o(1)}{u'(\xi)}
- \xrightarrow[u'(\xi)\to u'(\bar c)]{\varepsilon\to0^+} -\frac{u''(\bar c)}{2u'(\bar c)}.
-\]
-
-因此，风险溢价的二阶展开为
-\[
- \pi(\varepsilon)=-\frac{u''(\bar c)}{2u'(\bar c)}\varepsilon^2
-                   +o(\varepsilon^2).
-\]
-
-当 $u''(\bar c)=0$ 时，二阶项消失。若二阶项非零，波动幅度减半时，光滑情形的二阶近似减为原来的四分之一，折点模型的溢价则恰好减半。\WJRef{sec:wj-seven-small-risk}{第~}[~节（小风险展开与绝对风险厌恶系数）]将这个推导推广到一般的公平小风险，见\WJEqRef{eq:wj-seven-2}{式~}[（小风险溢价的二阶近似）]，\WJRef{fig:wj-seven-smooth-two-risks}{图~} 比较了光滑效用下的两种波动幅度。\WJRef{sec:wj-seven-6}{第~}[~节（一阶风险厌恶）]再比较两种溢价的阶数。
 
 \subsection*{圣彼得堡彩票的期望效用与最高入场费}\label{sec:wj-six-fee}
 \addcontentsline{toc}{subsection}{圣彼得堡彩票的期望效用与最高入场费}

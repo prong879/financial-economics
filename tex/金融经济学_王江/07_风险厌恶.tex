@@ -32,7 +32,6 @@
 在第六讲的\WJEqRef{eq:wj-six-4}{期望效用式~}[（两期采用共同单期效用的时间可加形式）]下，偏好的凸性与单期效用的凹性相联系\footnote{第六讲在状态独立、时间可加且两期共用同一个单期效用函数 $u$ 时，把总效用写成 $U(c)=u(c_0)+\rho\sum_\omega p_\omega u(c_{1\omega})$，其中 $\rho>0$ 是未来效用的权重。本讲会利用同一个 $u$，同时改变当期消费和某个正概率状态的未来消费，以便比较混合计划。}。凹效用意味着边际效用递减，也意味着确定财富至少不劣于期望值相同的风险财富。本章先刻画风险厌恶，再用 Arrow--Pratt 系数度量其程度，最后比较典型效用并讨论投资和保险中的应用。财富取值于区间 $I$，所讨论的随机财富及其期望属于 $I$，相关期望有限；涉及导数时采用相应的光滑性条件，且 $u'>0$。
 
 \section{边际效用递减}\label{sec:wj-seven-1}
-\subsection{凹函数与边际效用}
 \begin{tcolorbox}[knowledge]
 \WJSevenDefinition{def:wj-seven-1} 若对任意 $x,y\in I$ 与 $\alpha\in[0,1]$，
 \[
@@ -44,83 +43,34 @@
 把 $(x,u(x))$ 和 $(y,u(y))$ 连成一条弦。凹性要求在混合消费量 $\alpha x+(1-\alpha)y$ 处，曲线的高度至少和弦一样高。对二阶可微的效用函数，这等价于边际效用 $u'$ 随消费量增加而不升。
 
 % PPT 第 3–4 页：凹性与拟凹性的区别。
-\subsection{凹性、拟凹性与凸偏好}
-令 $c,c'$ 为两个完整消费计划。混合计划 $\alpha c+(1-\alpha)c'$ 在当期和每个未来状态都逐项取加权平均。效用表示 $U$ 的\textbf{拟凹性}要求对任意 $0\le\alpha\le1$，
+根据第二讲对\WJLink{sec:wj-two-weak-convexity}{弱凸性}的定义，若\textbf{偏好弱凸}，两个消费计划的混合至少与其中较差的计划一样好。因此，表示这一偏好的总效用函数 $U$ 具有\textbf{拟凹性}。对任意消费计划 $c,c'$ 和 $\alpha\in[0,1]$，都有
 \[
- U(\alpha c+(1-\alpha)c')\ge\min\{U(c),U(c')\},
+ U\bigl(\alpha c+(1-\alpha)c'\bigr)\ge\min\{U(c),U(c')\}.
 \]
 
-它表示两种消费方案的混合至少与较差的方案一样好，对应\WJLink{sec:wj-two-weak-convexity}{偏好的弱凸性}。第二章的\WJRef{fig:wj-consumption-preferences}{图~}[（d）]画出了这样的混合计划在上等值集中的位置。
-
-\WJRef{fig:wj-seven-concavity-quasiconcavity}{图~} 把拟凹性与凹性的比较标准画在同一张图上。若消费量 $1$ 和 $3$ 对应的效用分别是 $2$ 和 $6$，各取一半得到消费量 $2$。在这一点，拟凹性只要求效用达到较低的端点值 $2$，凹性则要求达到弦上的平均值 $(2+6)/2=4$。因此凹函数必拟凹。图中的递增凸函数 $U(c)=(c^2+3)/2$ 在 $c>0$ 上拟凹，但其中点效用 $3.5$ 低于弦上的 $4$，所以它不凹。
+\WJRef{fig:wj-seven-concavity-quasiconcavity}{图~}左图中，$a\succeq b$，线段 $ba$ 上的计划都至少与 $b$ 一样好。右图沿这条线段比较效用。若 $U(b)=2$、$U(a)=6$，拟凹性只要求中点 $m=(a+b)/2$ 的效用不低于 $2$，凹性则要求它不低于两端效用的平均值 $4$。
 
 \begin{center}
 \begin{minipage}{\linewidth}
 \WJFigureStart{fig:wj-seven-concavity-quasiconcavity}%
 \centering
 \WJInputFigure{07_凹性与拟凹性的比较}
-\WJFigureCaption{相同端点下的凹性与拟凹性}
+\WJFigureCaption{弱凸偏好与混合计划的效用}
 \end{minipage}
 \end{center}
 
-一般\WJLink{def:wj-two-4}{序数效用} $U$ 可作任意严格递增变换；期望效用中的\WJLink{sec:wj-six-cardinal}{伯努利效用} $u$ 则以正仿射变换保持彩票排序。在\WJEqRef{eq:wj-six-4}{式~}[（两期采用共同单期效用）]的设定下，凸偏好对 $u$ 的曲率施加如下约束。
+仅凭偏好的弱凸性，不能断定 $U$ 是凹函数。第六讲的\WJEqRef{eq:wj-six-4}{式~}进一步规定，当期和未来各状态的消费都由同一个单期效用函数 $u$ 评价。利用这一结构，在下述条件下，就能从 $U$ 的拟凹性推出 $u$ 的凹性。
 
 \begin{tcolorbox}[knowledge]
 \WJSevenTheorem{thm:wj-seven-1} 设各期各状态的消费可在同一区间 $I$ 内独立取值，偏好连续且凸，并由\WJEqRef{eq:wj-six-4}{式~}[（两期采用共同单期效用的时间可加形式）]表示。若 $u$ 在 $I$ 上连续、在内点二阶连续可微，则 $u$ 是凹函数。
+\end{tcolorbox}
+\ifdefined\WJStudentBlank\else
+\WJRef{thm:wj-seven-1}{定理~}的证明见\WJLink{sec:wj-seven-appendix}{本章附录}。
+\fi
 
+\begin{tcolorbox}[knowledge]
 \WJSevenTheorem{thm:wj-seven-2} 若凹函数 $u$ 二阶可微，则 $u''\le 0$。
 \end{tcolorbox}
-
-% 教材印刷第 99--100 页与 PPT 第 3 页。教材固定未来消费后直接写加权平均不等式；
-% 按凸偏好只能得到较低端点的下界，故在式 (6.4) 的两项共同效用上构造对称变动。
-\begin{solution}[label-content={证明（\WJRef{thm:wj-seven-1}{定理~}[（凸偏好与单期效用的凹性）]）},blank-type=none]
-若只改变当期消费，凸偏好只要求混合方案的效用不低于较低的端点值。要推出单期效用 $u$ 的凹性，可以利用\WJEqRef{eq:wj-six-4}{式~} 中当期与未来消费由同一个 $u$ 评价这一条件。
-
-任取区间 $I$ 的内点 $w$ 和一个正概率状态 $\omega$，记 $k=\rho p_\omega>0$。两项消费共用同一个 $u$，让它们从同一水平出发、按权重反向变动，就能抵消一阶效用变化。在基准计划 $c(0)$ 中，令当期消费 $c_0$ 和该状态的未来消费 $c_{1\omega}$ 都等于 $w$。固定其余消费，构造计划 $c(t)$，使这两个分量分别为
-\[
- (c_0(t),c_{1\omega}(t))=(w+kt,w-t).
-\]
-
-当 $|t|$ 足够小时，两项消费都在 $I$ 内。对任意这样的小 $t>0$，$c(-t)$ 的相应分量为 $(w-kt,w+t)$。两项消费分别取平均都回到 $w$，其余分量相同，所以 $\tfrac12c(t)+\tfrac12c(-t)=c(0)$。由偏好的凸性，
-\[
- U(c(0))\ge \min\{U(c(t)),U(c(-t))\}.
-\]
-
-令 $F(t)=U(c(t))$。代入\WJEqRef{eq:wj-six-4}{式~}，得到 $F(t)=u(w+kt)+k\,u(w-t)+K$，其中 $K$ 是其余状态不随 $t$ 改变的效用贡献。分别对两项求导，
-\[
- \begin{aligned}
- F'(t)&=k\,u'(w+kt)-k\,u'(w-t),\\
- F''(t)&=k^2u''(w+kt)+k\,u''(w-t).
- \end{aligned}
-\]
-
-在 $t=0$ 时，两处的边际效用都是 $u'(w)$。未来消费变动的一阶效应带有权重 $k$，所以配上反方向的 $k$ 倍当期消费变动，恰好使 $F'(0)=0$。在 $0$ 处作二阶泰勒展开，
-\[
- F(t)-F(0)
- =\underbrace{F'(0)t}_{=\,0}
-  +\tfrac12 F''(0)t^2+o(t^2)
- =\tfrac12(k^2+k)u''(w)t^2+o(t^2).
-\]
-
-若 $u''(w)>0$，则两边除以 $t^2$ 后，右边趋于正数 $\tfrac12(k^2+k)u''(w)$。因此对充分小的 $t>0$，$F(t)$ 和 $F(-t)$ 都严格大于 $F(0)$。这意味着混合计划比两个端点都差，与凸偏好矛盾。由于 $w$ 是任取的内点，故 $u''\le 0$ 在整个区间内部成立。
-
-最后把导数条件写回凹性的定义。对任意两个内点 $a<b$，对 $u'$ 用中值定理，得 $u'(b)-u'(a)=u''(\eta)(b-a)\le0$，其中 $\eta\in(a,b)$。因此 $u'$ 在区间内部不升。
-
-取 $x<y$、$x,y\in I$ 和 $0<\alpha<1$，令 $z=\alpha x+(1-\alpha)y$。分别在 $[x,z]$ 和 $[z,y]$ 上对 $u$ 应用中值定理，得到
-\[
- \frac{u(z)-u(x)}{z-x}
- =u'(\xi_1)\ge u'(\xi_2)
- =\frac{u(y)-u(z)}{y-z},
- \qquad x<\xi_1<z<\xi_2<y.
-\]
-
-乘以正数 $(z-x)(y-z)$，整理得 $(y-x)u(z)\ge(y-z)u(x)+(z-x)u(y)$。再除以 $y-x$，两端效用的系数分别为 $(y-z)/(y-x)=\alpha$ 和 $(z-x)/(y-x)=1-\alpha$，于是
-\[
- u\bigl(\alpha x+(1-\alpha)y\bigr)\ge\alpha u(x)+(1-\alpha)u(y).
-\]
-
-这里用到了 $u$ 在所取闭区间上连续，因此 $x$、$y$ 也可取 $I$ 所包含的端点。若 $x=y$ 或 $\alpha=0,1$，两边相等。由\WJRef{def:wj-seven-1}{定义~}[（凹函数）]，$u$ 在 $I$ 上凹。
-\end{solution}
 
 % 教材印刷第 100 页、PPT 第 4 页：从对称两点的凹性条件推出二阶差商。
 \begin{solution}[label-content={证明（\WJRef{thm:wj-seven-2}{定理~}[（凹函数的二阶导数）]）},blank-type=none]
@@ -154,16 +104,61 @@
 令 $\delta\to0$，得到 $u''(z)\le0$。
 \end{solution}
 
+\begin{tcolorbox}[knowledge,title=可导与可微]
+设消费量从区间内点 $z$ 变为 $z+h$。对一元效用函数 $u$，\textbf{可导与可微等价}，两种说法分别从变化率和线性近似来描述效用的变化。
+
+若下列极限存在且有限，就称 $u$ 在 $z$ 处\textbf{可导}。这个极限就是边际效用，
+\[
+ u'(z)=\lim_{h\to 0}\frac{u(z+h)-u(z)}{h}.
+\]
+若存在常数 $A$，使效用增量可以写成
+\[
+ u(z+h)-u(z)=Ah+r(h),\qquad
+ \lim_{h\to 0}\frac{r(h)}{h}=0,
+\]
+就称 $u$ 在 $z$ 处\textbf{可微}。用 $Ah$ 近似效用增量时，误差 $r(h)$ 相对于消费变动量 $h$ 可以忽略。
+
+将上式两边除以 $h$ 再取极限，得到 $A=u'(z)$。反过来，若导数存在，取 $A=u'(z)$，由导数的定义就有 $r(h)/h\to 0$。
+
+对边际效用 $u'$ 再用一次这个结论，就得到\WJRef{thm:wj-seven-2}{定理~}中的“二阶可微”等价于“二阶可导”，即 $u''(z)$ 存在。若还要求 $u''$ 连续，就称 $u$ 二阶连续可微。
+
+对多元函数，各偏导数存在只说明逐个改变变量时的变化率存在。可微还要求当各变量同时变动时，线性近似的误差与变动向量长度之比趋于零。
+\end{tcolorbox}
+
 因此，凹性要求相邻两段等量消费中，消费水平较高的一段带来的效用增量较小或相等。
 
 因此在\WJEqRef{eq:wj-six-4}{式~} 中，$u'$ 是消费的边际效用。本讲取 $u'>0$，增加消费带来更多效用。在\WJRef{thm:wj-seven-1}{定理~}[（凸偏好与单期效用的凹性）] 的条件下，凸偏好推出 $u''\le 0$，所以对同一个人，财富越高，再增加一元所带来的效用增量越小或保持相同。
 
 \section{风险厌恶的定义}\label{sec:wj-seven-2}
-凹性还有一层含义：在期望值相同的确定支付和不确定支付之间，参与者认为确定支付至少不劣。
+第六讲的\WJRef{fig:wj-six-kink-ce}{图~}比较了两种消费方案。一种是确定地消费 $\bar c$，另一种是等概率地消费 $\bar c-\varepsilon$ 或 $\bar c+\varepsilon$。两种方案的平均消费量相同，但由于消费减少带来的效用损失大于消费增加带来的效用收益，参与者更愿意确定地消费 $\bar c$。
+
+现在把同一个问题放到财富选择中。参与者可以保留初始财富 $w$，也可以参加一项赌博。用 $\tilde g$ 表示赌博的净支付，正值表示盈利，负值表示亏损。参加赌博后的期末财富为
+\[
+ \widetilde W=w+\tilde g.
+\]
+
+这里的 $w$ 对应第六讲的基准消费 $\bar c$，$\widetilde W$ 对应随机消费 $\tilde c$，而 $\tilde g$ 对应消费相对于基准的变动 $\tilde c-\bar c$。第六讲中，这一变动等概率地取 $\pm\varepsilon$。现在允许盈亏有多种可能的结果，各种结果的概率也可以不同。
+
+为了单独考察不确定性对选择的影响，我们让两种方案的期望财富相同。由 $\mathrm E[\widetilde W]=w+\mathrm E[\tilde g]$ 可知，要使 $\mathrm E[\widetilde W]=w$，恰好需要赌博的期望净支付为零。
 
 \begin{tcolorbox}[knowledge]
 \WJSevenDefinition{def:wj-seven-2} 不确定支付 $\tilde{g}$ 若满足 $\mathrm{E}[\tilde{g}]=0$，称为\textbf{公平赌博}。
+\end{tcolorbox}
 
+以等概率赢或输 $\varepsilon$ 的公平赌博为例。\WJRef{fig:wj-seven-fair-gamble}{图~}中，不参加赌博时，财富确定为 $w$，效用为曲线上 $Q$ 点的高度。参加赌博时，期末财富为 $w-\varepsilon$ 或 $w+\varepsilon$，两种结果的效用各占一半，期望效用就是弦中点 $P$ 的高度。
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\WJFigureStart{fig:wj-seven-fair-gamble}%
+\centering
+\WJInputFigure{07_公平赌博与确定财富}
+\WJFigureCaption{严格凹效用下，保留确定财富与参加公平赌博的比较}
+\end{minipage}
+\end{center}
+
+$P$ 和 $Q$ 的横坐标相同，说明赌博没有改变期望财富。图中 $P$ 低于 $Q$，说明参加赌博会降低期望效用，因而参与者更愿意保留确定财富 $w$。把这种比较推广到任意初始财富和所有可行的公平赌博，就得到风险厌恶的定义。
+
+\begin{tcolorbox}[knowledge]
 \WJSevenDefinition{def:wj-seven-3} 若对每个初始财富 $w\in I$，以及每项使期末财富 $w+\tilde g$ 落在 $I$ 内且期望效用有限的公平赌博，都有
 \[
     \mathrm{E}\bigl[u(w+\tilde{g})\bigr]\le u(w),
@@ -173,28 +168,38 @@
 若上述不等式对每项非退化的公平赌博均严格成立，则称参与者是\textbf{严格风险厌恶}的。$\tilde g\equiv0$ 时两边相等。
 \end{tcolorbox}
 
-\subsection{Jensen 不等式}\label{sec:wj-seven-jensen}
-\textbf{两点形式。} 假设 $\tilde x$ 以概率 $p$ 和 $1-p$ 分别取 $x$ 和 $y$。把\WJRef{def:wj-seven-1}{定义~} 中的混合权重读作概率，便得到凹函数的两点 Jensen 不等式：
+% 在可分页框外缓存图面，避免框内的颜色栈使凸包填充变黑。
+\newsavebox{\WJJensenGraphic}
+\sbox{\WJJensenGraphic}{\WJInputFigure{07_Jensen不等式的两点与多点形式}}%
+\begin{tcolorbox}[knowledge,breakable,title={詹森不等式（Jensen 不等式）}]
+\phantomsection\label{sec:wj-seven-jensen}
+在\WJRef{fig:wj-seven-fair-gamble}{图~}中，连接效用曲线上对应 $w-\varepsilon$ 与 $w+\varepsilon$ 的两点，弦的中点为
+\[
+ P=\left(w,\tfrac12u(w-\varepsilon)+\tfrac12u(w+\varepsilon)\right)
+  =\bigl(w,\mathrm E[u(\widetilde W)]\bigr).
+\]
+确定财富对应曲线上的点 $Q=(w,u(w))$。若 $u$ 为凹函数，$P$ 不高于 $Q$，即
+\[
+ \mathrm E[u(\widetilde W)]\le u\bigl(\mathrm E[\widetilde W]\bigr)=u(w).
+\]
+若 $u$ 严格凹且 $\varepsilon>0$，则 $P$ 严格低于 $Q$。
+
+当两个结果 $x,y$ 的概率分别为 $p$ 和 $1-p$ 时，弦上的点也按这两个概率加权。将\WJRef{def:wj-seven-1}{定义~}中的混合权重取为 $p$，就得到两点形式的詹森不等式
 \[
  u\bigl(px+(1-p)y\bigr)\ge pu(x)+(1-p)u(y).
 \]
+左边是曲线在平均消费处的高度，右边是弦在同一横坐标处的高度。若 $u$ 为凸函数，不等号反向。
 
-左边是曲线在平均消费处的高度，右边是连接两个结果点的弦在同一横坐标处的高度。若 $u$ 是凸函数，曲线在弦下方，不等号反向。
-
-\begin{tcolorbox}[knowledge,title=有限多点形式]
-设 $u$ 在区间 $I$ 上凹，$x_1,\ldots,x_n\in I$，且 $p_i\ge0$、$\sum_{i=1}^{n}p_i=1$。则
+把两种结果推广到有限多种结果。设 $u$ 在区间 $I$ 上凹，$x_1,\ldots,x_n\in I$，且 $p_i\ge0$、$\sum_{i=1}^{n}p_i=1$。则
 \[
  u\!\left(\sum_{i=1}^{n}p_ix_i\right)\ge\sum_{i=1}^{n}p_i u(x_i).
 \]
-\end{tcolorbox}
 
 以三个正概率的结果为例。先合并前两个结果，令 $s=p_1+p_2$，组内平均消费为 $m=(p_1x_1+p_2x_2)/s$。全组的平均消费就是 $sm+p_3x_3$。先对组均值 $m$ 和第三个结果用两点形式，再对组内的两个结果用一次：
 \[
- \begin{aligned}
  u(sm+p_3x_3)
- &\ge s\,u(m)+p_3u(x_3)\\
- &\ge p_1u(x_1)+p_2u(x_2)+p_3u(x_3).
- \end{aligned}
+ \ge s\,u(m)+p_3u(x_3)
+ \ge p_1u(x_1)+p_2u(x_2)+p_3u(x_3).
 \]
 
 任意有限个结果也可将前 $n-1$ 个结果合为一组，再与最后一个结果应用两点形式。由两点起逐次合并即得结论。概率为零的结果可直接略去。
@@ -207,29 +212,29 @@
 \vbox to 0pt{\hbox{\WJFigureStart{fig:wj-seven-jensen-geometric}}\vss}%
 \nointerlineskip
 \centering
-\WJInputFigure{07_Jensen不等式的两点与多点形式}
+\usebox{\WJJensenGraphic}
 \WJFigureCaption{两点与多点的 Jensen 不等式。各组内等概率，平均消费均为 $5$}
 \end{minipage}
 \end{center}
 
-\begin{tcolorbox}[knowledge,title=一般随机变量的 Jensen 不等式]
-设 $u$ 在区间 $I$ 上凹，$\tilde x$ 以概率 $1$ 取值于 $I$，且 $\tilde x$ 和 $u(\tilde x)$ 都可积，则
+对于一般的随机变量，设 $u$ 在区间 $I$ 上凹，$\tilde x$ 以概率 $1$ 取值于 $I$，且 $\tilde x$ 和 $u(\tilde x)$ 都可积，则
 \[
  \underbrace{u\bigl(\mathrm E[\tilde x]\bigr)}_{\text{先求平均消费，再算效用}}
  \ \ge\
  \underbrace{\mathrm E[u(\tilde x)]}_{\text{先算各结果的效用，再求平均}}.
 \]
 若 $u$ 严格凹且 $\tilde x$ 不以概率 $1$ 取同一个值，则不等式严格。
-\end{tcolorbox}
 
-\textbf{证明。} 记 $\mu=\mathrm E[\tilde x]$。若 $\mu$ 是区间端点，$\tilde x-\mu$ 始终同号且期望为零，故 $\tilde x=\mu$ 几乎处处，两边相等。若 $\mu$ 在区间内部，凹性保证可以取一条经过 $(\mu,u(\mu))$ 且位于曲线上方的支撑线。具体来说，过该点向左作弦的斜率都不小于向右作弦的斜率，取两者之间的斜率 $s$ 即可。当 $u$ 在 $\mu$ 可微时，支撑线就是切线。于是对任意 $x\in I$，
+\begin{solution}[label-content={证明},blank-type=none]
+记 $\mu=\mathrm E[\tilde x]$。若 $\mu$ 是区间端点，$\tilde x-\mu$ 始终同号且期望为零，故 $\tilde x=\mu$ 几乎处处，两边相等。若 $\mu$ 在区间内部，凹性保证可以取一条经过 $(\mu,u(\mu))$ 且位于曲线上方的支撑线。具体来说，过该点向左作弦的斜率都不小于向右作弦的斜率，取两者之间的斜率 $s$ 即可。当 $u$ 在 $\mu$ 可微时，支撑线就是切线。于是对任意 $x\in I$，
 \[
  u(x)\le u(\mu)+s(x-\mu).
 \]
 
-代入 $\tilde x$ 并取期望，线性项 $s\mathrm E[\tilde x-\mu]$ 为零，得到 $\mathrm E[u(\tilde x)]\le u(\mu)$。若 $u$ 严格凹，曲线不能在 $\mu$ 以外再接触这条支撑线，否则两接触点之间的曲线将严格高于该直线。非退化的 $\tilde x$ 以正概率偏离 $\mu$，所以取期望后不等式严格。\hfill$\square$
+代入 $\tilde x$ 并取期望，线性项 $s\mathrm E[\tilde x-\mu]$ 为零，得到 $\mathrm E[u(\tilde x)]\le u(\mu)$。若 $u$ 严格凹，曲线不能在 $\mu$ 以外再接触这条支撑线，否则两接触点之间的曲线将严格高于该直线。非退化的 $\tilde x$ 以正概率偏离 $\mu$，所以取期望后不等式严格。
+\end{solution}
+\end{tcolorbox}
 
-\subsection{风险厌恶与效用凹性}
 \begin{tcolorbox}[knowledge]
 \WJSevenTheorem{thm:wj-seven-3} 参与者（严格）风险厌恶，当且仅当 $u$ 是（严格）凹函数。
 \end{tcolorbox}
@@ -241,52 +246,62 @@
 \]
 $w$ 是确定的，$\mathrm{E}[u(w)]=u(w)$，这就是\WJRef{def:wj-seven-3}{定义~}[（风险厌恶）]。$\tilde{g}$ 不恒为零时，严格凹对应严格风险厌恶。
 
-% 来源：PPT 第 8—9 页，保留公平赌博的构造步骤。
-\textbf{（风险厌恶 $\Rightarrow$ 凹性）}现由风险厌恶定义出发：面对公平赌博，确定财富至少同样好。我们用这条比较推出 $u$ 的凹性。任取 $w_2>w_1$、$p\in(0,1)$，目标是得到
+% 来源：PPT 第 8—9 页，保留公平赌博的构造。
+\textbf{（风险厌恶 $\Rightarrow$ 凹性）}假设参与者厌恶风险。要证明 $u$ 是凹函数，就要比较两种选择的效用。一种是以概率 $p$ 得到财富 $w_1$、以概率 $1-p$ 得到财富 $w_2$，另一种是确定地得到这两种财富的加权平均值。只要把前一种选择看作从这笔确定财富出发参加一项公平赌博，就可以直接用风险厌恶的定义来比较两者。
+
+任取 $w_1,w_2\in I$，不妨设 $w_1<w_2$，并取 $0<p<1$。令初始财富为 $w=pw_1+(1-p)w_2$，记 $\Delta=w_2-w_1$。要使赌博后的财富恰好为 $w_1$ 或 $w_2$，赌博的净支付就应当是相应的期末财富减去 $w$，即
 \[
- pu(w_1)+(1-p)u(w_2)\le u(pw_1+(1-p)w_2).
+ \tilde g=
+ \begin{cases}
+ w_1-w=-(1-p)\Delta, & \text{概率为 }p,\\
+ w_2-w=p\Delta, & \text{概率为 }1-p.
+ \end{cases}
 \]
 
-\textbf{第一步：选择初始财富。}把两个最终结果的期望值设为初始财富：
+由于初始财富恰好等于期末财富的期望，赌博的期望净支付为零，
 \[
- w=pw_1+(1-p)w_2.
+ \mathrm E[\tilde g]=p(w_1-w)+(1-p)(w_2-w)=pw_1+(1-p)w_2-w=0.
 \]
 
-这样只需设计一个赌博，把财富从 $w$ 分别变成 $w_1$、$w_2$，它就会自动公平。
-
-\textbf{第二步：用“最终财富减初始财富”确定净支付。}记 $\Delta=w_2-w_1>0$，则
+因此，这是一项公平赌博。参与者厌恶风险，保留确定财富 $w$ 至少与参加赌博一样好，故
 \[
-\begin{aligned}
- g_1&=w_1-w=-(1-p)\Delta<0,\qquad\text{概率 }p,\\
- g_2&=w_2-w=p\Delta>0,\qquad\text{概率 }1-p.
-\end{aligned}
-\]
-
-验证公平性：
-\[
- \mathrm E[\tilde g]=p[-(1-p)\Delta]+(1-p)p\Delta=0.
-\]
-
-坏结果的概率为 $p$，两个净支付的大小按相应概率配平，使平均支付为零。
-
-\textbf{第三步：应用风险厌恶定义。}因为 $w+g_1=w_1$、$w+g_2=w_2$，
-\[
-\begin{aligned}
  pu(w_1)+(1-p)u(w_2)
- &=\mathrm E[u(w+\tilde g)]\\
- &\le u(w)=u(pw_1+(1-p)w_2).
-\end{aligned}
+ =\mathrm E[u(w+\tilde g)]
+ \le u(w)=u\bigl(pw_1+(1-p)w_2\bigr).
 \]
 
-这恰好是要证明的凹性不等式。若对所有非退化公平赌博严格拒绝，则上式严格，得到严格凹性。
+这正是 $u$ 的凹性不等式。当 $w_1=w_2$ 或 $p$ 取 $0$、$1$ 时，两边显然相等。若参与者严格厌恶风险，则在 $w_1\ne w_2$ 且 $0<p<1$ 时，上述赌博非退化，不等式严格成立，故 $u$ 严格凹。
 \end{solution}
 
 在\WJEqRef{eq:wj-six-4}{式~}[（两期采用共同单期效用）]的设定下，单期效用凹使总效用也凹，因此偏好凸。在\WJRef{thm:wj-seven-1}{定理~}[（凸偏好与单期效用的凹性）] 的消费域和光滑性条件下，凸偏好也推出单期效用凹。结合上面的等价关系，此时凸偏好对应于风险厌恶。
 
 % PPT 第 5–7 页：三种风险态度及净支付口径。
 \begin{tcolorbox}[knowledge,title=三种风险态度]
-对非退化公平赌博，风险厌恶者认为确定财富 $w$ 至少不劣于赌博；风险喜好者认为赌博至少不劣于确定财富；风险中性者无差异。严格风险厌恶与严格风险喜好分别对应严格偏好。相应地，$u$ 分别为凹、凸、仿射函数。二阶可微时，弱风险厌恶对应 $u''\le0$，弱风险喜好对应 $u''\ge0$，风险中性对应 $u''=0$。处处 $u''<0$ 是严格凹的充分条件，但严格凹函数的二阶导数也可在个别点为零。
+面对一项非退化的公平赌博，参与者比较保留初始财富的效用 $u(w)$ 与参加赌博的期望效用 $\mathrm E[u(\widetilde W)]$。
+
+\begin{enumerate}
+ \item \textbf{风险厌恶。}若 $u$ 为凹函数，则 $\mathrm E[u(\widetilde W)]\le u(w)$。参与者拒绝赌博或对两种选择无差异。若 $u$ 严格凹，则不等式严格成立，参与者拒绝赌博。
+ \item \textbf{风险喜好。}若 $u$ 为凸函数，则 $\mathrm E[u(\widetilde W)]\ge u(w)$。参与者接受赌博或对两种选择无差异。若 $u$ 严格凸，则不等式严格成立，参与者接受赌博。
+ \item \textbf{风险中性。}若 $u(w)=aw+b$，则 $\mathrm E[u(\widetilde W)]=u(w)+a\,\mathrm E[\tilde g]=u(w)$。参与者对参加和不参加赌博无差异。
+\end{enumerate}
+
+仅凭参与者对某一项公平赌博无差异，能否断定他是风险中性的？若 $u$ 只在 $[w-100,w+100]$ 上是一条直线，在其他区间仍有弯曲，那么等概率赢或输 100 元时，参与者也会无差异。风险中性要求在每个初始财富水平上，对所有可行的公平赌博都无差异。
+
+当 $u$ 二阶可微时，弱风险厌恶、弱风险喜好和风险中性分别对应 $u''\le0$、$u''\ge0$ 和 $u''=0$。处处 $u''<0$ 足以保证严格凹，处处 $u''>0$ 足以保证严格凸，但严格凹或严格凸函数的二阶导数也可在个别点为零。
 \end{tcolorbox}
+
+\WJRef{fig:wj-seven-gamble-attitudes}{图~}沿用\WJRef{fig:wj-seven-fair-gamble}{图~}中等概率赢或输 $\varepsilon$ 的公平赌博。为便于比较，将三条效用曲线在 $w-\varepsilon$ 和 $w+\varepsilon$ 处的端点分别对齐。这样，弦中点 $P$ 的高度就是各自参加赌博的期望效用。
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\WJFigureStart{fig:wj-seven-gamble-attitudes}%
+\centering
+\WJInputFigure{07_公平赌博与三种风险态度}
+\WJFigureCaption{三种风险态度下对同一项公平赌博的选择}
+\end{minipage}
+\end{center}
+
+沿 $w$ 处的竖线看，三条曲线上的点分别表示保留确定财富的效用。风险厌恶者的 $Q_1$ 高于 $P$，选择保留 $w$。风险中性者的 $Q_2$ 与 $P$ 重合，两种选择无差异。风险喜好者的 $Q_3$ 低于 $P$，选择参加赌博。
 
 % 来源：PPT 第 5 页。
 \begin{tcolorbox}[example,title=课堂例题：入局费与公平赌博]
@@ -305,50 +320,27 @@ $w$ 是确定的，$\mathrm{E}[u(w)]=u(w)$，这就是\WJRef{def:wj-seven-3}{定
 \end{tcolorbox}
 
 \section{风险厌恶的度量}\label{sec:wj-seven-3}
-风险溢价同时反映风险分布、效用与初始财富。小风险展开把风险大小与偏好曲率分开，给出绝对和相对风险厌恶系数。
 
-\subsection{绝对风险厌恶与风险溢价}
+% 教材印刷第 101—104 页，按固定金额与固定比例区分两种度量。
+上一节用效用函数的凹性判断一个人是否厌恶风险。若两个人都厌恶风险，怎样比较他们对同一项风险的厌恶程度？同一个人财富增加后，对风险的态度又会怎样变化？
 
-\begin{tcolorbox}[knowledge]
-\WJSevenDefinition{def:wj-seven-4} 对于初始财富 $w$ 和公平赌博 $\tilde{g}$，\textbf{风险溢价} $\pi$ 由
-\begin{equation}
-    \mathrm{E}\bigl[u(w+\tilde{g})\bigr]=u(w-\pi)
-\label{eq:wj-seven-1}
-\end{equation}
-定义。它是参与者\textbf{为消除风险最多愿意放弃的财富}。用 $C$ 表示净赌博的确定性等值，$CE$ 表示期末财富的确定性等值，则
-\[
- C=-\pi,\qquad CE=w+C=w-\pi.
-\]
+比较之前，先要说明什么保持不变。每次都赢或输 $100$ 元，固定的是盈亏金额。每次都赢或输初始财富的 $10\%$，固定的是盈亏比例。前一种比较用绝对风险厌恶系数，后一种用相对风险厌恶系数。下面从公平的小风险出发，推导这两种度量。
 
-当 $w>0$ 时，净额占初始财富的比例为 $C/w$，期末财富的确定性等值比例为 $CE/w=1+C/w$。
+\subsection{绝对风险厌恶}
+面对同一项公平赌博，两个风险厌恶者都可能更愿意保留确定财富 $w$。能否根据他们各自的效用损失 $u(w)-\mathrm E[u(\widetilde W)]$，判断谁更厌恶风险？
 
-另一种写法是为承担风险所要求的最小补偿 $\hat{\pi}$：
-\[
-    \mathrm{E}\bigl[u(w+\tilde{g}+\hat{\pi})\bigr]=u(w).
-\]
-
-消除风险时从确定财富中扣去 $\pi$，接受风险时则在随机财富中加上 $\hat\pi$。两种金额一般不同，光滑效用下的二阶近似相同。
-
-\WJSevenDefinition{def:wj-seven-5} 取值范围很小的赌博称为\textbf{小风险}。这里的取值范围指最大可能结果与最小可能结果之差。
-\end{tcolorbox}
-
-对同一笔固定金额的赌博，若把两种溢价写成初始财富的函数，则 $\hat\pi(w)=\pi(w+\hat\pi(w))$。补偿先把承担风险时的财富基准提高到 $w+\hat\pi(w)$，此时愿意付出 $\hat\pi(w)$ 来消除赌博并回到确定财富 $w$。\WJRef{ex:wj-seven-4}{习题~}[（两种风险溢价）] 比较了两种金额。
+第六讲已经说明，把效用函数 $u$ 换成 $2u$，参与者对各种方案的偏好排序保持不变，计算出来的效用损失却会扩大一倍。因此，跨人比较时不能直接比较效用损失的数值。我们可以换一个问法：为了消除同一项风险，每个人最多愿意放弃多少财富？
 
 % PPT 第 11–17 页：CE 的含义及泰勒展开。
-\hypertarget{wj-certainty-equivalent-risk-premium}{}
-\begin{tcolorbox}[knowledge,title=确定性等值与风险溢价]
-对一般随机财富 $\widetilde W$，设其均值与期望效用有限，$u$ 在财富区间 $I$ 上连续且严格递增。期望效用落在 $u(I)$ 内，因而可以用反函数唯一地确定 $CE$：
+\hypertarget{wj-certainty-equivalent-risk-premium}{}%
+和第六讲一样，先找出一笔确定的财富，使参与者在获得这笔财富与接受随机财富 $\widetilde W$ 之间无差异。这笔财富就是 $\widetilde W$ 的\textbf{确定性等值} $CE$。若 $u$ 连续且严格递增，期望效用有限，则
 \[
  u(CE)=\mathrm E[u(\widetilde W)],\qquad
- CE=u^{-1}(\mathrm E[u(\widetilde W)]),\qquad
- \pi=\mathrm E[\widetilde W]-CE.
+ CE=u^{-1}\bigl(\mathrm E[u(\widetilde W)]\bigr).
 \]
 
-先计算期望效用 $\mathrm E[u(\widetilde W)]$，再用反函数换回财富单位。公平赌博时 $\mathrm E[\widetilde W]=w$，所以 $CE=w-\pi$。对非退化风险，严格风险厌恶、风险中性、严格风险喜好分别给出 $CE<w$、$CE=w$、$CE>w$，即 $\pi>0$、$\pi=0$、$\pi<0$。
-\end{tcolorbox}
-
 % 来源：PPT 第 12 页。
-\WJRef{fig:wj-seven-ce-premium}{图~} 中，两个财富结果等概率。先在弦的中点读出期望效用 $\mathrm E[u(\widetilde W)]$，再在效用曲线上找出达到该效用的财富 $CE$。同一项风险的效用损失为 $u(w)-\mathrm E[u(\widetilde W)]$，换成财富金额就是 $\pi=w-CE$。
+\WJRef{fig:wj-seven-ce-premium}{图~}沿用上一节等概率赢或输 $\varepsilon$ 的例子。弦的中点 $P$ 与基准点 $Q$ 的横坐标都是 $w$，两点间的竖直距离是效用损失。从 $P$ 向左作水平线，与效用曲线相交，交点的横坐标就是 $CE$。
 
 \begin{center}
 \begin{minipage}{\linewidth}
@@ -359,74 +351,144 @@ $w$ 是确定的，$\mathrm{E}[u(w)]=u(w)$，这就是\WJRef{def:wj-seven-3}{定
 \end{minipage}
 \end{center}
 
-\subsubsection{小风险展开与绝对风险厌恶系数}\label{sec:wj-seven-small-risk}
-把公平赌博写成 $\tilde g=\varepsilon\tilde z$，其中 $\mathrm E[\tilde z]=0$，$\tilde z$ 有界且分布固定，$\varepsilon>0$。令 $\varepsilon\to0$ 时，赌博的取值范围也按比例缩小。假设 $u$ 在 $w$ 附近二阶连续可微且 $u'(w)>0$，可对各个结果作二阶展开。由于 $|\tilde z|\le M$，各个增量都落在 $[-M\varepsilon,M\varepsilon]$；泰勒余项除以 $\varepsilon^2$ 后在这个范围内一致趋于零，取期望后仍为 $o(\varepsilon^2)$。
+图中 $CE<w$。如果消除风险的费用恰好等于 $w-CE$，参与者付费后还剩下确定财富 $CE$，与参加赌博无差异。若再多付一点，剩余财富就低于 $CE$，他会选择保留这项风险。因此，图中从 $CE$ 到 $w$ 的水平距离 $w-CE$ 就是他最多愿意支付的金额。
+
+\begin{tcolorbox}[knowledge,breakable=false]
+\WJSevenDefinition{def:wj-seven-4} 对于初始财富 $w$ 和公平赌博 $\tilde g$，\textbf{风险溢价} $\pi=w-CE$ 由无差异条件
+\begin{equation}
+ \mathrm E[u(w+\tilde g)]=u(w-\pi)
+ \label{eq:wj-seven-1}
+\end{equation}
+确定。对非退化的公平赌博，严格风险厌恶者有 $CE<w$、$\pi>0$，风险中性者有 $CE=w$、$\pi=0$，严格风险喜好者有 $CE>w$、$\pi<0$。
+\end{tcolorbox}
+
+对于一般随机财富，风险溢价为 $\pi=\mathrm E[\widetilde W]-CE$。在公平赌博中，$\mathrm E[\widetilde W]=w$。若只看净盈亏，其确定性等值为 $C=CE-w=-\pi$。当 $w>0$ 时，净盈亏的确定性等值占初始财富的比例为 $C/w$，期末财富的确定性等值占比则为 $CE/w=1+C/w$。
+
+也可以从相反的方向提问。参与者原本拥有确定财富 $w$，至少要给他多少补偿 $\hat\pi$，他才愿意承担同一项风险？两种无差异条件可以并列写成
 \[
 \begin{aligned}
- u(w+\varepsilon\tilde z)
- &=u(w)+u'(w)\varepsilon\tilde z
-   +\tfrac12u''(w)\varepsilon^2\tilde z^2+o(\varepsilon^2),\\
- \mathrm E[u(w+\varepsilon\tilde z)]
- &=u(w)+\underbrace{u'(w)\varepsilon\mathrm E[\tilde z]}_{=0}
-   +\tfrac12u''(w)\varepsilon^2\mathrm E[\tilde z^2]+o(\varepsilon^2).
+ \text{消除风险}\qquad &\mathrm E[u(w+\tilde g)]=u(w-\pi),\\
+ \text{承担风险}\qquad &\mathrm E[u(w+\tilde g+\hat\pi)]=u(w).
 \end{aligned}
 \]
 
-\textbf{期望效用的二阶变化。}公平性使一阶项为零，而且 $\mathrm E[\tilde z^2]=\operatorname{Var}(\tilde z)$。因此赌博造成的效用变化为
+前者从确定财富中扣除一笔费用，后者在每个可能的结果上加一笔补偿。对同一笔固定金额的赌博，若把初始财富提高到 $w+\hat\pi(w)$，再付出 $\hat\pi(w)$ 消除风险，就恰好回到确定财富 $w$。因此
 \[
- \mathrm E[u(w+\varepsilon\tilde z)]-u(w)
- =\tfrac12u''(w)\varepsilon^2\operatorname{Var}(\tilde z)+o(\varepsilon^2).
+ \hat\pi(w)=\pi\bigl(w+\hat\pi(w)\bigr).
+\]
+两种金额一般不同，\WJRef{ex:wj-seven-4}{习题~}给出了具体例子。在效用光滑、边际效用为正时，两者对公平小风险的二阶近似相同。
+
+同一个人面对更大的赌注，往往愿意支付更高的费用来消除风险。要从风险溢价中分辨出个人的风险厌恶程度，就需要把风险本身的大小也考虑进来。
+
+\begin{tcolorbox}[knowledge,breakable=false]
+\phantomsection\label{sec:wj-seven-small-risk}%
+\WJSevenDefinition{def:wj-seven-5} 若赌博的净支付 $\tilde g$ 的取值范围很小，就称这项赌博为\textbf{小风险}。取值范围指最大可能支付与最小可能支付之差。
+\end{tcolorbox}
+
+% 王江教材第 102—103 页，教师 PPT 第 16—17 页。用中值定理补足溢价阶数的论证。
+第六讲的折点模型中，波动幅度减半，风险溢价也恰好减半。若效用曲线光滑，波动幅度减半时，为什么风险溢价往往只剩原来的四分之一？
+
+设初始财富为 $w$，公平赌博的盈亏 $\tilde g$ 等概率取 $+\varepsilon$ 和 $-\varepsilon$。记风险溢价为 $\pi_\varepsilon$，确定性等值为 $CE_\varepsilon=w-\pi_\varepsilon$。由无差异条件，
+\[
+ u(w-\pi_\varepsilon)
+ \xlongequal{CE_\varepsilon=w-\pi_\varepsilon} u(CE_\varepsilon)
+ =\tfrac12u(w+\varepsilon)+\tfrac12u(w-\varepsilon)=\mathrm E[u(w+\tilde g)].
+\]
+要看清右边的平均值与 $u(w)$ 相差多少，可以把两个结果的效用都在 $w$ 处展开。
+
+\begin{tcolorbox}[knowledge,title=二阶泰勒展开]
+设 $f$ 在 $x_0$ 附近二阶连续可微。当 $h\to0$ 时，
+\[
+ f(x_0+h)=\underbrace{f(x_0)}_{\text{常数项}}
+ +\underbrace{f'(x_0)h}_{\text{一阶项}}
+ +\underbrace{\tfrac12 f''(x_0)h^2}_{\text{二阶项}}
+ +\underbrace{o(h^2)}_{\text{余项}}.
+\]
+一阶项反映切线斜率的影响，二阶项反映曲线偏离切线的程度。余项 $R(h)=o(h^2)$ 表示 $\lim_{h\to0}R(h)/h^2=0$。
+\end{tcolorbox}
+
+设 $u$ 在 $w$ 附近二阶连续可微，$u'(w)>0$。取 $f=u$、$x_0=w$、$h=\pm\varepsilon$，得到
+\[
+\begin{aligned}
+ u(w+\varepsilon)&=u(w)+u'(w)\varepsilon+\tfrac12u''(w)\varepsilon^2+o(\varepsilon^2),\\
+ u(w-\varepsilon)&=u(w)-u'(w)\varepsilon+\tfrac12u''(w)\varepsilon^2+o(\varepsilon^2).
+\end{aligned}
+\]
+两式取平均，一阶项恰好抵消。由于 $(-\varepsilon)^2=\varepsilon^2$，两项相同的二阶项取平均后仍然保留，因而
+\[
+ \mathrm E[u(w+\tilde g)]=u(w)+
+ \underbrace{\tfrac12[u'(w)\varepsilon-u'(w)\varepsilon]}_{=0}
+ +\tfrac12u''(w)\varepsilon^2+o(\varepsilon^2).
 \]
 
-\textbf{将效用损失换算为财富金额。}记 $CE_\varepsilon=w-\pi_\varepsilon$。由效用严格递增，所有结果都落在 $[w-M\varepsilon,w+M\varepsilon]$，期望效用也被这两个端点的效用夹住。因此 $|CE_\varepsilon-w|\le M\varepsilon$，所以 $CE_\varepsilon\to w$。
+\WJRef{fig:wj-seven-smooth-ce}{图~} 画出了 $u''(w)<0$ 时的情形。沿切线向左右各移动 $\varepsilon$，效用的增减幅度相等。两个实际结果却都在切线下方，连接它们的灰色虚线弦的中点 $P$ 给出期望效用。红色线段 $PQ$ 表示效用损失。从 $P$ 沿水平箭头向左找到确定性等值 $CE_\varepsilon$，消除风险愿付的最高费用为 $\pi_\varepsilon=w-CE_\varepsilon$。与\WJRef{fig:wj-six-kink-ce}{图~}[（折点效用）]相比，这里只有一条切线。
+\begin{center}
+\begin{minipage}{\linewidth}
+\WJFigureStart{fig:wj-seven-smooth-ce}\label{fig:wj-seven-accept-risk}%
+\centering
+\WJInputFigure{06_光滑效用与确定性等值}
+\WJFigureCaption{光滑效用下消除风险的费用与承担风险的补偿}
+\end{minipage}
+\end{center}
 
-沿用第六讲的\WJRef{fig:wj-six-squeeze}{图~}[（函数极限与夹逼定理示意）]及其差商推导。若 $CE_\varepsilon\ne w$，拉格朗日中值定理给出位于 $CE_\varepsilon$ 与 $w$ 之间的 $\xi_\varepsilon$，使
+图中 $u$ 严格递增且严格凹，所以两种结果的平均效用高于 $u(w-\varepsilon)$，低于 $u(w)$。由确定性等值的定义，$w-\varepsilon<CE_\varepsilon<w$。
+
+再看同一项赌博。若无论输赢都能得到 $\hat\pi$，两种期末财富就分别增至 $w-\varepsilon+\hat\pi$ 和 $w+\varepsilon+\hat\pi$。在效用曲线上找到这两个新点，连接它们，所得绿色实线弦的中点 $\widehat P$ 表示补偿后的平均财富和期望效用。当 $\widehat P$ 恰好与 $Q$ 等高时，参与者在接受补偿后承担风险与保留确定财富 $w$ 之间无差异，即
 \[
- \frac{u(w)-u(CE_\varepsilon)}{w-CE_\varepsilon}
- =u'(\xi_\varepsilon),\qquad
- \pi_\varepsilon
- =\frac{u(w)-\mathrm E[u(w+\varepsilon\tilde z)]}{u'(\xi_\varepsilon)}.
+ \mathrm E[u(w+\tilde g+\hat\pi)]
+ =\tfrac12 u(w-\varepsilon+\hat\pi)+\tfrac12 u(w+\varepsilon+\hat\pi)=u(w).
 \]
 
-若 $CE_\varepsilon=w$，第二式取 $\xi_\varepsilon=w$ 也成立。由夹逼得 $\xi_\varepsilon\to w$，于是分母趋于 $u'(w)>0$。把期望效用的二阶变化代入分子，得到
+从 $Q$ 沿水平箭头向右到达 $\widehat P$，横坐标从 $w$ 增至 $w+\hat\pi$。这段水平距离就是承担风险所需的最小补偿 $\hat\pi$。
+
+回到\WJEqRef{eq:wj-seven-1}{式~}，一阶项抵消的原因是赌博公平。即使盈亏不对称，只要 $\mathrm E[\tilde g]=0$，就有 $\mathrm E[\tilde g^2]=\operatorname{Var}(\tilde g)$。一般地，令 $\tilde g=\varepsilon\tilde z$，其中 $\tilde z$ 有界、均值为零且分布固定。让 $\varepsilon$ 逐渐趋于零，赌博的取值范围也随之缩小。将\WJEqRef{eq:wj-seven-1}{式~}左边展开到二阶，得到
 \[
- \pi_\varepsilon=-\frac{u''(w)}{2u'(w)}\varepsilon^2\operatorname{Var}(\tilde z)
- +o(\varepsilon^2).
+ \mathrm E[u(w+\tilde g)]\approx u(w)+
+ \underbrace{u'(w)\mathrm E[\tilde g]}_{=0}
+ +\tfrac12 u''(w)\operatorname{Var}(\tilde g).
 \]
 
-\hypertarget{wj-absolute-risk-aversion}{}
-\begin{tcolorbox}[knowledge,title=Arrow--Pratt 绝对风险厌恶系数]
-记回 $\tilde g=\varepsilon\tilde z$，就有
+将上式与基准效用 $u(w)$ 比较，就得到图中竖直方向的效用损失。另一方面，由 $CE=w-\pi$，从 $w$ 减少到 $CE$ 也会损失同样多的效用。于是
+\[
+ \begin{aligned}
+ u(w)-\mathrm E[u(\widetilde W)]&\approx-\tfrac12 u''(w)\operatorname{Var}(\tilde g),\\
+ u(w)-u(w-\pi)&\approx u'(w)\pi.
+ \end{aligned}
+\]
+
+为什么这里对 $\pi$ 只保留一阶项？公平赌博引起的期望效用变化为 $O(\varepsilon^2)$，而 $u'(w)>0$，所以换算成金额后，$\pi$ 也是 $O(\varepsilon^2)$。这样，$\pi^2$ 已是 $O(\varepsilon^4)$，在风险幅度的二阶近似中可以略去。\ifdefined\WJStudentBlank\else 严格推导见\WJLink{sec:wj-seven-premium-proof}{本章附录}。\fi
+
+第六讲中，从 $\bar c$ 到 $CE$ 的斜率恒为 $a_-$，所以将效用损失除以 $a_-$ 就能精确求出风险溢价。这里边际效用随财富变化。风险足够小时，可以用 $w$ 处的边际效用近似这段曲线的平均斜率。将上面两式结合起来，就能把竖直方向的效用损失换算成水平方向的财富损失。
+
+\begin{tcolorbox}[knowledge,title=Arrow--Pratt 绝对风险厌恶系数,breakable=false]
+\hypertarget{wj-absolute-risk-aversion}{}%
+对于公平小风险，风险溢价的二阶近似为
 \begin{equation}
- \pi\approx\tfrac12\left[-\frac{u''(w)}{u'(w)}\right]\operatorname{Var}(\tilde g).
-\label{eq:wj-seven-2}
+ \pi\approx\frac{u(w)-\mathrm E[u(\widetilde W)]}{u'(w)}\approx\frac12
+ \underbrace{\left[-\frac{u''(w)}{u'(w)}\right]}_{\text{绝对风险厌恶系数 }A(w)}
+ \underbrace{\operatorname{Var}(\tilde g)}_{\text{金额风险的大小}}.
+ \label{eq:wj-seven-2}
 \end{equation}
 
-方括号内为绝对风险厌恶系数 $A(w)=-u''(w)/u'(w)$。
+给定财富 $w$，方差衡量赌注的大小，$A(w)$ 衡量参与者对这种风险的厌恶程度。面对同一项小额公平赌博，$A(w)$ 越大，消除风险愿付的金额就越高。若 $u'>0$、$u''\le0$，则 $A(w)\ge0$。
 \end{tcolorbox}
-这里除以边际效用，是把\textbf{效用损失换成财富损失}；负号使风险厌恶时的溢价为正。这与后文折点例中“效用损失除以左侧斜率”的换算逻辑相同。
 
-在\WJEqRef{eq:wj-seven-2}{风险溢价的二阶近似式~}中，方差衡量金额风险的大小，$A(w)$ 衡量参与者在财富 $w$ 处对同样风险的厌恶程度。这就是\textbf{绝对风险厌恶}中「绝对」的含义，赌注按固定金额计量，例如赢或输 $100$ 元。$u'>0$、$u''\le 0$ 保证 $A(w)\ge 0$。
+为什么不能只用 $u''(w)$ 衡量风险厌恶程度？若把效用刻度改为 $\bar u=\alpha+\beta u$，其中 $\beta>0$，偏好保持不变，$u''$ 和 $u'$ 却都要乘以 $\beta$。取比值后，$-\bar u''/\bar u'=-u''/u'$，消除了效用刻度的影响。绝对风险厌恶系数仍随财富单位而变，若财富以元计量，它的单位就是元的倒数。
 
-固定初始财富 $w$，把一项有界、非退化的公平风险 $\tilde z$ 按比例缩小为 $\varepsilon\tilde z$。因为方差也按 $\varepsilon^2$ 缩小，由上面的展开可得
-\[
- \lim_{\varepsilon\downarrow0}
- \frac{2\pi_\varepsilon}{\operatorname{Var}(\varepsilon\tilde z)}=A(w).
-\]
+\begin{tcolorbox}[knowledge,title=风险容忍系数,breakable=false]
+\hypertarget{wj-risk-tolerance}{}%
+当 $A(w)>0$ 时，其倒数是\textbf{风险容忍}系数
+\begin{equation}
+    T(w)=\frac{1}{A(w)}=-\frac{u'(w)}{u''(w)}.
+\label{eq:wj-seven-3}
+\end{equation}
 
-用风险溢价除以方差，就把风险规模的影响剥离出来。比值的两倍在小风险极限下给出该财富点的绝对风险厌恶系数。按波动幅度比较，则有
-\[
- \lim_{\varepsilon\downarrow0}\frac{\pi_\varepsilon}{\varepsilon}=0,
- \qquad
- \lim_{\varepsilon\downarrow0}\frac{\pi_\varepsilon}{\varepsilon^2}
- =\tfrac12 A(w)\operatorname{Var}(\tilde z).
-\]
+面对同一项小额公平赌博，$T(w)$ 越大，$A(w)$ 越小，由\WJEqRef{eq:wj-seven-2}{式~} 得到的风险溢价就越低。也就是说，参与者愿意为消除这项风险放弃的财富较少。
+\end{tcolorbox}
 
-第一式说明公平小风险没有一阶溢价；第二式在 $A(w)>0$ 且风险非退化时给出二阶主导项。若 $A(w)=0$，溢价为 $o(\varepsilon^2)$。\WJRef{sec:wj-seven-6}{第~}[~节（一阶风险厌恶）]会用第一个比值比较折点效用。
+回到等概率赢或输 $\varepsilon$ 的赌博。它的方差为 $\varepsilon^2$，所以 $\pi_\varepsilon\approx\tfrac12 A(w)\varepsilon^2$。当 $A(w)>0$ 时，波动幅度减半，小风险的溢价就约为原来的四分之一。若 $A(w)=0$，二阶项也消失了。\WJRef{sec:wj-seven-6}{第~}[~节]将进一步比较光滑效用和折点效用下的风险溢价。
 
 \WJRef{fig:wj-seven-smooth-two-risks}{图~} 沿用\WJRef{fig:wj-six-kink-two-risks}{图~}[（折点效用下的风险溢价）]的前两幅子图的波动幅度，改用光滑效用 $u(100+x)=x-x^2/10$，它在图示区间内递增。初始财富为 $100$，公平赌博的盈亏为 $\pm\varepsilon$。取平均时，线性项 $\pm\varepsilon$ 相抵，效用损失为 $\varepsilon^2/10$。波动幅度从 $4$ 减到 $2$，这个损失就从 $1.6$ 减到 $0.4$。
-
-两图的确定性等值均满足 $u(CE)=\mathrm E[u(100+\tilde g)]$，风险溢价为 $\pi=100-CE$。将 $CE=100-\pi$ 代入二次效用函数，得到 $\pi+\pi^2/10=\varepsilon^2/10$，解得风险溢价分别约为 $1.40$ 和 $0.39$。由于 $u'(100)=1$，\WJEqRef{eq:wj-seven-2}{式~} 给出的二阶近似分别为 $1.6$ 和 $0.4$，后者恰为前者的四分之一。
 
 \begin{center}
 \begin{minipage}{\linewidth}
@@ -437,35 +499,14 @@ $w$ 是确定的，$\mathrm{E}[u(w)]=u(w)$，这就是\WJRef{def:wj-seven-3}{定
 \end{minipage}
 \end{center}
 
-\hypertarget{wj-risk-tolerance}{}
-\begin{tcolorbox}[knowledge,title=风险容忍系数]
-当 $A(w)>0$ 时，其倒数是\textbf{风险容忍}系数
-\begin{equation}
-    T(w)=\frac{1}{A(w)}=-\frac{u'(w)}{u''(w)}.
-\label{eq:wj-seven-3}
-\end{equation}
+两图的确定性等值均满足 $u(CE)=\mathrm E[u(100+\tilde g)]$，风险溢价为 $\pi=100-CE$。将 $CE=100-\pi$ 代入二次效用函数，得到 $\pi+\pi^2/10=\varepsilon^2/10$，解得风险溢价分别约为 $1.40$ 和 $0.39$。由于 $u'(100)=1$，\WJEqRef{eq:wj-seven-2}{式~} 给出的二阶近似分别为 $1.6$ 和 $0.4$，后者恰为前者的四分之一。
 
-面对同一项小额金额风险，$T(w)$ 越大，$A(w)$ 越小，由\WJEqRef{eq:wj-seven-2}{式~} 得到的风险溢价就越低。也就是说，参与者愿意为消除这项风险放弃的财富较少。
-\end{tcolorbox}
-
-\textbf{承担风险所需补偿的二阶近似。}对同一笔小风险 $\varepsilon\tilde z$，把接受风险所需的补偿记为 $\hat\pi_\varepsilon$。若 $|\tilde z|\le M$，补偿 $M\varepsilon$ 会使所有结果至少达到 $w$，而补偿 $-M\varepsilon$ 会使所有结果至多达到 $w$。因此使参与者无差异的补偿满足 $|\hat\pi_\varepsilon|\le M\varepsilon$。将 $u(w+\varepsilon\tilde z+\hat\pi_\varepsilon)$ 在 $w$ 处展开并取期望，利用 $\mathrm E[\tilde z]=0$，得到
-\[
- 0=u'(w)\hat\pi_\varepsilon
-   +\tfrac12u''(w)\bigl[\varepsilon^2\operatorname{Var}(\tilde z)
-                        +\hat\pi_\varepsilon^2\bigr]
-   +o(\varepsilon^2).
-\]
-
-右边除线性补偿项外都是 $O(\varepsilon^2)$，所以 $\hat\pi_\varepsilon=O(\varepsilon^2)$，它的平方可以从二阶展开中略去。整理后得到 $\hat\pi_\varepsilon=\tfrac12A(w)\varepsilon^2\operatorname{Var}(\tilde z)+o(\varepsilon^2)$，与消除风险时愿付金额 $\pi_\varepsilon$ 的二阶项相同。\WJRef{ex:wj-seven-4}{习题~}[（两种风险溢价）] 则用两种定义分别求出精确金额。
-
-\subsubsection{中心矩与更高阶风险}
 % 来源：PPT 第 15 页。
-若一般随机财富的均值为 $m$，可写为 $\widetilde W=m+\varepsilon\tilde z$，其中 $\mathrm E[\tilde z]=0$、$\tilde z$ 有界。若 $u$ 在 $m$ 附近四阶连续可微，则
+\begin{tcolorbox}[knowledge,title=中心矩与高阶风险]
+为什么风险较大时，仅知道方差可能还不够？设 $\widetilde W=m+\varepsilon\tilde z$，其中 $m$ 为平均财富，$\mathrm E[\tilde z]=0$、$\tilde z$ 有界。若 $u$ 在 $m$ 附近四阶连续可微，则
 \[
 \begin{aligned}
- \mathrm E[u(\widetilde W)]
- &=u(m)+\frac{u''(m)}2\varepsilon^2\mathrm E[\tilde z^2]\\
- &\quad+\frac{u'''(m)}6\varepsilon^3\mathrm E[\tilde z^3]
+ \mathrm E[u(\widetilde W)]=u(m)+\frac{u''(m)}2\varepsilon^2\mathrm E[\tilde z^2]\quad+\frac{u'''(m)}6\varepsilon^3\mathrm E[\tilde z^3]
  +\frac{u^{(4)}(m)}{24}\varepsilon^4\mathrm E[\tilde z^4]+o(\varepsilon^4).
 \end{aligned}
 \]
@@ -474,9 +515,9 @@ $j$ 阶\textbf{中心矩}是随机变量偏离均值的 $j$ 次方的期望。$\
  \mathrm E[(\widetilde W-m)^j]=\varepsilon^j\mathrm E[\tilde z^j].
 \]
 
-一阶中心矩为零，二阶中心矩是方差，三阶和四阶中心矩进一步反映分布的不对称程度和较大偏离的影响。
+一阶中心矩为零，二阶中心矩是方差。即使均值和方差相同，两个风险的三阶、四阶中心矩也可能不同。随着风险幅度增大，这些差异对期望效用的影响可能就不能忽略了。
+\end{tcolorbox}
 
-\subsubsection{对数效用的精确计算与近似}
 % 来源：PPT 第 13—14 页；精确值由原始财富计算，课件 86681.87 来自过早舍入。
 \begin{tcolorbox}[example,title=课堂例题：对数效用下的大风险]
 \begin{question}
@@ -527,8 +568,8 @@ $j$ 阶\textbf{中心矩}是随机变量偏离均值的 $j$ 次方的期望。$\
 \[
 \begin{aligned}
  CE&=\sqrt{20010\times19990},\\
- \pi&=20000-\sqrt{20000^2-10^2}\\
- &=\frac{100}{20000+\sqrt{20000^2-100}}
+ \pi&=20000-\sqrt{20000^2-10^2}
+ =\frac{100}{20000+\sqrt{20000^2-100}}
  \approx0.002500000156\text{ 元}.
 \end{aligned}
 \]
@@ -537,45 +578,71 @@ $j$ 阶\textbf{中心矩}是随机变量偏离均值的 $j$ 次方的期望。$\
 \end{solution}
 \end{tcolorbox}
 
-\subsection{相对风险厌恶与比例风险}
+\subsection{相对风险厌恶}
 
-$A(w)$ 用来衡量对固定金额风险的态度，比如抛硬币赢或输 $100$ 元。若改成赢或输初始财富的 $10\%$，财富不同的人面临的金额风险也不同。此时设初始财富 $w>0$，用 $\tilde\eta$ 表示盈亏占财富的比例，并设 $\mathrm E[\tilde\eta]=0$。用 $\pi_R$ 表示为消除这笔风险愿意放弃的财富比例。无差异条件为
+上一小节把赌博的盈亏和风险溢价都用金额表示。若公平赌博使财富由 $w$ 变为 $w+\tilde g$，参与者最多愿意支付 $\pi$ 元来消除风险，则由\WJEqRef{eq:wj-seven-1}{式~}，
 \[
- \mathrm E\bigl[u\bigl(w+\underbrace{w\tilde\eta}_{\text{货币盈亏}}\bigr)\bigr]
- =u\bigl(w-\underbrace{w\pi_R}_{\text{货币风险溢价}}\bigr).
+ \mathrm E[u(w+\tilde g)]=u(w-\pi).
 \]
 
-与\WJEqRef{eq:wj-seven-1}{式~}[（货币风险溢价的定义）]对照，$w\tilde\eta$ 就是代入的公平赌博，货币风险溢价精确地等于 $w\pi_R$。
+绝对风险厌恶系数 $A(w)$ 衡量参与者在财富水平 $w$ 下对给定金额的小风险的厌恶程度。在前述光滑性条件下，对公平小风险有
+\[
+ A(w)=-\frac{u''(w)}{u'(w)},\qquad
+ \pi\approx\tfrac12 A(w)\operatorname{Var}(\tilde g).
+\]
+
+同一个人等概率赢或输 $100$ 元，财富为 $1$ 万元时，赌注占财富的 $1\%$，财富增加到 $100$ 万元时，赌注只占 $0.01\%$。如果希望他在两种财富水平下都承担赢或输财富的 $1\%$ 的风险，赌注就要从 $100$ 元增加到 $1$ 万元。此时，比较他愿意放弃多大比例的财富来消除风险就更自然了。
+
+% 教材第 103 页及 PPT 第 19 页用 g 表示盈亏比例。讲义沿用前文的 \tilde g 表示金额，另用 \tilde\eta 表示比例。
+设初始财富 $w>0$，用 $\tilde\eta=\tilde g/w$ 表示随机盈亏占初始财富的比例。对于公平赌博，$\mathrm E[\tilde\eta]=0$。把参与者为消除风险最多愿意放弃的财富比例称为\textbf{相对风险溢价}，记为 $\pi_R=\pi/w$。于是
+\[
+\begin{aligned}
+ \text{赌博后的财富}\quad &w+\tilde g=w+w\tilde\eta=w(1+\tilde\eta),\\
+ \text{确定性等值}\quad &CE=w-\pi=w-w\pi_R=w(1-\pi_R).
+\end{aligned}
+\]
+
+将两式代入无差异条件，得到
+\[
+ \mathrm E[u(w(1+\tilde\eta))]=u(w(1-\pi_R)).
+\]
 
 % 来源：PPT 第 19—20 页。
-\textbf{相对风险溢价的推导。}令 $\tilde\eta=\varepsilon\tilde z$，沿用前面的小风险条件。在固定的 $w$ 下，货币盈亏的方差是 $w^2\operatorname{Var}(\tilde\eta)$。将它代入\WJEqRef{eq:wj-seven-2}{式~}[（货币风险溢价的二阶近似）]，再除以 $w$，就把溢价换回财富比例
+以上只是把金额换算成比例，对赌注的大小没有限制。下面固定 $w$，令 $\tilde\eta=\varepsilon\tilde z$，沿用前面的小风险条件。由\WJEqRef{eq:wj-seven-2}{式~}，
 \[
- \pi_R
- =\frac{w\pi_R}{w}
- =\frac{\tfrac12 A(w)w^2\operatorname{Var}(\tilde\eta)+o(\varepsilon^2)}{w}
- =\tfrac12 wA(w)\operatorname{Var}(\tilde\eta)+o(\varepsilon^2).
+\begin{aligned}
+ &\pi\approx\frac{u(w)-\mathrm E[u(\widetilde W)]}{u'(w)}
+ \approx\frac12\left[-\frac{u''(w)}{u'(w)}\right]\operatorname{Var}(\tilde g)
+ =\frac12 A(w)\operatorname{Var}(\tilde g)\\[4pt]
+ \xLongrightarrow[\text{两边除以 }w]{\tilde g=w\tilde\eta}\quad
+ &\pi_R=\frac{\pi}{w}
+ \approx\frac{A(w)}{2w}\operatorname{Var}(w\tilde\eta)
+ =\frac{A(w)}{2w}\,w^2\operatorname{Var}(\tilde\eta)
+ =\tfrac12 wA(w)\operatorname{Var}(\tilde\eta).
+\end{aligned}
 \]
 
 % 原书由 (7.3) 跳至 (7.5)，保留此编号间隔。
 \setcounter{equation}{4}
-\hypertarget{wj-relative-risk-aversion}{}
-\begin{tcolorbox}[knowledge,title=相对风险厌恶系数]
-因此
+\begin{tcolorbox}[knowledge,title=相对风险厌恶系数,breakable=false]
+\hypertarget{wj-relative-risk-aversion}{}%
+上式中的 $wA(w)$ 称为\textbf{相对风险厌恶系数}，记为 $R(w)$，即
 \begin{equation}
     R(w)\equiv-\frac{wu''(w)}{u'(w)}=wA(w).
 \label{eq:wj-seven-5}
 \end{equation}
-\end{tcolorbox}
-$R(w)$ 是\textbf{相对风险厌恶系数}，于是 $\pi_R\approx\tfrac12R(w)\operatorname{Var}(\tilde\eta)$。对相同的小比例风险，$R(w)$ 越大，二阶近似下愿为消除风险放弃的财富比例就越高。
+因此，公平小风险的相对风险溢价可近似写成
+\[
+ \pi_R\approx\tfrac12 R(w)\operatorname{Var}(\tilde\eta).
+\]
 
-\begin{tcolorbox}[knowledge,title=单位与效用刻度]
-$A(w)$ 的单位是财富单位的倒数，$R(w)$ 无量纲。若 $\bar u=\alpha+\beta u$、$\beta>0$，则 $-\bar u''/\bar u'=-u''/u'$，故度量不受效用刻度影响。$u''$ 的数值随效用单位改变，Arrow--Pratt 系数则保持不变。
+对于相同的小比例风险，$R(w)$ 越大，参与者为消除风险愿意放弃的财富比例就越高。
 \end{tcolorbox}
 
 % 来源：PPT 第 21 页。
 \begin{tcolorbox}[example,title=课堂例题：相同财富比例的风险]
 \begin{question}
-两人财富分别为 10 万元、1000 万元，均具有 $\gamma=2$ 的 CRRA 效用 $u(w)=-1/w$，面临等概率赢或输财富的 10\% 的赌博。计算两人的风险溢价金额与比例。
+两人财富分别为 10 万元、1000 万元，均具有 $\gamma=2$ 的常数相对风险厌恶（CRRA）效用 $u(w)=-1/w$，面临等概率赢或输财富的 10\% 的赌博。计算两人的风险溢价金额与比例。
 \end{question}
 \begin{solution}[blank-type=manual,blank-vsep=5\baselineskip]
 令 $\tilde\eta$ 等概率取 $\pm0.1$，则
@@ -595,7 +662,7 @@ $A(w)$ 的单位是财富单位的倒数，$R(w)$ 无量纲。若 $\bar u=\alpha
 \end{solution}
 \end{tcolorbox}
 
-\textbf{与 CARA 对照：}对 $u(w)=-e^{-aw}$ 和固定金额公平赌博 $\tilde g$，
+再看固定金额的风险。对负指数效用 $u(w)=-e^{-aw}$（$a>0$） 和固定金额公平赌博 $\tilde g$，
 \[
  -e^{-a\cdot(w-\pi)}=-e^{-aw}\mathrm E[e^{-a\tilde g}]
  \quad\Longrightarrow\quad
@@ -603,8 +670,35 @@ $A(w)$ 的单位是财富单位的倒数，$R(w)$ 无量纲。若 $\bar u=\alpha
 \]
 故同一 $a$ 的两人面对\textbf{同一个固定金额风险}时，风险溢价金额相同，不随初始财富改变。例如，$\pm1$ 万元的固定赌注分别占两人财富的 10\% 和 0.1\%；消除这项风险所愿付的金额由参数 $a$ 和赌博分布决定。
 
+% 教材印刷第 104 页：两种局部度量的适用范围。
+\begin{tcolorbox}[knowledge,title=绝对风险厌恶与相对风险厌恶的比较]
+\begingroup
+\centering
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}lcc@{}}
+\hline
+比较项目 & 绝对风险厌恶 & 相对风险厌恶 \\
+\hline
+固定的赌注 & 金额 $\tilde g$ & 比例 $\tilde\eta$ \\
+公平赌博示例 & 等概率赢或输 $100$ 元 & 等概率赢或输财富的 $10\%$ \\
+风险厌恶系数 & $A(w)=-\frac{u''(w)}{u'(w)}$ & $R(w)=wA(w)=-w\frac{u''(w)}{u'(w)}$ \\
+系数单位 & 财富单位的倒数 & 无量纲 \\
+风险溢价 & 金额 $\pi$ & 比例 $\pi_R=\pi/w$ \\
+二阶近似 & $\pi\approx\tfrac12 A(w)\operatorname{Var}(\tilde g)$ & $\pi_R\approx\tfrac12 R(w)\operatorname{Var}(\tilde\eta)$ \\
+\hline
+\end{tabular}\par
+\endgroup
+\medskip
+在效用光滑、边际效用为正的条件下，对公平小风险作二阶近似时，方差衡量风险的大小，风险厌恶系数反映个人在当前财富水平下的偏好。风险较大时，还要考虑盈亏分布的其他特征和效用函数在整个盈亏范围内的形状。
+\end{tcolorbox}
+
 \section{风险厌恶的几个例子}\label{sec:wj-seven-4}
-以下效用函数常用于后续的市场模型。
+以下效用函数常用于后续的市场模型。给定 $u(w)$，先求一阶导数和二阶导数，再代入
+\[
+ A(w)=-\frac{u''(w)}{u'(w)},\qquad R(w)=wA(w).
+\]
+
+下面在 $u'(w)>0$ 的区间内计算 $A(w)$，讨论比例风险时再要求 $w>0$。
 \hypertarget{wj-risk-aversion-wealth-changes}{}
 \begin{tcolorbox}[knowledge,title=风险厌恶随财富的变化]
 \textbf{绝对风险厌恶的变化}\quad 比较财富变化前后对同一项小额金额风险的态度。若 $A'(w)>0$（$<0$），消除风险愿付的金额随财富增加而上升（下降），称为绝对风险厌恶递增（递减），记为 IARA（DARA）。
@@ -614,26 +708,40 @@ $A(w)$ 的单位是财富单位的倒数，$R(w)$ 无量纲。若 $\bar u=\alpha
 
 \subsection{线性（风险中性）}
 \begin{tcolorbox}[knowledge]
-$u(w)=w$。则 $A(w)=R(w)=0$，风险容忍为无穷。期望支付相同的结果被看成一样，不管风险。
+$u(w)=w$。
+\[
+\begin{aligned}
+ u'(w)&=1, & u''(w)&=0,\\[3pt]
+ A(w)&=-\frac{0}{1}=0, & R(w)&=wA(w)=0.
+\end{aligned}
+\]
+
+边际效用恒为 $1$，风险容忍为无穷。只要期望支付相同，参与者对不同的赌博就无差异。
 \end{tcolorbox}
 
 \subsection{负指数（CARA）}\label{sec:wj-seven-cara}
 \begin{tcolorbox}[knowledge]
 $u(w)=-e^{-aw}$，$a>0$。
-    \[
-        A(w)=a,\qquad R(w)=aw.
-    \]
+\[
+\begin{aligned}
+ u'(w)&=ae^{-aw}, & u''(w)&=-a^2e^{-aw},\\[3pt]
+ A(w)&=-\frac{-a^2e^{-aw}}{ae^{-aw}}=a, & R(w)&=wA(w)=aw.
+\end{aligned}
+\]
 
-    绝对风险厌恶是常数，故称 CARA（constant absolute risk aversion）。相对风险厌恶随财富上升（IRRA）。
+    绝对风险厌恶系数恒为 $a$，称为常数绝对风险厌恶（CARA，constant absolute risk aversion）。相对风险厌恶随财富上升，属于相对风险厌恶递增（IRRA）。
 \end{tcolorbox}
 
 \subsection{平方}
 \begin{tcolorbox}[knowledge]
-$u(w)=w-\frac12 aw^{2}$，$a>0$，定义在 $w\in[0,1/a)$ 上，以保证 $u'(w)=1-aw>0$。
-    \[
-        A(w)=\frac{a}{1-aw},\qquad R(w)=\frac{aw}{1-aw}.
-    \]
-    因为 $A'(w)=a^2/(1-aw)^2>0$，这是 IARA。随着 $w$ 从左侧趋近 $1/a$，边际效用 $1-aw$ 趋于零，$A(w)$ 趋于无穷，而风险容忍 $T(w)=1/a-w$ 趋于零。
+$u(w)=w-\frac12 aw^2$，$a>0$。取 $0\le w<1/a$，以保证边际效用为正。
+\[
+\begin{aligned}
+ u'(w)&=1-aw, & u''(w)&=-a,\\[3pt]
+ A(w)&=-\frac{-a}{1-aw}=\frac{a}{1-aw}, & R(w)&=wA(w)=\frac{aw}{1-aw}.
+\end{aligned}
+\]
+    因为 $A'(w)=a^2/(1-aw)^2>0$，这是绝对风险厌恶递增（IARA）。随着 $w$ 从左侧趋近 $1/a$，边际效用 $1-aw$ 趋于零，$A(w)$ 趋于无穷，而风险容忍 $T(w)=1/a-w$ 趋于零。
 % 依教材勘误 2021 第 105 页，绝对风险厌恶应随财富递增。
 \end{tcolorbox}
 
@@ -642,36 +750,54 @@ $u(w)=w-\frac12 aw^{2}$，$a>0$，定义在 $w\in[0,1/a)$ 上，以保证 $u'(w)
 \subsection{幂（CRRA）}\label{sec:wj-seven-crra}
 \begin{tcolorbox}[knowledge]
 $u(w)=\dfrac{w^{1-\gamma}}{1-\gamma}$，$\gamma>0$、$\gamma\neq 1$，$w>0$。
-    \[
-        A(w)=\frac{\gamma}{w},\qquad R(w)=\gamma.
-    \]
+\[
+\begin{aligned}
+ u'(w)&=w^{-\gamma}, & u''(w)&=-\gamma w^{-\gamma-1},\\[3pt]
+ A(w)&=-\frac{-\gamma w^{-\gamma-1}}{w^{-\gamma}}=\frac{\gamma}{w}, & R(w)&=wA(w)=\gamma.
+\end{aligned}
+\]
 
-    绝对风险厌恶随财富下降（DARA），相对风险厌恶是常数，故称 CRRA（constant relative risk aversion）。风险容忍 $T(w)=w/\gamma$ 与财富成正比。
+    绝对风险厌恶随财富下降，属于绝对风险厌恶递减（DARA）。相对风险厌恶系数恒为 $\gamma$，称为常数相对风险厌恶（CRRA，constant relative risk aversion）。风险容忍 $T(w)=w/\gamma$ 与财富成正比。
 \end{tcolorbox}
 
 \subsection{对数}
 \begin{tcolorbox}[knowledge]
-$u(w)=\log w$。将幂效用作不影响偏好的常数平移后，
-    \[
-      \lim_{\gamma\to1}\frac{w^{1-\gamma}-1}{1-\gamma}=\ln w.
-    \]
+$u(w)=\ln w$，$w>0$。
+\[
+\begin{aligned}
+ u'(w)&=\frac1w, & u''(w)&=-\frac1{w^2},\\[3pt]
+ A(w)&=-\frac{-1/w^2}{1/w}=\frac1w, & R(w)&=wA(w)=1.
+\end{aligned}
+\]
 
-    因此对数效用是正仿射标准化后的幂效用极限，仍属 CRRA：
-    \[
-        A(w)=\frac{1}{w},\qquad R(w)=1.
-    \]
+对数效用的相对风险厌恶系数恒为 $1$，对应于 CRRA 中 $\gamma=1$ 的情形。将幂效用作不影响偏好的常数平移后，取极限也能得到对数效用，
+\[
+ \lim_{\gamma\to1}\frac{w^{1-\gamma}-1}{1-\gamma}=\ln w.
+\]
 \end{tcolorbox}
 
 \subsection{双曲线绝对风险厌恶（HARA）}\label{sec:wj-seven-hara}
+% 显式效用形式及参数可参照 Campbell, Financial Decisions and Markets, §1.3，式 (1.29)–(1.31)，其中 \eta 对应本节的 d。
 \begin{tcolorbox}[knowledge]
-HARA（hyperbolic absolute risk aversion）规定风险容忍 $T(w)$ 是财富的一次函数。绝对风险厌恶 $A(w)$ 是它的倒数，图像是双曲线的一支，因而得名。在 $d+w/\gamma>0$ 的财富区间上，取教材参数范围 $\gamma\ge-1$、$\gamma\ne0$，有
+双曲线绝对风险厌恶（HARA，hyperbolic absolute risk aversion）的定义是风险容忍 $T(w)$ 为财富的仿射函数。绝对风险厌恶系数 $A(w)$ 是它的倒数，图像是双曲线的一支，因而得名。在 $d+w/\gamma>0$ 的财富区间上，取教材参数范围 $\gamma\ge-1$、$\gamma\ne0$，有
     \[
-        A(w)=\frac{1}{d+w/\gamma},
+        T(w)=d+\frac{w}{\gamma},
         \qquad
-        T(w)=d+\frac{w}{\gamma}.
+        A(w)=\frac{1}{T(w)}=\frac{1}{d+w/\gamma}.
     \]
 
-    风险容忍对财富是线性的，前面几类都是它的特例：
+    在同一财富区间上，对应的效用函数为
+    \[
+        u(w)=K+C
+        \begin{cases}
+            \dfrac{\gamma}{1-\gamma}(d+w/\gamma)^{1-\gamma}, & \gamma\ne 1,\\[6pt]
+            \ln(d+w), & \gamma=1,
+        \end{cases}
+        \qquad C>0.
+    \]
+    $K$ 和 $C$ 分别是任意的平移常数和正比例系数。
+
+    前面几类效用可由下列参数取值或极限得到。
     \begin{itemize}
         \item 风险中性：$d\to\infty$ 的极限；
         \item 平方：$\gamma=-1$ 且 $d=1/a$；
@@ -681,7 +807,8 @@ HARA（hyperbolic absolute risk aversion）规定风险容忍 $T(w)$ 是财富�
     \end{itemize}
 \end{tcolorbox}
 % PPT 第 23–24 页：参数解释及统一推导。
-\subsubsection{HARA 的参数与效用表示}
+
+
 $d$ 是风险容忍直线的截距，$1/\gamma$ 是斜率。若零财富属于定义域，则 $T(0)=d$；当 $d=0$、$\gamma>0$ 时，容忍度随财富趋近零而趋近零。
 \[
  T'(w)=\frac1\gamma,\qquad
@@ -699,11 +826,21 @@ $d$ 是风险容忍直线的截距，$1/\gamma$ 是斜率。若零财富属于�
  \frac{d}{dw}\ln u'(w)=\frac{u''(w)}{u'(w)}=-\frac1{d+w/\gamma},
 \]
 
-积分得到 $u'(w)=C\cdot(d+w/\gamma)^{-\gamma}$，$C>0$。再积分，$\gamma\ne1$ 时
+积分得到一阶导数，再对 $w$ 求导可得二阶导数，其中 $C>0$，
 \[
- u(w)=K+\frac{C\gamma}{1-\gamma}(d+w/\gamma)^{1-\gamma};
+ u'(w)=C(d+w/\gamma)^{-\gamma},\qquad
+ u''(w)=-C(d+w/\gamma)^{-\gamma-1}.
 \]
-$\gamma=1$ 时为 $u(w)=K+C\ln(d+w)$。固定 $d>0$，令 $\gamma\to\infty$，则 $T(w)\to d$。以 $w=0$ 处的边际效用为单位，有
+
+两式相除即可核对前面的结果，
+\[
+ A(w)=-\frac{-C(d+w/\gamma)^{-\gamma-1}}{C(d+w/\gamma)^{-\gamma}}
+ =\frac{1}{d+w/\gamma},\qquad R(w)=wA(w)=\frac{w}{d+w/\gamma}.
+\]
+
+对 $u'(w)$ 再积分，便得到框中的显式效用函数。
+
+固定 $d>0$，令 $\gamma\to\infty$，则 $T(w)\to d$。以 $w=0$ 处的边际效用为单位，有
 \[
  \frac{u'(w)}{u'(0)}
  =\left(1+\frac{w}{\gamma d}\right)^{-\gamma}
@@ -736,11 +873,11 @@ $A(w)$ 可以用来比较两个人，或同一个人在不同财富上的态度�
 \begin{aligned}
  f''(z)
  &=\frac{\mathrm d}{\mathrm dw}\left(\frac{u_1'(w)}{u_2'(w)}\right)
-   \underbrace{\frac{1}{u_2'(w)}}_{\mathrm dw/\mathrm dz}\\
- &=\frac{u_1''(w)u_2'(w)-u_1'(w)u_2''(w)}{[u_2'(w)]^3}\\
+   \underbrace{\frac{1}{u_2'(w)}}_{\mathrm dw/\mathrm dz}
+ =\frac{u_1''(w)u_2'(w)-u_1'(w)u_2''(w)}{[u_2'(w)]^3}\\
  &=\frac{u_1'(w)}{[u_2'(w)]^2}
- \left(\frac{u_1''(w)}{u_1'(w)}-\frac{u_2''(w)}{u_2'(w)}\right)\\
- &=-\frac{u_1'(w)}{[u_2'(w)]^2}[A_1(w)-A_2(w)].
+ \left(\frac{u_1''(w)}{u_1'(w)}-\frac{u_2''(w)}{u_2'(w)}\right)
+ =-\frac{u_1'(w)}{[u_2'(w)]^2}[A_1(w)-A_2(w)].
 \end{aligned}
 \]
 
@@ -1036,6 +1173,183 @@ $\mu/\delta$ 等于期望盈利 $\varepsilon\mu$ 与盈利标准差 $\varepsilon
 \end{itemize}
 \end{tcolorbox}
 
+\ifdefined\WJStudentBlank\else
+\clearpage
+\section*{本章附录}\label{sec:wj-seven-appendix}
+\addcontentsline{toc}{section}{本章附录}
+
+% 教材印刷第 99--100 页与 PPT 第 3 页。教材固定未来消费后直接写加权平均不等式；
+% 按凸偏好只能得到较低端点的下界，故在式 (6.4) 的两项共同效用上构造对称变动。
+\begin{solution}[label-content={证明（\WJRef{thm:wj-seven-1}{定理~}[（凸偏好与单期效用的凹性）]）},blank-type=none]
+若只改变当期消费，凸偏好只要求混合方案的效用不低于较低的端点值。要推出单期效用 $u$ 的凹性，可以利用\WJEqRef{eq:wj-six-4}{式~} 中当期与未来消费由同一个 $u$ 评价这一条件。
+
+任取区间 $I$ 的内点 $w$ 和一个正概率状态 $\omega$，记 $k=\rho p_\omega>0$。两项消费共用同一个 $u$，让它们从同一水平出发、按权重反向变动，就能抵消一阶效用变化。在基准计划 $c(0)$ 中，令当期消费 $c_0$ 和该状态的未来消费 $c_{1\omega}$ 都等于 $w$。固定其余消费，构造计划 $c(t)$，使这两个分量分别为
+\[
+ (c_0(t),c_{1\omega}(t))=(w+kt,w-t).
+\]
+
+当 $|t|$ 足够小时，两项消费都在 $I$ 内。对任意这样的小 $t>0$，$c(-t)$ 的相应分量为 $(w-kt,w+t)$。两项消费分别取平均都回到 $w$，其余分量相同，所以 $\tfrac12c(t)+\tfrac12c(-t)=c(0)$。由偏好的凸性，
+\[
+ U(c(0))\ge \min\{U(c(t)),U(c(-t))\}.
+\]
+
+令 $F(t)=U(c(t))$。代入\WJEqRef{eq:wj-six-4}{式~}，得到 $F(t)=u(w+kt)+k\,u(w-t)+K$，其中 $K$ 是其余状态不随 $t$ 改变的效用贡献。分别对两项求导，
+\[
+ \begin{aligned}
+ F'(t)&=k\,u'(w+kt)-k\,u'(w-t),\\
+ F''(t)&=k^2u''(w+kt)+k\,u''(w-t).
+ \end{aligned}
+\]
+
+在 $t=0$ 时，两处的边际效用都是 $u'(w)$。未来消费变动的一阶效应带有权重 $k$，所以配上反方向的 $k$ 倍当期消费变动，恰好使 $F'(0)=0$。在 $0$ 处作二阶泰勒展开，
+\[
+ F(t)-F(0)
+ =\underbrace{F'(0)t}_{=\,0}
+  +\tfrac12 F''(0)t^2+o(t^2)
+ =\tfrac12(k^2+k)u''(w)t^2+o(t^2).
+\]
+
+若 $u''(w)>0$，则两边除以 $t^2$ 后，右边趋于正数 $\tfrac12(k^2+k)u''(w)$。因此对充分小的 $t>0$，$F(t)$ 和 $F(-t)$ 都严格大于 $F(0)$。这意味着混合计划比两个端点都差，与凸偏好矛盾。由于 $w$ 是任取的内点，故 $u''\le 0$ 在整个区间内部成立。
+
+最后把导数条件写回凹性的定义。对任意两个内点 $a<b$，对 $u'$ 用中值定理，得 $u'(b)-u'(a)=u''(\eta)(b-a)\le0$，其中 $\eta\in(a,b)$。因此 $u'$ 在区间内部不升。
+
+取 $x<y$、$x,y\in I$ 和 $0<\alpha<1$，令 $z=\alpha x+(1-\alpha)y$。分别在 $[x,z]$ 和 $[z,y]$ 上对 $u$ 应用中值定理，得到
+\[
+ \frac{u(z)-u(x)}{z-x}
+ =u'(\xi_1)\ge u'(\xi_2)
+ =\frac{u(y)-u(z)}{y-z},
+ \qquad x<\xi_1<z<\xi_2<y.
+\]
+
+乘以正数 $(z-x)(y-z)$，整理得 $(y-x)u(z)\ge(y-z)u(x)+(z-x)u(y)$。再除以 $y-x$，两端效用的系数分别为 $(y-z)/(y-x)=\alpha$ 和 $(z-x)/(y-x)=1-\alpha$，于是
+\[
+ u\bigl(\alpha x+(1-\alpha)y\bigr)\ge\alpha u(x)+(1-\alpha)u(y).
+\]
+
+这里用到了 $u$ 在所取闭区间上连续，因此 $x$、$y$ 也可取 $I$ 所包含的端点。若 $x=y$ 或 $\alpha=0,1$，两边相等。由\WJRef{def:wj-seven-1}{定义~}[（凹函数）]，$u$ 在 $I$ 上凹。
+\end{solution}
+
+\clearpage
+\subsection*{小风险溢价的二阶展开}\label{sec:wj-seven-premium-proof}
+下面证明\WJEqRef{eq:wj-seven-2}{式~}，并说明为什么消除风险的费用与承担风险的补偿具有相同的二阶近似。设 $w$ 为财富区间的内点，$u$ 在 $w$ 附近二阶连续可微且 $u'(w)>0$。记 $CE_\varepsilon$ 为期末财富的确定性等值，$\pi_\varepsilon=w-CE_\varepsilon$。
+
+令 $\tilde g=\varepsilon\tilde z$，其中 $\mathrm E[\tilde z]=0$，$|\tilde z|\le M$，$\tilde z$ 的分布固定，$\varepsilon\downarrow0$。将 $h=\varepsilon\tilde z$ 代入二阶展开式并取期望，
+\[
+ \mathrm E[u(w+\varepsilon\tilde z)]
+ =u(w)+\underbrace{u'(w)\varepsilon\mathrm E[\tilde z]}_{=0}
+ +\tfrac12u''(w)\varepsilon^2\mathrm E[\tilde z^2]+o(\varepsilon^2).
+\]
+由于 $|h|\le M\varepsilon$，余项除以 $\varepsilon^2$ 后在这个范围内一致趋于零，故取期望后仍为 $o(\varepsilon^2)$。公平性既使一阶项消失，又使 $\mathrm E[\tilde z^2]=\operatorname{Var}(\tilde z)$。因此
+\[
+ \underbrace{u(w)-\mathrm E[u(w+\varepsilon\tilde z)]}_{\text{效用损失}}
+ =-\tfrac12u''(w)\varepsilon^2\operatorname{Var}(\tilde z)+o(\varepsilon^2).
+\]
+
+风险溢价以货币计量。要把上式的效用损失换算成金额，需要知道从 $CE_\varepsilon$ 到 $w$ 每增加一元财富，效用平均增加多少。
+
+\begin{tcolorbox}[knowledge,title=拉格朗日中值定理]
+设 $a<b$，函数 $f$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可微，则至少存在一点 $\xi\in(a,b)$，使得
+\[
+ f'(\xi)=\frac{f(b)-f(a)}{b-a}.
+\]
+如\WJRef{fig:wj-seven-mvt}{图~} 所示，曲线在 $\xi$ 处的切线与连接两个端点的割线 $AB$ 平行。函数在整个区间上的平均变化率等于某个内点处的瞬时变化率。
+\begin{center}
+\begin{minipage}{\linewidth}
+\WJFigureStart{fig:wj-seven-mvt}%
+\centering
+\WJInputFigure{07_拉格朗日中值定理}
+\WJFigureCaption{割线的斜率与内点处的切线斜率相等}
+\end{minipage}
+\end{center}
+\end{tcolorbox}
+
+对 $u$ 应用中值定理。若 $CE_\varepsilon\ne w$，则存在位于 $CE_\varepsilon$ 与 $w$ 之间的 $\xi_\varepsilon$，使得
+\[
+ u(w)-u(CE_\varepsilon)=u'(\xi_\varepsilon)(w-CE_\varepsilon).
+\]
+若 $CE_\varepsilon=w$，取 $\xi_\varepsilon=w$，上式仍成立。代入 $u(CE_\varepsilon)=\mathrm E[u(w+\varepsilon\tilde z)]$，得到
+\[
+ \pi_\varepsilon=w-CE_\varepsilon
+ =\frac{\overbrace{u(w)-\mathrm E[u(w+\varepsilon\tilde z)]}^{\text{效用损失}}}
+ {\underbrace{u'(\xi_\varepsilon)}_{\text{区间上的平均边际效用}}}.
+\]
+这个换算是精确的。中值定理没有告诉我们 $\xi_\varepsilon$ 的具体位置。风险缩小时，为什么可以用 $u'(w)$ 近似分母？
+
+\begin{tcolorbox}[knowledge,title=夹逼定理]
+设在 $x_0$ 的某个去心邻域内有 $g(x)\le f(x)\le h(x)$。若上下界趋于同一个数 $A$，则
+\[
+ \lim_{x\to x_0}g(x)=\lim_{x\to x_0}h(x)=A
+ \quad\Longrightarrow\quad \lim_{x\to x_0}f(x)=A.
+\]
+\WJRef{fig:wj-seven-squeeze}{图~} 用两组误差范围说明这一点。给定任意 $\eta>0$，只要上下界都落在 $A-\eta$ 与 $A+\eta$ 之间，夹在其中的 $f(x)$ 也必然在这个范围内。单侧极限同理。
+\begin{center}
+\begin{minipage}{\linewidth}
+\WJFigureStart{fig:wj-seven-squeeze}%
+\centering
+\WJInputFigure{06_夹逼定理}
+\WJFigureCaption{函数极限与夹逼定理示意}
+\end{minipage}
+\end{center}
+\end{tcolorbox}
+
+由 $|\tilde z|\le M$，最终财富介于 $w-M\varepsilon$ 与 $w+M\varepsilon$ 之间。当 $\varepsilon$ 足够小时，$u$ 在这个区间上严格递增，因此
+\[
+ u(w-M\varepsilon)\le\mathrm E[u(w+\varepsilon\tilde z)]
+ =u(CE_\varepsilon)\le u(w+M\varepsilon).
+\]
+于是 $w-M\varepsilon\le CE_\varepsilon\le w+M\varepsilon$。又因为 $\xi_\varepsilon$ 在 $CE_\varepsilon$ 与 $w$ 之间，
+\[
+ 0\le|\xi_\varepsilon-w|\le|CE_\varepsilon-w|\le M\varepsilon.
+\]
+当 $\varepsilon\downarrow0$ 时，由夹逼定理，$CE_\varepsilon\to w$ 且 $\xi_\varepsilon\to w$。再由 $u'$ 的连续性，$u'(\xi_\varepsilon)\to u'(w)>0$。将效用损失的展开式代入风险溢价的分子，得到
+\[
+ \frac{\pi_\varepsilon}{\varepsilon^2}
+ =\frac{-\tfrac12u''(w)\operatorname{Var}(\tilde z)+o(1)}{u'(\xi_\varepsilon)}
+ \xrightarrow{\varepsilon\downarrow0}
+ -\frac{u''(w)}{2u'(w)}\operatorname{Var}(\tilde z).
+\]
+因此，风险溢价的二阶展开为
+\[
+ \pi_\varepsilon=-\frac{u''(w)}{2u'(w)}\varepsilon^2\operatorname{Var}(\tilde z)
+ +o(\varepsilon^2).
+\]
+
+现在可以解释，为什么直接展开无差异等式时，随机财富一边要保留二阶项，确定财富一边却只需保留一阶项。上式说明 $\pi_\varepsilon=O(\varepsilon^2)$，即对足够小的 $\varepsilon$，$|\pi_\varepsilon|$ 不超过某个常数乘以 $\varepsilon^2$。于是
+\[
+ u(w-\pi_\varepsilon)
+ =u(w)-\underbrace{u'(w)\pi_\varepsilon}_{O(\varepsilon^2)}
+ +\underbrace{\tfrac12 u''(w)\pi_\varepsilon^2}_{O(\varepsilon^4)}
+ +o(\pi_\varepsilon^2).
+\]
+两边都只保留到风险幅度 $\varepsilon$ 的二阶时，$\pi_\varepsilon^2$ 项已经可以略去。
+
+固定初始财富 $w$，把一项有界、非退化的公平风险 $\tilde z$ 按比例缩小为 $\varepsilon\tilde z$。因为方差也按 $\varepsilon^2$ 缩小，由上面的展开可得
+\[
+ \lim_{\varepsilon\downarrow0}
+ \frac{2\pi_\varepsilon}{\operatorname{Var}(\varepsilon\tilde z)}=A(w).
+\]
+
+若改用波动幅度及其平方作分母，则有
+\[
+ \lim_{\varepsilon\downarrow0}\frac{\pi_\varepsilon}{\varepsilon}=0,
+ \qquad
+ \lim_{\varepsilon\downarrow0}\frac{\pi_\varepsilon}{\varepsilon^2}
+ =\tfrac12 A(w)\operatorname{Var}(\tilde z).
+\]
+
+第一式说明公平小风险没有一阶溢价；第二式在 $A(w)>0$ 且风险非退化时给出二阶主导项。若 $A(w)=0$，溢价为 $o(\varepsilon^2)$。\WJRef{sec:wj-seven-6}{第~}[~节（一阶风险厌恶）]会用第一个比值比较折点效用。
+
+最后考察承担风险所需的补偿。对同一笔小风险 $\varepsilon\tilde z$，把接受风险所需的补偿记为 $\hat\pi_\varepsilon$。若 $|\tilde z|\le M$，补偿 $M\varepsilon$ 会使所有结果至少达到 $w$，而补偿 $-M\varepsilon$ 会使所有结果至多达到 $w$。因此使参与者无差异的补偿满足 $|\hat\pi_\varepsilon|\le M\varepsilon$。将 $u(w+\varepsilon\tilde z+\hat\pi_\varepsilon)$ 在 $w$ 处展开并取期望，利用 $\mathrm E[\tilde z]=0$，得到
+\[
+ 0=u'(w)\hat\pi_\varepsilon
+   +\tfrac12u''(w)\bigl[\varepsilon^2\operatorname{Var}(\tilde z)
+                        +\hat\pi_\varepsilon^2\bigr]
+   +o(\varepsilon^2).
+\]
+
+右边除线性补偿项外都是 $O(\varepsilon^2)$，所以 $\hat\pi_\varepsilon=O(\varepsilon^2)$，它的平方可以从二阶展开中略去。整理后得到 $\hat\pi_\varepsilon=\tfrac12A(w)\varepsilon^2\operatorname{Var}(\tilde z)+o(\varepsilon^2)$，与消除风险时愿付金额 $\pi_\varepsilon$ 的二阶项相同。\WJRef{ex:wj-seven-4}{习题~}[（两种风险溢价）] 则用两种定义分别求出精确金额。
+
+\fi
 \fi
 
 \WJChapterExercises

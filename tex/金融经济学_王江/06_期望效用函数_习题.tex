@@ -14,14 +14,21 @@
 满足独立性公理。
 \end{problem}
 \begin{solution}[label-content={证明},blank-type=manual,blank-vsep=7\baselineskip]
-独立性公理\ifdefined\WJHandoutKnowledge（\WJRef{axiom:wj-six-independence}{公理~}[（状态间独立性）]）\fi{}要求，在两个计划中同时替换共同状态的消费后，原有排序保持不变。题中的 $\pi_\omega$ 表示状态 $\omega$ 的真实概率\ifdefined\WJHandoutKnowledge，正文记为 $p_\omega$\fi。固定当前消费 $c_0$，设两个计划 $c,c'$ 在状态 $\omega'$ 的未来消费同为 $x$。比较时，共同的 $u_0(c_0)$ 和 $\pi_{\omega'}u_1(x)$ 相消，得到
+\textbf{已知}\quad 偏好关系由 $U(c)=u_0(c_0)+\sum_{\omega\in\Omega}\pi_\omega u_1(c_{1\omega})$ 表示，其中 $\pi_\omega$ 是状态 $\omega$ 的真实概率\ifdefined\WJHandoutKnowledge，正文记为 $p_\omega$\fi。固定当前消费 $c_0$，设两个计划 $c,c'$ 在状态 $\omega'$ 的未来消费同为 $x$。将这一共同消费同时改为 $y$，其余消费不变，得到计划 $d,d'$。
+
+\textbf{欲证}\quad 偏好满足独立性公理\ifdefined\WJHandoutKnowledge（\WJRef{axiom:wj-six-independence}{公理~}[（状态间独立性）]）\fi，即替换前后两个计划的偏好排序不变，
+\[
+ c\succeq c'\quad\Longleftrightarrow\quad d\succeq d'.
+\]
+
+比较时，共同的 $u_0(c_0)$ 和 $\pi_{\omega'}u_1(x)$ 相消，得到
 \[
  U(c)-U(c')=
  \sum_{\omega\ne\omega'}\pi_\omega
  \bigl[u_1(c_{1\omega})-u_1(c'_{1\omega})\bigr].
 \]
 
-把共同消费 $x$ 换成 $y$，记新计划为 $d,d'$。共同项 $\pi_{\omega'}u_1(y)$ 同样相消，其余状态的消费不变，故
+比较 $d,d'$ 时，共同项 $\pi_{\omega'}u_1(y)$ 同样相消，其余状态的消费不变，故
 \[
  U(d)-U(d')=U(c)-U(c').
 \]
@@ -33,7 +40,16 @@
 \WJSixProblem{} 对于由\WJRef{prob:wj-six-1}{练习~} 给出的效用函数表示的偏好，证明连续性意味着 $u_{0}(\cdot)$ 和 $u_{1}(\cdot)$ 都是连续的。
 \end{problem}
 \begin{solution}[label-content={证明},blank-type=manual,blank-vsep=9\baselineskip]
-证明先沿用第二讲的非负消费域与不满足性公理\ifdefined\WJHandoutKnowledge（\WJRef{axiom:wj-two-1}{公理~}，增加消费会使计划严格更受偏好）\fi。考虑当前消费为 $x$、未来各状态消费均为 $y$ 的计划。由于 $\sum_\omega\pi_\omega=1$，其效用为
+\textbf{已知}\quad 非负消费计划上的偏好关系 $\succeq$ 连续，且由下列效用函数表示：
+\[
+ U(c)=u_0(c_0)+\sum_{\omega\in\Omega}\pi_\omega u_1(c_{1\omega}),
+ \qquad \sum_{\omega\in\Omega}\pi_\omega=1.
+\]
+此外，沿用第二讲的不满足性公理\ifdefined\WJHandoutKnowledge（\WJRef{axiom:wj-two-1}{公理~}）\fi，即其他消费不变时，增加任一项消费都会使计划严格更受偏好。
+
+\textbf{欲证}\quad $u_0$ 和 $u_1$ 在 $[0,+\infty)$ 上均连续，即在每个正数处连续，在 $0$ 处右连续。
+
+考虑当前消费为 $x$、未来各状态消费均为 $y$ 的计划。由于各状态的概率之和为 $1$，其效用为
 \[
  F(x,y)=u_0(x)+u_1(y).
 \]
@@ -70,9 +86,14 @@
 \WJSixProblem{} 若 $a\succeq b$ 意味着对任意 $\alpha\in[0,1]$ 都有 $\alpha a+(1-\alpha)b\succeq b$，则称偏好关系 $\succeq$ 是\textbf{弱凸的}（weakly convex）。这与教材第 2 章中的强凸性有所不同。假设偏好关系连续，并由\WJRef{prob:wj-six-1}{练习~} 给出的期望效用函数表示（因而 $u_0(\cdot)$ 和 $u_1(\cdot)$ 都是连续函数）。证明此时强凸性蕴含弱凸性。
 \end{problem}
 \begin{solution}[label-content={证明},blank-type=manual,blank-vsep=8\baselineskip]
-本题的强凸性沿用教材第 15 页的公理 3\ifdefined\WJHandoutKnowledge，见第二讲的\WJRef{axiom:wj-two-3}{公理~}及框内的\WJLink{sec:wj-two-weak-convexity}{弱凸性说明}\fi。按教材的条件，若 $a\succ b$，则对任意 $0<\alpha<1$，有
+\textbf{已知}\quad 偏好关系 $\succeq$ 连续，由\WJRef{prob:wj-six-1}{练习~} 中的期望效用函数表示，且满足强凸性\ifdefined\WJHandoutKnowledge（见第二讲的\WJRef{axiom:wj-two-3}{公理~}及\WJLink{sec:wj-two-weak-convexity}{弱凸性说明}）\fi。按教材第 15 页的定义，对任意计划 $a,b$，
 \[
- \alpha a+(1-\alpha)b\succ b.
+ a\succ b\quad\Longrightarrow\quad \alpha a+(1-\alpha)b\succ b,\qquad 0<\alpha<1.
+\]
+
+\textbf{欲证}\quad 偏好关系 $\succeq$ 满足弱凸性，即对任意计划 $a,b$，
+\[
+ a\succeq b\quad\Longrightarrow\quad \alpha a+(1-\alpha)b\succeq b,\qquad 0\le\alpha\le1.
 \]
 
 当 $\alpha=0,1$ 时，混合计划就是 $b$ 或 $a$，均不劣于 $b$。当 $0<\alpha<1$ 且 $a\succ b$ 时，由强凸性可直接得到结论。剩下的是 $a\sim b$。
@@ -102,9 +123,16 @@
 \WJSixProblem{} 判断教材中的下述命题。假设定义在随机支付上的效用函数具有\WJRef{prob:wj-six-1}{练习~} 中的形式，其中 $\Omega$ 是任意状态空间，$P$ 是相应概率测度。如果偏好还满足弱凸性，那么 $u_0(\cdot)$ 和 $u_1(\cdot)$ 都是凹的。
 \end{problem}
 \begin{solution}[label-content={反例},blank-type=manual,blank-vsep=9\baselineskip]
-命题不成立。弱凸性要求混合计划的效用至少达到两个端点中较低的效用，这是拟凹性。凹性则要求混合计划的效用至少达到两个端点效用的加权平均。
+\textbf{已知}\quad 偏好关系 $\succeq$ 满足弱凸性，且在状态空间 $\Omega$ 和概率测度 $P$ 下由下列效用函数表示：
+\[
+ U(c_0,\widetilde c_1)=u_0(c_0)+\mathrm E^P[u_1(\widetilde c_1)].
+\]
 
-写成期望形式有 $U(c_0,\widetilde c_1)=u_0(c_0)+\mathrm E^P[u_1(\widetilde c_1)]$。固定 $c_0$，比较未来各状态消费恒为 $x$ 或恒为 $y$ 的两个计划。常数的期望等于自身，因此两计划的效用分别为 $u_0(c_0)+u_1(x)$ 和 $u_0(c_0)+u_1(y)$。任取 $\lambda\in[0,1]$，混合计划的效用至少达到两者中较低的一个。消去共同的 $u_0(c_0)$，得到
+\textbf{欲证}\quad 题中命题不成立。只需构造一个满足上述条件的例子，使 $u_0$ 和 $u_1$ 中至少有一个不是凹函数。
+
+弱凸性要求混合计划的效用至少达到两个端点中较低的效用，这是拟凹性。凹性则要求混合计划的效用至少达到两个端点效用的加权平均。
+
+固定 $c_0$，比较未来各状态消费恒为 $x$ 或恒为 $y$ 的两个计划。常数的期望等于自身，因此两计划的效用分别为 $u_0(c_0)+u_1(x)$ 和 $u_0(c_0)+u_1(y)$。任取 $\lambda\in[0,1]$，混合计划的效用至少达到两者中较低的一个。消去共同的 $u_0(c_0)$，得到
 \[
  u_1(\lambda x+(1-\lambda)y)\ge\min\{u_1(x),u_1(y)\}.
 \]
