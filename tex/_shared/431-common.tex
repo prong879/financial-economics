@@ -36,11 +36,11 @@
 \stackMath
 \tcbuselibrary{breakable,skins}
 \input{tex/_shared/431-box-styles.tex}
-% 普通 tcolorbox 的首段按正文首行缩进；\parindent 由正文模板统一控制（当前为两字符）。
+% 框内各段首行缩进两个汉字。保留 parbox=true，避免首段缩进被取消。
 \tcbset{
     breakable,
-    parbox=false,
-    before upper=\indent,
+    parbox=true,
+    before upper={\setlength{\parindent}{2\ccwd}},
     uestc exam/.style={
         four three one box,
         boxrule=0.35pt,
